@@ -8,6 +8,7 @@ use crate::core::truncate::CAP_WARNINGS;
 use crate::core::utils::{resolved_command, strip_ansi, tool_exists, truncate};
 use anyhow::Result;
 use regex::Regex;
+use std::process::Command;
 use std::sync::LazyLock;
 
 const MAX_XFAIL: usize = CAP_WARNINGS;
@@ -52,19 +53,23 @@ pub fn run(args: &[String], verbose: u8) -> Result<i32> {
         cmd,
         "pytest",
         &display_args(args),
-        |raw, exit_code| {
-            let filtered = filter_pytest_output(raw);
-            // Any other failure parsed as empty means the run broke before reporting.
-            if exit_code != 0 && exit_code != PYTEST_EXIT_NO_TESTS && filtered == PYTEST_NO_TESTS {
-                return truncate(
-                    strip_ansi(raw).trim(),
-                    config::limits().passthrough_max_chars,
-                );
-            }
-            filtered
-        },
+        filter_run_output,
         runner::RunOptions::stdout_only().tee("pytest"),
     )
+}
+
+/// The compact report for a finished pytest run, shared by `rtk pytest` and
+/// `rtk run --filter pytest`.
+fn filter_run_output(raw: &str, exit_code: i32) -> String {
+    let filtered = filter_pytest_output(raw);
+    // Any other failure parsed as empty means the run broke before reporting.
+    if exit_code != 0 && exit_code != PYTEST_EXIT_NO_TESTS && filtered == PYTEST_NO_TESTS {
+        return truncate(
+            strip_ansi(raw).trim(),
+            config::limits().passthrough_max_chars,
+        );
+    }
+    filtered
 }
 
 /// The pytest flags that take a value, so a value is never read as flags of its own
@@ -115,6 +120,49 @@ fn injected_args(args: &[String]) -> Vec<&'static str> {
 
 const PYTEST_NO_TESTS: &str = "Pytest: No tests collected";
 const PYTEST_EXIT_NO_TESTS: i32 = 5;
+
+/// rtk-plus: the child argv (after the program) for `rtk run --filter pytest --
+/// <argv>`. The typed program and its `-m pytest` stay as written; the report
+/// flags `rtk pytest` injects (`--tb=short`, `-q`, `-rxX`) go right after them,
+/// unless the caller set their own, so the filter sees the same report shape.
+pub fn original_args(argv: &[String]) -> Vec<String> {
+    let prefix = user_args_start(argv);
+    let user = &argv[prefix..];
+    argv[1..prefix]
+        .iter()
+        .cloned()
+        .chain(injected_args(user).into_iter().map(String::from))
+        .chain(user.iter().cloned())
+        .collect()
+}
+
+/// Where the pytest arguments start in `argv`: after the program, and after a
+/// typed `-m pytest`.
+fn user_args_start(argv: &[String]) -> usize {
+    let prefix = if argv.get(1).map(String::as_str) == Some("-m")
+        && argv.get(2).map(String::as_str) == Some("pytest")
+    {
+        3
+    } else {
+        1
+    };
+    prefix.min(argv.len())
+}
+
+/// The caller already chose its interpreter, module invocation and arguments.
+/// In particular, never canonicalize a venv interpreter. Filtered and tracked
+/// like `rtk pytest`.
+pub fn run_original(cmd: Command, argv: &[String]) -> Result<i32> {
+    runner::run_filtered_with_exit(
+        cmd,
+        "pytest",
+        &display_args(&argv[user_args_start(argv)..]),
+        filter_run_output,
+        runner::RunOptions::stdout_only()
+            .inherit_stdin()
+            .tee("pytest"),
+    )
+}
 
 pub(crate) fn filter_pytest_output(output: &str) -> String {
     // pytest colors its summary even when piped (force-color CI/venv setups), and the
