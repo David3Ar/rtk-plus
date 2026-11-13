@@ -284,3 +284,39 @@ Apache-2.0 ([LICENSE](LICENSE)). RTK © rtk-ai and contributors.
 `engine/` (BUSL-1.1) and `proxy/` come from upstream and are not part of the rtk-plus binary. The
 engine runs RTK's optional `pipeline.toml` rules (custom pipelines, delegation to a cheaper model);
 hooks and filters work without it.
+
+## Integrations
+
+Open upstream pull requests that rtk-plus carries ahead of upstream: the problem each one
+solves, where it comes from, and what rtk-plus took.
+
+| Problem | Upstream | Status |
+|---|---|---|
+| pytest from a venv runs unfiltered, or with the wrong interpreter | [rtk-ai/rtk#5116](https://github.com/rtk-ai/rtk/pull/5116) | open upstream, integrated |
+
+### pytest from a virtualenv · [#5116](https://github.com/rtk-ai/rtk/pull/5116)
+
+**Problem.** `.venv/bin/python -m pytest` and `.venv/bin/pytest` were never rewritten, so a
+whole suite came back raw. `python -m pytest` was rewritten to `rtk pytest`, which runs
+whichever `pytest` is first on PATH: another interpreter, other imports, or not found
+(upstream [#1053](https://github.com/rtk-ai/rtk/issues/1053),
+[#3108](https://github.com/rtk-ai/rtk/issues/3108),
+[#5168](https://github.com/rtk-ai/rtk/issues/5168), direction in
+[#4315](https://github.com/rtk-ai/rtk/issues/4315)).
+
+**Taken.** The PR's mechanism: the command runs as typed, and only its output goes through the
+pytest filter (`rtk run --filter pytest -- <command>`).
+
+```
+.venv/bin/python -m pytest tests -q   →   rtk run --filter pytest -- .venv/bin/python -m pytest tests -q
+```
+
+**Added in rtk-plus.**
+- A path to a pytest executable (`.venv/bin/pytest`, `/opt/venv/bin/pytest`) takes the same
+  route. The PR covers only `python -m pytest`.
+- The directory may be a variable (`$VENV/bin/pytest`, `"$VIRTUAL_ENV/bin/python" -m pytest`),
+  because the shell expands it and the command runs as typed. A variable file name
+  (`$PYTEST`) is still skipped, since it could be any program.
+- The report flags `rtk pytest` adds (`--tb=short -q -rxX`) also go after the typed
+  `-m pytest`, unless the command sets them. The PR leaves them out, which would drop the
+  XPASS report.

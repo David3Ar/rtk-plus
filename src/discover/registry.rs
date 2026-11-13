@@ -62,6 +62,9 @@ pub fn category_avg_tokens(category: &str, subcmd: &str) -> usize {
 static REGEX_SET: LazyLock<RegexSet> = LazyLock::new(|| {
     RegexSet::new(RULES.iter().map(|r| r.pattern)).expect("invalid regex patterns")
 });
+static PYTHON_INTERPRETER: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^python(?:[0-9]+(?:\.[0-9]+)*)?$").expect("valid Python interpreter name")
+});
 static COMPILED: LazyLock<Vec<Regex>> = LazyLock::new(|| {
     RULES
         .iter()
@@ -197,6 +200,9 @@ pub fn classify_command(cmd: &str) -> Classification {
         return Classification::Ignored;
     }
 
+    let python_form =
+        python_pytest_tool_form(cmd_clean).or_else(|| pathed_pytest_tool_form(cmd_clean));
+    let cmd_clean = python_form.as_deref().unwrap_or(cmd_clean);
     // Normalize absolute binary paths: /usr/bin/grep → grep (#485)
     let cmd_normalized = strip_absolute_path(cmd_clean);
     // Strip git global options: git -C /tmp status → git status (#163)
@@ -2421,6 +2427,12 @@ fn rewrite_command_part(rule: &RtkRule, cmd_part: &str) -> Option<String> {
     if let Some(decision) = lossless_rewrite(rule.rtk_cmd, cmd_part) {
         return decision;
     }
+    if rule.rtk_cmd == "rtk pytest"
+        && (python_pytest_tool_form(cmd_part).is_some() || is_pathed_pytest(cmd_part))
+    {
+        // Keep the shell's spelling, quotes and expansions in the argument tail.
+        return Some(format!("rtk run --filter pytest -- {cmd_part}"));
+    }
     if rule.rtk_cmd == "rtk cargo"
         && cmd_part
             .strip_prefix("cargo")
@@ -2522,6 +2534,12 @@ fn php_tool_form(cmd: &str, rtk_cmd: &str) -> Option<String> {
 }
 
 fn tool_form(cmd_clean: &str, rtk_equivalent: &str) -> String {
+    if rtk_equivalent == "rtk pytest"
+        && let Some(form) =
+            python_pytest_tool_form(cmd_clean).or_else(|| pathed_pytest_tool_form(cmd_clean))
+    {
+        return form;
+    }
     // Same normalization the rewrite path applies, so the exclusion sees the tool
     // whichever way it was spelled — including `php vendor/bin/phpunit`.
     let normalized = strip_absolute_path(
@@ -2547,6 +2565,91 @@ fn tool_form(cmd_clean: &str, rtk_equivalent: &str) -> String {
             })
         })
         .unwrap_or(normalized)
+}
+
+/// A deliberately narrow recognition rule: a literal Python executable followed
+/// immediately by `-m pytest`. Interpreter options and a variable file name
+/// (`$PYTHON`) are left to the existing passthrough path; a variable directory
+/// (`$VENV/bin/python`) is fine, since the shell expands it and the command runs
+/// as typed. Classification never rewrites the argv.
+fn python_pytest_tool_form(cmd: &str) -> Option<String> {
+    use crate::core::arg_tokenizer::{Flag, TokenKind as ArgKind, ValueSpec, tokenize_grammar};
+    const MODULE_FLAG: &[Flag] = &[Flag::short("m").takes(ValueSpec::value())];
+    const MODULE_GRAMMAR: Grammar = Grammar::new(Dialect::Posix, &[MODULE_FLAG]);
+
+    if !cmd.contains("pytest") {
+        return None;
+    }
+    let (words, spans) = words_and_spans(cmd);
+    let third = (*words.get(2)?, spans[2]);
+    // rtk-plus: only the directory of the program may be variable.
+    if words.iter().take(3).enumerate().any(|(i, word)| {
+        has_expansion(if i == 0 {
+            program_file_name(word)
+        } else {
+            word
+        })
+    }) {
+        return None;
+    }
+    let argv = shell_split(&cmd[..third.1 + third.0.len()]);
+    if argv.len() != 3 {
+        return None;
+    }
+    let name = Path::new(&argv[0]).file_name()?.to_str()?;
+    if !PYTHON_INTERPRETER.is_match(name) {
+        return None;
+    }
+    let tokens = tokenize_grammar(&argv[1..], &MODULE_GRAMMAR);
+    let module = tokens.first()?;
+    if module.kind != ArgKind::Short
+        || module.text != "m"
+        || module.attached.is_some()
+        || module.linked != Some(1)
+        || module.value(&tokens) != Some("pytest")
+    {
+        return None;
+    }
+    Some(format!("pytest{}", &cmd[third.1 + third.0.len()..]))
+}
+
+/// rtk-plus: a literal path to a pytest executable (`.venv/bin/pytest`,
+/// `/opt/venv/bin/pytest`, `$VENV/bin/pytest`). `rtk pytest` would resolve
+/// `pytest` from PATH and run a different interpreter, so the typed program is
+/// run as written. The directory may be a variable — the shell expands it — but
+/// the file name must be the literal `pytest`: `$PYTEST` could be any program.
+fn is_pathed_pytest(cmd: &str) -> bool {
+    pathed_pytest_tool_form(cmd).is_some()
+}
+
+/// The canonical `pytest …` form of a pathed pytest command, for classification
+/// and exclusions; `None` when `cmd` is not one.
+fn pathed_pytest_tool_form(cmd: &str) -> Option<String> {
+    let (words, spans) = words_and_spans(cmd);
+    let first = *words.first()?;
+    if has_expansion(program_file_name(first)) {
+        return None;
+    }
+    let argv = shell_split(first);
+    let [program] = argv.as_slice() else {
+        return None;
+    };
+    if !program.contains('/') || Path::new(program).file_name()?.to_str()? != "pytest" {
+        return None;
+    }
+    Some(format!("pytest{}", &cmd[spans[0] + first.len()..]))
+}
+
+/// rtk-plus: the file-name part of a program word as typed (`$VENV/bin/pytest`
+/// → `pytest`), before any shell expansion.
+fn program_file_name(word: &str) -> &str {
+    word.rsplit('/').next().unwrap_or(word)
+}
+
+/// rtk-plus: whether a word as typed holds a shell expansion (`$X`, `${X}`,
+/// `$(…)`, backticks), so its value is unknown until the shell runs it.
+fn has_expansion(word: &str) -> bool {
+    word.contains(['$', '`'])
 }
 
 fn strip_process_wrapper_prefix(cmd: &str) -> Option<(&str, &str)> {
@@ -6460,7 +6563,36 @@ mod tests {
     fn test_rewrite_python_m_pytest() {
         assert_eq!(
             rewrite_command_no_prefixes("python -m pytest -x tests/", &[]),
-            Some("rtk pytest -x tests/".into())
+            Some("rtk run --filter pytest -- python -m pytest -x tests/".into())
+        );
+    }
+
+    #[test]
+    fn python_pytest_rewrite_preserves_literal_invocation_and_exclusions() {
+        for cmd in [
+            "python3.11 -m pytest -k 'a or b' -- '-name.py'",
+            "/tmp/venv/bin/python -m pytest tests/",
+            "'./venv with spaces/bin/python3' '-m' 'pytest' -q",
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(cmd, &[]),
+                Some(format!("rtk run --filter pytest -- {cmd}"))
+            );
+            assert_eq!(rewrite_command_no_prefixes(cmd, &["pytest".into()]), None);
+        }
+        for cmd in [
+            "python -I -m pytest",
+            "python -m unittest",
+            "python test.py",
+            "$PYTHON -m pytest",
+            "python -c 'import pytest'",
+            "notpython -m pytest",
+        ] {
+            assert!(python_pytest_tool_form(cmd).is_none(), "{cmd}");
+        }
+        assert_eq!(
+            rewrite_command_no_prefixes("RTK_DISABLED=1 python -m pytest", &[]),
+            None
         );
     }
 
@@ -6484,7 +6616,7 @@ mod tests {
     fn test_rewrite_uv_run_python_m_pytest() {
         assert_eq!(
             rewrite_command_no_prefixes("uv run python -m pytest -q", &[]),
-            Some("uv run rtk pytest -q".into())
+            Some("uv run rtk run --filter pytest -- python -m pytest -q".into())
         );
     }
 
@@ -9463,8 +9595,62 @@ mod tests {
     fn test_python3_m_pytest() {
         assert_eq!(
             rewrite_command_no_prefixes("python3 -m pytest tests/", &[]),
-            Some("rtk pytest tests/".into())
+            Some("rtk run --filter pytest -- python3 -m pytest tests/".into())
         );
+    }
+
+    #[test]
+    fn plus_venv_pytest_runs_as_typed() {
+        for cmd in [
+            ".venv/bin/python -m pytest tests -q",
+            ".venv/bin/pytest tests",
+            "/opt/venv/bin/pytest -x",
+            "./venv/bin/pytest",
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(cmd, &[]),
+                Some(format!("rtk run --filter pytest -- {cmd}")),
+                "{cmd}"
+            );
+            assert_eq!(rewrite_command_no_prefixes(cmd, &["pytest".into()]), None);
+        }
+        assert_eq!(
+            rewrite_command_no_prefixes("cd /repo && .venv/bin/pytest tests", &[]),
+            Some("cd /repo && rtk run --filter pytest -- .venv/bin/pytest tests".into())
+        );
+        // Bare pytest keeps the `rtk pytest` handler.
+        assert_eq!(
+            rewrite_command_no_prefixes("pytest tests", &[]),
+            Some("rtk pytest tests".into())
+        );
+        // A variable directory is fine: the shell expands it, rtk runs it as typed.
+        for cmd in [
+            "$VENV/bin/pytest tests",
+            "\"${VIRTUAL_ENV}/bin/pytest\" -q",
+            "$VENV/bin/python -m pytest tests",
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(cmd, &[]),
+                Some(format!("rtk run --filter pytest -- {cmd}")),
+                "{cmd}"
+            );
+        }
+        // A variable file name could be any program.
+        for cmd in [
+            "$PYTEST tests",
+            ".venv/bin/$TOOL tests",
+            "$VENV/bin/${PY} -m pytest",
+            "$VENV/bin/python -m $MOD",
+        ] {
+            assert!(
+                !rewrite_command_no_prefixes(cmd, &[])
+                    .is_some_and(|r| r.starts_with("rtk run --filter pytest")),
+                "{cmd}"
+            );
+        }
+        for cmd in [".venv/bin/pytest-watch", "./pytest.sh", "$PYTEST"] {
+            assert!(!is_pathed_pytest(cmd), "{cmd}");
+        }
     }
 
     #[test]
