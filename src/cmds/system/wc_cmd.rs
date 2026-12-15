@@ -120,7 +120,14 @@ fn detect_mode(args: &[String]) -> WcMode {
 }
 
 fn filter_wc_output(raw: &str, mode: &WcMode) -> String {
-    let lines: Vec<&str> = raw.trim().lines().collect();
+    if *mode == WcMode::Mixed {
+        return raw.to_string();
+    }
+    let lines: Vec<&str> = raw.lines().collect();
+    // Embedded newlines in names produce lines without count columns.
+    if lines.iter().any(|line| parse_wc_line(line, mode).is_none()) {
+        return raw.to_string();
+    }
 
     if lines.is_empty() {
         return String::new();
@@ -135,110 +142,72 @@ fn filter_wc_output(raw: &str, mode: &WcMode) -> String {
     format_multi_line(&lines, mode)
 }
 
-/// Format a single wc output line (one file or stdin)
-fn format_single_line(line: &str, mode: &WcMode) -> String {
-    let parts: Vec<&str> = line.split_whitespace().collect();
+/// Parse the requested numeric columns and retain the entire filename suffix.
+/// Mixed flags do not identify their column count here, so retain their raw
+/// output rather than guess where a numeric-looking filename starts.
+fn parse_wc_line<'a>(line: &'a str, mode: &WcMode) -> Option<(Vec<&'a str>, &'a str)> {
+    let columns = match mode {
+        WcMode::Full => 3,
+        WcMode::Mixed => return None,
+        _ => 1,
+    };
+    let mut rest = line;
+    let mut numbers = Vec::new();
+    for _ in 0..columns {
+        rest = rest.trim_start_matches([' ', '\t']);
+        let end = rest.find([' ', '\t']).unwrap_or(rest.len());
+        let number = &rest[..end];
+        number.parse::<u64>().ok()?;
+        numbers.push(number);
+        rest = &rest[end..];
+    }
+    // wc separates its final count and name by exactly one space. Further
+    // spaces belong to the filename and must not be trimmed.
+    let name = rest.strip_prefix(' ').unwrap_or(rest);
+    Some((numbers, name))
+}
 
-    match mode {
-        WcMode::Lines | WcMode::Words | WcMode::Bytes | WcMode::Chars => {
-            // First number is the only requested column
-            parts.first().map(|s| s.to_string()).unwrap_or_default()
-        }
-        WcMode::Full => {
-            if parts.len() >= 3 {
-                format!("{}L {}W {}B", parts[0], parts[1], parts[2])
-            } else {
-                line.trim().to_string()
-            }
-        }
-        WcMode::Mixed => {
-            // Strip file path, keep numbers only
-            if parts.len() >= 2 {
-                let last_is_path = parts.last().is_some_and(|p| p.parse::<u64>().is_err());
-                if last_is_path {
-                    parts[..parts.len() - 1].join(" ")
-                } else {
-                    parts.join(" ")
-                }
-            } else {
-                line.trim().to_string()
-            }
-        }
+fn format_counts(numbers: &[&str], mode: &WcMode) -> String {
+    if *mode == WcMode::Full {
+        format!("{}L {}W {}B", numbers[0], numbers[1], numbers[2])
+    } else {
+        numbers.join(" ")
     }
 }
 
-/// Format multiple files as a compact table
-fn format_multi_line(lines: &[&str], mode: &WcMode) -> String {
-    let mut result = Vec::new();
-
-    // Find common directory prefix to shorten paths
-    let paths: Vec<&str> = lines
-        .iter()
-        .filter_map(|line| {
-            let parts: Vec<&str> = line.split_whitespace().collect();
-            parts.last().copied()
-        })
-        .filter(|p| *p != "total")
-        .collect();
-
-    let common_prefix = find_common_prefix(&paths);
-
-    for line in lines {
-        let parts: Vec<&str> = line.split_whitespace().collect();
-        if parts.is_empty() {
-            continue;
-        }
-
-        let is_total = parts.last().is_some_and(|p| *p == "total");
-
-        match mode {
-            WcMode::Lines | WcMode::Words | WcMode::Bytes | WcMode::Chars => {
-                if is_total {
-                    result.push(format!("Σ {}", parts.first().unwrap_or(&"0")));
-                } else {
-                    let name = strip_prefix(parts.last().unwrap_or(&""), &common_prefix);
-                    result.push(format!("{} {}", parts.first().unwrap_or(&"0"), name));
-                }
-            }
-            WcMode::Full => {
-                if is_total {
-                    result.push(format!(
-                        "Σ {}L {}W {}B",
-                        parts.first().unwrap_or(&"0"),
-                        parts.get(1).unwrap_or(&"0"),
-                        parts.get(2).unwrap_or(&"0"),
-                    ));
-                } else if parts.len() >= 4 {
-                    let name = strip_prefix(parts[3], &common_prefix);
-                    result.push(format!(
-                        "{}L {}W {}B {}",
-                        parts[0], parts[1], parts[2], name
-                    ));
-                } else {
-                    result.push(line.trim().to_string());
-                }
-            }
-            WcMode::Mixed => {
-                if is_total {
-                    let nums: Vec<&str> = parts[..parts.len() - 1].to_vec();
-                    result.push(format!("Σ {}", nums.join(" ")));
-                } else if parts.len() >= 2 {
-                    let last_is_path = parts.last().is_some_and(|p| p.parse::<u64>().is_err());
-                    if last_is_path {
-                        let name = strip_prefix(parts.last().unwrap_or(&""), &common_prefix);
-                        let nums: Vec<&str> = parts[..parts.len() - 1].to_vec();
-                        result.push(format!("{} {}", nums.join(" "), name));
-                    } else {
-                        result.push(parts.join(" "));
-                    }
-                } else {
-                    result.push(line.trim().to_string());
-                }
-            }
-        }
+/// Format a single wc output line (one file or stdin)
+fn format_single_line(line: &str, mode: &WcMode) -> String {
+    match parse_wc_line(line, mode) {
+        Some((numbers, _)) => format_counts(&numbers, mode),
+        None => line.to_string(),
     }
+}
 
-    result.join("\n")
+/// Format multiple files as a compact table.
+fn format_multi_line(lines: &[&str], mode: &WcMode) -> String {
+    let Some(records): Option<Vec<_>> =
+        lines.iter().map(|line| parse_wc_line(line, mode)).collect()
+    else {
+        return lines.join("\n");
+    };
+    let paths: Vec<_> = records
+        .iter()
+        .map(|(_, name)| *name)
+        .filter(|name| *name != "total")
+        .collect();
+    let common_prefix = find_common_prefix(&paths);
+    records
+        .iter()
+        .map(|(numbers, name)| {
+            let counts = format_counts(numbers, mode);
+            if *name == "total" {
+                format!("Σ {counts}")
+            } else {
+                format!("{} {}", counts, strip_prefix(name, &common_prefix))
+            }
+        })
+        .collect::<Vec<_>>()
+        .join("\n")
 }
 
 /// Find common directory prefix among paths
@@ -284,6 +253,41 @@ fn strip_prefix<'a>(path: &'a str, prefix: &str) -> &'a str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_numeric_and_leading_space_names() {
+        assert_eq!(
+            filter_wc_output(
+                "  2  123 name.txt\n  3 normal.txt\n  5 total\n",
+                &WcMode::Lines
+            ),
+            "2  123 name.txt\n3 normal.txt\nΣ 5"
+        );
+    }
+
+    #[test]
+    fn test_unparseable_name_continuation_keeps_raw() {
+        let raw = " 2 line\nbreak.txt\n 3 normal.txt\n 5 total\n";
+        assert_eq!(filter_wc_output(raw, &WcMode::Lines), raw);
+    }
+
+    #[test]
+    fn test_spaced_names_preserved() {
+        assert_eq!(
+            filter_wc_output(
+                "  2 src/untracked file.txt\n  3 src/another name.txt\n  5 total\n",
+                &WcMode::Lines
+            ),
+            "2 untracked file.txt\n3 another name.txt\nΣ 5"
+        );
+        assert_eq!(
+            filter_wc_output(
+                " 2 3 4 src/a file.txt\n 5 6 7 src/b file.txt\n 7 9 11 total\n",
+                &WcMode::Full
+            ),
+            "2L 3W 4B a file.txt\n5L 6W 7B b file.txt\nΣ 7L 9W 11B"
+        );
+    }
 
     #[test]
     fn test_single_file_full() {
