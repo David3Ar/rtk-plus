@@ -319,11 +319,17 @@ exit "$CARGO_EXIT_CODE"
                     .collect();
                 let output = cargo.run(&args, "", HUMAN, 101, false);
                 let text = combined(&output);
+                assert!(text.contains("error[E0308]"), "{args:?}: {text}");
+                if command == "test" {
+                    // rtk-plus: cargo test forwards stderr whole; the compile error
+                    // arrives complete instead of under a summary heading.
+                    assert!(text.contains("could not compile demo"), "{args:?}: {text}");
+                    continue;
+                }
                 assert!(
                     text.contains(&format!("cargo {command}:")),
                     "{args:?}: {text}"
                 );
-                assert!(text.contains("error[E0308]"), "{args:?}: {text}");
                 assert!(!text.contains("Compiling"), "{args:?}: {text}");
             }
         }
@@ -390,6 +396,11 @@ exit "$CARGO_EXIT_CODE"
                     let args: Vec<_> = prefix.iter().copied().chain([command, option]).collect();
                     let output = cargo.run(&args, "", HUMAN, 101, false);
                     let text = combined(&output);
+                    if command == "test" {
+                        // rtk-plus: filtering still applies (stdout parsed, stderr whole).
+                        assert!(text.contains("error[E0308]"), "{args:?}: {text}");
+                        continue;
+                    }
                     assert!(
                         text.contains(&format!("cargo {command}:")),
                         "{args:?}: {text}"
