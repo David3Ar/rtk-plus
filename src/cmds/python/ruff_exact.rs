@@ -10,7 +10,7 @@ use anyhow::Result;
 use regex::Regex;
 use std::sync::LazyLock;
 
-const KIND: &str = "ruff";
+pub const KIND: &str = "ruff";
 
 static DIAGNOSTIC: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"^([^\n]+?\.py:)(\d+:\d+: .*)$").expect("valid regex"));

@@ -11,7 +11,7 @@ use anyhow::Result;
 use regex::Regex;
 use std::sync::LazyLock;
 
-const KIND: &str = "go";
+pub const KIND: &str = "go";
 
 /// `[^\n]+?\.go:` followed by a position `\d+(?::\d+)?: `. The legacy pattern
 /// checks the position with a lookahead, which `regex` lacks; here it is part

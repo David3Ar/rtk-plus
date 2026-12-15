@@ -216,6 +216,19 @@ def lint_script(root, env):
     package_json(root, env, {"lint": "ruff check --no-cache --output-format concise ."})
 
 
+def local_dependency(root, env):
+    """A project with one local `file:` dependency; installs need no network."""
+    files(root, {"localdep/package.json": '{"name":"localdep","version":"1.0.0"}\n',
+                 "localdep/index.js": "module.exports = 1;\n",
+                 "package.json": '{"name":"fixture","version":"1.0.0","private":true,'
+                                 '"dependencies":{"localdep":"file:./localdep"}}\n'})
+
+
+def uv_project(root, env):
+    files(root, {"pyproject.toml": '[project]\nname = "fixture"\nversion = "1.0.0"\n'
+                                   'requires-python = ">=3.9"\ndependencies = []\n'})
+
+
 TS_ARGS = ["--noEmit", "--strict", f"{DEEP}/types/alpha.ts", f"{DEEP}/types/beta.ts"]
 WARN = f"{DEEP}/native/compiler_warnings.cpp"
 ERRS = f"{DEEP}/native/compiler_errors.cpp"
@@ -262,4 +275,11 @@ CASES = [
     Case("uv-run-ruff", "packages", ["uv", "run", "--no-project", "ruff", "check", "--no-cache",
                                      "--output-format", "concise", "."], ruff_project, ["a.py:1:8", "F401"]),
     Case("poetry-run-ruff", "packages", ["poetry", "run", "ruff", "check", "."], ruff_project, ["F401"]),
+    Case("npm-install", "packages", ["npm", "install", "--offline", "--no-audit", "--no-fund"],
+         local_dependency, ["added 1 package"]),
+    Case("pnpm-install", "packages", ["pnpm", "install", "--offline", "--store-dir",
+                                      "/tmp/rtk-plus-routes-cache/pnpm-store"],
+         local_dependency, ["localdep"]),
+    Case("bun-install", "packages", ["bun", "install", "--no-progress"], local_dependency, ["localdep"]),
+    Case("uv-sync", "packages", ["uv", "sync", "--offline"], uv_project, ["Resolved"]),
 ]

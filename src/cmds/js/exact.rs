@@ -217,6 +217,121 @@ pub fn deno_eligible(subcommand: &str, args: &[String]) -> bool {
 
 pub use crate::core::prefix_codec::run::run_exact;
 
+pub const VITE: &str = "vite";
+
+// Python's `\s` also matches U+001C..U+001F; kept for byte parity with legacy.
+static VITE_ASSET: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^((?:[^\s\x1c-\x1f/]+/)+)(.*[\s\x1c-\x1f]+\d+(?:\.\d+)?[\s\x1c-\x1f]+kB.*)$")
+        .unwrap()
+});
+
+/// End of the shared directory prefix of a `vite build` asset line.
+pub fn vite_split(line: &str) -> Option<usize> {
+    VITE_ASSET.captures(line)?.get(1).map(|m| m.end())
+}
+
+/// Whether `vite ARGS` (or `npx --no-install vite ARGS`) is a finite local build.
+/// `argv` starts with the program.
+pub fn vite_eligible(argv: &[String]) -> bool {
+    let words: Vec<&str> = argv.iter().map(String::as_str).collect();
+    let rest = match words.as_slice() {
+        [tool, rest @ ..] if basename(tool) == "vite" => rest,
+        [tool, "--no-install", "vite", rest @ ..] if basename(tool) == "npx" => rest,
+        _ => return false,
+    };
+    if rest.first() != Some(&"build") {
+        return false;
+    }
+    const VALUES: [&str; 12] = [
+        "--target",
+        "--outDir",
+        "--assetsDir",
+        "--assetsInlineLimit",
+        "-c",
+        "--config",
+        "--base",
+        "-l",
+        "--logLevel",
+        "--configLoader",
+        "-m",
+        "--mode",
+    ];
+    const BOOLEAN: [&str; 2] = ["--emptyOutDir", "--clearScreen"];
+    let optional = |key: &str| -> Option<&[&str]> {
+        match key {
+            "--sourcemap" => Some(&["inline", "hidden", "true", "false"]),
+            "--minify" => Some(&["oxc", "terser", "esbuild", "true", "false"]),
+            _ => None,
+        }
+    };
+    let mut positional = 0;
+    let mut index = 1;
+    while index < rest.len() {
+        let arg = rest[index];
+        let (key, value) = match arg.split_once('=') {
+            Some((key, value)) => (key, Some(value)),
+            None => (arg, None),
+        };
+        if VALUES.contains(&key) {
+            match value {
+                None => {
+                    index += 1;
+                    if rest.get(index).is_none_or(|next| next.starts_with('-')) {
+                        return false;
+                    }
+                }
+                Some("") => return false,
+                Some(_) => {}
+            }
+        } else if BOOLEAN.contains(&key) {
+            if value.is_some_and(|v| v != "true" && v != "false") {
+                return false;
+            }
+        } else if let Some(allowed) = optional(key) {
+            match value {
+                Some(v) if !allowed.contains(&v) => return false,
+                Some(_) => {}
+                None => {
+                    if rest
+                        .get(index + 1)
+                        .is_some_and(|next| allowed.contains(next))
+                    {
+                        index += 1;
+                    }
+                }
+            }
+        } else if arg.starts_with('-') {
+            return false;
+        } else {
+            positional += 1;
+            if positional > 1 {
+                return false;
+            }
+        }
+        index += 1;
+    }
+    true
+}
+
+/// Run a finite `vite build` (program first in `argv`) intact; `None` when the
+/// form is not reviewed.
+pub fn try_run_vite(argv: &[String]) -> Option<anyhow::Result<i32>> {
+    if !vite_eligible(argv) {
+        return None;
+    }
+    let mut cmd = crate::core::utils::resolved_command(&argv[0]);
+    cmd.args(&argv[1..]);
+    let label = crate::core::shell::display_command(argv);
+    Some(run_exact(cmd, &label, VITE, vite_split))
+}
+
+fn basename(program: &str) -> &str {
+    std::path::Path::new(program)
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or(program)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
