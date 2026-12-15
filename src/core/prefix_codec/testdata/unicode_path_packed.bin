@@ -1,0 +1,27 @@
+RTK-PREFIX-v1 cpp (expand @N: at line start; other lines unchanged)
+@0="/workspace/プロジェクト/src/main/file.c:"
+@0:10:3: warning: unused
+@0:11:3: warning: unused
+@0:12:3: warning: unused
+@0:13:3: warning: unused
+@0:14:3: warning: unused
+@0:15:3: warning: unused
+@0:16:3: warning: unused
+@0:17:3: warning: unused
+@0:18:3: warning: unused
+@0:19:3: warning: unused
+@0:20:3: warning: unused
+@0:21:3: warning: unused
+@0:22:3: warning: unused
+@0:23:3: warning: unused
+@0:24:3: warning: unused
+@0:25:3: warning: unused
+@0:26:3: warning: unused
+@0:27:3: warning: unused
+@0:28:3: warning: unused
+@0:29:3: warning: unused
+@0:30:3: warning: unused
+@0:31:3: warning: unused
+@0:32:3: warning: unused
+@0:33:3: warning: unused
+@0:34:3: warning: unused

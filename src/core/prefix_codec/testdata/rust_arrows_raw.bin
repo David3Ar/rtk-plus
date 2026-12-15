@@ -1,0 +1,21 @@
+error[E0505]: cannot move out of `x` because it is borrowed
+  --> /workspace/large/project/src/engine/module/widget.rs:10:3
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:11:4
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:12:5
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:13:6
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:14:7
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:15:8
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:16:9
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:17:10
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:18:11
+   | 
+  --> /workspace/large/project/src/engine/module/widget.rs:19:12
+   | 

@@ -1,0 +1,2 @@
+/workspace/large/project/src/engine/module/render.c:10:5: error: foo
+/workspace/large/project/src/engine/module/render.c:12:5: warning: bar

@@ -1,0 +1,23 @@
+RTK-PREFIX-v1 rust (expand @N: at line start; other lines unchanged)
+@0="  --> /workspace/large/project/src/engine/module/widget.rs:"
+error[E0505]: cannot move out of `x` because it is borrowed
+@0:10:3
+   | 
+@0:11:4
+   | 
+@0:12:5
+   | 
+@0:13:6
+   | 
+@0:14:7
+   | 
+@0:15:8
+   | 
+@0:16:9
+   | 
+@0:17:10
+   | 
+@0:18:11
+   | 
+@0:19:12
+   | 
