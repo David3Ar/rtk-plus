@@ -2,7 +2,7 @@
 
 Established: 2026-10-31. Applies to this skill's local filters and routing.
 
-See [before/after examples](FILTER_EXAMPLES.md) from the recorded experiments.
+See [before/after examples](filter-examples.md) from the recorded experiments.
 
 ## Priority and scope
 
