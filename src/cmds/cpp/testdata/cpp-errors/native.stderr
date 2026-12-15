@@ -1,0 +1,25 @@
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:1:18: error: use of undeclared identifier 'MISSING_0'
+    1 | void error_0() { MISSING_0(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:2:18: error: use of undeclared identifier 'MISSING_1'
+    2 | void error_1() { MISSING_1(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:3:18: error: use of undeclared identifier 'MISSING_2'
+    3 | void error_2() { MISSING_2(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:4:18: error: use of undeclared identifier 'MISSING_3'
+    4 | void error_3() { MISSING_3(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:5:18: error: use of undeclared identifier 'MISSING_4'
+    5 | void error_4() { MISSING_4(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:6:18: error: use of undeclared identifier 'MISSING_5'
+    6 | void error_5() { MISSING_5(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:7:18: error: use of undeclared identifier 'MISSING_6'
+    7 | void error_6() { MISSING_6(); }
+      |                  ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_errors.cpp:8:18: error: use of undeclared identifier 'MISSING_7'
+    8 | void error_7() { MISSING_7(); }
+      |                  ^~~~~~~~~
+8 errors generated.

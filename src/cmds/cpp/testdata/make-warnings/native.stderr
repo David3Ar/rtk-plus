@@ -1,0 +1,91 @@
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:1:24: warning: unused variable 'unused_0' [-Wunused-variable]
+    1 | void warning_0() { int unused_0; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:2:24: warning: unused variable 'unused_1' [-Wunused-variable]
+    2 | void warning_1() { int unused_1; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:3:24: warning: unused variable 'unused_2' [-Wunused-variable]
+    3 | void warning_2() { int unused_2; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:4:24: warning: unused variable 'unused_3' [-Wunused-variable]
+    4 | void warning_3() { int unused_3; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:5:24: warning: unused variable 'unused_4' [-Wunused-variable]
+    5 | void warning_4() { int unused_4; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:6:24: warning: unused variable 'unused_5' [-Wunused-variable]
+    6 | void warning_5() { int unused_5; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:7:24: warning: unused variable 'unused_6' [-Wunused-variable]
+    7 | void warning_6() { int unused_6; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:8:24: warning: unused variable 'unused_7' [-Wunused-variable]
+    8 | void warning_7() { int unused_7; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:9:24: warning: unused variable 'unused_8' [-Wunused-variable]
+    9 | void warning_8() { int unused_8; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:10:24: warning: unused variable 'unused_9' [-Wunused-variable]
+   10 | void warning_9() { int unused_9; }
+      |                        ^~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:11:25: warning: unused variable 'unused_10' [-Wunused-variable]
+   11 | void warning_10() { int unused_10; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:12:25: warning: unused variable 'unused_11' [-Wunused-variable]
+   12 | void warning_11() { int unused_11; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:13:25: warning: unused variable 'unused_12' [-Wunused-variable]
+   13 | void warning_12() { int unused_12; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:14:25: warning: unused variable 'unused_13' [-Wunused-variable]
+   14 | void warning_13() { int unused_13; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:15:25: warning: unused variable 'unused_14' [-Wunused-variable]
+   15 | void warning_14() { int unused_14; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:16:25: warning: unused variable 'unused_15' [-Wunused-variable]
+   16 | void warning_15() { int unused_15; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:17:25: warning: unused variable 'unused_16' [-Wunused-variable]
+   17 | void warning_16() { int unused_16; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:18:25: warning: unused variable 'unused_17' [-Wunused-variable]
+   18 | void warning_17() { int unused_17; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:19:25: warning: unused variable 'unused_18' [-Wunused-variable]
+   19 | void warning_18() { int unused_18; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:20:25: warning: unused variable 'unused_19' [-Wunused-variable]
+   20 | void warning_19() { int unused_19; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:21:25: warning: unused variable 'unused_20' [-Wunused-variable]
+   21 | void warning_20() { int unused_20; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:22:25: warning: unused variable 'unused_21' [-Wunused-variable]
+   22 | void warning_21() { int unused_21; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:23:25: warning: unused variable 'unused_22' [-Wunused-variable]
+   23 | void warning_22() { int unused_22; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:24:25: warning: unused variable 'unused_23' [-Wunused-variable]
+   24 | void warning_23() { int unused_23; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:25:25: warning: unused variable 'unused_24' [-Wunused-variable]
+   25 | void warning_24() { int unused_24; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:26:25: warning: unused variable 'unused_25' [-Wunused-variable]
+   26 | void warning_25() { int unused_25; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:27:25: warning: unused variable 'unused_26' [-Wunused-variable]
+   27 | void warning_26() { int unused_26; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:28:25: warning: unused variable 'unused_27' [-Wunused-variable]
+   28 | void warning_27() { int unused_27; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:29:25: warning: unused variable 'unused_28' [-Wunused-variable]
+   29 | void warning_28() { int unused_28; }
+      |                         ^~~~~~~~~
+workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:30:25: warning: unused variable 'unused_29' [-Wunused-variable]
+   30 | void warning_29() { int unused_29; }
+      |                         ^~~~~~~~~
+30 warnings generated.

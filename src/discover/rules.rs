@@ -899,11 +899,37 @@ pub const RULES: &[RtkRule] = &[
         ..RtkRule::DEFAULT
     },
     RtkRule {
-        pattern: r"^make\b",
+        pattern: r"^g?make\b",
         rtk_cmd: "rtk make",
-        rewrite_prefixes: &["make"],
+        rewrite_prefixes: &["make", "gmake"],
         category: "Build",
         savings_pct: 65.0,
+        ..RtkRule::DEFAULT
+    },
+    // rtk-plus: lossless build output. Only the plain forms of
+    // `cmds::cpp::route` are rewritten; see `lossless_rewrite` in the registry.
+    RtkRule {
+        pattern: r"^(?:cc|gcc|clang|c\+\+|g\+\+|clang\+\+)(?:-\d+(?:\.\d+)*)?(?:\s|$)",
+        rtk_cmd: "rtk cc",
+        rewrite_prefixes: &["clang++", "clang", "g++", "gcc", "c++", "cc"],
+        category: "Build",
+        savings_pct: 30.0,
+        ..RtkRule::DEFAULT
+    },
+    RtkRule {
+        pattern: r"^ninja(?:\s|$)",
+        rtk_cmd: "rtk ninja",
+        rewrite_prefixes: &["ninja"],
+        category: "Build",
+        savings_pct: 30.0,
+        ..RtkRule::DEFAULT
+    },
+    RtkRule {
+        pattern: r"^cmake\s",
+        rtk_cmd: "rtk cmake",
+        rewrite_prefixes: &["cmake"],
+        category: "Build",
+        savings_pct: 30.0,
         ..RtkRule::DEFAULT
     },
     RtkRule {
