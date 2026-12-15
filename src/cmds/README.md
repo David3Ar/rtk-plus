@@ -188,7 +188,7 @@ impl StreamFilter for MyFilter {
 }
 ```
 
-See `cmds/rust/runner.rs::ErrorStreamFilter` for a complete reference implementation (state machine that tracks error blocks across lines).
+See the `StreamFilter` implementations under `cmds/` (e.g. the bun and deno summarizers) for complete examples.
 
 **Example — passthrough command (no filtering):**
 

@@ -110,9 +110,31 @@ fn a_command_that_cannot_save_its_output_points_at_rtk_init() {
     let store = dir.path().join("recall.db");
     store_without_its_table(&store);
 
+    // rtk-plus: `rtk err` passes output through unchanged and saves nothing, so a
+    // stand-in pytest whose progress lines the pytest filter compacts drives the save.
+    let bin = dir.path().join("bin");
+    std::fs::create_dir_all(&bin).expect("create bin dir");
+    let pytest = bin.join("pytest");
+    std::fs::write(
+        &pytest,
+        "#!/bin/sh\nfor i in $(seq 1 400); do echo '....................'; done\necho '1 failed, 399 passed in 0.10s'\nexit 1\n",
+    )
+    .expect("write fake pytest");
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(&pytest, std::fs::Permissions::from_mode(0o755))
+            .expect("chmod fake pytest");
+    }
+    let path = format!(
+        "{}:{}",
+        bin.display(),
+        std::env::var("PATH").unwrap_or_default()
+    );
+
     let output = common::rtk_command()
-        .args(["err", "sh", "-c", "seq 1 400; echo error: x; exit 1"])
+        .args(["pytest"])
         .current_dir(dir.path())
+        .env("PATH", path)
         .env("RTK_RECALL_DB", &store)
         .env("RTK_DB_PATH", dir.path().join("history.db"))
         .output()

@@ -350,15 +350,11 @@ where
     };
 
     // Stdout-only filters parse structured stdout; stderr still carries diagnostics
-    // (config errors, missing linters) that the user needs.
-    let forwarded = (opts.filter_stdout_only && !result.raw_stderr.trim().is_empty()).then(|| {
-        forwarded_stderr(&result.raw_stderr, exit_code, &shown, |stderr| {
-            crate::core::tee::force_tee_hint(
-                stderr,
-                &format!("{}-stderr", opts.tee_label.unwrap_or(tool_name)),
-            )
-        })
-    });
+    // (config errors, missing linters, deprecations) that the user needs.
+    // rtk-plus: forward it whole, even on success. A recovery hint does not replace
+    // visible evidence, and a tail cap drops whatever came first.
+    let forwarded = (opts.filter_stdout_only && !result.raw_stderr.is_empty())
+        .then_some(result.raw_stderr.as_str());
     if let Some(text) = &forwarded {
         eprint!("{}", text);
     }
@@ -371,78 +367,6 @@ where
     };
     timer.track(cmd_label, &format!("rtk {}", cmd_label), raw, &emitted);
     Ok(exit_code)
-}
-
-/// How many stderr lines survive the cap. Warning-shaped data, so the warnings cap.
-const MAX_FORWARDED_STDERR_LINES: usize = CAP_WARNINGS;
-
-/// The stderr a stdout-only filter forwards.
-///
-/// Whole, whenever stderr is the report: the command failed, or the filter had nothing to show
-/// for stdout. Those are the cases stderr forwarding exists for -- a golangci-lint config
-/// error leaves stdout empty, and dropping its stderr left the user with no output at all.
-///
-/// Capped otherwise, because on a run that succeeded and reported on stdout, stderr is as
-/// often progress chatter -- `go: downloading …` once per module on a cold cache -- and
-/// forwarding all of it verbatim leaves rtk emitting as much as the command it stands in
-/// front of.
-///
-/// The cap keeps the END. A tool resolves and downloads before it builds, so its chatter comes
-/// first and anything it has to say -- a deprecation warning, "matched no packages" -- comes
-/// after: a cap on the head keeps the noise and drops exactly the lines worth forwarding.
-///
-/// Three things make it give up and forward the lot. A stderr below the recovery store's own
-/// floor, which is not worth a stored file and the eviction that comes with it. `recovery_hint`
-/// returning `None`, meaning there is no store to point at, and a count of lines nobody can
-/// read is worse than the lines (`curl_cmd` declines the same way). And a result that is not
-/// actually smaller, since the note and the hint cost bytes of their own -- rtk emits no more
-/// than the command it stands in front of, on either stream.
-fn forwarded_stderr<'a>(
-    stderr: &'a str,
-    exit_code: i32,
-    shown_stdout: &str,
-    recovery_hint: impl FnOnce(&str) -> Option<String>,
-) -> Cow<'a, str> {
-    if exit_code != 0 || shown_stdout.trim().is_empty() {
-        return Cow::Borrowed(stderr);
-    }
-    // Below the recovery store's own floor there is nothing to gain and a file to write for
-    // it: the store would hold a stderr smaller than the note and hint that point at it, and
-    // every write evicts an older entry. `tsc_cmd` declines on the same threshold.
-    if stderr.len() < crate::core::tee::MIN_TEE_SIZE {
-        return Cow::Borrowed(stderr);
-    }
-    let Some((offset, held_back)) = last_lines_offset(stderr, MAX_FORWARDED_STDERR_LINES) else {
-        return Cow::Borrowed(stderr);
-    };
-    let Some(hint) = recovery_hint(stderr) else {
-        return Cow::Borrowed(stderr);
-    };
-    let capped = format!(
-        "... (+{} earlier stderr {} not shown)\n{}{}\n",
-        held_back,
-        if held_back == 1 { "line" } else { "lines" },
-        &stderr[offset..],
-        hint
-    );
-    if capped.len() >= stderr.len() {
-        return Cow::Borrowed(stderr);
-    }
-    Cow::Owned(capped)
-}
-
-/// Where `text`'s last `n` lines begin, as a byte offset, and how many lines that skips.
-/// `None` when it has no more than `n`.
-///
-/// A byte offset rather than `lines().collect()` and a re-join: `str::lines` drops the `\r` of
-/// a CRLF ending and nothing puts it back, so re-joining would rewrite the line endings of a
-/// stderr that happened to be long enough to cap. It also reads none of the lines it skips.
-/// `\n` is ASCII, so the offset is always a char boundary.
-fn last_lines_offset(text: &str, n: usize) -> Option<(usize, usize)> {
-    let skipped = text.lines().count().checked_sub(n).filter(|&s| s > 0)?;
-    text.match_indices('\n')
-        .nth(skipped - 1)
-        .map(|(index, _)| (index + 1, skipped))
 }
 
 /// The flags whose value can be spelled like a usage request: `cargo install --version`
@@ -726,120 +650,28 @@ const MAX_RUNNER_LINES: usize = CAP_LIST;
 /// table is the one part of the summary that grows without bound.
 const MAX_BUN_COVERAGE_ROWS: usize = CAP_LIST;
 
-static ERROR_PATTERNS: LazyLock<Vec<Regex>> = LazyLock::new(|| {
-    vec![
-        // Generic errors
-        Regex::new(r"(?i)^.*error[\s:\[].*$").unwrap(),
-        Regex::new(r"(?i)^.*\berr\b.*$").unwrap(),
-        Regex::new(r"(?i)^.*warning[\s:\[].*$").unwrap(),
-        Regex::new(r"(?i)^.*\bwarn\b.*$").unwrap(),
-        Regex::new(r"(?i)^.*failed.*$").unwrap(),
-        Regex::new(r"(?i)^.*failure.*$").unwrap(),
-        Regex::new(r"(?i)^.*exception.*$").unwrap(),
-        Regex::new(r"(?i)^.*panic.*$").unwrap(),
-        // Rust specific
-        Regex::new(r"^error\[E\d+\]:.*$").unwrap(),
-        Regex::new(r"^\s*--> .*:\d+:\d+$").unwrap(),
-        // Python
-        Regex::new(r"^Traceback.*$").unwrap(),
-        Regex::new(r#"^\s*File ".*", line \d+.*$"#).unwrap(),
-        // JavaScript/TypeScript
-        Regex::new(r"^\s*at .*:\d+:\d+.*$").unwrap(),
-        // Go
-        Regex::new(r"^.*\.go:\d+:.*$").unwrap(),
-    ]
-});
-
-struct ErrorStreamFilter {
-    in_error_block: bool,
-    blank_count: usize,
-    emitted_any: bool,
-}
-
-impl ErrorStreamFilter {
-    fn new() -> Self {
-        Self {
-            in_error_block: false,
-            blank_count: 0,
-            emitted_any: false,
-        }
-    }
-}
-
-impl StreamFilter for ErrorStreamFilter {
-    fn feed_line(&mut self, line: &str) -> Option<String> {
-        let is_error = ERROR_PATTERNS.iter().any(|p| p.is_match(line));
-        if is_error {
-            self.in_error_block = true;
-            self.blank_count = 0;
-            self.emitted_any = true;
-            Some(format!("{}\n", line))
-        } else if self.in_error_block {
-            if line.trim().is_empty() {
-                self.blank_count += 1;
-                if self.blank_count >= 2 {
-                    self.in_error_block = false;
-                    None
-                } else {
-                    self.emitted_any = true;
-                    Some(format!("{}\n", line))
-                }
-            } else if line.starts_with(' ') || line.starts_with('\t') {
-                self.blank_count = 0;
-                self.emitted_any = true;
-                Some(format!("{}\n", line))
-            } else {
-                self.in_error_block = false;
-                None
-            }
-        } else {
-            None
-        }
-    }
-
-    fn flush(&mut self) -> String {
-        String::new()
-    }
-
-    fn on_exit(&mut self, exit_code: i32, raw: &str) -> Option<String> {
-        if self.emitted_any {
-            return None;
-        }
-        if exit_code == 0 {
-            Some("[ok] Command completed successfully (no errors)".to_string())
-        } else {
-            let mut msg = format!("[FAIL] Command failed (exit code: {})\n", exit_code);
-            let lines: Vec<&str> = raw.lines().collect();
-            for line in lines.iter().rev().take(10).rev() {
-                msg.push_str(&format!("  {}\n", line));
-            }
-            Some(msg)
-        }
-    }
-}
-
-/// Run a prebuilt command (no shell) and filter output to show only errors/warnings.
-/// `display` is used only for logging, tee keys, and tracking, never executed.
+/// Run an arbitrary command without guessing which output is diagnostic.
+/// `display` is used only for logging and tracking, never executed.
 ///
-/// `tool` is the command the user actually ran. It keys tracking and the tee
-/// slug, so passing a real name keeps `rtk gain --history` showing invocations
-/// that exist and stops recovery files colliding across ecosystems.
+/// rtk-plus: no language-independent keyword filter can tell progress from an
+/// unresolved linker symbol, a tool's stderr payload or a compiler count, so
+/// both streams pass through unchanged. `tool` keys tracking.
 pub fn run_err_cmd(
     cmd: Command,
     tool: &str,
     display: &str,
-    tee_label: &str,
+    _tee_label: &str,
     verbose: u8,
 ) -> Result<i32> {
     if verbose > 0 {
         eprintln!("Running: {}", display);
     }
-    run_streamed(
+    run(
         cmd,
         tool,
         display,
-        Box::new(ErrorStreamFilter::new()),
-        RunOptions::with_tee(tee_label).unguarded_help(),
+        RunMode::Passthrough,
+        RunOptions::default().unguarded_help(),
     )
 }
 
@@ -857,9 +689,7 @@ pub fn run_err_unrunnable(
     verbose: u8,
 ) -> i32 {
     report_unrunnable(tool, display, outcome, verbose, |raw, code| {
-        ErrorStreamFilter::new()
-            .on_exit(code, raw)
-            .unwrap_or_default()
+        format!("[FAIL] Command failed (exit code: {})\n{}", code, raw)
     })
 }
 
@@ -900,44 +730,14 @@ fn report_unrunnable(
     outcome.code
 }
 
-/// Test-output ecosystem, chosen once at the boundary. Modules that know
-/// their runner statically pass the variant directly; shell-string entry
-/// points convert once via `detect`. Matching on the enum makes substring
-/// co-firing ("cargo test" contains "go test") unrepresentable.
+/// Test-output ecosystem, chosen once at the boundary by modules that know
+/// their runner statically. rtk-plus: the generic `rtk test` no longer guesses
+/// the ecosystem from the command's name; it is always `Unknown`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TestEcosystem {
-    Cargo,
-    Pytest,
-    Jest,
-    Go,
     Bun,
     Deno,
     Unknown,
-}
-
-impl TestEcosystem {
-    /// Detect from a display or shell string. First match wins; Cargo is
-    /// checked before Go because "cargo test" contains "go test".
-    pub fn detect(command: &str) -> Self {
-        if command.contains("cargo test") {
-            Self::Cargo
-        } else if command.contains("pytest") {
-            Self::Pytest
-        } else if command.contains("jest")
-            || command.contains("npm test")
-            || command.contains("yarn test")
-        {
-            Self::Jest
-        } else if command.contains("bun test") {
-            Self::Bun
-        } else if command.contains("deno test") {
-            Self::Deno
-        } else if command.contains("go test") {
-            Self::Go
-        } else {
-            Self::Unknown
-        }
-    }
 }
 
 /// Watch mode never exits, and the filtered runners buffer the whole stream
@@ -962,50 +762,25 @@ pub fn run_test_cmd(
     if verbose > 0 {
         eprintln!("Running tests: {}", display);
     }
+    // rtk-plus: a generic test command may emit unrelated diagnostics on stderr.
+    // Parse stdout only and forward stderr whole, keeping the stream boundary;
+    // the lossless generic representation needs no recovery hint.
+    let opts = if eco == TestEcosystem::Unknown {
+        RunOptions::stdout_only().no_trailing_newline()
+    } else {
+        RunOptions::with_tee(tee_label)
+    };
     run_filtered(
         cmd,
         tool,
         display,
         move |raw| extract_test_summary(raw, eco),
         if caller_named_command {
-            RunOptions::with_tee(tee_label).unguarded_help()
+            opts.unguarded_help()
         } else {
-            RunOptions::with_tee(tee_label)
+            opts
         },
     )
-}
-
-#[cfg(test)]
-fn filter_errors(output: &str) -> String {
-    let mut result = Vec::new();
-    let mut in_error_block = false;
-    let mut blank_count = 0;
-
-    for line in output.lines() {
-        let is_error_line = ERROR_PATTERNS.iter().any(|p| p.is_match(line));
-
-        if is_error_line {
-            in_error_block = true;
-            blank_count = 0;
-            result.push(line.to_string());
-        } else if in_error_block {
-            if line.trim().is_empty() {
-                blank_count += 1;
-                if blank_count >= 2 {
-                    in_error_block = false;
-                } else {
-                    result.push(line.to_string());
-                }
-            } else if line.starts_with(' ') || line.starts_with('\t') {
-                result.push(line.to_string());
-                blank_count = 0;
-            } else {
-                in_error_block = false;
-            }
-        }
-    }
-
-    result.join("\n")
 }
 
 /// Whether a block's ending vouches for it. `Vouched` means the ending itself
@@ -1205,7 +980,45 @@ const DENO_POLICY: BlockPolicy = BlockPolicy {
     },
 };
 
+/// rtk-plus: fold only a redundant TAP subtest heading immediately followed by
+/// the matching plain passing result. The result keeps its number and full
+/// name; failing records, YAML diagnostics, directives, timings and unknown
+/// lines are copied byte for byte.
+fn compact_tap(output: &str) -> String {
+    let lines: Vec<&str> = output.split_inclusive('\n').collect();
+    let mut result = String::with_capacity(output.len());
+    for (index, line) in lines.iter().enumerate() {
+        let heading = line.strip_suffix('\n').unwrap_or(line);
+        let duplicate_pass = heading
+            .strip_prefix("# Subtest: ")
+            .and_then(|name| {
+                let next = lines.get(index + 1)?;
+                let next = next.strip_suffix('\n').unwrap_or(next);
+                let (number, result_name) = next.strip_prefix("ok ")?.split_once(" - ")?;
+                Some(
+                    !number.is_empty()
+                        && number.bytes().all(|b| b.is_ascii_digit())
+                        && !name.contains(" #")
+                        && name == result_name,
+                )
+            })
+            .unwrap_or(false);
+        if !duplicate_pass {
+            result.push_str(line);
+        }
+    }
+    result
+}
+
 fn extract_test_summary(output: &str, eco: TestEcosystem) -> String {
+    // rtk-plus: TAP is folded losslessly; an unrecognized reporter is not
+    // truncated by a generic summarizer.
+    if output.starts_with("TAP version 13\n") {
+        return compact_tap(output);
+    }
+    if eco == TestEcosystem::Unknown {
+        return output.to_string();
+    }
     // Test runners colorize even when piped (deno does), so anchor on clean text.
     let cleaned = crate::core::utils::strip_ansi(output);
     let lines: Vec<&str> = cleaned.lines().collect();
@@ -1213,7 +1026,6 @@ fn extract_test_summary(output: &str, eco: TestEcosystem) -> String {
     let mut result = Vec::new();
     let mut failures = Vec::new();
     let mut failure_lines = Vec::new();
-    let mut in_failure = false;
     let mut in_failures_list = false;
     let mut in_test_output = false;
     let mut in_ts_error = false;
@@ -1223,48 +1035,6 @@ fn extract_test_summary(output: &str, eco: TestEcosystem) -> String {
 
     for line in lines.iter() {
         match eco {
-            TestEcosystem::Cargo => {
-                if line.contains("test result:") {
-                    result.push(line.to_string());
-                }
-                if line.contains("FAILED") && !line.contains("test result") {
-                    failures.push(line.to_string());
-                }
-                if line.starts_with("failures:") {
-                    in_failure = true;
-                }
-                if in_failure && line.starts_with("    ") {
-                    failure_lines.push(line.to_string());
-                }
-            }
-
-            TestEcosystem::Pytest => {
-                if line.contains(" passed") || line.contains(" failed") || line.contains(" error") {
-                    result.push(line.to_string());
-                }
-                if line.contains("FAILED") {
-                    failures.push(line.to_string());
-                }
-            }
-
-            TestEcosystem::Jest => {
-                if line.contains("Tests:") || line.contains("Test Suites:") {
-                    result.push(line.to_string());
-                }
-                if line.contains("✕") || line.contains("FAIL") {
-                    failures.push(line.to_string());
-                }
-            }
-
-            TestEcosystem::Go => {
-                if line.starts_with("ok") || line.starts_with("FAIL") || line.starts_with("---") {
-                    result.push(line.to_string());
-                }
-                if line.contains("FAIL") {
-                    failures.push(line.to_string());
-                }
-            }
-
             TestEcosystem::Bun => {
                 let trimmed = line.trim_start();
                 // The `--coverage` table was asked for by name, so it survives
@@ -1531,184 +1301,6 @@ mod guard_stdout_tests {
 }
 
 #[cfg(test)]
-mod forwarded_stderr_tests {
-    use super::*;
-
-    const HINT: &str = "[full output: ~/.local/share/rtk/tee/1_go_test-stderr.log]";
-
-    fn forward(stderr: &str, exit_code: i32, shown: &str) -> String {
-        forwarded_stderr(stderr, exit_code, shown, |_| Some(HINT.to_string())).into_owned()
-    }
-
-    fn chatter(lines: usize) -> String {
-        (0..lines)
-            .map(|i| format!("go: downloading example.com/module-{i} v1.2.3\n"))
-            .collect()
-    }
-
-    /// Long enough to clear the recovery store's floor, so a test about the cap is about the
-    /// cap rather than about that threshold.
-    fn over_the_floor(lines: usize) -> String {
-        let raw = chatter(lines);
-        assert!(raw.len() >= crate::core::tee::MIN_TEE_SIZE, "{lines} lines");
-        raw
-    }
-
-    #[test]
-    fn a_successful_run_with_output_keeps_the_end_of_stderr() {
-        // The signal in a chatty stderr sits after the chatter: resolution and downloads come
-        // first, and what the tool has to say comes last.
-        let mut raw = over_the_floor(150);
-        raw.push_str("go: warning: \"./...\" matched no packages\n");
-        raw.push_str("go: WARNING: module example.com/legacy is deprecated\n");
-
-        let out = forward(&raw, 0, "ok  example.com/pkg  0.012s");
-        assert!(out.contains("matched no packages"), "{out}");
-        assert!(out.contains("is deprecated"), "{out}");
-        assert!(
-            out.starts_with("... (+142 earlier stderr lines not shown)\n"),
-            "the elision note comes before what it stands for: {out}"
-        );
-        assert!(
-            out.contains(HINT),
-            "the held-back lines must stay reachable: {out}"
-        );
-        assert_eq!(
-            out.lines().count(),
-            MAX_FORWARDED_STDERR_LINES + 2,
-            "note, kept lines, hint: {out}"
-        );
-        assert!(out.len() < raw.len() / 2, "the cap must actually compress");
-    }
-
-    #[test]
-    fn a_failing_run_forwards_stderr_whole() {
-        let raw = over_the_floor(150);
-        assert_eq!(forward(&raw, 1, "some stdout"), raw);
-    }
-
-    #[test]
-    fn an_empty_filtered_stdout_forwards_stderr_whole() {
-        // golangci-lint's config errors land here: stdout is empty, so stderr IS the report.
-        let raw = over_the_floor(150);
-        assert_eq!(forward(&raw, 0, ""), raw);
-        assert_eq!(forward(&raw, 0, "   \n"), raw);
-    }
-
-    #[test]
-    fn a_short_stderr_is_forwarded_whole() {
-        let raw = chatter(MAX_FORWARDED_STDERR_LINES);
-        assert_eq!(forward(&raw, 0, "stdout"), raw);
-        let one = "one warning\n";
-        assert_eq!(forward(one, 0, "stdout"), one);
-        assert_eq!(forward("", 0, "stdout"), "");
-    }
-
-    /// Under the recovery store's floor nothing is stored and nothing is capped, however many
-    /// lines it runs to.
-    #[test]
-    fn a_stderr_under_the_recovery_floor_is_forwarded_whole() {
-        let raw: String = (0..40).map(|i| format!("w{i}\n")).collect();
-        assert!(raw.len() < crate::core::tee::MIN_TEE_SIZE);
-        let mut asked = false;
-        let out = forwarded_stderr(&raw, 0, "stdout", |_| {
-            asked = true;
-            Some(HINT.to_string())
-        });
-        assert_eq!(out, raw);
-        assert!(!asked, "nothing may be written to the store for it");
-    }
-
-    /// A note and a hint cost bytes of their own. On a stderr just over the line cap they cost
-    /// more than the lines they replace, and rtk would emit more than the command it replaces.
-    #[test]
-    fn a_cap_that_would_not_shrink_the_output_is_not_applied() {
-        for lines in (MAX_FORWARDED_STDERR_LINES + 1)..=30 {
-            let raw: String = (0..lines).map(|i| format!("w{i}\n")).collect();
-            let out = forward(&raw, 0, "stdout");
-            assert!(
-                out.len() <= raw.len(),
-                "{lines} short lines: rtk emitted {} bytes for {} of stderr",
-                out.len(),
-                raw.len()
-            );
-        }
-        // And it still caps once the lines are worth removing.
-        let raw = over_the_floor(40);
-        assert!(forward(&raw, 0, "stdout").len() < raw.len());
-    }
-
-    /// No recovery store means no way to read what the cap held back, and a count of
-    /// unreachable lines is worse than the lines.
-    #[test]
-    fn without_a_recovery_hint_stderr_is_forwarded_whole() {
-        let raw = over_the_floor(150);
-        assert_eq!(
-            forwarded_stderr(&raw, 0, "stdout", |_| None).into_owned(),
-            raw
-        );
-    }
-
-    #[test]
-    fn the_note_is_singular_for_one_held_back_line() {
-        let mut raw = chatter(MAX_FORWARDED_STDERR_LINES + 1);
-        raw.push_str(&"go: a long trailing warning that makes the cap worth applying\n".repeat(4));
-        let out = forward(&raw, 0, "stdout");
-        assert!(
-            out.contains("... (+5 earlier stderr lines not shown)"),
-            "{out}"
-        );
-
-        let raw = chatter(MAX_FORWARDED_STDERR_LINES).replace("module-0 v1.2.3", &"x".repeat(400))
-            + "go: one more\n";
-        let out = forward(&raw, 0, "stdout");
-        assert!(
-            out.contains("... (+1 earlier stderr line not shown)"),
-            "{out}"
-        );
-    }
-
-    #[test]
-    fn capping_does_not_rewrite_crlf_line_endings() {
-        // `str::lines()` drops the `\r` and nothing puts it back, so a re-joined cap would
-        // change line endings for exactly the stderr that was long enough to cap.
-        let raw: String = (0..60)
-            .map(|i| format!("line {i} with enough text to make capping worthwhile\r\n"))
-            .collect();
-        let out = forward(&raw, 0, "stdout");
-        assert_eq!(
-            out.matches('\r').count(),
-            MAX_FORWARDED_STDERR_LINES,
-            "every forwarded line must keep its CRLF: {out:?}"
-        );
-    }
-
-    #[test]
-    fn last_lines_offset_slices_on_a_line_boundary() {
-        assert_eq!(last_lines_offset("a\nb\nc\n", 1), Some((4, 2)));
-        assert_eq!(&"a\nb\nc\n"[4..], "c\n");
-        // An unterminated last line is still a line.
-        assert_eq!(last_lines_offset("a\nb\nc", 1), Some((4, 2)));
-        assert_eq!(&"a\nb\nc"[4..], "c");
-        // Nothing to skip.
-        assert_eq!(last_lines_offset("a\nb\n", 2), None);
-        assert_eq!(last_lines_offset("a\nb\n", 5), None);
-        assert_eq!(last_lines_offset("", 1), None);
-    }
-
-    /// `\n` is ASCII, so the offset lands on a char boundary whatever the bytes around it.
-    #[test]
-    fn a_non_ascii_stderr_is_sliced_without_panicking() {
-        let raw: String = (0..60)
-            .map(|i| format!("警告 {i}: «déprécié» 🎌 with enough text to be worth capping\n"))
-            .collect();
-        let out = forward(&raw, 0, "stdout");
-        assert!(out.contains("警告 59"), "{out}");
-        assert!(out.len() < raw.len());
-    }
-}
-
-#[cfg(test)]
 mod requests_help_tests {
     use super::*;
 
@@ -1958,14 +1550,6 @@ mod requests_help_tests {
 #[cfg(test)]
 mod err_test_runner_tests {
     use super::*;
-
-    #[test]
-    fn test_filter_errors() {
-        let output = "info: compiling\nerror: something failed\n  at line 10\ninfo: done";
-        let filtered = filter_errors(output);
-        assert!(filtered.contains("error"));
-        assert!(!filtered.contains("info"));
-    }
 
     #[test]
     fn test_extract_bun_test_failures() {
@@ -2522,25 +2106,6 @@ mod err_test_runner_tests {
             TestEcosystem::Deno,
         );
         assert!(deno.contains("Module not found"), "{deno}");
-    }
-
-    #[test]
-    fn test_ecosystem_detect_first_match_wins() {
-        // "cargo test" contains "go test" as a substring; the enum makes
-        // that co-firing unrepresentable.
-        assert_eq!(
-            TestEcosystem::detect("cargo test --all"),
-            TestEcosystem::Cargo
-        );
-        assert_eq!(TestEcosystem::detect("go test ./..."), TestEcosystem::Go);
-        assert_eq!(TestEcosystem::detect("bun test"), TestEcosystem::Bun);
-        assert_eq!(
-            TestEcosystem::detect("deno test --allow-read"),
-            TestEcosystem::Deno
-        );
-        assert_eq!(TestEcosystem::detect("pytest -x"), TestEcosystem::Pytest);
-        assert_eq!(TestEcosystem::detect("npm test"), TestEcosystem::Jest);
-        assert_eq!(TestEcosystem::detect("make check"), TestEcosystem::Unknown);
     }
 
     #[test]
