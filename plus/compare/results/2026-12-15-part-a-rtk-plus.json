@@ -1,0 +1,240 @@
+[
+  {
+    "case": "pytest-verbose-all-names",
+    "native_exit": 0,
+    "native_bytes": 2865,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1061,
+      "exit": 0
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1061,
+      "exit": 0
+    }
+  },
+  {
+    "case": "pytest-warning-skip-xfail",
+    "native_exit": 1,
+    "native_bytes": 1171,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1171,
+      "exit": 1
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1171,
+      "exit": 1
+    }
+  },
+  {
+    "case": "pytest-collection-error",
+    "native_exit": 2,
+    "native_bytes": 2095,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 2095,
+      "exit": 2
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 2095,
+      "exit": 2
+    }
+  },
+  {
+    "case": "cargo-test-nocapture",
+    "native_exit": 101,
+    "native_bytes": 858,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 733,
+      "exit": 101
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 733,
+      "exit": 101
+    }
+  },
+  {
+    "case": "cargo-test-pass-all-names",
+    "native_exit": 0,
+    "native_bytes": 1482,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1186,
+      "exit": 0
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1186,
+      "exit": 0
+    }
+  },
+  {
+    "case": "node-tap",
+    "native_exit": 1,
+    "native_bytes": 3716,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 3033,
+      "exit": 1
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 3030,
+      "exit": 1
+    }
+  },
+  {
+    "case": "eslint-json-exact",
+    "native_exit": 1,
+    "native_bytes": 1068,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1068,
+      "exit": 1
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1068,
+      "exit": 1
+    }
+  },
+  {
+    "case": "eslint-readable",
+    "native_exit": 1,
+    "native_bytes": 369,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 307,
+      "exit": 1
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 307,
+      "exit": 1
+    }
+  },
+  {
+    "case": "wc-filenames",
+    "native_exit": 0,
+    "native_bytes": 63,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 39,
+      "exit": 0
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 39,
+      "exit": 0
+    }
+  },
+  {
+    "case": "ls-problematic-names",
+    "native_exit": 0,
+    "native_bytes": 84,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 120,
+      "exit": 0
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 84,
+      "exit": 0
+    }
+  },
+  {
+    "case": "ls-long-problematic-names",
+    "native_exit": 0,
+    "native_bytes": 464,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 155,
+      "exit": 0
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 155,
+      "exit": 0
+    }
+  },
+  {
+    "case": "err-cpp-linker",
+    "native_exit": 1,
+    "native_bytes": 233,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 233,
+      "exit": 1
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 233,
+      "exit": 1
+    }
+  },
+  {
+    "case": "err-make",
+    "native_exit": 2,
+    "native_bytes": 41,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 41,
+      "exit": 2
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 41,
+      "exit": 2
+    }
+  },
+  {
+    "case": "test-unknown-reporter",
+    "native_exit": 7,
+    "native_bytes": 44,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 44,
+      "exit": 7
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 44,
+      "exit": 7
+    }
+  }
+]
