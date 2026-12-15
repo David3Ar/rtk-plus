@@ -1229,10 +1229,8 @@ pub(crate) fn filter_cargo_test(output: &str) -> String {
         }
         kept.push(line.to_string());
     }
-    if all_parsed {
-        if let Some(agg) = aggregated {
-            kept.push(agg.format_compact());
-        }
+    if let (true, Some(agg)) = (all_parsed, aggregated) {
+        kept.push(agg.format_compact());
     }
     let result = kept.join("\n");
     if summaries.is_empty() && (errors > 0 || !json.errors.is_empty()) {
