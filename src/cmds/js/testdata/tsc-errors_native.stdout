@@ -1,0 +1,40 @@
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(1,7): error TS2451: Cannot redeclare block-scoped variable 'value_0'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(2,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(2,7): error TS2451: Cannot redeclare block-scoped variable 'value_1'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(3,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(3,7): error TS2451: Cannot redeclare block-scoped variable 'value_2'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(4,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(4,7): error TS2451: Cannot redeclare block-scoped variable 'value_3'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(5,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(5,7): error TS2451: Cannot redeclare block-scoped variable 'value_4'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(6,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(6,7): error TS2451: Cannot redeclare block-scoped variable 'value_5'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(7,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(7,7): error TS2451: Cannot redeclare block-scoped variable 'value_6'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(8,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(8,7): error TS2451: Cannot redeclare block-scoped variable 'value_7'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(9,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(9,7): error TS2451: Cannot redeclare block-scoped variable 'value_8'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(10,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/alpha.ts(10,7): error TS2451: Cannot redeclare block-scoped variable 'value_9'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(1,7): error TS2451: Cannot redeclare block-scoped variable 'value_0'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(2,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(2,7): error TS2451: Cannot redeclare block-scoped variable 'value_1'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(3,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(3,7): error TS2451: Cannot redeclare block-scoped variable 'value_2'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(4,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(4,7): error TS2451: Cannot redeclare block-scoped variable 'value_3'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(5,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(5,7): error TS2451: Cannot redeclare block-scoped variable 'value_4'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(6,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(6,7): error TS2451: Cannot redeclare block-scoped variable 'value_5'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(7,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(7,7): error TS2451: Cannot redeclare block-scoped variable 'value_6'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(8,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(8,7): error TS2451: Cannot redeclare block-scoped variable 'value_7'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(9,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(9,7): error TS2451: Cannot redeclare block-scoped variable 'value_8'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(10,7): error TS2322: Type 'string' is not assignable to type 'number'.
+workspace/packages/core-engine/src/modules/diagnostics/types/beta.ts(10,7): error TS2451: Cannot redeclare block-scoped variable 'value_9'.
