@@ -27,8 +27,6 @@ pub mod pipeline_log;
 pub mod pipeline_remote;
 #[cfg(feature = "engine")]
 pub mod plugins_cmd;
-// consumers land with the part-B filters; remove when the first one uses it
-#[allow(dead_code)]
 pub mod prefix_codec;
 pub mod retriever;
 pub mod runner;

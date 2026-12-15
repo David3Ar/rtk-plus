@@ -1,5 +1,6 @@
 //! Filters TypeScript compiler errors, grouping them by file and error code.
 
+use super::exact;
 use crate::core::runner;
 use crate::core::shell::display_args;
 use crate::core::stream::{BlockHandler, BlockStreamFilter};
@@ -88,6 +89,16 @@ pub fn run(runner: Option<&str>, args: &[String], verbose: u8) -> Result<i32> {
 
     for arg in args {
         cmd.arg(arg);
+    }
+
+    // rtk-plus: a finite compile keeps every diagnostic byte (see `exact`).
+    if runner.is_none() && exact::tsc_eligible(args) {
+        return exact::run_exact(
+            cmd,
+            &format!("tsc {}", display_args(args)).trim_end().to_string(),
+            exact::TYPESCRIPT,
+            exact::typescript_split,
+        );
     }
 
     if verbose > 0 {
