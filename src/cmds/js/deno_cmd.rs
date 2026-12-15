@@ -92,9 +92,6 @@ pub fn run_compile(args: &[String], verbose: u8) -> Result<i32> {
 
 /// Run `deno test` showing only failures. Args are passed as a vector, never via a shell.
 pub fn run_test(args: &[String], verbose: u8) -> Result<i32> {
-    if exact::deno_eligible("test", args) {
-        return run_exact_subcmd("test", args);
-    }
     if crate::core::runner::is_watch_mode(args) || chose_output_format(args) {
         return passthrough_subcmd("test", args, verbose);
     }

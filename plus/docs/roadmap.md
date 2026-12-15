@@ -24,19 +24,30 @@ Gründe:
 ## Stand
 
 - **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 14 von 14 Fällen.
-- **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 29 von 29 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
-  - Einstiege: git/rg in `cmds/git/exact_cmd.rs`. C/C++, make, ninja, cmake und ctest in `cmds/cpp/` (Fallback vor clap). cargo, go, ruff, tsc, vitest, deno, Maven und Gradle in ihren Upstream-Handlern. Paket-Wrapper und `vite build` laufen über `plus_verbatim_route` in `lib.rs`, also vor clap.
+- **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 31 von 31 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
+  - Entscheidungsregel (`routes.py`): Behält upstream alle Marker und den Exit-Code und ist nicht größer als unsere verlustfreie Route, nimmt rtk-plus upstream. Verlustfrei allein ist kein Grund, einen Upstream-Filter zu ersetzen. Eigene Routen gibt es nur für gemessene Formen; ungemessene Flags und Skripte bleiben bei upstream.
+  - Eigene Routen (Einstiege):
+    - git status `--short`/`-sb` und `rg -n` in `cmds/git/exact_cmd.rs`
+    - C/C++, make, ninja, `cmake --build` und ctest in `cmds/cpp/` (Fallback vor clap)
+    - Gradle, tsc, `vitest run`, `deno check`, `go build`/`go vet`/`go test -v` und `ruff check --output-format concise` in ihren Upstream-Handlern
+    - Paket-Wrapper (`run build`/`run lint` bei npm/pnpm/yarn/bun, `pnpm build`/`pnpm lint`, `pnpm exec tsc`, `poetry run`/`uv run` mit ruff) über `plus_verbatim_route` in `lib.rs`, also vor clap
+  - Bei upstream gelassen, weil upstream gemessen gleich gut oder besser ist (Bytes upstream gegen verlustfrei):
+    - cargo check, clippy und build: 3435/1067/1624 gegen 3662/3667/1753
+    - Maven: 3062 gegen 3451
+    - `deno test`: 716 gegen 1807
+    - `ruff check` ohne `concise`: 2271 gegen 9413
+    - `go test` ohne `-v`: 506 gegen 589
+    - `ruff format --check`, `vite build` und `npm test`: gleiche Bytes, also kein Grund für eine eigene Route
+    - Installs (`install`, `ci`, `sync`, `pip install`): Ihre Ausgabe ist Progress und Banner, die alte Route gab alles aus (`pnpm install`: 410 Bytes nativ gegen 41)
+  - Ungemessen und deshalb bei upstream: `test`- und `typecheck`-Skripte, pytest hinter `poetry run`/`uv run`, und formatändernde Flags (`tsc --pretty`, `tsc --build --verbose`, `vitest --color`, Gradle `-i`/`-d`/`-s`/`-S`).
   - Rewrites: Reviewte Formen gehen wörtlich an `rtk <cmd>`. In einer Pipe, mit Umleitung oder bei `exclude_commands` bleiben sie nativ, weil sonst das Dictionary im Ziel landen würde. `uv run` und `pnpm exec` behalten das Upstream-Rewrite des inneren Tools.
   - Angepasste Upstream-Tests, jeweils mit Begründung im Test:
-    - `ruff check` wird mit `--fix` getestet
     - `vitest run` wird mit `--bail 1` getestet
-    - `npm/pnpm run lint`, `pnpm lint` und `pnpm build` laufen über die verlustfreie Route
-  - Entscheidung Installs: `install`, `ci`, `sync` und `pip install` bleiben bei den Upstream-Filtern. Ihre Ausgabe ist Progress und Banner. Die alte Route gab alles aus (`pnpm install`: 410 Bytes nativ gegen 41 bei upstream, Fehlermeldungen bleiben in beiden erhalten).
-  - Offene Abwägung: Bei `cargo clippy` steht unsere exakte Route mit 3667 Bytes gegen 1067 Bytes „kept“ bei upstream.
+    - `npm/pnpm run lint`, `pnpm lint` und `pnpm build` laufen über die verlustfreie Route. Upstream schickt `npm run lint` an `rtk lint`, das eslint statt des Skripts startet (gemessen mit einem ruff-Skript: Exit 2 statt 1, Diagnosen weg).
 
 ## Nächste Schritte
 
-1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, `vite build`, `npm test`, `pnpm test`, yarn- und poetry-Skripte sind mit Teil B gekommen. Es fehlt noch:
+1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, yarn- und poetry-Skripte sind mit Teil B gekommen. Es fehlt noch:
    - `node --test` (soll auf `rtk test node --test` gehen)
 
    Danach die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:

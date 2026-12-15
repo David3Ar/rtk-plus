@@ -350,8 +350,7 @@ fn injected_clean_output_prints_the_summary_once_terminated() {
     let dir = tempfile::tempdir().expect("tempdir");
     fake_tool(dir.path(), "ruff", "echo '[]'");
 
-    // rtk-plus: bare `ruff check` takes the lossless route; `--fix` keeps the JSON filter.
-    let out = rtk_with(dir.path(), &["ruff", "check", "--fix"]);
+    let out = rtk_with(dir.path(), &["ruff", "check"]);
 
     assert_eq!(
         String::from_utf8_lossy(&out.stdout),

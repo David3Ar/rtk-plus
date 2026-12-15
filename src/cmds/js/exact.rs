@@ -1,9 +1,15 @@
-//! rtk-plus: lossless routes for finite `tsc`, `vitest run` and `deno check|test`.
+//! rtk-plus: lossless routes for finite `tsc`, `vitest run` and `deno check`.
 //!
 //! An eligible call runs once, keeps its exit code, and passes stdout and
 //! stderr through the reversible prefix codec: repeated path prefixes are
 //! shared and every other byte is kept, or the raw bytes are returned. Calls
 //! outside the finite, human-readable forms keep the upstream filters.
+//!
+//! Left to upstream after measuring (`plus/compare/routes.py`): `deno test`
+//! (716 bytes upstream with every marker vs 1807 lossless) and `vite build`
+//! (nothing to share: 1462 bytes either way). Flags that switch the output
+//! format (`tsc --pretty`, `tsc --build --verbose`, `vitest --color`) were not
+//! measured, so they keep upstream as well.
 
 use regex::Regex;
 use std::sync::LazyLock;
@@ -103,7 +109,6 @@ pub fn tsc_eligible(args: &[String]) -> bool {
         .is_some_and(|arg| arg == "--build" || arg == "-b");
     let rest = if build { &args[1..] } else { args };
     const BOOLEANS: &[&str] = &[
-        "--pretty",
         "--noEmit",
         "--strict",
         "--skipLibCheck",
@@ -133,11 +138,7 @@ pub fn tsc_eligible(args: &[String]) -> bool {
         "--tsBuildInfoFile",
         "--jsx",
     ];
-    let flags: &[&str] = if build {
-        &["--force", "-f", "--verbose", "-v"]
-    } else {
-        &[]
-    };
+    let flags: &[&str] = if build { &["--force", "-f"] } else { &[] };
     options(
         rest,
         flags,
@@ -163,20 +164,15 @@ pub fn vitest_eligible(args: &[String]) -> bool {
             "-t",
             "--testNamePattern",
         ],
-        &["--color"],
+        &[],
         None,
     )
 }
 
-/// Whether `deno <subcommand> ARGS` is a finite check or test run. Explicit
+/// Whether `deno <subcommand> ARGS` is a finite type check. Explicit
 /// reporters and every unknown option stay with the upstream filters.
 pub fn deno_eligible(subcommand: &str, args: &[String]) -> bool {
-    let test = match subcommand {
-        "check" => false,
-        "test" => true,
-        _ => return false,
-    };
-    let mut flags = vec![
+    const FLAGS: [&str; 7] = [
         "--cached-only",
         "--no-remote",
         "--no-npm",
@@ -185,152 +181,11 @@ pub fn deno_eligible(subcommand: &str, args: &[String]) -> bool {
         "--quiet",
         "-q",
     ];
-    let mut values = vec!["-c", "--config", "--import-map", "--lock"];
-    if test {
-        flags.extend([
-            "--no-check",
-            "--fail-fast",
-            "--allow-read",
-            "--allow-write",
-            "--allow-env",
-            "--allow-net",
-            "--allow-run",
-            "--allow-sys",
-            "--allow-ffi",
-            "--allow-all",
-            "-A",
-        ]);
-        values.extend([
-            "--filter",
-            "--jobs",
-            "--allow-read",
-            "--allow-write",
-            "--allow-env",
-            "--allow-net",
-            "--allow-run",
-            "--allow-sys",
-            "--allow-ffi",
-        ]);
-    }
-    options(args, &flags, &values, &[], None)
+    const VALUES: [&str; 4] = ["-c", "--config", "--import-map", "--lock"];
+    subcommand == "check" && options(args, &FLAGS, &VALUES, &[], None)
 }
 
 pub use crate::core::prefix_codec::run::run_exact;
-
-pub const VITE: &str = "vite";
-
-// Python's `\s` also matches U+001C..U+001F; kept for byte parity with legacy.
-static VITE_ASSET: LazyLock<Regex> = LazyLock::new(|| {
-    Regex::new(r"^((?:[^\s\x1c-\x1f/]+/)+)(.*[\s\x1c-\x1f]+\d+(?:\.\d+)?[\s\x1c-\x1f]+kB.*)$")
-        .unwrap()
-});
-
-/// End of the shared directory prefix of a `vite build` asset line.
-pub fn vite_split(line: &str) -> Option<usize> {
-    VITE_ASSET.captures(line)?.get(1).map(|m| m.end())
-}
-
-/// Whether `vite ARGS` (or `npx --no-install vite ARGS`) is a finite local build.
-/// `argv` starts with the program.
-pub fn vite_eligible(argv: &[String]) -> bool {
-    let words: Vec<&str> = argv.iter().map(String::as_str).collect();
-    let rest = match words.as_slice() {
-        [tool, rest @ ..] if basename(tool) == "vite" => rest,
-        [tool, "--no-install", "vite", rest @ ..] if basename(tool) == "npx" => rest,
-        _ => return false,
-    };
-    if rest.first() != Some(&"build") {
-        return false;
-    }
-    const VALUES: [&str; 12] = [
-        "--target",
-        "--outDir",
-        "--assetsDir",
-        "--assetsInlineLimit",
-        "-c",
-        "--config",
-        "--base",
-        "-l",
-        "--logLevel",
-        "--configLoader",
-        "-m",
-        "--mode",
-    ];
-    const BOOLEAN: [&str; 2] = ["--emptyOutDir", "--clearScreen"];
-    let optional = |key: &str| -> Option<&[&str]> {
-        match key {
-            "--sourcemap" => Some(&["inline", "hidden", "true", "false"]),
-            "--minify" => Some(&["oxc", "terser", "esbuild", "true", "false"]),
-            _ => None,
-        }
-    };
-    let mut positional = 0;
-    let mut index = 1;
-    while index < rest.len() {
-        let arg = rest[index];
-        let (key, value) = match arg.split_once('=') {
-            Some((key, value)) => (key, Some(value)),
-            None => (arg, None),
-        };
-        if VALUES.contains(&key) {
-            match value {
-                None => {
-                    index += 1;
-                    if rest.get(index).is_none_or(|next| next.starts_with('-')) {
-                        return false;
-                    }
-                }
-                Some("") => return false,
-                Some(_) => {}
-            }
-        } else if BOOLEAN.contains(&key) {
-            if value.is_some_and(|v| v != "true" && v != "false") {
-                return false;
-            }
-        } else if let Some(allowed) = optional(key) {
-            match value {
-                Some(v) if !allowed.contains(&v) => return false,
-                Some(_) => {}
-                None => {
-                    if rest
-                        .get(index + 1)
-                        .is_some_and(|next| allowed.contains(next))
-                    {
-                        index += 1;
-                    }
-                }
-            }
-        } else if arg.starts_with('-') {
-            return false;
-        } else {
-            positional += 1;
-            if positional > 1 {
-                return false;
-            }
-        }
-        index += 1;
-    }
-    true
-}
-
-/// Run a finite `vite build` (program first in `argv`) intact; `None` when the
-/// form is not reviewed.
-pub fn try_run_vite(argv: &[String]) -> Option<anyhow::Result<i32>> {
-    if !vite_eligible(argv) {
-        return None;
-    }
-    let mut cmd = crate::core::utils::resolved_command(&argv[0]);
-    cmd.args(&argv[1..]);
-    let label = crate::core::shell::display_command(argv);
-    Some(run_exact(cmd, &label, VITE, vite_split))
-}
-
-fn basename(program: &str) -> &str {
-    std::path::Path::new(program)
-        .file_name()
-        .and_then(|name| name.to_str())
-        .unwrap_or(program)
-}
 
 #[cfg(test)]
 mod tests {
@@ -349,8 +204,8 @@ mod tests {
     fn tsc_finite_forms_are_eligible() {
         assert!(tsc(&[]));
         assert!(tsc(&["--noEmit", "-p", "tsconfig.json"]));
-        assert!(tsc(&["--build", "packages/a", "--verbose"]));
-        assert!(tsc(&["--pretty", "false", "--strict", "src/space name.ts"]));
+        assert!(tsc(&["--build", "packages/a", "--force"]));
+        assert!(tsc(&["--strict", "src/space name.ts"]));
     }
 
     #[test]
@@ -365,7 +220,9 @@ mod tests {
             &["--build", "--clean"],
             &["@args.txt"],
             &["-p"],
-            &["--pretty=maybe"],
+            &["--pretty"],
+            &["--pretty", "false"],
+            &["--build", "--verbose"],
             &["--unknown"],
             &["src/readme.md"],
         ] {
@@ -427,7 +284,7 @@ mod tests {
             "--config=vitest.config.js",
             "src/a.test.ts"
         ]));
-        assert!(vitest(&["--color", "false", "--no-color"]));
+        assert!(vitest(&["--no-color"]));
     }
 
     #[test]
@@ -440,7 +297,8 @@ mod tests {
             &["--outputFile=results.json"],
             &["--config"],
             &["--config", "--watch"],
-            &["--color=maybe"],
+            &["--color"],
+            &["--color=false"],
         ] {
             assert!(!vitest(args), "{args:?}");
         }
@@ -487,17 +345,15 @@ mod tests {
     #[test]
     fn deno_finite_forms_are_eligible() {
         assert!(deno("check", &["src/a.ts"]));
-        assert!(deno("test", &["--no-check", "src/a_test.ts"]));
-        assert!(deno(
-            "test",
-            &["--allow-read=/tmp", "--filter", "chosen test"]
-        ));
+        assert!(deno("check", &["--no-remote", "--config", "deno.json", "main.ts"]));
     }
 
     #[test]
     fn deno_other_forms_stay_upstream() {
         assert!(!deno("run", &["a.ts"]));
         assert!(!deno("lint", &[]));
+        assert!(!deno("test", &[]));
+        assert!(!deno("test", &["--no-check", "src/a_test.ts"]));
         assert!(!deno("test", &["--watch"]));
         assert!(!deno("test", &["--reporter=dot"]));
         assert!(!deno("test", &["--junit-path=out.xml"]));
@@ -522,18 +378,7 @@ mod tests {
     }
 
     #[test]
-    fn deno_test_and_check_match_legacy_bytes() {
-        golden(
-            "deno-test",
-            DENO,
-            deno_split,
-            [
-                include_bytes!("testdata/deno-test_native.stdout"),
-                include_bytes!("testdata/deno-test_legacy.stdout"),
-                include_bytes!("testdata/deno-test_native.stderr"),
-                include_bytes!("testdata/deno-test_legacy.stderr"),
-            ],
-        );
+    fn deno_check_matches_legacy_bytes() {
         golden(
             "deno-check",
             DENO,

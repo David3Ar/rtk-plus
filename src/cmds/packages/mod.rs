@@ -1,5 +1,5 @@
-//! rtk-plus: finite package-manager script runs (`npm run build`, `pnpm test`,
-//! `poetry run ruff check`, ...) run intact and keep every byte.
+//! rtk-plus: finite package-manager script runs (`npm run build`,
+//! `pnpm run lint`, `poetry run ruff check`, ...) run intact and keep every byte.
 //!
 //! The wrapper runs once with its exit code. Each stream goes through every
 //! family codec independently and the shortest result wins, the raw bytes
@@ -8,12 +8,15 @@
 //! every form those did not review keeps the upstream behaviour. Installs
 //! (`install`, `ci`, `sync`, `pip install`) are left to the upstream filters
 //! on purpose: their output is progress and banners, and the legacy route
-//! printed it all (pnpm install: 410 bytes native vs 41 upstream).
+//! printed it all (pnpm install: 410 bytes native vs 41 upstream). Only the
+//! measured scripts `build` and `lint` are taken over: `npm test` gained
+//! nothing (1005 bytes either way), `test` and `typecheck` scripts were not
+//! measured and keep upstream's script filters, and so does `pytest`.
 
 use anyhow::Result;
 use std::path::Path;
 
-use crate::cmds::{cpp, go, js, jvm, python, rust};
+use crate::cmds::{cpp, go, js, jvm, python};
 use crate::core::prefix_codec::{self, run::run_encoded};
 use crate::core::utils::resolved_command;
 
@@ -22,7 +25,7 @@ pub const KIND: &str = "packages";
 /// A codec kind and the split function that finds its shareable prefixes.
 type Candidate = (&'static str, fn(&str) -> Option<usize>);
 
-const SCRIPTS: [&str; 4] = ["build", "test", "lint", "typecheck"];
+const SCRIPTS: [&str; 2] = ["build", "lint"];
 
 fn basename(program: &str) -> &str {
     Path::new(program)
@@ -43,41 +46,7 @@ fn script_selectors(rest: &[String]) -> bool {
         .all(|arg| !arg.is_empty() && !arg.starts_with(['-', '@']) && !arg.contains('='))
 }
 
-/// `pytest` with reviewed flags, `-W/-k/-m` values and literal selectors.
-fn pytest_eligible(args: &[String]) -> bool {
-    const FLAGS: [&str; 6] = ["-q", "-v", "-vv", "-s", "-rs", "-ra"];
-    const VALUES: [&str; 3] = ["-W", "-k", "-m"];
-    let mut index = 0;
-    while index < args.len() {
-        let arg = args[index].as_str();
-        let (key, value) = match arg.split_once('=') {
-            Some((key, value)) => (key, Some(value)),
-            None => (arg, None),
-        };
-        if FLAGS.contains(&arg) {
-        } else if VALUES.contains(&key) {
-            let value = match value {
-                Some(value) => value,
-                None => {
-                    index += 1;
-                    match args.get(index) {
-                        Some(value) => value.as_str(),
-                        None => return false,
-                    }
-                }
-            };
-            if value.is_empty() || value.starts_with(['-', '@']) {
-                return false;
-            }
-        } else if arg.is_empty() || arg.starts_with(['-', '@']) || arg.contains('=') {
-            return false;
-        }
-        index += 1;
-    }
-    true
-}
-
-/// A wrapped tool call (`ruff check`, `pytest -q`, `tsc --noEmit`) that is
+/// A wrapped tool call (`ruff check`, `tsc --noEmit`) that is
 /// itself a reviewed finite form. `tools` limits which tools may appear.
 fn inner(args: &[String], tools: &[&str]) -> bool {
     let Some((program, rest)) = args.split_first() else {
@@ -89,7 +58,6 @@ fn inner(args: &[String], tools: &[&str]) -> bool {
     }
     match name {
         "ruff" => python::ruff_exact::eligible(rest),
-        "pytest" => pytest_eligible(rest),
         "tsc" => js::exact::tsc_eligible(rest),
         _ => false,
     }
@@ -105,13 +73,12 @@ pub fn eligible(argv: &[String]) -> bool {
     let len = argv.len();
     match name {
         "yarn" | "bun" => {
-            if command == "run" && len >= 3 && SCRIPTS.contains(&argv[2].as_str()) {
-                return script_selectors(&argv[3..]);
-            }
-            // Direct `bun test`/`bun check` have no demonstrated codec yet.
-            name == "yarn" && command == "test" && len == 2
+            command == "run"
+                && len >= 3
+                && SCRIPTS.contains(&argv[2].as_str())
+                && script_selectors(&argv[3..])
         }
-        "poetry" => command == "run" && inner(&argv[2..], &["pytest", "ruff"]),
+        "poetry" => command == "run" && inner(&argv[2..], &["ruff"]),
         "npm" | "pnpm" => {
             if command == "run" && len >= 3 && SCRIPTS.contains(&argv[2].as_str()) {
                 // Literal selectors are safe; script flags and reporters need review.
@@ -121,8 +88,7 @@ pub fn eligible(argv: &[String]) -> bool {
                             !arg.is_empty() && !arg.starts_with(['-', '@']) && !arg.contains('=')
                         }));
             }
-            let direct: &[&str] = if name == "pnpm" { &SCRIPTS } else { &["test"] };
-            if direct.contains(&command) {
+            if name == "pnpm" && SCRIPTS.contains(&command) {
                 return len == 2;
             }
             name == "pnpm" && command == "exec" && inner(&argv[2..], &["tsc"])
@@ -138,7 +104,7 @@ pub fn eligible(argv: &[String]) -> bool {
                     _ => return false,
                 }
             }
-            inner(&argv[index..], &["pytest", "ruff"])
+            inner(&argv[index..], &["ruff"])
         }
         _ => false,
     }
@@ -150,12 +116,9 @@ pub fn compact(raw: &[u8]) -> Vec<u8> {
     if let Some(protected) = prefix_codec::protect(raw, KIND) {
         return protected;
     }
-    let candidates: [Candidate; 9] = [
-        (js::exact::VITE, js::exact::vite_split),
+    let candidates: [Candidate; 6] = [
         (python::ruff_exact::KIND, python::ruff_exact::split),
-        (jvm::exact::MAVEN, jvm::exact::maven_split),
         (jvm::exact::GRADLE, jvm::exact::gradle_split),
-        (rust::exact::KIND, rust::exact::split),
         (go::exact::KIND, go::exact::split),
         (js::exact::TYPESCRIPT, js::exact::typescript_split),
         (js::exact::VITEST, js::exact::vitest_split),
@@ -202,19 +165,15 @@ mod tests {
     fn reviewed_wrappers_are_eligible() {
         for line in [
             "npm run build",
-            "npm run test -- unit",
-            "npm test",
+            "npm run lint -- src",
             "pnpm run lint",
             "pnpm lint",
-            "pnpm typecheck",
+            "pnpm build",
             "pnpm exec tsc --noEmit",
             "bun run build",
             "yarn run build -- src",
-            "yarn test",
-            "poetry run ruff check",
-            "poetry run pytest -q tests",
-            "uv run --offline ruff check",
-            "uv run --python 3.12 pytest -k smoke",
+            "poetry run ruff check --output-format concise",
+            "uv run --offline ruff check --output-format=concise",
         ] {
             assert!(eligible(&argv(line)), "{line}");
         }
@@ -224,6 +183,17 @@ mod tests {
     fn other_forms_keep_upstream() {
         for line in [
             "npm",
+            // Unmeasured scripts and tools keep upstream.
+            "npm test",
+            "npm run test -- unit",
+            "npm run typecheck",
+            "pnpm test",
+            "pnpm typecheck",
+            "bun run test",
+            "yarn test",
+            "poetry run ruff check",
+            "poetry run pytest -q tests",
+            "uv run --python 3.12 pytest -k smoke",
             "npm run dev",
             "npm run build --watch",
             "npm run build -- --watch",

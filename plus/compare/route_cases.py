@@ -183,6 +183,15 @@ def go_test_project(root, env):
     (root / DEEP / "deep.go").write_text("package deep\n\nfunc Answer() int { return 42 }\n")
 
 
+def go_test_failures(root, env):
+    tests = "package deep\n\nimport \"testing\"\n\nfunc TestTable(t *testing.T) {\n" + "".join(
+        f"\tt.Run(\"sub_case_{i}\", func(t *testing.T) {{ t.Errorf(\"GO_FAIL_{i}\") }})\n"
+        for i in range(6)) + "".join(
+        f"\tt.Run(\"ok_case_{i}\", func(t *testing.T) {{}})\n" for i in range(6)) + "}\n"
+    files(root, {"go.mod": "module example.com/fixture\n\ngo 1.21\n",
+                 f"{DEEP}/deep.go": "package deep\n", f"{DEEP}/deep_test.go": tests})
+
+
 def go_build_error(root, env):
     files(root, {"go.mod": "module example.com/fixture\n\ngo 1.21\n",
                  f"{DEEP}/broken.go": "package deep\n\n" + "".join(
@@ -249,8 +258,12 @@ CASES = [
     Case("go-vet", "rust-go", ["go", "vet", "./..."], go_project, ["GO_VET_0", "GO_VET_7"]),
     Case("go-test-v", "rust-go", ["go", "test", "-v", "-count", "1", "./..."], go_test_project,
          ["sub_case_0", "sub_case_9", "PASS"]),
+    Case("go-test-fail", "rust-go", ["go", "test", "-count", "1", "./..."], go_test_failures,
+         ["GO_FAIL_0", "GO_FAIL_5", "sub_case_5"]),
     Case("go-build-error", "rust-go", ["go", "build", "./..."], go_build_error, ["GO_UNDEFINED_0"]),
     Case("ruff-check", "ruff", ["ruff", "check", "--no-cache", "--output-format", "concise", "."], ruff_project,
+         ["a.py:1:8", "b.py:12:8", "F401"]),
+    Case("ruff-check-full", "ruff", ["ruff", "check", "--no-cache", "."], ruff_project,
          ["a.py:1:8", "b.py:12:8", "F401"]),
     Case("ruff-format-check", "ruff", ["ruff", "format", "--check", "--no-cache", "."], ruff_project,
          ["a.py", "b.py"]),

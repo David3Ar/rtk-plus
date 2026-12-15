@@ -1841,8 +1841,7 @@ fn verbatim_route(argv: &[String]) -> bool {
         (Some("pnpm"), Some(command)) => command == "exec",
         _ => false,
     };
-    (!inner_rewrite && crate::cmds::packages::eligible(argv))
-        || crate::cmds::js::exact::vite_eligible(argv)
+    !inner_rewrite && crate::cmds::packages::eligible(argv)
 }
 
 /// rtk-plus: whether `cmd` can reach one of the lossless routes at run time.
@@ -2333,7 +2332,7 @@ fn rewrite_segment_inner(
         }
     }
 
-    // rtk-plus: reviewed package wrappers and `vite build` run intact through a
+    // rtk-plus: reviewed package wrappers run intact through a
     // lossless route. Piped, redirected or excluded, their output stays native.
     if plain_words(cmd_part).is_some_and(|argv| verbatim_route(&argv)) {
         if context != RewriteContext::Normal
@@ -10111,14 +10110,20 @@ mod tests {
             ("make -n", Some("rtk make -n")),
             ("make | tail", None),
             ("ctest > out.txt", None),
-            // Package wrappers and vite build: reviewed forms run intact.
+            // Package wrappers: measured forms run intact, the rest keeps
+            // upstream (no rewrite, or its own script filter).
             ("npm run build", Some("rtk npm run build")),
-            ("npm test", Some("rtk npm test")),
             ("pnpm run lint", Some("rtk pnpm run lint")),
-            ("pnpm test", Some("rtk pnpm test")),
             ("yarn run build", Some("rtk yarn run build")),
-            ("poetry run ruff check", Some("rtk poetry run ruff check")),
-            ("vite build", Some("rtk vite build")),
+            (
+                "poetry run ruff check --output-format concise",
+                Some("rtk poetry run ruff check --output-format concise"),
+            ),
+            ("npm test", None),
+            ("pnpm test", None),
+            ("npm run test", Some("rtk npm run test")),
+            ("poetry run ruff check", None),
+            ("vite build", None),
             ("npm run build | tail", None),
             ("npm run build > log.txt", None),
             ("uv run ruff check", Some("uv run rtk ruff check")),
