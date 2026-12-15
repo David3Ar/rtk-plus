@@ -12,10 +12,12 @@ Per variant:
   exact  expand(stdout), expand(stderr) equal native after timing normalisation
   kept   not exact, but every case marker is present
   LOST   a marker is missing or the exit code differs
-plus PASS: at least as good as legacy (exact > kept > LOST) and
-           bytes <= legacy * 1.03 + 32.
-decision:  "upstream" when upstream is exact and within the same byte budget,
-           otherwise "port" (our route stays the reference).
+decision:  "upstream" when upstream keeps every marker and the exit code and is
+           no larger than the lossless route (an exact upstream gets the
+           byte budget below), otherwise "port". Lossless alone is no reason
+           to replace an upstream filter.
+plus PASS: at least as good as the decided reference (exact > kept > LOST) and
+           bytes <= reference * 1.03 + 32.
 """
 import json
 import os
@@ -146,11 +148,13 @@ def evaluate(case, env, upstream, plus):
     for label, binary in (("upstream", upstream), ("plus", plus)):
         result, routed = live(binary, case, env)
         row[label] = {**judge(native, result, case), "routed": routed}
-    budget = row["legacy"]["bytes"]
-    row["plus_pass"] = (RANK[row["plus"]["status"]] >= RANK[row["legacy"]["status"]]
-                        and within(row["plus"], budget))
-    row["decision"] = ("upstream" if row["upstream"]["status"] == "exact"
-                       and within(row["upstream"], budget) else "port")
+    up, budget = row["upstream"], row["legacy"]["bytes"]
+    take = (up["status"] == "exact" and within(up, budget)) or (
+        up["status"] == "kept" and up["bytes"] <= budget)
+    row["decision"] = "upstream" if take else "port"
+    ref = up if take else row["legacy"]
+    row["plus_pass"] = (RANK[row["plus"]["status"]] >= RANK[ref["status"]]
+                        and within(row["plus"], ref["bytes"]))
     return row, native, old
 
 

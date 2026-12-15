@@ -1,4 +1,4 @@
-//! rtk-plus: lossless route for finite human `ruff check` / `ruff format --check`.
+//! rtk-plus: lossless route for finite human `ruff check --output-format concise`.
 //!
 //! Eligible forms run once and both streams go through the reversible prefix
 //! codec (shared `file.py:` locations). Everything else keeps the regular
@@ -20,33 +20,16 @@ pub fn split(line: &str) -> Option<usize> {
     DIAGNOSTIC.captures(line).map(|caps| caps[1].len())
 }
 
-/// Whether `args` (starting at the ruff subcommand) is a reviewed human check.
+/// Whether `args` (starting at the ruff subcommand) is a reviewed human check:
+/// `ruff check --output-format concise`. Measured against upstream
+/// (`plus/compare/routes.py`), the default `full` format is 9413 bytes
+/// lossless vs 2271 upstream with every marker, and `ruff format --check`
+/// is byte-identical upstream, so both stay there.
 pub fn eligible(args: &[String]) -> bool {
-    let Some(subcommand) = args.first().map(String::as_str) else {
+    let Some(rest) = args.strip_prefix(&["check".to_string()]) else {
         return false;
     };
-    let check = match subcommand {
-        "check" => true,
-        "format" => false,
-        _ => return false,
-    };
-    let rest = &args[1..];
-    if !check && !rest.iter().any(|arg| arg == "--check") {
-        return false;
-    }
-    let is_flag = |arg: &str| match arg {
-        "--no-cache" => true,
-        "--no-fix" => check,
-        "--check" => !check,
-        _ => false,
-    };
-    let is_value = |key: &str| match key {
-        "--exclude" | "--extend-exclude" | "--target-version" => true,
-        "--select" | "--extend-select" | "--ignore" | "--extend-ignore" | "--output-format" => {
-            check
-        }
-        _ => false,
-    };
+    let mut concise = false;
     let mut index = 0;
     while index < rest.len() {
         let arg = rest[index].as_str();
@@ -54,8 +37,18 @@ pub fn eligible(args: &[String]) -> bool {
             Some((key, value)) => (key, Some(value)),
             None => (arg, None),
         };
-        if is_flag(arg) {
-        } else if is_value(key) {
+        if matches!(arg, "--no-cache" | "--no-fix") {
+        } else if matches!(
+            key,
+            "--exclude"
+                | "--extend-exclude"
+                | "--target-version"
+                | "--select"
+                | "--extend-select"
+                | "--ignore"
+                | "--extend-ignore"
+                | "--output-format"
+        ) {
             let value = match value {
                 Some(value) => value,
                 None => {
@@ -69,15 +62,18 @@ pub fn eligible(args: &[String]) -> bool {
             if value.is_empty() || value.starts_with(['-', '@']) {
                 return false;
             }
-            if key == "--output-format" && value != "concise" {
-                return false;
+            if key == "--output-format" {
+                if value != "concise" {
+                    return false;
+                }
+                concise = true;
             }
         } else if arg.starts_with(['-', '@']) {
             return false;
         }
         index += 1;
     }
-    true
+    concise
 }
 
 /// Run an eligible command through the codec; `args` is the ruff argv.
@@ -107,11 +103,9 @@ mod tests {
     #[test]
     fn reviewed_human_checks_are_eligible() {
         for list in [
-            &["check"][..],
-            &["check", "--output-format", "concise", "space name.py"],
-            &["check", "--no-fix", "--select=F401", "."],
-            &["format", "--check", "bad.py"],
-            &["format", "--check", "--no-cache", "."],
+            &["check", "--output-format", "concise", "space name.py"][..],
+            &["check", "--no-fix", "--select=F401", "--output-format=concise", "."],
+            &["check", "--no-cache", "--output-format", "concise", "."],
         ] {
             assert!(eligible(&args(list)), "{list:?}");
         }
@@ -121,6 +115,9 @@ mod tests {
     fn mutation_machine_and_unknown_modes_are_native() {
         for list in [
             &[][..],
+            &["check"],
+            &["check", "--no-cache", "."],
+            &["format", "--check", "bad.py"],
             &["mypy", "."],
             &["format"],
             &["check", "--fix"],
@@ -143,16 +140,10 @@ mod tests {
 
     #[test]
     fn matches_legacy_on_recorded_runs() {
-        let cases: [(&[u8], &[u8]); 2] = [
-            (
-                include_bytes!("testdata/ruff-check.native.stdout"),
-                include_bytes!("testdata/ruff-check.legacy.stdout"),
-            ),
-            (
-                include_bytes!("testdata/ruff-format-check.native.stdout"),
-                include_bytes!("testdata/ruff-format-check.legacy.stdout"),
-            ),
-        ];
+        let cases: [(&[u8], &[u8]); 1] = [(
+            include_bytes!("testdata/ruff-check.native.stdout"),
+            include_bytes!("testdata/ruff-check.legacy.stdout"),
+        )];
         for (native, legacy) in cases {
             assert_eq!(compact(native, KIND, split), legacy);
             assert_eq!(expand(legacy, KIND), native);

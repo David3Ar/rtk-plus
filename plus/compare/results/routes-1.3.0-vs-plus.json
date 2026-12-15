@@ -25,8 +25,8 @@
       "bytes": 548,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "rg-n",
@@ -54,8 +54,8 @@
       "bytes": 1390,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "cpp-warnings",
@@ -83,8 +83,8 @@
       "bytes": 4742,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "cpp-errors",
@@ -112,8 +112,8 @@
       "bytes": 1232,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "cpp-linker",
@@ -141,8 +141,8 @@
       "bytes": 240,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "upstream"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "make-warnings",
@@ -170,8 +170,8 @@
       "bytes": 4850,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "ninja-warnings",
@@ -199,8 +199,8 @@
       "bytes": 4871,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "cmake-build",
@@ -228,8 +228,8 @@
       "bytes": 4915,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "ctest-pass",
@@ -260,8 +260,8 @@
       "bytes": 4156,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "maven-compile-error",
@@ -283,14 +283,14 @@
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 1,
-      "bytes": 3451,
+      "bytes": 3062,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "gradle-compile-error",
@@ -318,8 +318,8 @@
       "bytes": 2917,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "vite-build",
@@ -345,10 +345,10 @@
       "missing": [],
       "exit": 0,
       "bytes": 1462,
-      "routed": true
+      "routed": false
     },
-    "plus_pass": true,
-    "decision": "upstream"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "tsc-errors",
@@ -376,8 +376,8 @@
       "bytes": 3188,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "vitest-run",
@@ -408,8 +408,8 @@
       "bytes": 971,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "deno-test",
@@ -431,14 +431,14 @@
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 1,
-      "bytes": 1807,
+      "bytes": 716,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "deno-check",
@@ -466,8 +466,8 @@
       "bytes": 1548,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "cargo-check-warnings",
@@ -489,14 +489,14 @@
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 0,
-      "bytes": 3662,
+      "bytes": 3435,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "cargo-clippy",
@@ -518,14 +518,14 @@
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 0,
-      "bytes": 3667,
+      "bytes": 1067,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "cargo-build-error",
@@ -547,14 +547,14 @@
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 101,
-      "bytes": 1753,
+      "bytes": 1624,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "go-vet",
@@ -582,8 +582,8 @@
       "bytes": 699,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "go-test-v",
@@ -615,8 +615,37 @@
       "bytes": 623,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "go-test-fail",
+    "family": "rust-go",
+    "native_exit": 1,
+    "native_bytes": 589,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 589
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 506,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 506,
+      "routed": true
+    },
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "go-build-error",
@@ -644,8 +673,8 @@
       "bytes": 496,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "ruff-check",
@@ -675,8 +704,37 @@
       "bytes": 1548,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "ruff-check-full",
+    "family": "ruff",
+    "native_exit": 1,
+    "native_bytes": 9413,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 9413
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2271,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2271,
+      "routed": true
+    },
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "ruff-format-check",
@@ -704,8 +762,8 @@
       "bytes": 381,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "upstream"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "npm-run-build",
@@ -733,8 +791,8 @@
       "bytes": 3375,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "npm-test",
@@ -759,11 +817,11 @@
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1005,
-      "routed": true
+      "bytes": 1003,
+      "routed": false
     },
-    "plus_pass": true,
-    "decision": "upstream"
+    "decision": "upstream",
+    "plus_pass": true
   },
   {
     "case": "pnpm-run-lint",
@@ -794,8 +852,8 @@
       "bytes": 1695,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "bun-run-build",
@@ -823,8 +881,8 @@
       "bytes": 3392,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   },
   {
     "case": "uv-run-ruff",
@@ -854,7 +912,7 @@
       "bytes": 1548,
       "routed": true
     },
-    "plus_pass": true,
-    "decision": "port"
+    "decision": "port",
+    "plus_pass": true
   }
 ]

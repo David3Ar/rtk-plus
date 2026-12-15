@@ -1,4 +1,4 @@
-//! rtk-plus: lossless route for finite human `go build|test|vet` runs.
+//! rtk-plus: lossless route for finite human `go build`, `go vet` and `go test -v` runs.
 //!
 //! Eligible forms run once and both streams go through the reversible prefix
 //! codec (shared `file.go:` locations and `Test/` parent names), so no
@@ -63,6 +63,11 @@ pub fn eligible(args: &[String]) -> bool {
         _ => {}
     }
     let rest = &args[1..];
+    // Without `-v`, upstream's JSON summary keeps every failure in fewer bytes
+    // (`routes.py` go-test-fail: 506 upstream vs 589 lossless).
+    if subcommand == "test" && !rest.iter().any(|arg| arg == "-v") {
+        return false;
+    }
     let mut index = 0;
     while index < rest.len() {
         let arg = rest[index].as_str();
@@ -125,7 +130,7 @@ mod tests {
             &["test", "-v", "-count=1", "./..."],
             &["vet", "./..."],
             &["build"],
-            &["test", "-run", "TestX", "pkg/a"],
+            &["test", "-v", "-run", "TestX", "pkg/a"],
         ] {
             assert!(eligible(&args(list)), "{list:?}");
         }
@@ -135,6 +140,8 @@ mod tests {
     fn exact_and_unknown_forms_stay_native() {
         for list in [
             &[][..],
+            &["test", "./..."],
+            &["test", "-run", "TestX", "pkg/a"],
             &["test", "-json", "./..."],
             &["test", "-args", "-json"],
             &["build", "-o", "-", "./..."],
