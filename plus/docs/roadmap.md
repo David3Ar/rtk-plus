@@ -48,7 +48,13 @@ Gründe:
    - yarn, poetry
    - `node --test` (soll auf `rtk test node --test` gehen)
 
-   Danach die Sperrliste anwenden.
+   Danach die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
+   - `git log`, außer mit `--oneline`, `-p`, `--stat`, `--format=` oder `--pretty=`: Subject wird gekürzt, Body und Trailer fehlen, Hash nur noch 7 Zeichen, keine E-Mail
+   - `git diff`, außer mit `--stat`, `--name-only` oder `--name-status`: Patch-Header fehlen, der Patch ist nicht mehr anwendbar
+   - `git show`, außer mit `--stat`, `--format=` oder `--pretty=`: Body und Patch-Header fehlen
+   - `find`: absolute Pfade werden relativ
+   - `docker ps`: Spalten COMMAND und CREATED fehlen, Host-Bindung der Ports fehlt
+   - `tree`: vorsorglich gesperrt, weil ungetestet (tree ist nicht installiert)
 5. **Phase 4**: `rtk custom` für Python-Filter, nach dem Design aus der Tabelle oben.
 6. **Phase 5**: neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen, und beides nur nach Rücksprache:
    - `~/.local/share/rtk-codex`
