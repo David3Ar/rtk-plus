@@ -1,5 +1,6 @@
 //! Filters deno output — lint, check, and task command output.
 
+use super::exact;
 use crate::core::shell::display_args;
 use crate::core::utils::{join_or_ok, resolved_command, strip_ansi};
 use anyhow::Result;
@@ -19,9 +20,21 @@ pub fn filter_deno_output(output: &str) -> String {
     join_or_ok(&filtered)
 }
 
+/// rtk-plus: a finite check or test run keeps every byte (see `exact`).
+fn run_exact_subcmd(subcmd: &str, args: &[String]) -> Result<i32> {
+    let mut cmd = resolved_command("deno");
+    cmd.arg(subcmd);
+    cmd.args(args);
+    let display = format!("deno {} {}", subcmd, display_args(args));
+    exact::run_exact(cmd, display.trim_end(), exact::DENO, exact::deno_split)
+}
+
 /// Run a deno subcommand through the shared core runner, which applies the
 /// filter, tee recovery, tracking, and the never_worse output guard.
 fn run_filtered_subcmd(subcmd: &str, args: &[String], verbose: u8) -> Result<i32> {
+    if exact::deno_eligible(subcmd, args) {
+        return run_exact_subcmd(subcmd, args);
+    }
     if crate::core::runner::is_watch_mode(args) {
         return passthrough_subcmd(subcmd, args, verbose);
     }
@@ -79,6 +92,9 @@ pub fn run_compile(args: &[String], verbose: u8) -> Result<i32> {
 
 /// Run `deno test` showing only failures. Args are passed as a vector, never via a shell.
 pub fn run_test(args: &[String], verbose: u8) -> Result<i32> {
+    if exact::deno_eligible("test", args) {
+        return run_exact_subcmd("test", args);
+    }
     if crate::core::runner::is_watch_mode(args) || chose_output_format(args) {
         return passthrough_subcmd("test", args, verbose);
     }
