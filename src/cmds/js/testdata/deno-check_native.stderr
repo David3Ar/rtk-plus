@@ -1,0 +1,54 @@
+Check workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_0: number = 'text_0';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:1:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_1: number = 'text_1';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:2:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_2: number = 'text_2';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:3:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_3: number = 'text_3';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:4:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_4: number = 'text_4';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:5:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_5: number = 'text_5';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:6:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_6: number = 'text_6';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:7:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_7: number = 'text_7';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:8:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_8: number = 'text_8';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:9:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_9: number = 'text_9';
+      ~~~~~~~
+    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts:10:7
+
+Found 10 errors.
+
+error: Type checking failed.
