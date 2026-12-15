@@ -257,12 +257,13 @@ fn extract_failures_regex(output: &str) -> Vec<TestFailure> {
 pub fn run_vitest(args: &[String], verbose: u8) -> Result<i32> {
     // rtk-plus: a finite `vitest run` keeps every reporter byte (see `exact`).
     if exact::vitest_eligible(args) {
+        let rest = args.strip_prefix(&["run".to_string()]).unwrap_or(args);
         let mut cmd = package_manager_exec("vitest");
         cmd.arg("run");
-        cmd.args(args.strip_prefix(&["run".to_string()]).unwrap_or(args));
+        cmd.args(rest);
         return exact::run_exact(
             cmd,
-            format!("vitest run {}", display_args(args)).trim_end(),
+            &crate::core::shell::with_args("vitest run", &display_args(rest)),
             exact::VITEST,
             exact::vitest_split,
         );
