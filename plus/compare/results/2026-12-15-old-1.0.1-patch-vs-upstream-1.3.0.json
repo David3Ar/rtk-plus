@@ -1,0 +1,317 @@
+[
+  {
+    "case": "pytest-verbose-all-names",
+    "native_exit": 0,
+    "native_bytes": 2865,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1061,
+      "exit": 0
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'test_double[0]'",
+        "missing 'test_double[29]'"
+      ],
+      "bytes": 27,
+      "exit": 0
+    }
+  },
+  {
+    "case": "pytest-warning-skip-xfail",
+    "native_exit": 1,
+    "native_bytes": 1171,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1171,
+      "exit": 1
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'warning marker'",
+        "missing 'intentional skip marker'"
+      ],
+      "bytes": 404,
+      "exit": 1
+    }
+  },
+  {
+    "case": "pytest-collection-error",
+    "native_exit": 2,
+    "native_bytes": 2095,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 2095,
+      "exit": 2
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'line 2'"
+      ],
+      "bytes": 451,
+      "exit": 2
+    }
+  },
+  {
+    "case": "cargo-test-nocapture",
+    "native_exit": 101,
+    "native_bytes": 858,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 733,
+      "exit": 101
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'distinctive_failure'",
+        "missing 'assertion marker rust'",
+        "missing 'nocapture output marker'",
+        "missing 'passing_neighbour'"
+      ],
+      "bytes": 141,
+      "exit": 101
+    }
+  },
+  {
+    "case": "cargo-test-pass-all-names",
+    "native_exit": 0,
+    "native_bytes": 1482,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1186,
+      "exit": 0
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'addition_0'",
+        "missing 'addition_29'"
+      ],
+      "bytes": 40,
+      "exit": 0
+    }
+  },
+  {
+    "case": "node-tap",
+    "native_exit": 1,
+    "native_bytes": 3716,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 3043,
+      "exit": 1
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'addition 0'",
+        "missing 'addition 29'",
+        "missing 'INVOICE_TOTAL_MISMATCH'",
+        "missing 'expected: 42'",
+        "missing 'actual: 41'",
+        "missing '# tests 31'",
+        "missing 'addition 0'",
+        "missing 'addition 1'",
+        "missing 'addition 10'",
+        "missing 'addition 11'",
+        "missing 'addition 12'",
+        "missing 'addition 13'",
+        "missing 'addition 14'",
+        "missing 'addition 15'",
+        "missing 'addition 16'",
+        "missing 'addition 17'",
+        "missing 'addition 18'",
+        "missing 'addition 19'",
+        "missing 'addition 2'",
+        "missing 'addition 20'",
+        "missing 'addition 21'",
+        "missing 'addition 22'",
+        "missing 'addition 23'",
+        "missing 'addition 24'",
+        "missing 'addition 25'",
+        "missing 'addition 26'",
+        "missing 'addition 27'",
+        "missing 'addition 28'",
+        "missing 'addition 29'",
+        "missing 'addition 3'",
+        "missing 'addition 4'",
+        "missing 'addition 5'",
+        "missing 'addition 6'",
+        "missing 'addition 7'",
+        "missing 'addition 8'",
+        "missing 'addition 9'",
+        "missing 'invoice total'"
+      ],
+      "bytes": 145,
+      "exit": 1
+    }
+  },
+  {
+    "case": "eslint-json-exact",
+    "native_exit": 1,
+    "native_bytes": 1068,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 1068,
+      "exit": 1
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'filePath'",
+        "missing 'ruleId'",
+        "missing 'missingAmount'",
+        "not byte-exact"
+      ],
+      "bytes": 204,
+      "exit": 1
+    }
+  },
+  {
+    "case": "eslint-readable",
+    "native_exit": 1,
+    "native_bytes": 369,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 307,
+      "exit": 1
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'missingAmount'",
+        "missing 'unusedValue'",
+        "missing '2:9'",
+        "missing '3:25'",
+        "missing '6:10'"
+      ],
+      "bytes": 204,
+      "exit": 1
+    }
+  },
+  {
+    "case": "wc-filenames",
+    "native_exit": 0,
+    "native_bytes": 63,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 39,
+      "exit": 0
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'untracked file.txt'"
+      ],
+      "bytes": 29,
+      "exit": 0
+    }
+  },
+  {
+    "case": "ls-problematic-names",
+    "native_exit": 0,
+    "native_bytes": 84,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 120,
+      "exit": 0
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 84,
+      "exit": 0
+    }
+  },
+  {
+    "case": "ls-long-problematic-names",
+    "native_exit": 0,
+    "native_bytes": 464,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 155,
+      "exit": 0
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'break.txt'"
+      ],
+      "bytes": 202,
+      "exit": 0
+    }
+  },
+  {
+    "case": "err-cpp-linker",
+    "native_exit": 1,
+    "native_bytes": 233,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 233,
+      "exit": 1
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'CPP_LINK_MARKER'",
+        "not byte-exact"
+      ],
+      "bytes": 82,
+      "exit": 1
+    }
+  },
+  {
+    "case": "err-make",
+    "native_exit": 2,
+    "native_bytes": 41,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 41,
+      "exit": 2
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "missing 'MAKE_FAIL_MARKER'",
+        "not byte-exact"
+      ],
+      "bytes": 24,
+      "exit": 2
+    }
+  },
+  {
+    "case": "test-unknown-reporter",
+    "native_exit": 7,
+    "native_bytes": 44,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 44,
+      "exit": 7
+    },
+    "new": {
+      "pass": false,
+      "problems": [
+        "not byte-exact"
+      ],
+      "bytes": 44,
+      "exit": 7
+    }
+  }
+]
