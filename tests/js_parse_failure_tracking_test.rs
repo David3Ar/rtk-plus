@@ -217,9 +217,18 @@ fn vitest_startup_error_on_stderr_is_shown_and_not_counted() {
         1,
     );
 
+    // rtk-plus: a reviewed `vitest run` takes the lossless route; an unreviewed
+    // flag (`--bail`) keeps the JSON-reporter filter this test is about.
     let run = rtk_with(
         bin.path(),
-        &["vitest", "run", "--config", "does-not-exist.config.ts"],
+        &[
+            "vitest",
+            "run",
+            "--bail",
+            "1",
+            "--config",
+            "does-not-exist.config.ts",
+        ],
     );
     let stdout = run.stdout();
 
@@ -260,7 +269,8 @@ fn vitest_parsed_run_is_still_savings() {
         1,
     );
 
-    let run = rtk_with(bin.path(), &["vitest", "run"]);
+    // rtk-plus: `--bail` keeps the parsed JSON route (bare `vitest run` is lossless).
+    let run = rtk_with(bin.path(), &["vitest", "run", "--bail", "1"]);
 
     assert!(run.stdout().contains("fails"), "got:\n{}", run.stdout());
     assert_eq!(run.out.status.code(), Some(1));

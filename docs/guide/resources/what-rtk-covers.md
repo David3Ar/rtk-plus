@@ -121,6 +121,8 @@ listing into `head`, `tail`, or `cat`.
 | Command | What changes |
 |---------|--------------|
 | `make` | Errors and warnings highlighted, noise stripped |
+| `cc`, `gcc`, `clang`, `c++`, `g++`, `clang++` | rtk-plus: plain compiles keep every byte; a repeated file name is printed once in a reversible `RTK-PREFIX-v1` dictionary |
+| `ninja`, `cmake --build` | rtk-plus: plain builds keep every byte, diagnostics share file names as above |
 
 ## Files and Search
 
