@@ -98,6 +98,19 @@ fn detect_linter(args: &[String]) -> (&str, bool) {
     }
 }
 
+/// An explicitly selected formatter owns its output, including custom modules.
+/// Stop at `--` so a filename named `--format` is still an operand.
+fn has_eslint_formatter(args: &[String]) -> bool {
+    args.iter()
+        .take_while(|arg| arg.as_str() != "--")
+        .any(|arg| {
+            arg == "--format"
+                || arg.starts_with("--format=")
+                || arg == "-f"
+                || (arg.starts_with("-f") && arg.len() > 2)
+        })
+}
+
 /// `runner` is the package runner the user named (`bunx eslint`), or None when
 /// nothing was named and lockfile detection applies.
 pub fn run(runner: Option<&str>, args: &[String], verbose: u8) -> Result<i32> {
@@ -124,6 +137,25 @@ pub fn run(runner: Option<&str>, args: &[String], verbose: u8) -> Result<i32> {
     } else {
         tool_exec(runner, linter, MissingTool::Fail)
     };
+
+    // Preserve explicit formatter bytes, streams and argv: do not inject JSON,
+    // a default operand, or run the capture/render/truncation path.
+    let user_args = &effective_args[usize::from(explicit)..];
+    if linter == "eslint" && has_eslint_formatter(user_args) {
+        cmd.args(user_args);
+        let status = cmd.status().context("Failed to run eslint")?;
+        return Ok(status.code().unwrap_or_else(|| {
+            #[cfg(unix)]
+            {
+                use std::os::unix::process::ExitStatusExt;
+                status.signal().map(|signal| 128 + signal).unwrap_or(1)
+            }
+            #[cfg(not(unix))]
+            {
+                1
+            }
+        }));
+    }
 
     // Add format flags based on linter
     match linter {
@@ -198,6 +230,20 @@ pub fn run(runner: Option<&str>, args: &[String], verbose: u8) -> Result<i32> {
         linter, linter
     ))?;
 
+    if linter == "eslint" {
+        let rendered = filter_eslint_json(&result.stdout);
+        let shown = crate::core::runner::emit_guarded(&rendered, None, &result.stdout);
+        eprint!("{}", result.stderr);
+        let tracked = with_args(&quote_program(linter), &display_args(user_args));
+        timer.track(
+            &tracked,
+            &format!("rtk lint {tracked}"),
+            &result.stdout,
+            &shown,
+        );
+        return Ok(result.exit_code);
+    }
+
     // Check if process was killed by signal (SIGABRT, SIGKILL, etc.)
     if !result.success() && result.exit_code > 128 {
         eprintln!("[warn] Linter process terminated abnormally (possibly out of memory)");
@@ -254,14 +300,7 @@ fn filter_eslint_json(output: &str) -> String {
 
     let results = match results {
         Ok(r) => r,
-        Err(e) => {
-            // Fallback if JSON parsing fails
-            return format!(
-                "ESLint output (JSON parse failed: {})\n{}",
-                e,
-                truncate(output, config::limits().passthrough_max_chars)
-            );
-        }
+        Err(_) => return output.to_string(),
     };
 
     // Count total issues
@@ -269,82 +308,114 @@ fn filter_eslint_json(output: &str) -> String {
     let total_warnings: usize = results.iter().map(|r| r.warning_count).sum();
     let total_files = results.iter().filter(|r| !r.messages.is_empty()).count();
 
-    if total_errors == 0 && total_warnings == 0 {
+    if total_files == 0 && total_errors == 0 && total_warnings == 0 {
         return "ESLint: No issues found".to_string();
     }
 
-    // Group messages by rule
-    let mut by_rule: HashMap<String, usize> = HashMap::new();
-    for result in &results {
-        for msg in &result.messages {
-            if let Some(rule) = &msg.rule_id {
-                *by_rule.entry(rule.clone()).or_insert(0) += 1;
-            }
-        }
-    }
-
-    // Group by file
-    let mut by_file: Vec<(&EslintResult, usize)> = results
-        .iter()
-        .filter(|r| !r.messages.is_empty())
-        .map(|r| (r, r.messages.len()))
-        .collect();
-    by_file.sort_by_key(|b| std::cmp::Reverse(b.1));
-
-    // Build output
-    let mut result = String::new();
-    result.push_str(&format!(
+    // One full path per file, then one complete record per diagnostic. This
+    // removes repeated JSON keys without discarding locations or messages.
+    let mut output = format!(
         "ESLint: {} errors, {} warnings in {} files\n",
         total_errors, total_warnings, total_files
-    ));
-
-    // Show top rules
-    let mut rule_counts: Vec<_> = by_rule.iter().collect();
-    rule_counts.sort_by(|a, b| b.1.cmp(a.1));
-
-    if !rule_counts.is_empty() {
-        result.push_str("Top rules:\n");
-        for (rule, count) in rule_counts.iter().take(10) {
-            result.push_str(&format!("  {} ({}x)\n", rule, count));
+    );
+    for file in results.iter().filter(|file| !file.messages.is_empty()) {
+        output.push_str(&file.file_path);
+        output.push('\n');
+        for message in &file.messages {
+            let severity = match message.severity {
+                0 => "off".to_string(),
+                1 => "warning".to_string(),
+                2 => "error".to_string(),
+                other => format!("severity={other}"),
+            };
+            output.push_str(&format!(
+                "  {}:{} {} [{}] {}\n",
+                message.line,
+                message.column,
+                severity,
+                message.rule_id.as_deref().unwrap_or("no-rule"),
+                message.message
+            ));
         }
-        result.push('\n');
     }
-
-    // Show top files with most issues, plus the top rules in each
-    const MAX_FILES: usize = CAP_WARNINGS;
-    result.push_str("Top files:\n");
-    for (file_result, count) in by_file.iter().take(MAX_FILES) {
-        let short_path = compact_path(&file_result.file_path);
-        result.push_str(&format!("  {} ({} issues)\n", short_path, count));
-
-        let mut file_rules: HashMap<String, usize> = HashMap::new();
-        for msg in &file_result.messages {
-            if let Some(rule) = &msg.rule_id {
-                *file_rules.entry(rule.clone()).or_insert(0) += 1;
+    // A dictionary replaces repeated complete diagnostics, never their occurrences.
+    // Full paths and occurrence order remain unchanged; unfamiliar multiline text
+    // retains the ordinary representation rather than introducing ambiguous records.
+    let mut definitions: Vec<(u8, Option<String>, String)> = Vec::new();
+    let mut references: Vec<Vec<usize>> = Vec::new();
+    let mut counts = Vec::new();
+    for file in &results {
+        let mut ids = Vec::new();
+        for message in &file.messages {
+            if message.message.contains(['\n', '\r'])
+                || message
+                    .rule_id
+                    .as_deref()
+                    .unwrap_or("")
+                    .contains(['\n', '\r'])
+            {
+                return output;
             }
+            let key = (
+                message.severity,
+                message.rule_id.clone(),
+                message.message.clone(),
+            );
+            let id = match definitions.iter().position(|definition| definition == &key) {
+                Some(id) => id,
+                None => {
+                    definitions.push(key);
+                    counts.push(0);
+                    definitions.len() - 1
+                }
+            };
+            counts[id] += 1;
+            ids.push(id);
         }
-        let mut file_rule_counts: Vec<_> = file_rules.iter().collect();
-        file_rule_counts.sort_by(|a, b| b.1.cmp(a.1));
-        for (rule, count) in file_rule_counts.iter().take(3) {
-            result.push_str(&format!("    {} ({})\n", rule, count));
+        references.push(ids);
+    }
+    if !counts.iter().any(|count| *count > 1) {
+        return output;
+    }
+    let mut compact = format!(
+        "ESLint: {total_errors} errors, {total_warnings} warnings in {total_files} files\nDiagnostics:\n"
+    );
+    for (index, (severity, rule, message)) in definitions.iter().enumerate() {
+        let severity = match severity {
+            0 => "off".to_string(),
+            1 => "warning".to_string(),
+            2 => "error".to_string(),
+            other => format!("severity={other}"),
+        };
+        compact.push_str(&format!(
+            "@{} {} [{}] {}\n",
+            index + 1,
+            severity,
+            rule.as_deref().unwrap_or("no-rule"),
+            message
+        ));
+    }
+    for (file, ids) in results
+        .iter()
+        .zip(references.iter())
+        .filter(|(file, _)| !file.messages.is_empty())
+    {
+        compact.push_str(&file.file_path);
+        compact.push('\n');
+        for (message, id) in file.messages.iter().zip(ids) {
+            compact.push_str(&format!(
+                "  {}:{} @{}\n",
+                message.line,
+                message.column,
+                id + 1
+            ));
         }
     }
-
-    if by_file.len() > MAX_FILES {
-        result.push_str(&format!("\n… +{} more files\n", by_file.len() - MAX_FILES));
-        let all_file_lines = by_file
-            .iter()
-            .map(|(r, count)| format!("{} ({} issues)", compact_path(&r.file_path), count))
-            .collect::<Vec<_>>()
-            .join("\n");
-        if let Some(hint) =
-            crate::core::tee::force_tee_tail_hint(&all_file_lines, "eslint-files", MAX_FILES + 1)
-        {
-            result.push_str(&format!("  {}\n", hint));
-        }
+    if compact.len() < output.len() {
+        compact
+    } else {
+        output
     }
-
-    result.trim().to_string()
 }
 
 /// Filter pylint JSON2 output - group by symbol and file
@@ -538,6 +609,65 @@ fn compact_path(path: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn regression_eslint_dictionary_retains_occurrence_order() {
+        let message = "Repeated complete diagnostic that must never be truncated or omitted";
+        let messages: Vec<_> = (1..=30)
+            .map(|n| {
+                serde_json::json!({
+                    "ruleId":"repeated-rule", "severity":2, "message":message, "line":n,"column":7
+                })
+            })
+            .collect();
+        let input = serde_json::json!([{"filePath":"/repo/full/file.js", "messages":messages,
+            "errorCount":30,"warningCount":0}])
+        .to_string();
+        let result = filter_eslint_json(&input);
+        assert_eq!(result.matches(message).count(), 1, "{result}");
+        assert!(result.contains("/repo/full/file.js"));
+        assert!(result.contains("error [repeated-rule]"));
+        for n in 1..=30 {
+            assert!(result.contains(&format!("{n}:7 @1")));
+        }
+    }
+
+    #[test]
+    fn test_explicit_formatter_forms() {
+        for args in [
+            vec!["--format", "json"],
+            vec!["--format=json"],
+            vec!["-f", "json-with-metadata"],
+            vec!["-fjson"],
+            vec!["--format", "./formatter.js"],
+        ] {
+            assert!(has_eslint_formatter(
+                &args.into_iter().map(String::from).collect::<Vec<_>>()
+            ));
+        }
+        assert!(!has_eslint_formatter(&["--".into(), "--format".into()]));
+    }
+
+    #[test]
+    fn test_eslint_retains_every_diagnostic_and_full_paths() {
+        let results: Vec<_> = (0..40)
+            .map(|i| {
+                serde_json::json!({
+                    "filePath": format!("/repo/area{i}/src/file.js"),
+                    "messages": [{"ruleId": null, "severity": 2,
+                        "message": format!("full diagnostic {i}: {}", "detail ".repeat(60)),
+                        "line": i + 1, "column": 9}],
+                    "errorCount": 1, "warningCount": 0
+                })
+            })
+            .collect();
+        let out = filter_eslint_json(&serde_json::to_string(&results).unwrap());
+        for i in 0..40 {
+            assert!(out.contains(&format!("/repo/area{i}/src/file.js")));
+            assert!(out.contains(&format!("{}:9 error", i + 1)));
+            assert!(out.contains(&format!("full diagnostic {i}: {}", "detail ".repeat(60))));
+        }
+    }
 
     #[test]
     fn test_filter_eslint_json() {
