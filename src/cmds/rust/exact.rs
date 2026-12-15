@@ -11,7 +11,7 @@ use regex::Regex;
 use std::ffi::OsString;
 use std::sync::LazyLock;
 
-const KIND: &str = "rust";
+pub const KIND: &str = "rust";
 
 /// Python `\s` also matches the ASCII separators U+001C..U+001F.
 static LOCATION: LazyLock<Regex> = LazyLock::new(|| {

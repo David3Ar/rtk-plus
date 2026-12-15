@@ -2521,7 +2521,27 @@ fn pings_telemetry(parsed: &Result<Cli, clap::Error>) -> bool {
     )
 }
 
+/// rtk-plus: argv forms RTK runs intact through a lossless route (package
+/// wrappers, `vite build`). Decided before clap, so a wrapper reaches the same
+/// route however RTK's own subcommand for it would parse its arguments.
+fn plus_verbatim_route() -> Option<Result<i32>> {
+    let argv: Vec<String> = std::env::args_os()
+        .skip(1)
+        .map(|arg| arg.into_string().ok())
+        .collect::<Option<_>>()?;
+    if !(cmds::packages::eligible(&argv) || cmds::js::exact::vite_eligible(&argv)) {
+        return None;
+    }
+    if let Err(error) = hooks::integrity::runtime_check() {
+        return Some(Err(error));
+    }
+    cmds::packages::try_run(&argv).or_else(|| cmds::js::exact::try_run_vite(&argv))
+}
+
 fn run_cli() -> Result<i32> {
+    if let Some(result) = plus_verbatim_route() {
+        return result;
+    }
     let parsed = try_parse_cli_from(std::env::args_os());
 
     // Fire-and-forget telemetry ping (1/day, non-blocking)

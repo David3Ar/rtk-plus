@@ -1831,6 +1831,20 @@ fn plain_words(cmd: &str) -> Option<Vec<String>> {
     (!cmd.contains(SHELL_SYNTAX)).then(|| crate::discover::lexer::shell_split(cmd))
 }
 
+/// rtk-plus: an argv the hook hands to `rtk` verbatim (see `plus_verbatim_route`
+/// in `lib.rs`). `uv run` and `pnpm exec` keep the upstream rewrite of the
+/// inner tool (`uv run rtk ruff`, `rtk tsc`), which reaches the same lossless
+/// route.
+fn verbatim_route(argv: &[String]) -> bool {
+    let inner_rewrite = match (argv.first().map(|p| command_basename(p)), argv.get(1)) {
+        (Some("uv"), Some(command)) => command == "run",
+        (Some("pnpm"), Some(command)) => command == "exec",
+        _ => false,
+    };
+    (!inner_rewrite && crate::cmds::packages::eligible(argv))
+        || crate::cmds::js::exact::vite_eligible(argv)
+}
+
 /// rtk-plus: whether `cmd` can reach one of the lossless routes at run time.
 ///
 /// Those routes re-encode the tool's output (`RTK-PREFIX-v1` dictionaries), so
@@ -2317,6 +2331,18 @@ fn rewrite_segment_inner(
         if args.starts_with('-') && !args.starts_with("-n ") && !args.starts_with("-n\t") {
             return None;
         }
+    }
+
+    // rtk-plus: reviewed package wrappers and `vite build` run intact through a
+    // lossless route. Piped, redirected or excluded, their output stays native.
+    if plain_words(cmd_part).is_some_and(|argv| verbatim_route(&argv)) {
+        if context != RewriteContext::Normal
+            || !redirect_suffix.is_empty()
+            || is_excluded(cmd_part, excluded)
+        {
+            return None;
+        }
+        return Some(format!("rtk {cmd_part}"));
     }
 
     // Use classify_command for correct ignore/prefix handling
@@ -3922,12 +3948,14 @@ mod tests {
         );
     }
 
-    // Bare `pnpm build` is still NOT rewritten: it would only hit the passthrough
-    // (no output parser), so rewriting it would add false-positive surface for zero
-    // savings. Stripping global opts must not change this.
+    // rtk-plus: bare `pnpm build` (like `pnpm run build`) runs intact on the
+    // lossless package route, which shares repeated diagnostic prefixes.
     #[test]
-    fn test_rewrite_pnpm_bare_build_none() {
-        assert_eq!(rewrite_command_no_prefixes("pnpm build", &[]), None);
+    fn test_rewrite_pnpm_bare_build_runs_intact() {
+        assert_eq!(
+            rewrite_command_no_prefixes("pnpm build", &[]),
+            Some("rtk pnpm build".into())
+        );
     }
 
     // False-positive guards.
@@ -7056,7 +7084,6 @@ mod tests {
             "npm rum lint",
             "npm run biome",
             "npm run eslint",
-            "npm run lint",
             "npm run-script biome",
             "npm run-script eslint",
             "npm run-script lint",
@@ -7071,7 +7098,6 @@ mod tests {
             "pnpm exec eslint",
             "pnpm run biome",
             "pnpm run eslint",
-            "pnpm run lint",
             "pnpm run-script biome",
             "pnpm run-script eslint",
             "pnpm run-script lint",
@@ -7083,7 +7109,6 @@ mod tests {
             "npx lint",
             "pnpm biome",
             "pnpm eslint",
-            "pnpm lint",
             "pnpx biome",
             "pnpx eslint",
             "pnpx lint",
@@ -7097,6 +7122,20 @@ mod tests {
                 Some("rtk lint".into()),
                 "Failed for command: {}",
                 command
+            );
+        }
+    }
+
+    /// rtk-plus: a lint script run through the package manager runs intact on
+    /// the lossless route instead of `rtk lint` (pnpm-run-lint: 80 bytes, lint
+    /// output lost, vs 1804 bytes exact; plus/compare/routes.py).
+    #[test]
+    fn test_rewrite_lint_scripts_run_intact() {
+        for command in ["npm run lint", "pnpm run lint", "pnpm lint"] {
+            assert_eq!(
+                rewrite_command_no_prefixes(command, &[]),
+                Some(format!("rtk {command}")),
+                "{command}"
             );
         }
     }
@@ -10061,6 +10100,18 @@ mod tests {
             ("make -n", Some("rtk make -n")),
             ("make | tail", None),
             ("ctest > out.txt", None),
+            // Package wrappers and vite build: reviewed forms run intact.
+            ("npm run build", Some("rtk npm run build")),
+            ("npm test", Some("rtk npm test")),
+            ("pnpm run lint", Some("rtk pnpm run lint")),
+            ("pnpm test", Some("rtk pnpm test")),
+            ("yarn run build", Some("rtk yarn run build")),
+            ("poetry run ruff check", Some("rtk poetry run ruff check")),
+            ("vite build", Some("rtk vite build")),
+            ("npm run build | tail", None),
+            ("npm run build > log.txt", None),
+            ("uv run ruff check", Some("uv run rtk ruff check")),
+            ("npm run dev", Some("rtk npm run dev")),
         ] {
             assert_eq!(
                 rewrite_command_no_prefixes(input, &[]).as_deref(),
