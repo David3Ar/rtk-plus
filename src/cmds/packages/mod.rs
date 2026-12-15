@@ -1,11 +1,14 @@
-//! rtk-plus: finite package-manager wrappers (`npm run build`, `pnpm test`,
-//! `bun install`, `poetry run ruff check`, ...) run intact and keep every byte.
+//! rtk-plus: finite package-manager script runs (`npm run build`, `pnpm test`,
+//! `poetry run ruff check`, ...) run intact and keep every byte.
 //!
 //! The wrapper runs once with its exit code. Each stream goes through every
 //! family codec independently and the shortest result wins, the raw bytes
 //! included, so a dictionary is never stacked on another and nothing is
 //! dropped. Ported from the legacy `package_routes.py` and `package_args.py`;
-//! every form those did not review keeps the upstream behaviour.
+//! every form those did not review keeps the upstream behaviour. Installs
+//! (`install`, `ci`, `sync`, `pip install`) are left to the upstream filters
+//! on purpose: their output is progress and banners, and the legacy route
+//! printed it all (pnpm install: 410 bytes native vs 41 upstream).
 
 use anyhow::Result;
 use std::path::Path;
@@ -28,117 +31,6 @@ fn basename(program: &str) -> &str {
         .unwrap_or(program)
 }
 
-/// `package_args.options`: `Some(local packages)` when every argument is a
-/// reviewed flag, value option, choice, local package or (with `selectors`) a
-/// plain selector; `None` otherwise.
-fn options(
-    args: &[String],
-    flags: &[&str],
-    values: &[&str],
-    choices: &[(&str, &[&str])],
-    local: bool,
-    selectors: bool,
-) -> Option<usize> {
-    let mut packages = 0;
-    let mut index = 0;
-    while index < args.len() {
-        let arg = args[index].as_str();
-        let (key, value) = match arg.split_once('=') {
-            Some((key, value)) => (key, Some(value)),
-            None => (arg, None),
-        };
-        let choice = choices.iter().find(|(name, _)| *name == key);
-        if flags.contains(&arg) {
-        } else if values.contains(&key) || choice.is_some() {
-            let value = match value {
-                Some(value) => value,
-                None => {
-                    index += 1;
-                    args.get(index)?.as_str()
-                }
-            };
-            if value.is_empty() || value.starts_with(['-', '@']) {
-                return None;
-            }
-            if choice.is_some_and(|(_, allowed)| !allowed.contains(&value)) {
-                return None;
-            }
-        } else if local
-            && (["./", "../", "/", "file:"]
-                .iter()
-                .any(|prefix| arg.starts_with(prefix))
-                || (!arg.starts_with(['-', '@']) && arg.ends_with(".whl") && !arg.contains(':'))
-                || arg == ".")
-        {
-            packages += 1;
-        } else if selectors && !arg.is_empty() && !arg.starts_with(['-', '@']) && !arg.contains('=')
-        {
-        } else {
-            return None;
-        }
-        index += 1;
-    }
-    Some(packages)
-}
-
-/// `package_args.install`: `args` is `[tool, command, rest..]`.
-fn install(tool: &str, command: &str, rest: &[String]) -> bool {
-    match tool {
-        "npm" => options(
-            rest,
-            &[
-                "--offline",
-                "--no-audit",
-                "--no-fund",
-                "--foreground-scripts",
-            ],
-            &[],
-            &[],
-            command == "install",
-            false,
-        )
-        .is_some(),
-        "pnpm" => options(
-            rest,
-            &["--offline", "--frozen-lockfile"],
-            &["--store-dir"],
-            &[
-                ("--reporter", &["append-only"]),
-                ("--ignore-scripts", &["false"]),
-            ],
-            false,
-            false,
-        )
-        .is_some(),
-        "yarn" => options(
-            rest,
-            &["--offline", "--non-interactive"],
-            &[],
-            &[],
-            false,
-            false,
-        )
-        .is_some(),
-        "bun" => options(
-            rest,
-            &["--offline", "--no-progress"],
-            &["--cache-dir"],
-            &[],
-            false,
-            false,
-        )
-        .is_some(),
-        _ => {
-            let flags: &[&str] = if tool == "uv" {
-                &["--no-deps", "--offline"]
-            } else {
-                &["--no-deps", "--no-index"]
-            };
-            options(rest, flags, &["--target"], &[], true, false).is_some_and(|n| n > 0)
-        }
-    }
-}
-
 /// `package_args.script_selectors`: yarn versions read `--` differently, so it
 /// is approved without being consumed.
 fn script_selectors(rest: &[String]) -> bool {
@@ -151,16 +43,38 @@ fn script_selectors(rest: &[String]) -> bool {
         .all(|arg| !arg.is_empty() && !arg.starts_with(['-', '@']) && !arg.contains('='))
 }
 
+/// `pytest` with reviewed flags, `-W/-k/-m` values and literal selectors.
 fn pytest_eligible(args: &[String]) -> bool {
-    options(
-        args,
-        &["-q", "-v", "-vv", "-s", "-rs", "-ra"],
-        &["-W", "-k", "-m"],
-        &[],
-        false,
-        true,
-    )
-    .is_some()
+    const FLAGS: [&str; 6] = ["-q", "-v", "-vv", "-s", "-rs", "-ra"];
+    const VALUES: [&str; 3] = ["-W", "-k", "-m"];
+    let mut index = 0;
+    while index < args.len() {
+        let arg = args[index].as_str();
+        let (key, value) = match arg.split_once('=') {
+            Some((key, value)) => (key, Some(value)),
+            None => (arg, None),
+        };
+        if FLAGS.contains(&arg) {
+        } else if VALUES.contains(&key) {
+            let value = match value {
+                Some(value) => value,
+                None => {
+                    index += 1;
+                    match args.get(index) {
+                        Some(value) => value.as_str(),
+                        None => return false,
+                    }
+                }
+            };
+            if value.is_empty() || value.starts_with(['-', '@']) {
+                return false;
+            }
+        } else if arg.is_empty() || arg.starts_with(['-', '@']) || arg.contains('=') {
+            return false;
+        }
+        index += 1;
+    }
+    true
 }
 
 /// A wrapped tool call (`ruff check`, `pytest -q`, `tsc --noEmit`) that is
@@ -191,29 +105,14 @@ pub fn eligible(argv: &[String]) -> bool {
     let len = argv.len();
     match name {
         "yarn" | "bun" => {
-            if command == "install" {
-                return install(name, command, &argv[2..]);
-            }
             if command == "run" && len >= 3 && SCRIPTS.contains(&argv[2].as_str()) {
                 return script_selectors(&argv[3..]);
             }
             // Direct `bun test`/`bun check` have no demonstrated codec yet.
             name == "yarn" && command == "test" && len == 2
         }
-        "poetry" => match command {
-            "install" | "sync" => len == 2,
-            "run" => inner(&argv[2..], &["pytest", "ruff"]),
-            _ => false,
-        },
+        "poetry" => command == "run" && inner(&argv[2..], &["pytest", "ruff"]),
         "npm" | "pnpm" => {
-            let installs: &[&str] = if name == "npm" {
-                &["install", "ci"]
-            } else {
-                &["install"]
-            };
-            if installs.contains(&command) {
-                return install(name, command, &argv[2..]);
-            }
             if command == "run" && len >= 3 && SCRIPTS.contains(&argv[2].as_str()) {
                 // Literal selectors are safe; script flags and reporters need review.
                 return len == 3
@@ -228,37 +127,19 @@ pub fn eligible(argv: &[String]) -> bool {
             }
             name == "pnpm" && command == "exec" && inner(&argv[2..], &["tsc"])
         }
-        "pip" | "pip3" => command == "install" && install("pip", command, &argv[2..]),
-        "uv" => match command {
-            "pip" => len >= 3 && argv[2] == "install" && install("uv", "install", &argv[3..]),
-            "sync" => options(
-                &argv[2..],
-                &[
-                    "--offline",
-                    "--no-install-project",
-                    "--no-install-workspace",
-                ],
-                &[],
-                &[],
-                false,
-                false,
-            )
-            .is_some(),
-            "run" => {
-                let mut index = 2;
-                while index < len && argv[index].starts_with('-') {
-                    match argv[index].as_str() {
-                        "--offline" | "--no-project" => index += 1,
-                        "--python" if argv.get(index + 1).is_some_and(|v| !v.starts_with('-')) => {
-                            index += 2
-                        }
-                        _ => return false,
+        "uv" if command == "run" => {
+            let mut index = 2;
+            while index < len && argv[index].starts_with('-') {
+                match argv[index].as_str() {
+                    "--offline" | "--no-project" => index += 1,
+                    "--python" if argv.get(index + 1).is_some_and(|v| !v.starts_with('-')) => {
+                        index += 2
                     }
+                    _ => return false,
                 }
-                inner(&argv[index..], &["pytest", "ruff"])
             }
-            _ => false,
-        },
+            inner(&argv[index..], &["pytest", "ruff"])
+        }
         _ => false,
     }
 }
@@ -323,26 +204,15 @@ mod tests {
             "npm run build",
             "npm run test -- unit",
             "npm test",
-            "npm install",
-            "npm ci --no-audit --no-fund",
-            "npm install ./local-pkg",
             "pnpm run lint",
             "pnpm lint",
             "pnpm typecheck",
-            "pnpm install --frozen-lockfile --reporter append-only",
             "pnpm exec tsc --noEmit",
             "bun run build",
-            "bun install --no-progress",
             "yarn run build -- src",
             "yarn test",
-            "yarn install --non-interactive",
-            "poetry install",
             "poetry run ruff check",
             "poetry run pytest -q tests",
-            "pip install --no-index ./dist/pkg.whl",
-            "pip3 install .",
-            "uv pip install --offline .",
-            "uv sync --offline",
             "uv run --offline ruff check",
             "uv run --python 3.12 pytest -k smoke",
         ] {
@@ -375,6 +245,16 @@ mod tests {
             "uv run python x.py",
             "uv run --with x ruff check",
             "cargo build",
+            // Installs keep the upstream filters.
+            "npm install",
+            "npm ci",
+            "pnpm install --frozen-lockfile",
+            "bun install",
+            "yarn install",
+            "poetry install",
+            "pip install .",
+            "uv pip install .",
+            "uv sync --offline",
         ] {
             assert!(!eligible(&argv(line)), "{line}");
         }

@@ -24,28 +24,19 @@ Gründe:
 ## Stand
 
 - **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 14 von 14 Fällen.
-- **Teil B** (Python-Routen → Rust) hat begonnen. `src/core/prefix_codec.rs` ist geschrieben, aber noch nicht in `src/core/mod.rs` registriert.
+- **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 29 von 29 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
+  - Einstiege: git/rg in `cmds/git/exact_cmd.rs`. C/C++, make, ninja, cmake und ctest in `cmds/cpp/` (Fallback vor clap). cargo, go, ruff, tsc, vitest, deno, Maven und Gradle in ihren Upstream-Handlern. Paket-Wrapper und `vite build` laufen über `plus_verbatim_route` in `lib.rs`, also vor clap.
+  - Rewrites: Reviewte Formen gehen wörtlich an `rtk <cmd>`. In einer Pipe, mit Umleitung oder bei `exclude_commands` bleiben sie nativ, weil sonst das Dictionary im Ziel landen würde. `uv run` und `pnpm exec` behalten das Upstream-Rewrite des inneren Tools.
+  - Angepasste Upstream-Tests, jeweils mit Begründung im Test:
+    - `ruff check` wird mit `--fix` getestet
+    - `vitest run` wird mit `--bail 1` getestet
+    - `npm/pnpm run lint`, `pnpm lint` und `pnpm build` laufen über die verlustfreie Route
+  - Entscheidung Installs: `install`, `ci`, `sync` und `pip install` bleiben bei den Upstream-Filtern. Ihre Ausgabe ist Progress und Banner. Die alte Route gab alles aus (`pnpm install`: 410 Bytes nativ gegen 41 bei upstream, Fehlermeldungen bleiben in beiden erhalten).
+  - Offene Abwägung: Bei `cargo clippy` steht unsere exakte Route mit 3667 Bytes gegen 1067 Bytes „kept“ bei upstream.
 
 ## Nächste Schritte
 
-1. **Teil B, Codec**: `prefix_codec` registrieren und testen. Der Codec ist ein Port von `plus/legacy/scripts/prefix_output.py`. Der Go-Pattern nutzt Lookahead, das die `regex`-Crate nicht kann. Deshalb nimmt der Codec eine Split-Funktion statt eines Patterns.
-2. **Teil B, Harness**: `plus/compare/routes.py` schreiben. Es vergleicht drei Varianten: native Ausgabe, die alte Python-Route und rtk-plus. Fixtures lassen sich aus `plus/legacy/scripts/*_checks.py` übernehmen.
-3. **Teil B, Familien**: jede Familie einzeln portieren. Die Zulassungsregeln stehen in `plus/legacy/scripts/*_routes.py` und `package_args.py`.
-   - git `status --short/-sb` und `rg -n`: eigener Header aus `exact_routes.py`
-   - C/C++-Diagnosen (gcc, clang, cc, c++, g++, clang++)
-   - make, gmake, ninja
-   - cmake und ctest: Codec `RTK-CTEST-v1`
-   - Maven und Gradle
-   - vite build
-   - tsc, vitest run, deno check und deno test
-   - cargo build/check/clippy, go build/test/vet
-   - ruff check und ruff format --check
-   - npm, pnpm, yarn, bun, poetry, pip, uv: kleinster Kandidat aus `package_routes.py`
-4. **Phase 3, Routing**: Upstream schreibt diese Formen bisher **nicht** um, wir müssen Rewrites ergänzen:
-   - clang, ninja, `cmake --build`
-   - `vite build`
-   - `npm test/install/ci`, `pnpm test`
-   - yarn, poetry
+1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, `vite build`, `npm test`, `pnpm test`, yarn- und poetry-Skripte sind mit Teil B gekommen. Es fehlt noch:
    - `node --test` (soll auf `rtk test node --test` gehen)
 
    Danach die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
@@ -55,8 +46,8 @@ Gründe:
    - `find`: absolute Pfade werden relativ
    - `docker ps`: Spalten COMMAND und CREATED fehlen, Host-Bindung der Ports fehlt
    - `tree`: vorsorglich gesperrt, weil ungetestet (tree ist nicht installiert)
-5. **Phase 4**: `rtk custom` für Python-Filter, nach dem Design aus der Tabelle oben.
-6. **Phase 5**: neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen, und beides nur nach Rücksprache:
+2. **Phase 4**: `rtk custom` für Python-Filter, nach dem Design aus der Tabelle oben.
+3. **Phase 5**: neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen, und beides nur nach Rücksprache:
    - `~/.local/share/rtk-codex`
    - `~/.codex/skills/rtk`
    - `~/.claude/skills/rtk`
