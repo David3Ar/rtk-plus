@@ -1,391 +1,198 @@
-<p align="center">
-  <img src=".github/assets/rtk-banner.png" alt="RTK — Rust Token Killer. Fewer tokens, more possibilities.">
-</p>
+# rtk-plus
 
-<p align="center">
-  <strong>The cost reduction engine for AI coding agents.</strong>
-  <br>
-  Install it and forget it, then go as far as you want with pipelines.
-</p>
+**RTK, das nur kürzt, was man nicht braucht.**
 
-<p align="center">
-  <a href="https://github.com/rtk-ai/rtk/actions"><img src="https://github.com/rtk-ai/rtk/workflows/Security%20Check/badge.svg" alt="CI"></a>
-  <a href="https://github.com/rtk-ai/rtk/releases"><img src="https://img.shields.io/github/v/release/rtk-ai/rtk" alt="Release"></a>
-  <a href="#editions-and-licence"><img src="https://img.shields.io/badge/license-Apache--2.0%20%2B%20BUSL--1.1-blue.svg" alt="License: Apache-2.0 and BUSL-1.1"></a>
-  <a href="https://discord.gg/RySmvNF5kF"><img src="https://img.shields.io/discord/1470188214710046894?label=Discord&logo=discord" alt="Discord"></a>
-  <a href="https://formulae.brew.sh/formula/rtk"><img src="https://img.shields.io/homebrew/v/rtk" alt="Homebrew"></a>
-</p>
+rtk-plus ist ein Fork von [RTK](https://github.com/rtk-ai/rtk). RTK hängt sich als Hook
+in Coding-Agents wie Claude Code und Codex, schreibt Shell-Befehle um
+(`git status` → `rtk git status`) und kürzt ihre Ausgabe, damit der Agent weniger
+Tokens liest. rtk-plus folgt einer Regel:
 
-<p align="center">
- <a href="https://www.star-history.com/rtk-ai/rtk">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=rtk-ai/rtk&type=rank&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=rtk-ai/rtk&type=rank" /><img alt="Star History Rank" src="https://api.star-history.com/badge?repo=rtk-ai/rtk&type=rank" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=rtk-ai/rtk&type=trending&theme=dark" /><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=rtk-ai/rtk&type=trending" /><img alt="GitHub Trending Repository of the Day" src="https://api.star-history.com/badge?repo=rtk-ai/rtk&type=trending" /></picture>
- </a>
-</p>
+> **Erst die Information, dann die Ersparnis.** Fehlermeldungen, `Datei:Zeile`, Testnamen,
+> Zähler und Exitcodes bleiben erhalten. Lieber 0 % sparen als eine Diagnose verlieren.
 
-<p align="center">
-  <img src=".github/assets/companies.png" alt="Starred by developers at Microsoft, Google, Amazon, Meta, Apple, NVIDIA, IBM, Tencent, ByteDance, Alibaba, Shopify, Datadog, SAP, Adobe, Intel, Samsung, Bosch, Cisco, JPMorgan Chase, Oracle, Netflix, Toyota, Salesforce, Siemens, Accenture, Uber, Spotify, and 1,100+ more companies">
-</p>
+## Warum ein Fork
 
-<p align="center">
-  <a href="#install--forget">Install</a> &bull;
-  <a href="https://www.rtk-ai.app/pipelines/">Pipelines</a> &bull;
-  <a href="https://www.rtk-ai.app/docs/">Docs</a> &bull;
-  <a href="https://www.rtk-ai.app">Website</a> &bull;
-  <a href="https://pro.rtk-ai.app">RTK Pro</a> &bull;
-  <a href="https://discord.gg/RySmvNF5kF">Discord</a>
-</p>
+Upstream RTK fasst sehr aggressiv zusammen und verweist für den Rest auf `rtk recall`.
+Gemessen auf identischen Testprojekten (`plus/compare/`, Stand 2026-12-15):
 
-<p align="center">
-  <a href="README.md">English</a> &bull;
-  <a href="README_fr.md">Francais</a> &bull;
-  <a href="README_zh.md">中文</a> &bull;
-  <a href="README_ja.md">日本語</a> &bull;
-  <a href="README_ko.md">한국어</a> &bull;
-  <a href="README_es.md">Espanol</a> &bull;
-  <a href="README_pt.md">Português</a>
-</p>
-
-<br>
-
-**① Install & forget: up to 90% less command output.**
-Test runs, diffs, logs and builds are compressed before your agent reads them. 100+ commands, under 25 ms per command, no config, nothing changes in how you work. `rtk gain` shows what you saved.
-
-**② Go further with pipelines, as far as you take it.**
-Hand heavy reads to a cheaper model, compress more than bash, clean the API traffic without breaking the prompt cache. One agent-agnostic file: start from a built-in, install one someone shared, or write and share your own.
-The community built the bash compressor 85k developers starred. Now it is building pipelines: the best one listed today cuts total cost by 20.2% in its [author's benchmark](https://www.rtk-ai.app/pipelines/).
-
-**Agents across the whole company?** [RTK Pro](https://pro.rtk-ai.app) is the control layer for every AI agent: one gateway for every AI call, costs, secrets and personal data, policies, team catalog, audit. [Discover RTK Pro ↓](#agents-across-the-whole-company-know-what-they-cost-what-they-touch-and-who-ran-what)
-
-<p align="center">
-  <img src=".github/assets/demo.gif" alt="A real terminal session, sped up. rtk init -g registers the hook. claude -p is asked to run the test suite and answers that 3 of 281 tests fail, naming each one with its assertion. rtk gain then shows 2 commands, 3.4K tokens saved, 93.3%: rtk cargo test at 94.2% and rtk ls at 82.3%.">
-</p>
-
-<br>
-
----
-
-<br>
-
-## Install & forget
-
-**macOS, and Linux with Homebrew**
-
-```bash
-brew install rtk
-```
-
-**Windows, with winget**
-
-```bash
-winget install rtk-ai.rtk
-```
-
-**Linux, macOS, WSL, or Git Bash on Windows, with the install script**
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh
-```
-
-**Then plug it into your agent**
-
-```bash
-rtk init -g                      # a menu: tick your agents, then pick a pipeline
-rtk init -g --agent claude       # or set up one agent directly, no menu (see "Works in your agent")
-```
-
-Restart your agent. That's it: when it runs `git status`, RTK runs `rtk git status` and the agent reads a 3-line summary instead of 40 lines. Nothing to learn, nothing to call, and upgrading RTK never changes this.
-
-> Another project named "rtk" exists on crates.io. Check you have this one: `rtk gain` must show the savings dashboard, not "command not found".
->
-> Cargo, pre-built binaries, native Windows, WSL and uninstall: **[Installation guide](https://www.rtk-ai.app/docs/getting-started/installation/)** · per-agent setup and `--dry-run`: **[Quick Start](https://www.rtk-ai.app/docs/getting-started/quick-start/)**
-
-<br>
-
-## Measure it: `rtk gain`
-
-Every command RTK touches is counted on your machine. One command shows what it saved, today and since you installed it.
-
-```bash
-rtk gain                        # Summary stats
-rtk gain --graph                # ASCII graph (last 30 days)
-rtk gain --history              # Recent command history
-rtk gain --daily                # Day-by-day breakdown
-rtk gain --all --format json    # JSON export for dashboards
-
-rtk discover                    # Find missed savings opportunities
-rtk discover --all --since 7    # All projects, last 7 days
-
-rtk session                     # Show RTK adoption across recent sessions
-```
-
-**What the numbers mean.** The compressor reduces the **command output** your agent reads, which is one part of the input tokens, which are one part of the bill: a 90% cut in command output is not a 90% cut in cost. Token counts are estimated as `bytes / 4`, so the percentages are reliable and the absolute numbers are approximate.
-
-After a week of data, `rtk gain` ends with one line about RTK Pro, at most once a day and only on a terminal. `pro_hint = false` under `[display]` in `config.toml` turns it off.
-
-> Full explanation: [How RTK Savings Work](docs/guide/resources/savings-explained.md) · attribution, the live dashboard and export formats: **[Token Savings Analytics](https://www.rtk-ai.app/docs/analytics/gain/)**
-
-<br>
-
-## Out of the box: the bash compressor
-
-The part 85k developers starred. Built by 200+ contributors, written against real command output, and every filter has to cut at least 20% to ship.
-
-<p align="center">
-  <img src=".github/assets/before-after.png" alt="cargo test on a 48-test crate: 71 lines of raw output on the left; on the right, the 11 lines the agent reads with rtk: the failing test's panic, assertion and location, the pass/fail summary, and an rtk recall line to get the full output back">
-</p>
-
-| Operation | What the agent reads |
-|-----------|----------------------|
-| `cargo test` / `npm test` / `pytest` / `go test` | Failures only, with their assertion; passing tests collapsed to a count |
-| `git status` / `git diff` / `git log` | Compact status, reduced diff context, one line per commit |
-| `git add/commit/push` | A confirmation line instead of progress output |
-| `ls` / `tree` / `grep` / `rg` | Trees with counts, matches grouped by file, long lines cut |
-| `ruff check` / `eslint` / `cargo clippy` | Grouped by rule and file |
-| `docker ps` / `kubectl` | Essential fields only |
-
-100+ commands across Git, GitHub CLI, Cargo/Rust, JavaScript (npm, pnpm, vitest, jest, tsc, Next.js, Angular, Playwright, Prisma), Python (ruff, pytest, mypy, pip), Go (go test, golangci-lint), Ruby, .NET, JVM (Gradle, Maven), PHP, Docker, Kubernetes, AWS, Terraform, and the file/search builtins. Every command and its filter: **[What RTK Optimizes](https://www.rtk-ai.app/docs/resources/what-rtk-covers/)**
-
-**Three promises**
-
-- **Never blocks.** If a filter fails, you get the raw output, and the command's exit code is passed through unchanged.
-- **Never worse.** RTK never prints more than the command did.
-- **Nothing hidden.** Output that is cut says where the full version is, and `rtk bypass` runs any command unfiltered, still tracked in `rtk gain`:
-
-```bash
-rtk bypass git log --oneline -20        # full git log, no truncation
-rtk bypass npm install express          # raw npm output
-```
-
-The hook rewrites shell commands. Built-in tools such as `Read`, `Grep` and `Glob` pass through untouched out of the box; in Claude Code, a pipeline compresses them too (see [Pipelines](#want-to-go-further-pipelines) below).
-
-> **Does RTK break the prompt cache?** No: output is filtered once, before it enters the conversation. [Details](docs/guide/resources/troubleshooting.md#does-rtk-break-claudes-prompt-cache).
-
-<br>
-
-## Want to go further? Pipelines.
-
-Out of the box, RTK compresses command output and stops there. A pipeline is how you ask it for more: one small file that tells RTK what to do with what your agent reads and sends. No file means the compressor above and nothing else; a pipeline adds one thing at a time, and you can take it back out.
-
-<p align="center">
-  <img src=".github/assets/go-further.png" alt="Four things a pipeline turns on, one line each: less command output (on by default, up to 90% less); every tool compressed, not just the shell (Claude Code); big files read by a cheaper model you choose (Claude Code, your API key); clean API traffic through the optional proxy. Below: install a pipeline someone shared or share yours; the best one listed cuts total cost by 20.2% in its author's benchmark">
-</p>
-
-**What people turn on first**
-
-- **Compress everything the agent reads**, not just shell output: grep results, web pages, lockfiles, any output RTK has no filter for (Claude Code).
-- **Hand big file reads to a cheaper model** you choose. The file never enters your agent's context (Claude Code, with your API key).
-- **Clean the API traffic** your agent re-sends every turn, with the prompt cache kept intact (through the optional proxy, below).
-- **Make the agent write less**: terse prose, with code, paths, commands and errors kept in full (every agent).
-
-Each of these is a built-in pipeline, one line to turn on. **[rtk-ai.app/pipelines](https://www.rtk-ai.app/pipelines/)** lists them next to the pipelines the community shares, each with what it saved and how that was measured. Installing one is a single command:
-
-```bash
-rtk pipeline add github:user/repo        # check and install a shared pipeline
-```
-
-A pipeline can rewrite commands and send content to the models it declares, so read its file before you install it. Written once, a pipeline works in every agent RTK supports, as far as that agent's hooks allow: **[Agent Coverage](https://www.rtk-ai.app/docs/resources/agent-coverage/)** shows what runs where.
-
-> Start here: **[Pipelines](https://www.rtk-ai.app/docs/pipelines/overview/)** · the built-ins, explained: **[Reference Pipelines](https://www.rtk-ai.app/docs/pipelines/reference-pipelines/)** · write and share your own: **[Writing a Pipeline](https://www.rtk-ai.app/docs/pipelines/writing-pipelines/)**, **[Pipeline Commands](https://www.rtk-ai.app/docs/pipelines/commands/)**
-
-### RTK Proxy (optional)
-
-The `rtk-proxy` daemon runs the same pipeline on your agent's **provider-API traffic**: it strips bytes no model ever needed without breaking the prompt cache, and carries the calls your pipeline routes to cheaper models on the credential your agent already sends, so they show up in `rtk gain`. `rtk init -g` offers to set it up, and downloads `rtk-proxy` if it is not installed yet; `rtk claude` starts it and launches Claude through it with no configuration at all.
-
-```bash
-rtk claude              # start the daemon if needed, then launch Claude through it
-rtk llm-proxy status    # is it up
-rtk gain                # savings, command filtering and proxy side by side
-```
-
-Separate binary, separate licence (BUSL-1.1), its own `rtk-proxy-<target>` archive: `rtk` never links it, and `rtk init -g` downloads the one of your rtk's version, checksum-verified, when you answer Yes to the daemon. Not the same thing as `rtk bypass`, which runs one local command unfiltered.
-
-> Setup and subcommands: **[RTK Proxy](https://www.rtk-ai.app/docs/proxy/overview/)** · what it compresses: **[What the Proxy Compresses](https://www.rtk-ai.app/docs/proxy/compression/)** · settings and endpoints: **[Proxy Configuration](https://www.rtk-ai.app/docs/proxy/configuration/)**
-
-<br>
-
----
-
-<br>
-
-## Agents across the whole company? Know what they cost, what they touch, and who ran what.
-
-<a href="https://pro.rtk-ai.app">
-  <img src=".github/assets/rtk-pro.png" alt="RTK Pro: scale AI agents, stay in control. The control layer for every AI agent in your company. Gateway: every AI call in one place, whichever provider; spend by team, person and model; budgets that warn, then stop. Shield: secrets and personal data masked before any model sees them. Policies: risky commands stopped before they run. Team catalog: skills, MCP servers and pipelines, assigned per team and project. Audit: who did what, and whether it was allowed, every action on record. Runs on each developer's machine, never a secret value leaves it, the CLI stays free and open source.">
-</a>
-
-RTK runs on each developer's machine. **[RTK Pro](https://pro.rtk-ai.app)** connects them into one control layer for the whole company:
-
-- **Gateway.** Every AI call goes through one place, whichever provider each team uses.
-- **Cost control.** Spend by team, person and model. Waste found and removed. Budgets that warn, then stop.
-- **Shield.** Secrets and personal data masked before any model sees them.
-- **Policies.** Risky commands stopped before they run.
-- **Team catalog.** Skills, MCP servers and pipelines, assigned per team and project.
-- **Audit log.** Who did what, and whether it was allowed.
-
-Nothing changes for the developer. No secret value ever leaves the machine. The CLI stays free and open source.
-
-| **Just you?** | **Your team, or the whole company?** |
-|---|---|
-| The **Dev** plan: guardrails and analytics for one developer. Your own dashboard of spend per project and per model, the Shield and policies on your machine, nothing to administer. | **Teams**, **Business** and **Enterprise**: the full control layer for every developer, with SSO and the audit log, scaled across the organisation, up to on-premise deployment and a custom SLA. |
-| [Plans and what each includes →](https://pro.rtk-ai.app/pricing) | [See what it is worth for your team →](https://pro.rtk-ai.app/pricing) · [Talk to us →](https://pro.rtk-ai.app/contact) |
-
-<br>
-
----
-
-<br>
-
-## Works in your agent
-
-RTK supports 18 AI coding tools. With a **hook** or **plugin**, `rtk init` installs it and compression is automatic. With a **rules file**, RTK asks the model to prefer `rtk` commands instead.
-
-In a terminal, `rtk init -g` shows a menu of the agents it can set up for your user account, with the ones on your computer already ticked, so you can set up several at once. Each line below sets up one agent directly, which is also what scripts and CI jobs use.
-
-| Tool | Install | How |
-|------|---------|-----|
-| **Claude Code** | `rtk init -g --agent claude` | hook |
-| **GitHub Copilot** (VS Code, CLI) | `rtk init -g --copilot` | hook |
-| **Cursor** | `rtk init -g --agent cursor` | hook |
-| **Gemini CLI** | `rtk init -g --gemini` | hook |
-| **Codex** | `rtk init -g --codex` | hook |
-| **Mistral Vibe** | `rtk init -g --agent vibe` | hook |
-| **Factory Droid** | `rtk init -g --agent droid` | hook |
-| **Trae** | `rtk init --agent trae` (or `-g`) | hook |
-| **OpenCode** (1.18.29+) | `rtk init -g --opencode` | plugin |
-| **OpenClaw** | `openclaw plugins install ./openclaw` | plugin |
-| **Pi** / **Oh My Pi** | `rtk init -g --agent pi` / `--agent omp` | plugin |
-| **Hermes** | `rtk init --agent hermes` | plugin |
-| **Windsurf** | `rtk init -g --agent windsurf` | rules file |
-| **Cline / Roo Code** | `rtk init --agent cline` | rules file |
-| **Kilo Code** | `rtk init --agent kilocode` | rules file |
-| **Google Antigravity** | `rtk init --agent antigravity` (or `-g`) | rules file |
-| **Kimi AI** | `rtk init --agent kimi` | rules file |
-
-Per-agent setup, what each hook API allows, override controls: **[Supported Agents](https://www.rtk-ai.app/docs/getting-started/supported-agents/)** · **[Agent Coverage](https://www.rtk-ai.app/docs/resources/agent-coverage/)**
-
-<br>
-
-## Documentation
-
-**[rtk-ai.app/docs](https://www.rtk-ai.app/docs/)** is the full user guide.
-
-| | |
-|---|---|
-| [Installation](https://www.rtk-ai.app/docs/getting-started/installation/) | every install method, Windows, WSL, uninstall |
-| [Quick Start](https://www.rtk-ai.app/docs/getting-started/quick-start/) | per-agent init, `--dry-run`, first savings |
-| [Supported Agents](https://www.rtk-ai.app/docs/getting-started/supported-agents/) | setup detail, override controls, degradation |
-| [Agent Coverage](https://www.rtk-ai.app/docs/resources/agent-coverage/) | what each agent's hook API lets RTK do |
-| [What RTK Optimizes](https://www.rtk-ai.app/docs/resources/what-rtk-covers/) | every command and its filter |
-| [Configuration](https://www.rtk-ai.app/docs/getting-started/configuration/) | `config.toml`, env vars, recall recovery |
-| [Token Savings Analytics](https://www.rtk-ai.app/docs/analytics/gain/) | `rtk gain` in full |
-| [Pipelines](https://www.rtk-ai.app/docs/pipelines/overview/) | the engine: `pipeline.toml`, rules, judges, tasks, sharing |
-| [RTK Proxy](https://www.rtk-ai.app/docs/proxy/overview/) | the daemon: setup, what it compresses, settings |
-| [Editions and Licensing](https://www.rtk-ai.app/docs/resources/editions/) | what each download contains |
-| [Telemetry & Privacy](https://www.rtk-ai.app/docs/resources/telemetry/) | what is collected, how to opt in, your GDPR rights |
-| [Troubleshooting](https://www.rtk-ai.app/docs/resources/troubleshooting/) | common issues, prompt-cache questions |
-
-Repository references: [engine/README.md](engine/README.md) · [proxy/README.md](proxy/README.md) · [ARCHITECTURE.md](docs/contributing/ARCHITECTURE.md) · [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md)
-
-RTK collects **no command content and no file contents**. Telemetry is anonymous and **off by default** — it sends nothing until you opt in with explicit consent (GDPR Art. 6 & 7) via `rtk telemetry enable`, and documented in [Telemetry & Privacy](https://www.rtk-ai.app/docs/resources/telemetry/).
-
-<br>
-
-## Editions and licence
-
-RTK ships as three downloads. The two `rtk` editions install a binary with the **same name** — hooks, scripts and agent config work unchanged across both — so they cannot be installed together. Uninstall one before installing the other.
-
-| Download | Licence | Contains |
+| Fall | Upstream 1.3.0 verliert | rtk-plus |
 |---|---|---|
-| `rtk-<target>` | Apache-2.0 + BUSL-1.1 | Hook core, every command filter, **and** the pipeline engine |
-| `rtk-oss-<target>` | Apache-2.0 only | Hook core and every command filter. No engine. |
-| `rtk-proxy-<target>` | BUSL-1.1 | The RTK Proxy daemon. Never bundled with either `rtk`; `rtk init -g` downloads it when you set the daemon up. |
+| `cargo test` mit Fehlschlag | Testname, Assertion, `--nocapture`-Ausgabe | alles erhalten |
+| `node --test` (TAP) | Fehlermeldung, expected/actual, Zähler | alles erhalten |
+| `eslint` | Fundstellen (Zeile:Spalte); `--format json` wird zur Zusammenfassung | alles erhalten, JSON byte-gleich |
+| `pytest -v`, Warnung/Skip, Collection-Fehler | Testnamen, Warn- und Skip-Gründe, Zeilennummer | alles erhalten |
+| `rtk err make` / `clang++` | die eigentliche Fehlermeldung | byte-gleich |
+| `wc`, `ls -l` mit Sonderzeichen im Namen | Dateinamen | alles erhalten |
 
-**Production use is free**, engine and daemon included. What the BUSL grant does not cover is offering RTK or a derivative to third parties as a commercial product or service — for that, contact **contact@rtk-ai.app**.
+Pro Filter gilt: **Ist Upstream gleich gut oder besser, nimmt rtk-plus die Upstream-Version.**
+Eigene Filter bleiben nur mit Messbeleg.
 
-```bash
-curl -fsSL .../install.sh | RTK_EDITION=oss sh    # Apache-2.0 edition
-brew install rtk-ai/tap/rtk-oss
+## Status
+
+Basis ist Upstream **v1.3.0**, gebaut als Apache-2.0-Edition (ohne BUSL-Engine).
+
+| Baustein | Stand |
+|---|---|
+| Fork, Build, Installation, Skill | ✅ fertig |
+| Vergleichs-Harness gegen Upstream (`plus/compare/`) | ✅ fertig |
+| Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | 🚧 Portierung auf 1.3.0 läuft; bis dahin verhalten sich diese Befehle wie Upstream |
+| Gemessene Filter aus der Codex-Phase (git, rg, C/C++, make/ninja, cmake/ctest, Maven/Gradle, Vite, tsc/vitest/deno, cargo build/go, ruff, npm/yarn/bun/poetry) | ⏳ geplant: Port nach Rust |
+| Eigene Python-Filter (`rtk custom`) | ⏳ geplant |
+
+## Installation
+
+Voraussetzungen: macOS oder Linux, `git`, Rust (`cargo`, z. B. über [rustup](https://rustup.rs)).
+
+```sh
+git clone <dieses-repo> ~/Projects/repos/rtk-plus
+cd ~/Projects/repos/rtk-plus
+plus/install.sh --skill claude        # baut (~2 min) und installiert ~/.local/bin/rtk
+rtk init -g --auto-patch              # Hook für Claude Code
+rtk init -g --codex                   # Hook für Codex (optional)
+rtk init --show                       # prüfen
 ```
 
-<details>
-<summary>Where the licence boundary falls</summary>
+`plus/install.sh` …
+- baut mit `cargo build --locked --release --no-default-features`,
+- installiert nach `~/.local/bin/rtk`. Eine vorhandene Datei dort wird zu `rtk.previous`.
+- schreibt `~/.local/share/rtk-plus/build.json` mit Version, Commit und SHA-256,
+- warnt, wenn `rtk` im `PATH` auf eine andere Installation zeigt (z. B. Homebrew),
+- ändert **keine** Agent-Konfiguration. Hooks richtet nur `rtk init` ein.
 
-```mermaid
-flowchart TD
-    agent["Your coding agent"]
+| Option | Wirkung |
+|---|---|
+| `--prefix DIR` | installiert nach `DIR/bin/rtk` statt `~/.local/bin/rtk` |
+| `--skill claude\|codex\|all` | kopiert den Skill nach `$CLAUDE_CONFIG_DIR/skills` bzw. `$CODEX_HOME/skills` (Standard `~/.claude`, `~/.codex`) |
+| `--uninstall` | entfernt Binary, `build.json` und mit `--skill` den Skill, stellt `rtk.previous` wieder her |
 
-    subgraph editions["Pick one · both install a binary named rtk"]
-        direction LR
-        full["<b>rtk</b><br/>Apache-2.0 + BUSL-1.1<br/>hooks · filters · engine"]
-        oss["<b>rtk-oss</b><br/>Apache-2.0 only<br/>hooks · filters"]
-    end
+**Neben Homebrew-RTK:** `~/.local/bin` muss im `PATH` vor `/opt/homebrew/bin` stehen.
+Die Hooks rufen `rtk` über den `PATH` auf. Alternativ: `brew uninstall rtk`.
 
-    proxy["<b>rtk-proxy</b><br/>BUSL-1.1<br/>compresses API traffic"]
+**Update:** `git pull && plus/install.sh`. Die Hooks bleiben bestehen.
 
-    agent -->|"command output"| full
-    agent -->|"command output"| oss
-    agent -.->|"API traffic"| proxy
+**Deinstallation:** `rtk init -g --uninstall` (und `--codex`), dann `plus/install.sh --uninstall --skill all`.
 
-    classDef apache stroke:#2da44e,stroke-width:2px,fill:none
-    classDef busl stroke:#0969da,stroke-width:2px,fill:none
-    classDef mixed stroke:#8250df,stroke-width:2px,fill:none
-    classDef plain stroke:#8c959f,stroke-width:1px,fill:none
-    class full mixed
-    class oss apache
-    class proxy busl
-    class agent plain
-    style editions fill:none,stroke:#d0d7de,stroke-dasharray:4 4
+## Prüfen, ob es läuft
+
+| Frage | Befehl | Erwartung |
+|---|---|---|
+| Welche Binary? | `command -v rtk; cat ~/.local/share/rtk-plus/build.json` | `~/.local/bin/rtk`, Datei vorhanden |
+| Hook eingerichtet? | `rtk init --show` | `[ok]` bei Hook und settings.json |
+| Hook intakt? | `rtk verify` | keine Integritätsfehler |
+| Umschreibung korrekt? | `printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git status"}}' \| rtk hook claude` | `"command":"rtk git status"` |
+| Im Agent live? | `rtk gain --history` vor und nach einem `git status` des Agents | neuer Eintrag |
+
+Der Skill `/rtk-plus` lässt den Agenten genau diese Prüfung durchführen.
+
+## Benutzung
+
+Nach `rtk init` passiert alles automatisch. Bewusst **nicht** umgeschrieben werden
+Pipes, Umleitungen, `;`/`&&`, `$(…)` und maschinenlesbare Ausgaben (`--json`, `--porcelain`, …).
+
+| Bedarf | Befehl |
+|---|---|
+| Rohausgabe eines Befehls | `rtk bypass <befehl>` |
+| Einen Aufruf nie umschreiben | `RTK_DISABLED=1 <befehl>` |
+| Gekürzten Rest nachlesen | `rtk recall <hash>` (Hinweis steht in der Ausgabe) |
+| Ersparnis und Verlauf | `rtk gain`, `rtk gain --history` |
+
+Telemetrie ist ohne ausdrückliche Zustimmung aus (`rtk telemetry status`).
+
+## Eigene Filter
+
+### TOML-Filter (verfügbar)
+
+Für Regeln auf Zeilenebene, also Zeilen behalten, entfernen oder ersetzen und Anfang oder Ende abschneiden.
+Global in `~/Library/Application Support/rtk/filters.toml` (macOS) bzw.
+`~/.config/rtk/filters.toml`, pro Projekt in `.rtk/filters.toml`.
+
+```toml
+schema_version = 1
+
+[filters.mytool]
+description = "mytool: nur Ergebniszeilen"
+match_command = "^mytool\\b"
+keep_lines_matching = ["^RESULT", "error", "warning"]
+on_empty = "mytool: keine Ergebnisse"
+
+[[tests.mytool]]
+name = "behält Ergebnisse"
+input = "noise\nRESULT 42\n"
+expected = "RESULT 42\n"
 ```
 
-The `rtk` CLI is **Apache-2.0** — see [LICENSE](LICENSE). It links one component under a different licence: `rtk-engine` (`engine/`) is **BUSL-1.1**, source-available: see [engine/LICENSE](engine/LICENSE). Its Additional Use Grant permits production use as part of the `rtk` binary, so running `rtk` is covered; using the engine on its own, or inside another product, is not until the Change Date. The `rtk-proxy` daemon (`proxy/`) is **BUSL-1.1** on the same terms and ships as its own archive with its licence alongside — `rtk` never links it.
+Danach `rtk trust` ausführen. Erst dann wird der Filter angewendet, und jede Änderung braucht
+ein neues `rtk trust`, weil es auf dem SHA-256 der Datei basiert. Die Inline-Tests einer Projektdatei
+laufen mit `rtk verify --filter mytool`. Einen globalen Filter prüft man durch Vergleich von
+`rtk mytool …` mit `rtk bypass mytool …`.
+Bevor du filterst: [Filterverträge](plus/docs/filter-contracts.md). Sie legen fest, was immer erhalten bleiben muss.
 
-</details>
+### Python-Filter (geplant)
 
-> What the Apache-2.0 edition omits and where the licence boundary falls: **[Editions and Licensing](https://www.rtk-ai.app/docs/resources/editions/)**
+Für Ausgaben, die man parsen muss, etwa zum Gruppieren, Zählen oder für mehrzeilige Einträge. Geplanter Aufbau:
 
-<br>
+- Ein **globales Manifest** ordnet einem Argument-Präfix (z. B. `["foo", "build"]`) ein
+  Python-Skript zu. Projektordner werden nie gelesen.
+- Der Rust-Hook prüft das Manifest. Nur bei einem Treffer startet überhaupt Python, sonst gibt es keinen Overhead.
+- **rtk führt den Befehl selbst aus.** Das Skript bekommt nur die Ausgabe auf stdin und gibt
+  Text zurück. Es kann weder den Befehl noch den Exitcode ändern.
+- Python läuft mit `-I`, damit keine Module aus dem Arbeitsordner geladen werden. Bei Absturz, Timeout oder ungültiger
+  Ausgabe sieht der Agent die Rohausgabe.
+- Wie bei TOML-Filtern: SHA-256-Trust für Manifest und Skripte, jede Änderung muss neu bestätigt werden.
+  Das schützt vor untergeschobenen Filtern, ist aber keine Sandbox.
 
----
+Verfügbar, sobald `rtk custom --help` funktioniert.
 
-<br>
+## Der Skill
 
-## Community
+`plus/skill/rtk-plus/SKILL.md` wird **nur auf Aufruf** geladen (`/rtk-plus` in Claude Code,
+`disable-model-invocation: true`). Er erklärt dem Agenten zwei Dinge: wie er prüft, ob RTK
+aktiv ist, und wie man einen eigenen Filter anlegt. Installation über `plus/install.sh --skill …`.
 
-<a href="https://www.star-history.com/?repos=rtk-ai%2Frtk&type=date&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=rtk-ai/rtk&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=rtk-ai/rtk&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=rtk-ai/rtk&type=date&legend=top-left" />
- </picture>
-</a>
+## Aufbau des Repos
 
-<a href="https://starmapper.bruniaux.com/rtk-ai/rtk">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://starmapper.bruniaux.com/api/map-image/rtk-ai/rtk?theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://starmapper.bruniaux.com/api/map-image/rtk-ai/rtk?theme=light" />
-    <img alt="StarMapper" src="https://starmapper.bruniaux.com/api/map-image/rtk-ai/rtk" />
-  </picture>
-</a>
+Der Repo-Root ist der unveränderte Upstream-Quellcode (`src/cmds/<familie>/` = Filter pro
+Tool-Familie). Alles, was rtk-plus ergänzt, liegt unter `plus/`, damit Upstream-Updates
+konfliktarm bleiben.
 
-### Core team
+```
+src/, tests/, …          Upstream RTK + rtk-plus-Commits auf Branch `plus`
+plus/install.sh          Build und Installation
+plus/skill/rtk-plus/     Skill (nur auf Aufruf)
+plus/compare/            Vergleich nativ / Referenz-Binary / neue Binary, Ergebnisse
+plus/docs/               Filterverträge, Beispiele, Entstehung (history/), Messdaten (evidence/)
+plus/legacy/             Quelle der Portierung: alter v1.0.1-Patch und Python-Routen
+                         (wird nach erfolgreichem Port entfernt)
+```
 
-- **Patrick Szymkowiak** — Founder
-  [GitHub](https://github.com/pszymkowiak) · [LinkedIn](https://www.linkedin.com/in/patrick-szymkowiak/)
-- **Florian Bruniaux** — Core contributor
-  [GitHub](https://github.com/FlorianBruniaux) · [LinkedIn](https://www.linkedin.com/in/florian-bruniaux-43408b83/)
-- **Adrien Eppling** — Core contributor
-  [GitHub](https://github.com/aeppling) · [LinkedIn](https://www.linkedin.com/in/adrien-eppling/)
-- **Nicolas Le Cam** — Core contributor
-  [Github](https://github.com/kush) · [LinkedIn](https://www.linkedin.com/in/nicolas-le-cam-386387160/)
-- **Takayuki Maeda** — Core contributor
-  [GitHub](https://github.com/TaKO8Ki) · [LinkedIn](https://www.linkedin.com/in/tako8ki/)
+## Entwicklung
 
-### Contributing
+```sh
+cargo build --release --no-default-features          # Build
+cargo test --no-default-features -p rtk              # Upstream-Tests (Basis: 5462 grün)
+python3 -I plus/compare/compare.py REF_BIN target/release/rtk   # Informationserhalt prüfen
+```
 
-Contributions welcome: a new filter, a fix, or a pipeline you publish with `rtk pipeline share publish`. Open an issue or PR on [GitHub](https://github.com/rtk-ai/rtk) and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+Neuer oder geänderter Filter:
+1. Fall mit Pflicht-Markern in `plus/compare/compare.py` ergänzen.
+2. Filter in `src/cmds/<familie>/` ändern und Rust-Tests ergänzen.
+3. `compare.py` muss für rtk-plus bestehen. Gewinnt Upstream oder ist gleich gut, bleibt Upstream.
+4. Ein Commit pro Filter.
 
-Join the community on [Discord](https://discord.gg/RySmvNF5kF).
+Upstream-Update:
 
-### Disclaimer
+```sh
+git fetch upstream --tags
+git rebase vX.Y.Z           # Branch `plus`; Konflikt in README.md → rtk-plus-Version behalten
+cargo test --no-default-features -p rtk && python3 -I plus/compare/compare.py …
+```
 
-See [DISCLAIMER.md](DISCLAIMER.md).
+Die Upstream-Dokumentation (alle Befehle, Agents, Konfiguration) steht unter [`docs/`](docs/)
+und auf <https://github.com/rtk-ai/rtk>.
+
+## Lizenz
+
+Apache-2.0, wie der Upstream-Hook-Core ([LICENSE](LICENSE)). rtk-plus wird ohne die
+BUSL-1.1-lizenzierte Engine gebaut (`--no-default-features`). Die Verzeichnisse `engine/` und
+`proxy/` stammen aus Upstream und gehen nicht in die Binary ein.
+RTK © rtk-ai und Mitwirkende.

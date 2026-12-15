@@ -5,7 +5,7 @@ These are literal excerpts of real command output from synthetic fixtures on
 only for this document; the filters retained them. Token counts refer to the
 complete fixture outputs, not these excerpts, using `o200k_base`.
 
-The [filter contracts](FILTER_CONTRACTS.md) define preservation requirements,
+The [filter contracts](filter-contracts.md) define preservation requirements,
 routing and measurement limits.
 
 ## pytest: share file and outcome
