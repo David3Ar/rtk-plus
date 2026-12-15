@@ -35,9 +35,11 @@ Basis ist Upstream **v1.3.0**, gebaut als Apache-2.0-Edition (ohne BUSL-Engine).
 |---|---|
 | Fork, Build, Installation, Skill | ✅ fertig |
 | Vergleichs-Harness gegen Upstream (`plus/compare/`) | ✅ fertig |
-| Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | 🚧 Portierung auf 1.3.0 läuft; bis dahin verhalten sich diese Befehle wie Upstream |
-| Gemessene Filter aus der Codex-Phase (git, rg, C/C++, make/ninja, cmake/ctest, Maven/Gradle, Vite, tsc/vitest/deno, cargo build/go, ruff, npm/yarn/bun/poetry) | ⏳ geplant: Port nach Rust |
+| Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | ✅ auf 1.3.0 portiert (`compare.py`: 14/14) |
+| Gemessene Filter aus der Codex-Phase (git, rg, C/C++, make/ninja, cmake/ctest, Maven/Gradle, Vite, tsc/vitest/deno, cargo build/go, ruff, npm/yarn/bun/poetry) | 🚧 Port nach Rust läuft |
 | Eigene Python-Filter (`rtk custom`) | ⏳ geplant |
+
+Entscheidungen, offene Schritte und Fallstricke: [`plus/docs/roadmap.md`](plus/docs/roadmap.md).
 
 ## Installation
 
@@ -160,7 +162,7 @@ src/, tests/, …          Upstream RTK + rtk-plus-Commits auf Branch `plus`
 plus/install.sh          Build und Installation
 plus/skill/rtk-plus/     Skill (nur auf Aufruf)
 plus/compare/            Vergleich nativ / Referenz-Binary / neue Binary, Ergebnisse
-plus/docs/               Filterverträge, Beispiele, Entstehung (history/), Messdaten (evidence/)
+plus/docs/               Fahrplan (roadmap.md), Filterverträge, Beispiele, Entstehung (history/), Messdaten (evidence/)
 plus/legacy/             Quelle der Portierung: alter v1.0.1-Patch und Python-Routen
                          (wird nach erfolgreichem Port entfernt)
 ```
@@ -169,7 +171,7 @@ plus/legacy/             Quelle der Portierung: alter v1.0.1-Patch und Python-Ro
 
 ```sh
 cargo build --release --no-default-features          # Build
-cargo test --no-default-features -p rtk              # Upstream-Tests (Basis: 5462 grün)
+cargo test --no-default-features -p rtk --no-fail-fast   # alle Tests; nicht parallel zu einem Build
 python3 -I plus/compare/compare.py REF_BIN target/release/rtk   # Informationserhalt prüfen
 ```
 
