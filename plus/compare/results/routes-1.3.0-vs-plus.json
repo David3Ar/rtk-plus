@@ -1,0 +1,860 @@
+[
+  {
+    "case": "git-status-short",
+    "family": "git",
+    "native_exit": 0,
+    "native_bytes": 1728,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 548
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1727,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 548,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "rg-n",
+    "family": "rg",
+    "native_exit": 0,
+    "native_bytes": 2400,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1390
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 2400,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1390,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cpp-warnings",
+    "family": "cpp",
+    "native_exit": 0,
+    "native_bytes": 7014,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4742
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 7014,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4742,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cpp-errors",
+    "family": "cpp",
+    "native_exit": 1,
+    "native_bytes": 1708,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1232
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1708,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1232,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cpp-linker",
+    "family": "cpp",
+    "native_exit": 1,
+    "native_bytes": 240,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 240
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 240,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 240,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "upstream"
+  },
+  {
+    "case": "make-warnings",
+    "family": "make",
+    "native_exit": 0,
+    "native_bytes": 7122,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4850
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 7122,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4850,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "ninja-warnings",
+    "family": "make",
+    "native_exit": 0,
+    "native_bytes": 7143,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4871
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 7143,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4871,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cmake-build",
+    "family": "cmake",
+    "native_exit": 0,
+    "native_bytes": 8376,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4915
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 8376,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4915,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "ctest-pass",
+    "family": "cmake",
+    "native_exit": 0,
+    "native_bytes": 5285,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4156
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "case_39",
+        "100% tests passed"
+      ],
+      "exit": 0,
+      "bytes": 181,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 4156,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "maven-compile-error",
+    "family": "java",
+    "native_exit": 1,
+    "native_bytes": 4483,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3451
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3062,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3451,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "gradle-compile-error",
+    "family": "java",
+    "native_exit": 1,
+    "native_bytes": 3778,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2917
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3778,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2917,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "vite-build",
+    "family": "vite",
+    "native_exit": 0,
+    "native_bytes": 1462,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1462
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1462,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1462,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "upstream"
+  },
+  {
+    "case": "tsc-errors",
+    "family": "js",
+    "native_exit": 1,
+    "native_bytes": 5584,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3188
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 5698,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3188,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "vitest-run",
+    "family": "js",
+    "native_exit": 1,
+    "native_bytes": 971,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 971
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "VITEST_FAIL_MARKER",
+        "4 passed (5)"
+      ],
+      "exit": 1,
+      "bytes": 146,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 971,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "deno-test",
+    "family": "js",
+    "native_exit": 1,
+    "native_bytes": 1805,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1805
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 716,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1807,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "deno-check",
+    "family": "js",
+    "native_exit": 1,
+    "native_bytes": 2532,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1548
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2532,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1548,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cargo-check-warnings",
+    "family": "rust-go",
+    "native_exit": 0,
+    "native_bytes": 3662,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 3662
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 3435,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 3662,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cargo-clippy",
+    "family": "rust-go",
+    "native_exit": 0,
+    "native_bytes": 3667,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 3667
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 1067,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 3667,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "cargo-build-error",
+    "family": "rust-go",
+    "native_exit": 101,
+    "native_bytes": 1753,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 101,
+      "bytes": 1753
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 101,
+      "bytes": 1624,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 101,
+      "bytes": 1753,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "go-vet",
+    "family": "rust-go",
+    "native_exit": 1,
+    "native_bytes": 1043,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 699
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1043,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 699,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "go-test-v",
+    "family": "rust-go",
+    "native_exit": 0,
+    "native_bytes": 880,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 623
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "sub_case_0",
+        "sub_case_9",
+        "PASS"
+      ],
+      "exit": 0,
+      "bytes": 33,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 623,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "go-build-error",
+    "family": "rust-go",
+    "native_exit": 1,
+    "native_bytes": 854,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 496
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 854,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 496,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "ruff-check",
+    "family": "ruff",
+    "native_exit": 1,
+    "native_bytes": 2949,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1548
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "b.py:12:8"
+      ],
+      "exit": 1,
+      "bytes": 2001,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1548,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "ruff-format-check",
+    "family": "ruff",
+    "native_exit": 1,
+    "native_bytes": 381,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 381
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 381,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 381,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "upstream"
+  },
+  {
+    "case": "npm-run-build",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 5771,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3375
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 5747,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3375,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "npm-test",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 1005,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1005
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1005,
+      "routed": false
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1005,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "upstream"
+  },
+  {
+    "case": "pnpm-run-lint",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 3096,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1695
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "a.py:1:8",
+        "F401"
+      ],
+      "exit": 2,
+      "bytes": 80,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1695,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "bun-run-build",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 5788,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3392
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 5788,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 3392,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  },
+  {
+    "case": "uv-run-ruff",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 2949,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1548
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "a.py:1:8"
+      ],
+      "exit": 1,
+      "bytes": 985,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1548,
+      "routed": true
+    },
+    "plus_pass": true,
+    "decision": "port"
+  }
+]

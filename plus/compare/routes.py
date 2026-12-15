@@ -182,7 +182,6 @@ def environment():
            "RTK_TEE_DIR": str(CACHE / f"rtk-{os.getpid()}/tee"), "GOCACHE": str(CACHE / "go-build"),
            "GOFLAGS": "-mod=mod", "DENO_DIR": str(CACHE / "deno"),
            "UV_CACHE_DIR": str(CACHE / "uv"), "GRADLE_USER_HOME": str(CACHE / "gradle"),
-           "npm_config_cache": str(CACHE / "npm"), "BUN_INSTALL_CACHE_DIR": str(CACHE / "bun"),
            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "TOOLBOX": str(toolbox),
            "PATH": os.pathsep.join([str(toolbox / "python/.venv/bin"),
                                     str(toolbox / "node/node_modules/.bin"), os.environ["PATH"]])}
