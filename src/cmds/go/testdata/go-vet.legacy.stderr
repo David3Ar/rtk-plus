@@ -1,0 +1,10 @@
+RTK-PREFIX-v1 go (expand @N: at line start; other lines unchanged)
+@0="workspace/packages/core-engine/src/modules/diagnostics/deep.go:"
+@0:5:25: fmt.Printf format %d has arg "GO_VET_0" of wrong type string
+@0:6:25: fmt.Printf format %d has arg "GO_VET_1" of wrong type string
+@0:7:25: fmt.Printf format %d has arg "GO_VET_2" of wrong type string
+@0:8:25: fmt.Printf format %d has arg "GO_VET_3" of wrong type string
+@0:9:25: fmt.Printf format %d has arg "GO_VET_4" of wrong type string
+@0:10:25: fmt.Printf format %d has arg "GO_VET_5" of wrong type string
+@0:11:25: fmt.Printf format %d has arg "GO_VET_6" of wrong type string
+@0:12:25: fmt.Printf format %d has arg "GO_VET_7" of wrong type string

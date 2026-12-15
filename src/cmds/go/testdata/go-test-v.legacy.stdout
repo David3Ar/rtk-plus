@@ -1,0 +1,27 @@
+RTK-PREFIX-v1 go (expand @N: at line start; other lines unchanged)
+@0="=== RUN   TestTable/"
+@1="    --- PASS: TestTable/"
+=== RUN   TestTable
+@0:sub_case_0
+@0:sub_case_1
+@0:sub_case_2
+@0:sub_case_3
+@0:sub_case_4
+@0:sub_case_5
+@0:sub_case_6
+@0:sub_case_7
+@0:sub_case_8
+@0:sub_case_9
+--- PASS: TestTable (0.00s)
+@1:sub_case_0 (0.00s)
+@1:sub_case_1 (0.00s)
+@1:sub_case_2 (0.00s)
+@1:sub_case_3 (0.00s)
+@1:sub_case_4 (0.00s)
+@1:sub_case_5 (0.00s)
+@1:sub_case_6 (0.00s)
+@1:sub_case_7 (0.00s)
+@1:sub_case_8 (0.00s)
+@1:sub_case_9 (0.00s)
+PASS
+ok  	example.com/fixture/workspace/packages/core-engine/src/modules/diagnostics	0.343s

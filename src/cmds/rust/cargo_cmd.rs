@@ -124,6 +124,15 @@ pub fn run(args: &[OsString], verbose: u8) -> Result<i32> {
         .iter()
         .map(|arg| arg.to_string_lossy().into_owned())
         .collect();
+    if index == 0
+        && matches!(
+            command,
+            CargoCommand::Build | CargoCommand::Check | CargoCommand::Clippy
+        )
+        && super::exact::eligible(&command_args)
+    {
+        return super::exact::run(args, &tracking::args_display(args), verbose);
+    }
     match command {
         CargoCommand::Build => run_build(args, &command_args, verbose),
         CargoCommand::Test => run_test(args, verbose),

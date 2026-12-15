@@ -53,9 +53,19 @@ fn forwarded_help(subcommand: &str, args: &[String], verbose: u8) -> Result<i32>
     crate::core::runner::run_passthrough("go", &forwarded, verbose)
 }
 
+/// rtk-plus: finite human forms run once through the lossless prefix codec.
+fn exact_route(subcommand: &str, args: &[String], verbose: u8) -> Option<Result<i32>> {
+    let mut full = vec![subcommand.to_string()];
+    full.extend(args.iter().cloned());
+    super::exact::eligible(&full).then(|| super::exact::run(&full, &display_args(&full), verbose))
+}
+
 pub fn run_test(args: &[String], verbose: u8) -> Result<i32> {
     if crate::core::runner::requests_help_args("go", args) {
         return forwarded_help("test", args, verbose);
+    }
+    if let Some(routed) = exact_route("test", args, verbose) {
+        return routed;
     }
     let mut cmd = resolved_command("go");
     cmd.arg("test");
@@ -97,6 +107,9 @@ pub fn run_build(args: &[String], verbose: u8) -> Result<i32> {
     if crate::core::runner::requests_help_args("go", args) {
         return forwarded_help("build", args, verbose);
     }
+    if let Some(routed) = exact_route("build", args, verbose) {
+        return routed;
+    }
     let mut cmd = resolved_command("go");
     cmd.arg("build");
 
@@ -120,6 +133,9 @@ pub fn run_build(args: &[String], verbose: u8) -> Result<i32> {
 pub fn run_vet(args: &[String], verbose: u8) -> Result<i32> {
     if crate::core::runner::requests_help_args("go", args) {
         return forwarded_help("vet", args, verbose);
+    }
+    if let Some(routed) = exact_route("vet", args, verbose) {
+        return routed;
     }
     let mut cmd = resolved_command("go");
     cmd.arg("vet");

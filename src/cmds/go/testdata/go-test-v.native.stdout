@@ -1,0 +1,24 @@
+=== RUN   TestTable
+=== RUN   TestTable/sub_case_0
+=== RUN   TestTable/sub_case_1
+=== RUN   TestTable/sub_case_2
+=== RUN   TestTable/sub_case_3
+=== RUN   TestTable/sub_case_4
+=== RUN   TestTable/sub_case_5
+=== RUN   TestTable/sub_case_6
+=== RUN   TestTable/sub_case_7
+=== RUN   TestTable/sub_case_8
+=== RUN   TestTable/sub_case_9
+--- PASS: TestTable (0.00s)
+    --- PASS: TestTable/sub_case_0 (0.00s)
+    --- PASS: TestTable/sub_case_1 (0.00s)
+    --- PASS: TestTable/sub_case_2 (0.00s)
+    --- PASS: TestTable/sub_case_3 (0.00s)
+    --- PASS: TestTable/sub_case_4 (0.00s)
+    --- PASS: TestTable/sub_case_5 (0.00s)
+    --- PASS: TestTable/sub_case_6 (0.00s)
+    --- PASS: TestTable/sub_case_7 (0.00s)
+    --- PASS: TestTable/sub_case_8 (0.00s)
+    --- PASS: TestTable/sub_case_9 (0.00s)
+PASS
+ok  	example.com/fixture/workspace/packages/core-engine/src/modules/diagnostics	0.343s

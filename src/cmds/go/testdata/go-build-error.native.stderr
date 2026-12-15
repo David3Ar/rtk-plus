@@ -1,0 +1,9 @@
+# example.com/fixture/workspace/packages/core-engine/src/modules/diagnostics
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:3:24: undefined: GO_UNDEFINED_0
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:4:24: undefined: GO_UNDEFINED_1
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:5:24: undefined: GO_UNDEFINED_2
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:6:24: undefined: GO_UNDEFINED_3
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:7:24: undefined: GO_UNDEFINED_4
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:8:24: undefined: GO_UNDEFINED_5
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:9:24: undefined: GO_UNDEFINED_6
+workspace/packages/core-engine/src/modules/diagnostics/broken.go:10:24: undefined: GO_UNDEFINED_7

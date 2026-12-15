@@ -55,6 +55,9 @@ struct RuffDiagnostic {
 
 pub fn run(args: &[String], verbose: u8) -> Result<i32> {
     let args = &args_utils::restore_double_dash(args);
+    if super::ruff_exact::eligible(args) {
+        return super::ruff_exact::run(args, &display_args(args), verbose);
+    }
     let route = route_ruff_args(args);
     let is_check = matches!(route, RuffRoute::Check { .. });
 

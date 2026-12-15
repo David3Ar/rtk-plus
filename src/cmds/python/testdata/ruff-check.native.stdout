@@ -1,0 +1,28 @@
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:1:8: F401 [*] `module_0` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:2:8: F401 [*] `module_1` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:3:8: F401 [*] `module_2` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:4:8: F401 [*] `module_3` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:5:8: F401 [*] `module_4` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:6:8: F401 [*] `module_5` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:7:8: F401 [*] `module_6` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:8:8: F401 [*] `module_7` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:9:8: F401 [*] `module_8` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:10:8: F401 [*] `module_9` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:11:8: F401 [*] `module_10` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:12:8: F401 [*] `module_11` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:1:8: F401 [*] `module_0` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:2:8: F401 [*] `module_1` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:3:8: F401 [*] `module_2` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:4:8: F401 [*] `module_3` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:5:8: F401 [*] `module_4` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:6:8: F401 [*] `module_5` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:7:8: F401 [*] `module_6` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:8:8: F401 [*] `module_7` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:9:8: F401 [*] `module_8` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:10:8: F401 [*] `module_9` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:11:8: F401 [*] `module_10` imported but unused
+workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:12:8: F401 [*] `module_11` imported but unused
+Found 26 errors.
+[*] 26 fixable with the `--fix` option.
