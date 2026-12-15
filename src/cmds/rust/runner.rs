@@ -6,7 +6,7 @@ use crate::core::runner::{
 use crate::core::shell::{Launch, command_from_args, display_command, program_name, spawn_failure};
 use anyhow::{Context, Result};
 
-/// Run a command and filter output to show only errors/warnings.
+/// Run an arbitrary command, preserving all output as potential diagnostics.
 ///
 /// Arguments execute directly, preserving every boundary Clap parsed. With
 /// `shell`, the single supplied script runs through that shell instead.
@@ -27,14 +27,15 @@ pub fn run_err(command: &[String], shell: Option<&str>, verbose: u8) -> Result<i
     }
 }
 
-/// Run tests and show only failures.
+/// Run tests, compacting recognized reports and preserving unknown output.
 ///
 /// Arguments execute directly, preserving every boundary Clap parsed. With
 /// `shell`, the single supplied script runs through that shell instead.
 pub fn run_test(command: &[String], shell: Option<&str>, verbose: u8) -> Result<i32> {
     let display = display_command(command);
     let program = program_name(command, shell);
-    let eco = TestEcosystem::detect(&display);
+    // rtk-plus: an arbitrary command may select any reporter, whatever its name.
+    let eco = TestEcosystem::Unknown;
     match command_from_args(command, shell).context("Failed to prepare test command")? {
         Launch::Ready(cmd) => match run_test_cmd(cmd, "test", &display, "test", eco, verbose, true)
         {

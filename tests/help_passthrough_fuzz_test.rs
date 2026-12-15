@@ -491,30 +491,26 @@ fn an_arbitrary_commands_flags_are_not_rtks_to_read() {
     let tree = dir.display().to_string();
 
     let raw = run(&du, &["-h", &tree]);
-    for sub in ["err", "summary"] {
-        let mine = run_rtk(&[sub, "du", "-h", &tree]);
-        assert_ne!(
-            mine.text, raw.text,
-            "rtk {sub} du -h <tree> passed du's output through instead of filtering it"
-        );
-        assert!(
-            mine.text.starts_with("[ok]"),
-            "rtk {sub} du -h <tree> did not produce RTK's own summary; got: {}",
-            mine.text.chars().take(120).collect::<String>()
-        );
-    }
-
-    // `rtk test` reports the tail of what it ran rather than a copy of it.
-    let mine = run_rtk(&["test", "du", "-h", &tree]);
+    let mine = run_rtk(&["summary", "du", "-h", &tree]);
     assert_ne!(
         mine.text, raw.text,
-        "rtk test du -h <tree> passed du's output through instead of filtering it"
+        "rtk summary du -h <tree> passed du's output through instead of filtering it"
     );
     assert!(
-        mine.text.starts_with("OUTPUT (last 5 lines):"),
-        "rtk test du -h <tree> did not produce RTK's own report; got: {}",
+        mine.text.starts_with("[ok]"),
+        "rtk summary du -h <tree> did not produce RTK's own summary; got: {}",
         mine.text.chars().take(120).collect::<String>()
     );
+
+    // rtk-plus: `rtk err` and `rtk test` on an unrecognized command keep its output
+    // intact, so `-h` reaching du is proven by du's own listing coming back unchanged.
+    for sub in ["err", "test"] {
+        let mine = run_rtk(&[sub, "du", "-h", &tree]);
+        assert_eq!(
+            mine.text, raw.text,
+            "rtk {sub} du -h <tree> did not hand -h to du and return its output intact"
+        );
+    }
 }
 
 /// `rtk git log` probes git again with the patch letters stripped from the caller's flags,
