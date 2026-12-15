@@ -194,7 +194,7 @@ def option(name):
 
 
 def main():
-    upstream, plus = sys.argv[1], sys.argv[2]
+    upstream, plus = (os.path.abspath(p) for p in sys.argv[1:3])  # cases run in fixture dirs
     only = set(option("--only").split(",")) if option("--only") else None
     env, rows = environment(), []
     for case in route_cases.CASES:

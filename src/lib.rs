@@ -12,6 +12,7 @@ mod parser;
 // Re-export command modules for routing
 use cmds::cloud::{aws_cmd, container, curl_cmd, psql_cmd, wget_cmd};
 use cmds::dotnet::{binlog, dotnet_cmd, dotnet_format_report, dotnet_trx};
+use cmds::git::exact_cmd as git_exact;
 use cmds::git::{diff_cmd, gh_cmd, git_cmd, glab_cmd, gt_cmd};
 use cmds::go::{go_cmd, golangci_cmd};
 use cmds::js::{
@@ -2669,6 +2670,11 @@ fn run_cli() -> Result<i32> {
                     cli.verbose,
                     &global_args,
                 )?,
+                GitCommands::Status { args }
+                    if global_args.is_empty() && git_exact::status_eligible(&args) =>
+                {
+                    git_exact::run_status(&args)?
+                }
                 GitCommands::Status { args } => git_cmd::run(
                     git_cmd::GitCommand::Status,
                     &args,
@@ -3010,6 +3016,9 @@ fn run_cli() -> Result<i32> {
             cli.verbose,
         )?,
         Commands::AstGrep { extra_args } => ast_grep_cmd::run(&extra_args)?,
+        Commands::Rg { extra_args } if git_exact::rg_eligible(&extra_args) => {
+            git_exact::run_rg(&extra_args)?
+        }
         Commands::Rg { extra_args } => {
             search::run(search::Engine::Rg, 80, 200, false, &extra_args, cli.verbose)?
         }
