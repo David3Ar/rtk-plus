@@ -5,13 +5,7 @@
 //! shared and every other byte is kept, or the raw bytes are returned. Calls
 //! outside the finite, human-readable forms keep the upstream filters.
 
-use crate::core::prefix_codec;
-use crate::core::tracking;
-use crate::core::utils::exit_code_from_status;
-use anyhow::{Context, Result};
 use regex::Regex;
-use std::io::Write;
-use std::process::{Command, Stdio};
 use std::sync::LazyLock;
 
 pub const TYPESCRIPT: &str = "typescript";
@@ -221,45 +215,12 @@ pub fn deno_eligible(subcommand: &str, args: &[String]) -> bool {
     options(args, &flags, &values, &[], None)
 }
 
-/// Run `cmd` once, encode stdout and stderr independently, keep the exit code.
-pub fn run_exact(
-    mut cmd: Command,
-    label: &str,
-    kind: &str,
-    split: fn(&str) -> Option<usize>,
-) -> Result<i32> {
-    let timer = tracking::TimedExecution::start();
-    let output = cmd
-        .stdin(Stdio::inherit())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .output()
-        .with_context(|| format!("Failed to run {label}"))?;
-    let stdout = prefix_codec::compact(&output.stdout, kind, split);
-    let stderr = prefix_codec::compact(&output.stderr, kind, split);
-    {
-        let mut out = std::io::stdout().lock();
-        out.write_all(&stdout)?;
-        out.flush()?;
-    }
-    {
-        let mut err = std::io::stderr().lock();
-        err.write_all(&stderr)?;
-        err.flush()?;
-    }
-    let shown = String::from_utf8_lossy(&[stdout, stderr].concat()).into_owned();
-    timer.track_bytes(
-        label,
-        &format!("rtk {label}"),
-        output.stdout.len() + output.stderr.len(),
-        &shown,
-    );
-    Ok(exit_code_from_status(&output.status, label))
-}
+pub use crate::core::prefix_codec::run::run_exact;
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::core::prefix_codec;
 
     fn argv(args: &[&str]) -> Vec<String> {
         args.iter().map(|arg| arg.to_string()).collect()

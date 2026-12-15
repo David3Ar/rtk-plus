@@ -18,6 +18,8 @@
 
 use std::collections::HashMap;
 
+pub mod run;
+
 /// Marks native output that itself starts like a dictionary; one layer is quoted.
 pub const LITERAL: &[u8] = b"@raw: literal bytes follow\n";
 /// Leading bytes of every encoding produced by rtk-plus.
