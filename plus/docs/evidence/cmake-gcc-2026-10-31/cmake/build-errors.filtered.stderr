@@ -1,0 +1,85 @@
+RTK-PREFIX-v1 cpp (expand @N: at line start; other lines unchanged)
+@0="/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp:"
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_0()':
+@0:1:16: error: 'MISSING_0' was not declared in this scope
+    1 | void error_0(){MISSING_0();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_1()':
+@0:2:16: error: 'MISSING_1' was not declared in this scope
+    2 | void error_1(){MISSING_1();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_2()':
+@0:3:16: error: 'MISSING_2' was not declared in this scope
+    3 | void error_2(){MISSING_2();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_3()':
+@0:4:16: error: 'MISSING_3' was not declared in this scope
+    4 | void error_3(){MISSING_3();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_4()':
+@0:5:16: error: 'MISSING_4' was not declared in this scope
+    5 | void error_4(){MISSING_4();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_5()':
+@0:6:16: error: 'MISSING_5' was not declared in this scope
+    6 | void error_5(){MISSING_5();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_6()':
+@0:7:16: error: 'MISSING_6' was not declared in this scope
+    7 | void error_6(){MISSING_6();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_7()':
+@0:8:16: error: 'MISSING_7' was not declared in this scope
+    8 | void error_7(){MISSING_7();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_8()':
+@0:9:16: error: 'MISSING_8' was not declared in this scope
+    9 | void error_8(){MISSING_8();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_9()':
+@0:10:16: error: 'MISSING_9' was not declared in this scope
+   10 | void error_9(){MISSING_9();}
+      |                ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_10()':
+@0:11:17: error: 'MISSING_10' was not declared in this scope
+   11 | void error_10(){MISSING_10();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_11()':
+@0:12:17: error: 'MISSING_11' was not declared in this scope
+   12 | void error_11(){MISSING_11();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_12()':
+@0:13:17: error: 'MISSING_12' was not declared in this scope
+   13 | void error_12(){MISSING_12();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_13()':
+@0:14:17: error: 'MISSING_13' was not declared in this scope
+   14 | void error_13(){MISSING_13();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_14()':
+@0:15:17: error: 'MISSING_14' was not declared in this scope
+   15 | void error_14(){MISSING_14();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_15()':
+@0:16:17: error: 'MISSING_15' was not declared in this scope
+   16 | void error_15(){MISSING_15();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_16()':
+@0:17:17: error: 'MISSING_16' was not declared in this scope
+   17 | void error_16(){MISSING_16();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_17()':
+@0:18:17: error: 'MISSING_17' was not declared in this scope
+   18 | void error_17(){MISSING_17();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_18()':
+@0:19:17: error: 'MISSING_18' was not declared in this scope
+   19 | void error_18(){MISSING_18();}
+      |                 ^~~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/main.cpp: In function 'void error_19()':
+@0:20:17: error: 'MISSING_19' was not declared in this scope
+   20 | void error_19(){MISSING_19();}
+      |                 ^~~~~~~~~~
+make[2]: *** [CMakeFiles/fixture.dir/main.cpp.o] Error 1
+make[1]: *** [CMakeFiles/fixture.dir/all] Error 2
+make: *** [all] Error 2

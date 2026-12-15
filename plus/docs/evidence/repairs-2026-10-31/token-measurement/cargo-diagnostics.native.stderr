@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s
+     Running unittests src/lib.rs (target/debug/deps/rtk_token_fixture-cfc7e72a1f804b5d)
+
+thread 'failing_identity' (3925505) panicked at src/lib.rs:31:62:
+assertion `left == right` failed: ASSERT_PRESERVE
+  left: 4
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--lib`

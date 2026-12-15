@@ -1,0 +1,26 @@
+UpdateCTestConfiguration  from :/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/DartConfiguration.tcl
+Test project /var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 32
+    Start 32: skipped_identity
+
+32: Test command: /var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture "skip"
+32: Working Directory: /var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build
+32: Test timeout computed to be: 10000000
+32: SKIP_REASON_MARKER
+1/1 Test #32: skipped_identity .................***Skipped   0.01 sec
+
+The following tests passed:
+	skipped_identity
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.01 sec
+
+The following tests did not run:
+	 32 - skipped_identity (Skipped)

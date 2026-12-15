@@ -1,0 +1,681 @@
+{
+  "suite": "java-c-cpp-bounded-output-audit",
+  "rtk_version": "rtk 1.0.1",
+  "availability": {
+    "java": "~/.asdf/shims/java",
+    "javac": "~/.asdf/shims/javac",
+    "mvn": null,
+    "gradle": null,
+    "gcc": "/usr/bin/gcc",
+    "clang": "/usr/bin/clang",
+    "clang++": "/usr/bin/clang++",
+    "cmake": null,
+    "make": "/usr/bin/make",
+    "ctest": null
+  },
+  "hook_route_probes": [
+    {
+      "command": "javac Example.java",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    },
+    {
+      "command": "java Example",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    },
+    {
+      "command": "gcc -Wall x.c",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    },
+    {
+      "command": "clang++ x.cpp",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    },
+    {
+      "command": "cmake --build .",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    },
+    {
+      "command": "make",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    },
+    {
+      "command": "ctest --output-on-failure",
+      "exit_code": 0,
+      "output": "agent: codex   tool: Bash -> subject: shell\nhook.before_tool.shell: rule `rtk-rewrite` -> action rewrite\nafter_tool rules are inert: codex cannot replace tool output \u2014 RTK degrades to deny-with-suggestion before the tool\nstart the RTK proxy to enable output transforms: rtk llm-proxy start\n"
+    }
+  ],
+  "cases": [
+    {
+      "name": "javac_compile_pass",
+      "cwd": "/tmp/rtk-luna-native/fixtures/java",
+      "native": {
+        "argv": [
+          "~/.asdf/shims/javac",
+          "CompilePass.java"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "",
+        "ansi_stripped_bytes": 0,
+        "elapsed_ms": 263
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "~/.asdf/shims/javac",
+          "CompilePass.java"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "[ok] Command completed successfully (no errors)",
+        "ansi_stripped_bytes": 47,
+        "elapsed_ms": 266
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "JAVA_PASS_MARKER": false
+      },
+      "wrapper_markers": {
+        "JAVA_PASS_MARKER": false
+      }
+    },
+    {
+      "name": "javac_type_error",
+      "cwd": "/tmp/rtk-luna-native/fixtures/java",
+      "native": {
+        "argv": [
+          "~/.asdf/shims/javac",
+          "TypeError.java"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "TypeError.java:1: error: incompatible types: String cannot be converted to int\npublic class TypeError { static int value = \"JAVA_TYPE_MARKER\"; }\n                                            ^\n1 error\n",
+        "ansi_stripped_bytes": 199,
+        "elapsed_ms": 241
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "~/.asdf/shims/javac",
+          "TypeError.java"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "TypeError.java:1: error: incompatible types: String cannot be converted to int\npublic class TypeError { static int value = \"JAVA_TYPE_MARKER\"; }\n                                            ^\n",
+        "ansi_stripped_bytes": 191,
+        "elapsed_ms": 281
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "JAVA_TYPE_MARKER": true,
+        "incompatible types": true
+      },
+      "wrapper_markers": {
+        "JAVA_TYPE_MARKER": true,
+        "incompatible types": true
+      }
+    },
+    {
+      "name": "javac_syntax_error",
+      "cwd": "/tmp/rtk-luna-native/fixtures/java",
+      "native": {
+        "argv": [
+          "~/.asdf/shims/javac",
+          "SyntaxError.java"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "SyntaxError.java:1: error: ';' expected\npublic class SyntaxError { public static void main(String[] a) { System.out.println(\"JAVA_SYNTAX_MARKER\") } }\n                                                                                                         ^\n1 error\n",
+        "ansi_stripped_bytes": 265,
+        "elapsed_ms": 207
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "~/.asdf/shims/javac",
+          "SyntaxError.java"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "SyntaxError.java:1: error: ';' expected\npublic class SyntaxError { public static void main(String[] a) { System.out.println(\"JAVA_SYNTAX_MARKER\") } }\n                                                                                                         ^\n",
+        "ansi_stripped_bytes": 257,
+        "elapsed_ms": 215
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "JAVA_SYNTAX_MARKER": true,
+        "; expected": false
+      },
+      "wrapper_markers": {
+        "JAVA_SYNTAX_MARKER": true,
+        "; expected": false
+      }
+    },
+    {
+      "name": "java_main_pass",
+      "cwd": "/tmp/rtk-luna-native/fixtures/java",
+      "native": {
+        "argv": [
+          "~/.asdf/shims/java",
+          "-cp",
+          ".",
+          "RunPass"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "JAVA_RUN_MARKER\n",
+        "ansi_stripped_bytes": 16,
+        "elapsed_ms": 36
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "test",
+          "~/.asdf/shims/java",
+          "-cp",
+          ".",
+          "RunPass"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "JAVA_RUN_MARKER\n",
+        "ansi_stripped_bytes": 16,
+        "elapsed_ms": 41
+      },
+      "wrapper_name": "rtk test",
+      "exit_codes_match": true,
+      "native_markers": {
+        "JAVA_RUN_MARKER": true
+      },
+      "wrapper_markers": {
+        "JAVA_RUN_MARKER": true
+      }
+    },
+    {
+      "name": "java_runtime_exception",
+      "cwd": "/tmp/rtk-luna-native/fixtures/java",
+      "native": {
+        "argv": [
+          "~/.asdf/shims/java",
+          "-cp",
+          ".",
+          "RunException"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "Exception in thread \"main\" java.lang.IllegalStateException: JAVA_EXCEPTION_MARKER\n\tat RunException.main(RunException.java:1)\n",
+        "ansi_stripped_bytes": 125,
+        "elapsed_ms": 37
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "~/.asdf/shims/java",
+          "-cp",
+          ".",
+          "RunException"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "Exception in thread \"main\" java.lang.IllegalStateException: JAVA_EXCEPTION_MARKER\n\tat RunException.main(RunException.java:1)\n",
+        "ansi_stripped_bytes": 125,
+        "elapsed_ms": 43
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "JAVA_EXCEPTION_MARKER": true,
+        "IllegalStateException": true
+      },
+      "wrapper_markers": {
+        "JAVA_EXCEPTION_MARKER": true,
+        "IllegalStateException": true
+      }
+    },
+    {
+      "name": "gcc_warning",
+      "cwd": "/tmp/rtk-luna-native/fixtures/c",
+      "native": {
+        "argv": [
+          "/usr/bin/gcc",
+          "-Wall",
+          "-Wextra",
+          "-Wunused-variable",
+          "-fsyntax-only",
+          "warning.c"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "warning.c:1:22: warning: unused variable 'C_WARNING_MARKER' [-Wunused-variable]\n    1 | int main(void) { int C_WARNING_MARKER = 7; return 0; }\n      |                      ^~~~~~~~~~~~~~~~\n1 warning generated.\n",
+        "ansi_stripped_bytes": 210,
+        "elapsed_ms": 25
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/gcc",
+          "-Wall",
+          "-Wextra",
+          "-Wunused-variable",
+          "-fsyntax-only",
+          "warning.c"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "warning.c:1:22: warning: unused variable 'C_WARNING_MARKER' [-Wunused-variable]\n    1 | int main(void) { int C_WARNING_MARKER = 7; return 0; }\n      |                      ^~~~~~~~~~~~~~~~\n1 warning generated.\n",
+        "ansi_stripped_bytes": 210,
+        "elapsed_ms": 30
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "C_WARNING_MARKER": true,
+        "warning:": true
+      },
+      "wrapper_markers": {
+        "C_WARNING_MARKER": true,
+        "warning:": true
+      }
+    },
+    {
+      "name": "gcc_compile_error",
+      "cwd": "/tmp/rtk-luna-native/fixtures/c",
+      "native": {
+        "argv": [
+          "/usr/bin/gcc",
+          "-fsyntax-only",
+          "error.c"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "error.c:1:25: error: use of undeclared identifier 'C_ERROR_MARKER'\n    1 | int main(void) { return C_ERROR_MARKER; }\n      |                         ^~~~~~~~~~~~~~\n1 error generated.\n",
+        "ansi_stripped_bytes": 183,
+        "elapsed_ms": 26
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/gcc",
+          "-fsyntax-only",
+          "error.c"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "error.c:1:25: error: use of undeclared identifier 'C_ERROR_MARKER'\n    1 | int main(void) { return C_ERROR_MARKER; }\n      |                         ^~~~~~~~~~~~~~\n1 error generated.\n",
+        "ansi_stripped_bytes": 183,
+        "elapsed_ms": 31
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "C_ERROR_MARKER": true,
+        "error:": true
+      },
+      "wrapper_markers": {
+        "C_ERROR_MARKER": true,
+        "error:": true
+      }
+    },
+    {
+      "name": "gcc_success",
+      "cwd": "/tmp/rtk-luna-native/fixtures/c",
+      "native": {
+        "argv": [
+          "/usr/bin/gcc",
+          "-o",
+          "pass",
+          "pass.c"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "",
+        "ansi_stripped_bytes": 0,
+        "elapsed_ms": 54
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/gcc",
+          "-o",
+          "pass",
+          "pass.c"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "[ok] Command completed successfully (no errors)",
+        "ansi_stripped_bytes": 47,
+        "elapsed_ms": 64
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "C_PASS_MARKER": false
+      },
+      "wrapper_markers": {
+        "C_PASS_MARKER": false
+      }
+    },
+    {
+      "name": "cpp_template_success",
+      "cwd": "/tmp/rtk-luna-native/fixtures/cpp",
+      "native": {
+        "argv": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-o",
+          "template",
+          "template.cpp"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "",
+        "ansi_stripped_bytes": 0,
+        "elapsed_ms": 581
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-o",
+          "template",
+          "template.cpp"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "[ok] Command completed successfully (no errors)",
+        "ansi_stripped_bytes": 47,
+        "elapsed_ms": 373
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "CPP_TEMPLATE_MARKER": false
+      },
+      "wrapper_markers": {
+        "CPP_TEMPLATE_MARKER": false
+      }
+    },
+    {
+      "name": "cpp_type_error",
+      "cwd": "/tmp/rtk-luna-native/fixtures/cpp",
+      "native": {
+        "argv": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-fsyntax-only",
+          "type.cpp"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "type.cpp:1:17: error: cannot initialize a variable of type 'int' with an lvalue of type 'const char[6]'\n    1 | int main(){ int CPP_TYPE_MARKER = \"wrong\"; return CPP_TYPE_MARKER; }\n      |                 ^                 ~~~~~~~\n1 error generated.\n",
+        "ansi_stripped_bytes": 250,
+        "elapsed_ms": 23
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-fsyntax-only",
+          "type.cpp"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "type.cpp:1:17: error: cannot initialize a variable of type 'int' with an lvalue of type 'const char[6]'\n    1 | int main(){ int CPP_TYPE_MARKER = \"wrong\"; return CPP_TYPE_MARKER; }\n      |                 ^                 ~~~~~~~\n1 error generated.\n",
+        "ansi_stripped_bytes": 250,
+        "elapsed_ms": 26
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "CPP_TYPE_MARKER": true,
+        "error:": true
+      },
+      "wrapper_markers": {
+        "CPP_TYPE_MARKER": true,
+        "error:": true
+      }
+    },
+    {
+      "name": "cpp_linker_error",
+      "cwd": "/tmp/rtk-luna-native/fixtures/cpp",
+      "native": {
+        "argv": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-o",
+          "link",
+          "link.cpp"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "Undefined symbols for architecture arm64:\n  \"CPP_LINK_MARKER()\", referenced from:\n      _main in link-7847af.o\nld: symbol(s) not found for architecture arm64\nclang++: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+        "ansi_stripped_bytes": 240,
+        "elapsed_ms": 41
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-o",
+          "link",
+          "link.cpp"
+        ],
+        "exit_code": 1,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "clang++: error: linker command failed with exit code 1 (use -v to see invocation)\n",
+        "ansi_stripped_bytes": 82,
+        "elapsed_ms": 47
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "CPP_LINK_MARKER": true,
+        "undefined": false
+      },
+      "wrapper_markers": {
+        "CPP_LINK_MARKER": false,
+        "undefined": false
+      }
+    },
+    {
+      "name": "cpp_assert_compile_success",
+      "cwd": "/tmp/rtk-luna-native/fixtures/cpp",
+      "native": {
+        "argv": [
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-o",
+          "assert",
+          "assert.cpp"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "",
+        "ansi_stripped_bytes": 0,
+        "elapsed_ms": 44
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/clang++",
+          "-std=c++17",
+          "-o",
+          "assert",
+          "assert.cpp"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "[ok] Command completed successfully (no errors)",
+        "ansi_stripped_bytes": 47,
+        "elapsed_ms": 49
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "CPP_ASSERT_MARKER": false
+      },
+      "wrapper_markers": {
+        "CPP_ASSERT_MARKER": false
+      }
+    },
+    {
+      "name": "cpp_assert_execution",
+      "cwd": "/tmp/rtk-luna-native/fixtures/cpp",
+      "native": {
+        "argv": [
+          "./assert"
+        ],
+        "exit_code": 134,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "Assertion failed: (false && \"CPP_ASSERT_MARKER\"), function main, file assert.cpp, line 2.\n",
+        "ansi_stripped_bytes": 90,
+        "elapsed_ms": 185
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "test",
+          "./assert"
+        ],
+        "exit_code": 134,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "Assertion failed: (false && \"CPP_ASSERT_MARKER\"), function main, file assert.cpp, line 2.\n",
+        "ansi_stripped_bytes": 90,
+        "elapsed_ms": 18
+      },
+      "wrapper_name": "rtk test",
+      "exit_codes_match": true,
+      "native_markers": {
+        "CPP_ASSERT_MARKER": true
+      },
+      "wrapper_markers": {
+        "CPP_ASSERT_MARKER": true
+      }
+    },
+    {
+      "name": "make_success",
+      "cwd": "/tmp/rtk-luna-native/fixtures/make",
+      "native": {
+        "argv": [
+          "/usr/bin/make",
+          "all"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "MAKE_PASS_MARKER\n",
+        "ansi_stripped_bytes": 17,
+        "elapsed_ms": 14
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/make",
+          "all"
+        ],
+        "exit_code": 0,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "[ok] Command completed successfully (no errors)",
+        "ansi_stripped_bytes": 47,
+        "elapsed_ms": 17
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "MAKE_PASS_MARKER": true
+      },
+      "wrapper_markers": {
+        "MAKE_PASS_MARKER": false
+      }
+    },
+    {
+      "name": "make_failure",
+      "cwd": "/tmp/rtk-luna-native/fixtures/make",
+      "native": {
+        "argv": [
+          "/usr/bin/make",
+          "bad"
+        ],
+        "exit_code": 2,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "MAKE_FAIL_MARKER\nmake: *** [bad] Error 1\n",
+        "ansi_stripped_bytes": 41,
+        "elapsed_ms": 10
+      },
+      "wrapper": {
+        "argv": [
+          "rtk",
+          "err",
+          "/usr/bin/make",
+          "bad"
+        ],
+        "exit_code": 2,
+        "timed_out": false,
+        "output_truncated": false,
+        "output": "make: *** [bad] Error 1\n",
+        "ansi_stripped_bytes": 24,
+        "elapsed_ms": 16
+      },
+      "wrapper_name": "rtk err",
+      "exit_codes_match": true,
+      "native_markers": {
+        "MAKE_FAIL_MARKER": true
+      },
+      "wrapper_markers": {
+        "MAKE_FAIL_MARKER": false
+      }
+    }
+  ]
+}

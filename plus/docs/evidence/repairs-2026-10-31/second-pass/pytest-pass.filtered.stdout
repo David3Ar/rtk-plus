@@ -1,0 +1,38 @@
+platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- ~/.agents/harness-skills/toolbox/python/.venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /private/tmp/rtk-more-token-measure/fixture
+collecting ... collected 30 items
+
+test_pass.py:: PASSED
+  test_identity_00 [3%]
+  test_identity_01 [6%]
+  test_identity_02 [10%]
+  test_identity_03 [13%]
+  test_identity_04 [16%]
+  test_identity_05 [20%]
+  test_identity_06 [23%]
+  test_identity_07 [26%]
+  test_identity_08 [30%]
+  test_identity_09 [33%]
+  test_identity_10 [36%]
+  test_identity_11 [40%]
+  test_identity_12 [43%]
+  test_identity_13 [46%]
+  test_identity_14 [50%]
+  test_identity_15 [53%]
+  test_identity_16 [56%]
+  test_identity_17 [60%]
+  test_identity_18 [63%]
+  test_identity_19 [66%]
+  test_identity_20 [70%]
+  test_identity_21 [73%]
+  test_identity_22 [76%]
+  test_identity_23 [80%]
+  test_identity_24 [83%]
+  test_identity_25 [86%]
+  test_identity_26 [90%]
+  test_identity_27 [93%]
+  test_identity_28 [96%]
+  test_identity_29 [100%]
+
+Pytest: 30 passed in 0.02s

@@ -1,0 +1,1142 @@
+{
+  "rtk_version": "rtk 1.0.1",
+  "hook_config": "~/.codex/hooks.json (PreToolUse matcher Bash -> /opt/homebrew/bin/rtk hook codex)",
+  "scope": "synthetic files and ephemeral localhost HTTP only; no external network, installs, host environment dump, or project mutation",
+  "cases": [
+    {
+      "case": "jq_compact_json",
+      "native": {
+        "argv": [
+          "jq",
+          "-c",
+          ".",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/data.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"items\":[{\"id\":17,\"label\":\"KEEP_JSON_MARKER\"}],\"count\":1}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 59,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "jq",
+          "-c",
+          ".",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/data.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"items\":[{\"id\":17,\"label\":\"KEEP_JSON_MARKER\"}],\"count\":1}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 59,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "rtk jq -c . /tmp/rtk-luna-cli/fixture-ms5dqs98/data.json",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Compare valid compact JSON and preserve marker/value.",
+      "rtk_stdout_json_parseable": true,
+      "marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "rtk_json_document",
+      "native": {
+        "argv": [
+          "cat",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/data.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"items\":[{\"id\":17,\"label\":\"KEEP_JSON_MARKER\"}],\"count\":1}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 59,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "json",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/data.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"items\":[{\"id\":17,\"label\":\"KEEP_JSON_MARKER\"}],\"count\":1}\n\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 60,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "rtk json /tmp/rtk-luna-cli/fixture-ms5dqs98/data.json",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": false,
+      "note": "Explicit formatter compared with exact file contents; check valid JSON and extra framing.",
+      "rtk_stdout_json_parseable": true,
+      "marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 1
+    },
+    {
+      "case": "jq_malformed",
+      "native": {
+        "argv": [
+          "jq",
+          ".",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/bad.json"
+        ],
+        "exit": 5,
+        "stdout": "",
+        "stderr": "jq: parse error: Invalid numeric literal at line 3, column 0\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 61
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "jq",
+          ".",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/bad.json"
+        ],
+        "exit": 5,
+        "stdout": "",
+        "stderr": "jq: parse error: Invalid numeric literal at line 3, column 0\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 61
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "rtk jq . /tmp/rtk-luna-cli/fixture-ms5dqs98/bad.json",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Malformed JSON diagnostic/exit semantics.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [],
+      "native_marker_tokens": [],
+      "rtk_marker_tokens": [],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "curl_success_json",
+      "native": {
+        "argv": [
+          "curl",
+          "-sS",
+          "http://127.0.0.1:63364/ok.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"items\":[{\"id\":17,\"label\":\"KEEP_JSON_MARKER\"}],\"count\":1}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 59,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "curl",
+          "-sS",
+          "http://127.0.0.1:63364/ok.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"items\":[{\"id\":17,\"label\":\"KEEP_JSON_MARKER\"}],\"count\":1}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 59,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Local-only HTTP fixture; marker/body/status checks.",
+      "rtk_stdout_json_parseable": true,
+      "marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_JSON_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "curl_success_body",
+      "native": {
+        "argv": [
+          "curl",
+          "-sS",
+          "http://127.0.0.1:63364/text"
+        ],
+        "exit": 0,
+        "stdout": "KEEP_TEXT_MARKER\nsecond-line\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 29,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "curl",
+          "-sS",
+          "http://127.0.0.1:63364/text"
+        ],
+        "exit": 0,
+        "stdout": "KEEP_TEXT_MARKER\nsecond-line\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 29,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Local-only HTTP fixture; marker/body/status checks.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_TEXT_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_TEXT_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_TEXT_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "curl_http_404",
+      "native": {
+        "argv": [
+          "curl",
+          "-sS",
+          "-w",
+          "\\nHTTP_CODE:%{http_code}",
+          "http://127.0.0.1:63364/missing"
+        ],
+        "exit": 0,
+        "stdout": "{\"error\":\"KEEP_404_MARKER\",\"code\":404}\n\nHTTP_CODE:404",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 53,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "curl",
+          "-sS",
+          "-w",
+          "\\nHTTP_CODE:%{http_code}",
+          "http://127.0.0.1:63364/missing"
+        ],
+        "exit": 0,
+        "stdout": "{\"error\":\"KEEP_404_MARKER\",\"code\":404}\n\nHTTP_CODE:404\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 54,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": false,
+      "note": "Local-only HTTP fixture; marker/body/status checks.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_404_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_404_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_404_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 1
+    },
+    {
+      "case": "curl_http_404_fail",
+      "native": {
+        "argv": [
+          "curl",
+          "-sS",
+          "-f",
+          "http://127.0.0.1:63364/missing"
+        ],
+        "exit": 22,
+        "stdout": "",
+        "stderr": "curl: (22) The requested URL returned error: 404\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 49
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "curl",
+          "-sS",
+          "-f",
+          "http://127.0.0.1:63364/missing"
+        ],
+        "exit": 22,
+        "stdout": "",
+        "stderr": "FAILED: curl curl: (22) The requested URL returned error: 404\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 62
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Local-only HTTP fixture; marker/body/status checks.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [],
+      "native_marker_tokens": [],
+      "rtk_marker_tokens": [],
+      "missing_marker_tokens": [],
+      "same_stderr": false,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "curl_malformed_json",
+      "native": {
+        "argv": [
+          "curl",
+          "-sS",
+          "http://127.0.0.1:63364/bad.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"ok\":true,\nBROKEN_JSON_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 31,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "curl",
+          "-sS",
+          "http://127.0.0.1:63364/bad.json"
+        ],
+        "exit": 0,
+        "stdout": "{\"ok\":true,\nBROKEN_JSON_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 31,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Local-only HTTP fixture; marker/body/status checks.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "BROKEN_JSON_MARKER"
+      ],
+      "native_marker_tokens": [
+        "BROKEN_JSON_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "BROKEN_JSON_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "tar_listing",
+      "native": {
+        "argv": [
+          "tar",
+          "-tvf",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/sample.tar"
+        ],
+        "exit": 0,
+        "stdout": "-rw-r--r--  0 user wheel      44 Oct 31 11:11 odd name.txt\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 68,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "tar",
+          "-tvf",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/sample.tar"
+        ],
+        "exit": 0,
+        "stdout": "-rw-r--r--  0 user wheel      44 Oct 31 11:11 odd name.txt\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 68,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Listing only; check member path and size/count metadata.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "odd name.txt"
+      ],
+      "native_marker_tokens": [
+        "odd name.txt"
+      ],
+      "rtk_marker_tokens": [
+        "odd name.txt"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "unzip_listing",
+      "native": {
+        "argv": [
+          "unzip",
+          "-l",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip"
+        ],
+        "exit": 0,
+        "stdout": "Archive:  /tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip\n  Length      Date    Time    Name\n---------  ---------- -----   ----\n       44  10-31-2026 11:11   odd name.txt\n---------                     -------\n       44                     1 file\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 244,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "unzip",
+          "-l",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip"
+        ],
+        "exit": 0,
+        "stdout": "Archive:  /tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip\n  Length      Date    Time    Name\n---------  ---------- -----   ----\n       44  10-31-2026 11:11   odd name.txt\n---------                     -------\n       44                     1 file\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 244,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Listing only; check member path and size/count metadata.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "odd name.txt"
+      ],
+      "native_marker_tokens": [
+        "odd name.txt"
+      ],
+      "rtk_marker_tokens": [
+        "odd name.txt"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "zipinfo_listing",
+      "native": {
+        "argv": [
+          "zipinfo",
+          "-l",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip"
+        ],
+        "exit": 0,
+        "stdout": "Archive:  /tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip\nZip file size: 166 bytes, number of entries: 1\n-rw-r--r--  2.0 unx       44 b-       44 stor 26-Oct-31 11:11 odd name.txt\n1 file, 44 bytes uncompressed, 44 bytes compressed:  0.0%\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 236,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "zipinfo",
+          "-l",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip"
+        ],
+        "exit": 0,
+        "stdout": "Archive:  /tmp/rtk-luna-cli/fixture-ms5dqs98/sample.zip\nZip file size: 166 bytes, number of entries: 1\n-rw-r--r--  2.0 unx       44 b-       44 stor 26-Oct-31 11:11 odd name.txt\n1 file, 44 bytes uncompressed, 44 bytes compressed:  0.0%\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 236,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Listing only; check member path and size/count metadata.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "odd name.txt"
+      ],
+      "native_marker_tokens": [
+        "odd name.txt"
+      ],
+      "rtk_marker_tokens": [
+        "odd name.txt"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "diff_unified",
+      "native": {
+        "argv": [
+          "diff",
+          "-u",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt"
+        ],
+        "exit": 1,
+        "stdout": "--- /tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt\t2026-10-31 11:11:43\n+++ /tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt\t2026-10-31 11:11:43\n@@ -1,3 +1,3 @@\n alpha\n-REMOVE_MARKER\n+ADD_MARKER\n gamma\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 187,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "diff",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt"
+        ],
+        "exit": 1,
+        "stdout": "~   2 REMOVE_MARKER → ADD_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 35,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "rtk diff -u /tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt /tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": false,
+      "note": "Distinct removed/added markers and exit status.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "ADD_MARKER",
+        "REMOVE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "ADD_MARKER",
+        "REMOVE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "ADD_MARKER",
+        "REMOVE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": -152
+    },
+    {
+      "case": "diff_unified_verified_bypass",
+      "native": {
+        "argv": [
+          "diff",
+          "-u",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt"
+        ],
+        "exit": 1,
+        "stdout": "--- /tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt\t2026-10-31 11:11:43\n+++ /tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt\t2026-10-31 11:11:43\n@@ -1,3 +1,3 @@\n alpha\n-REMOVE_MARKER\n+ADD_MARKER\n gamma\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 187,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "diff",
+          "-u",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt"
+        ],
+        "exit": 1,
+        "stdout": "--- /tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt\t2026-10-31 11:11:43\n+++ /tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt\t2026-10-31 11:11:43\n@@ -1,3 +1,3 @@\n alpha\n-REMOVE_MARKER\n+ADD_MARKER\n gamma\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 187,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "rtk diff -u /tmp/rtk-luna-cli/fixture-ms5dqs98/a.txt /tmp/rtk-luna-cli/fixture-ms5dqs98/b.txt",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Exact-output recovery path checked against native diff.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "ADD_MARKER",
+        "REMOVE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "ADD_MARKER",
+        "REMOVE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "ADD_MARKER",
+        "REMOVE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "sed",
+      "native": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "sed -n \"2,6p\" pipe.txt"
+        ],
+        "exit": 0,
+        "stdout": "alpha\nbeta\nbeta\nbeta\nKEEP_PIPE_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 38,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "sh",
+          "-c",
+          "sed -n \"2,6p\" pipe.txt"
+        ],
+        "exit": 0,
+        "stdout": "alpha\nbeta\nbeta\nbeta\nKEEP_PIPE_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 38,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Pipeline semantics and marker retention; no RTK filter expected unless hook route says otherwise.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "awk",
+      "native": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "awk '{print NR \":\" $0}' pipe.txt"
+        ],
+        "exit": 0,
+        "stdout": "1:alpha\n2:alpha\n3:beta\n4:beta\n5:beta\n6:KEEP_PIPE_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 56,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "sh",
+          "-c",
+          "awk '{print NR \":\" $0}' pipe.txt"
+        ],
+        "exit": 0,
+        "stdout": "1:alpha\n2:alpha\n3:beta\n4:beta\n5:beta\n6:KEEP_PIPE_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 56,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Pipeline semantics and marker retention; no RTK filter expected unless hook route says otherwise.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "sort_uniq",
+      "native": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "sort pipe.txt | uniq -c | sort -nr"
+        ],
+        "exit": 0,
+        "stdout": "   3 beta\n   2 alpha\n   1 KEEP_PIPE_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 43,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "sh",
+          "-c",
+          "sort pipe.txt | uniq -c | sort -nr"
+        ],
+        "exit": 0,
+        "stdout": "   3 beta\n   2 alpha\n   1 KEEP_PIPE_MARKER\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 43,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Pipeline semantics and marker retention; no RTK filter expected unless hook route says otherwise.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "sort_count",
+      "native": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "sort pipe.txt | uniq -c"
+        ],
+        "exit": 0,
+        "stdout": "   1 KEEP_PIPE_MARKER\n   2 alpha\n   3 beta\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 43,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "bypass",
+          "sh",
+          "-c",
+          "sort pipe.txt | uniq -c"
+        ],
+        "exit": 0,
+        "stdout": "   1 KEEP_PIPE_MARKER\n   2 alpha\n   3 beta\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 43,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Pipeline semantics and marker retention; no RTK filter expected unless hook route says otherwise.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_PIPE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "selected_environment",
+      "native": {
+        "argv": [
+          "/usr/bin/env"
+        ],
+        "exit": 0,
+        "stdout": "RTK_SAFE_A=KEEP_SAFE_ENV_A\nRTK_SAFE_B=KEEP_SAFE_ENV_B\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 54,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "env",
+          "-f",
+          "RTK_SAFE_"
+        ],
+        "exit": 0,
+        "stdout": "\nOther:\n  RTK_SAFE_A=KEEP_SAFE_ENV_A\n  RTK_SAFE_B=KEEP_SAFE_ENV_B\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 66,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 1,
+        "rewrite": "",
+        "stderr": "",
+        "classification": "no_supported_hook_route"
+      },
+      "same_exit": true,
+      "same_stdout": false,
+      "note": "Controlled process environment contains only two synthetic allowlisted variables.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_SAFE_ENV_A",
+        "KEEP_SAFE_ENV_B"
+      ],
+      "native_marker_tokens": [
+        "KEEP_SAFE_ENV_A",
+        "KEEP_SAFE_ENV_B"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_SAFE_ENV_A",
+        "KEEP_SAFE_ENV_B"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 12
+    },
+    {
+      "case": "shellcheck_synthetic",
+      "native": {
+        "argv": [
+          "shellcheck",
+          "-f",
+          "json",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/probe.sh"
+        ],
+        "exit": 0,
+        "stdout": "[]\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 3,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "shellcheck",
+          "-f",
+          "json",
+          "/tmp/rtk-luna-cli/fixture-ms5dqs98/probe.sh"
+        ],
+        "exit": 0,
+        "stdout": "[]\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 3,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "rtk shellcheck -f json /tmp/rtk-luna-cli/fixture-ms5dqs98/probe.sh",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Structured diagnostic JSON compared through RTK shellcheck wrapper.",
+      "rtk_stdout_json_parseable": true,
+      "marker_tokens": [],
+      "native_marker_tokens": [],
+      "rtk_marker_tokens": [],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "make_dry_run",
+      "native": {
+        "argv": [
+          "make",
+          "-n",
+          "all"
+        ],
+        "exit": 0,
+        "stdout": "printf \"KEEP_MAKE_MARKER\\n\"\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 28,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "make",
+          "-n",
+          "all"
+        ],
+        "exit": 0,
+        "stdout": "printf \"KEEP_MAKE_MARKER\\n\"\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 28,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "cd /tmp/rtk-luna-cli/fixture-ms5dqs98 && rtk make -n all",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Dry run only; preserve recipe and exit status.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_MAKE_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_MAKE_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_MAKE_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    },
+    {
+      "case": "make_failure",
+      "native": {
+        "argv": [
+          "make",
+          "fail"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "KEEP_MAKE_ERROR_MARKER\nmake: *** [fail] Error 7\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 48
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "make",
+          "fail"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "KEEP_MAKE_ERROR_MARKER\nmake: *** [fail] Error 7\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 48
+      },
+      "hook_route": {
+        "exit": 3,
+        "rewrite": "cd /tmp/rtk-luna-cli/fixture-ms5dqs98 && rtk make fail",
+        "stderr": "",
+        "classification": "rewritten"
+      },
+      "same_exit": true,
+      "same_stdout": true,
+      "note": "Synthetic nonzero diagnostic and status; no external mutation.",
+      "rtk_stdout_json_parseable": false,
+      "marker_tokens": [
+        "KEEP_MAKE_ERROR_MARKER"
+      ],
+      "native_marker_tokens": [
+        "KEEP_MAKE_ERROR_MARKER"
+      ],
+      "rtk_marker_tokens": [
+        "KEEP_MAKE_ERROR_MARKER"
+      ],
+      "missing_marker_tokens": [],
+      "same_stderr": true,
+      "ansi_stripped_byte_delta": 0
+    }
+  ],
+  "hook_rewrite_routes": [
+    {
+      "command": "jq -c . /tmp/example.json",
+      "exit": 3,
+      "rewrite": "rtk jq -c . /tmp/example.json",
+      "stderr": "",
+      "classification": "rewritten"
+    },
+    {
+      "command": "curl -sS http://127.0.0.1:9/x",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "tar -tvf /tmp/x.tar",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "unzip -l /tmp/x.zip",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "diff -u /tmp/a /tmp/b",
+      "exit": 3,
+      "rewrite": "rtk diff -u /tmp/a /tmp/b",
+      "stderr": "",
+      "classification": "rewritten"
+    },
+    {
+      "command": "sed -n 1,2p /tmp/x",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "awk {print} /tmp/x",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "sort /tmp/x | uniq -c",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "env",
+      "exit": 1,
+      "rewrite": "",
+      "stderr": "",
+      "classification": "no_supported_hook_route"
+    },
+    {
+      "command": "shellcheck -f json /tmp/x.sh",
+      "exit": 3,
+      "rewrite": "rtk shellcheck -f json /tmp/x.sh",
+      "stderr": "",
+      "classification": "rewritten"
+    },
+    {
+      "command": "make -n",
+      "exit": 3,
+      "rewrite": "rtk make -n",
+      "stderr": "",
+      "classification": "rewritten"
+    }
+  ]
+}

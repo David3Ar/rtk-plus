@@ -1,0 +1,722 @@
+[
+  {
+    "case": "install-poetry",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "install-poetry",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "install-poetry",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "install-poetry",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 527,
+    "packed_bytes": 527,
+    "exact": true
+  },
+  {
+    "case": "install-poetry",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 527,
+    "packed_bytes": 527,
+    "exact": true
+  },
+  {
+    "case": "install-poetry",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 527,
+    "packed_bytes": 527,
+    "exact": true
+  },
+  {
+    "case": "install-poetry-approved",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "install-poetry-approved",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "install-poetry-approved",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "install-poetry-approved",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 1472,
+    "packed_bytes": 1472,
+    "exact": true
+  },
+  {
+    "case": "install-poetry-approved",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 1472,
+    "packed_bytes": 1472,
+    "exact": true
+  },
+  {
+    "case": "install-poetry-approved",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 1472,
+    "packed_bytes": 1472,
+    "exact": true
+  },
+  {
+    "case": "poetry-version",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 23,
+    "packed_bytes": 23,
+    "exact": true
+  },
+  {
+    "case": "poetry-version",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 23,
+    "packed_bytes": 23,
+    "exact": true
+  },
+  {
+    "case": "poetry-version",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 23,
+    "packed_bytes": 23,
+    "exact": true
+  },
+  {
+    "case": "poetry-version",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-version",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-version",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-install",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 125,
+    "packed_bytes": 125,
+    "exact": true
+  },
+  {
+    "case": "poetry-install",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 125,
+    "packed_bytes": 125,
+    "exact": true
+  },
+  {
+    "case": "poetry-install",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 125,
+    "packed_bytes": 125,
+    "exact": true
+  },
+  {
+    "case": "poetry-install",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 93,
+    "packed_bytes": 93,
+    "exact": true
+  },
+  {
+    "case": "poetry-install",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 93,
+    "packed_bytes": 93,
+    "exact": true
+  },
+  {
+    "case": "poetry-install",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 93,
+    "packed_bytes": 93,
+    "exact": true
+  },
+  {
+    "case": "poetry-add-test-tools",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 374,
+    "packed_bytes": 374,
+    "exact": true
+  },
+  {
+    "case": "poetry-add-test-tools",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 374,
+    "packed_bytes": 374,
+    "exact": true
+  },
+  {
+    "case": "poetry-add-test-tools",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 374,
+    "packed_bytes": 374,
+    "exact": true
+  },
+  {
+    "case": "poetry-add-test-tools",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-add-test-tools",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-add-test-tools",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-sync",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 135,
+    "packed_bytes": 135,
+    "exact": true
+  },
+  {
+    "case": "poetry-sync",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 135,
+    "packed_bytes": 135,
+    "exact": true
+  },
+  {
+    "case": "poetry-sync",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 135,
+    "packed_bytes": 135,
+    "exact": true
+  },
+  {
+    "case": "poetry-sync",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-sync",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "poetry-sync",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-success",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 540,
+    "packed_bytes": 540,
+    "exact": true
+  },
+  {
+    "case": "pytest-success",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 540,
+    "packed_bytes": 540,
+    "exact": true
+  },
+  {
+    "case": "pytest-success",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 540,
+    "packed_bytes": 540,
+    "exact": true
+  },
+  {
+    "case": "pytest-success",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-success",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-success",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-failure-warning-skip",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 1603,
+    "packed_bytes": 1603,
+    "exact": true
+  },
+  {
+    "case": "pytest-failure-warning-skip",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 1603,
+    "packed_bytes": 1603,
+    "exact": true
+  },
+  {
+    "case": "pytest-failure-warning-skip",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 1603,
+    "packed_bytes": 1603,
+    "exact": true
+  },
+  {
+    "case": "pytest-failure-warning-skip",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-failure-warning-skip",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-failure-warning-skip",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-success",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 120,
+    "packed_bytes": 120,
+    "exact": true
+  },
+  {
+    "case": "ruff-success",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 120,
+    "packed_bytes": 120,
+    "exact": true
+  },
+  {
+    "case": "ruff-success",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 120,
+    "packed_bytes": 120,
+    "exact": true
+  },
+  {
+    "case": "ruff-success",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-success",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-success",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-success-demo",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 19,
+    "packed_bytes": 19,
+    "exact": true
+  },
+  {
+    "case": "ruff-success-demo",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 19,
+    "packed_bytes": 19,
+    "exact": true
+  },
+  {
+    "case": "ruff-success-demo",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 19,
+    "packed_bytes": 19,
+    "exact": true
+  },
+  {
+    "case": "ruff-success-demo",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-success-demo",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-success-demo",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-error-concise",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 94,
+    "packed_bytes": 94,
+    "exact": true
+  },
+  {
+    "case": "ruff-error-concise",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 94,
+    "packed_bytes": 94,
+    "exact": true
+  },
+  {
+    "case": "ruff-error-concise",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 94,
+    "packed_bytes": 94,
+    "exact": true
+  },
+  {
+    "case": "ruff-error-concise",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-error-concise",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-error-concise",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-json",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 764,
+    "packed_bytes": 764,
+    "exact": true
+  },
+  {
+    "case": "ruff-json",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 764,
+    "packed_bytes": 764,
+    "exact": true
+  },
+  {
+    "case": "ruff-json",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 764,
+    "packed_bytes": 764,
+    "exact": true
+  },
+  {
+    "case": "ruff-json",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-json",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "ruff-json",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-env-forwarding",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 540,
+    "packed_bytes": 540,
+    "exact": true
+  },
+  {
+    "case": "pytest-env-forwarding",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 540,
+    "packed_bytes": 540,
+    "exact": true
+  },
+  {
+    "case": "pytest-env-forwarding",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 540,
+    "packed_bytes": 540,
+    "exact": true
+  },
+  {
+    "case": "pytest-env-forwarding",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-env-forwarding",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-env-forwarding",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-junitxml",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 112,
+    "packed_bytes": 112,
+    "exact": true
+  },
+  {
+    "case": "pytest-junitxml",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 112,
+    "packed_bytes": 112,
+    "exact": true
+  },
+  {
+    "case": "pytest-junitxml",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 112,
+    "packed_bytes": 112,
+    "exact": true
+  },
+  {
+    "case": "pytest-junitxml",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-junitxml",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-junitxml",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-unknown-flag",
+    "stream": "stdout",
+    "codec": "package_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-unknown-flag",
+    "stream": "stdout",
+    "codec": "python_routes",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-unknown-flag",
+    "stream": "stdout",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 0,
+    "packed_bytes": 0,
+    "exact": true
+  },
+  {
+    "case": "pytest-unknown-flag",
+    "stream": "stderr",
+    "codec": "package_routes",
+    "raw_bytes": 257,
+    "packed_bytes": 257,
+    "exact": true
+  },
+  {
+    "case": "pytest-unknown-flag",
+    "stream": "stderr",
+    "codec": "python_routes",
+    "raw_bytes": 257,
+    "packed_bytes": 257,
+    "exact": true
+  },
+  {
+    "case": "pytest-unknown-flag",
+    "stream": "stderr",
+    "codec": "pytest_exact_route",
+    "raw_bytes": 257,
+    "packed_bytes": 257,
+    "exact": true
+  }
+]

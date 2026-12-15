@@ -1,0 +1,649 @@
+{
+  "rtk_version": "1.0.1",
+  "fixture_root": "/tmp/rtk-luna-shell/fixture",
+  "results": [
+    {
+      "case": "git_status",
+      "native": {
+        "argv": [
+          "git",
+          "status",
+          "--short"
+        ],
+        "exit": 0,
+        "stdout": " M \"line\\nbreak.txt\"\n M normal.txt\n M \"space name.txt\"\n?? dir/\n?? \"untracked file.txt\"\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 87,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "status",
+          "--short"
+        ],
+        "exit": 0,
+        "stdout": " M \"line\\nbreak.txt\"\n M normal.txt\n M \"space name.txt\"\n?? dir/\n?? \"untracked file.txt\"",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 86,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_status_porcelain_v2",
+      "native": {
+        "argv": [
+          "git",
+          "status",
+          "--porcelain=v2",
+          "-z"
+        ],
+        "exit": 0,
+        "stdout": "1 .M N... 100644 100644 100644 838566523788b3a89e01503fd9fa35a35cb60b41 838566523788b3a89e01503fd9fa35a35cb60b41 line\nbreak.txt\u00001 .M N... 100644 100644 100644 85c30401ce288f253613cb07ee32e62128089caa 85c30401ce288f253613cb07ee32e62128089caa normal.txt\u00001 .M N... 100644 100644 100644 5626abf0f72e58d7a153368ba57db4c673c0e171 5626abf0f72e58d7a153368ba57db4c673c0e171 space name.txt\u0000? dir/\u0000? untracked file.txt\u0000",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 408,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "status",
+          "--porcelain=v2",
+          "-z"
+        ],
+        "exit": 0,
+        "stdout": "1 .M N... 100644 100644 100644 838566523788b3a89e01503fd9fa35a35cb60b41 838566523788b3a89e01503fd9fa35a35cb60b41 line\nbreak.txt\u00001 .M N... 100644 100644 100644 85c30401ce288f253613cb07ee32e62128089caa 85c30401ce288f253613cb07ee32e62128089caa normal.txt\u00001 .M N... 100644 100644 100644 5626abf0f72e58d7a153368ba57db4c673c0e171 5626abf0f72e58d7a153368ba57db4c673c0e171 space name.txt\u0000? dir/\u0000? untracked file.txt\u0000",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 408,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_diff",
+      "native": {
+        "argv": [
+          "git",
+          "diff",
+          "--",
+          "normal.txt"
+        ],
+        "exit": 0,
+        "stdout": "diff --git a/normal.txt b/normal.txt\nindex 85c3040..418a74a 100644\n--- a/normal.txt\n+++ b/normal.txt\n@@ -1,3 +1,4 @@\n alpha\n-beta\n+BETA changed\n gamma\n+delta\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 158,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "diff",
+          "--",
+          "normal.txt"
+        ],
+        "exit": 0,
+        "stdout": "normal.txt | 3 ++-\n 1 file changed, 2 insertions(+), 1 deletion(-)\n\nChanges:\n\nnormal.txt\n@@ -1,3 +1,4 @@\n alpha\n-beta\n+BETA changed\n gamma\n+delta\n  +2 -1\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 154,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_diff_stat",
+      "native": {
+        "argv": [
+          "git",
+          "diff",
+          "--stat"
+        ],
+        "exit": 0,
+        "stdout": " \"line\\nbreak.txt\" | 2 +-\n normal.txt        | 3 ++-\n space name.txt    | 2 +-\n 3 files changed, 4 insertions(+), 3 deletions(-)\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 129,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "diff",
+          "--stat"
+        ],
+        "exit": 0,
+        "stdout": " \"line\\nbreak.txt\" | 2 +-\n normal.txt        | 3 ++-\n space name.txt    | 2 +-\n 3 files changed, 4 insertions(+), 3 deletions(-)\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 129,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_log",
+      "native": {
+        "argv": [
+          "git",
+          "log",
+          "--oneline",
+          "--decorate",
+          "-3"
+        ],
+        "exit": 0,
+        "stdout": "4628ca9 (HEAD -> main) initial fixture\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 39,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "log",
+          "--oneline",
+          "--decorate",
+          "-3"
+        ],
+        "exit": 0,
+        "stdout": "4628ca9 (HEAD -> main) initial fixture\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 39,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_log_format",
+      "native": {
+        "argv": [
+          "git",
+          "log",
+          "--format=%H%x00%an%x00%s",
+          "-2"
+        ],
+        "exit": 0,
+        "stdout": "4628ca9dcd558a89739f716267c76719133c4ccb\u0000Synthetic Fixture\u0000initial fixture\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 75,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "log",
+          "--format=%H%x00%an%x00%s",
+          "-2"
+        ],
+        "exit": 0,
+        "stdout": "4628ca9dcd558a89739f716267c76719133c4ccb\u0000Synthetic Fixture\u0000initial fixture\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 75,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "rg_context",
+      "native": {
+        "argv": [
+          "rg",
+          "-n",
+          "-C",
+          "1",
+          "needle",
+          "dir"
+        ],
+        "exit": 0,
+        "stdout": "dir/secret\nname.txt:1:needle newline-path\n--\ndir/nested.txt:1:needle context-before\ndir/nested.txt:2:needle context-after\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 122,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "rg",
+          "-n",
+          "-C",
+          "1",
+          "needle",
+          "dir"
+        ],
+        "exit": 0,
+        "stdout": "dir/secret\nname.txt:1:needle newline-path\n--\ndir/nested.txt:1:needle context-before\ndir/nested.txt:2:needle context-after\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 122,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "rg_context_no_match",
+      "native": {
+        "argv": [
+          "rg",
+          "-n",
+          "-C",
+          "1",
+          "absent",
+          "dir"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "rg",
+          "-n",
+          "-C",
+          "1",
+          "absent",
+          "dir"
+        ],
+        "exit": 1,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "rg_count",
+      "native": {
+        "argv": [
+          "rg",
+          "--count",
+          "FIXME",
+          "untracked file.txt"
+        ],
+        "exit": 0,
+        "stdout": "2\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 2,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "rg",
+          "--count",
+          "FIXME",
+          "untracked file.txt"
+        ],
+        "exit": 0,
+        "stdout": "2\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 2,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "rg_json",
+      "native": {
+        "argv": [
+          "rg",
+          "--json",
+          "needle",
+          "dir"
+        ],
+        "exit": 0,
+        "stdout": "{\"type\":\"begin\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"}}}\n{\"type\":\"match\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"},\"lines\":{\"text\":\"needle context-before\\n\"},\"line_number\":1,\"absolute_offset\":0,\"submatches\":[{\"match\":{\"text\":\"needle\"},\"start\":0,\"end\":6}]}}\n{\"type\":\"match\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"},\"lines\":{\"text\":\"needle context-after\\n\"},\"line_number\":2,\"absolute_offset\":22,\"submatches\":[{\"match\":{\"text\":\"needle\"},\"start\":0,\"end\":6}]}}\n{\"type\":\"end\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"},\"binary_offset\":null,\"stats\":{\"elapsed\":{\"secs\":0,\"nanos\":15542,\"human\":\"0.000016s\"},\"searches\":1,\"searches_with_match\":1,\"bytes_searched\":43,\"bytes_printed\":457,\"matched_lines\":2,\"matches\":2}}}\n{\"type\":\"begin\",\"data\":{\"path\":{\"text\":\"dir/secret\\nname.txt\"}}}\n{\"type\":\"match\",\"data\":{\"path\":{\"text\":\"dir/secret\\nname.txt\"},\"lines\":{\"text\":\"needle newline-path\\n\"},\"line_number\":1,\"absolute_offset\":0,\"submatches\":[{\"match\":{\"text\":\"needle\"},\"start\":0,\"end\":6}]}}\n{\"type\":\"end\",\"data\":{\"path\":{\"text\":\"dir/secret\\nname.txt\"},\"binary_offset\":null,\"stats\":{\"elapsed\":{\"secs\":0,\"nanos\":14000,\"human\":\"0.000014s\"},\"searches\":1,\"searches_with_match\":1,\"bytes_searched\":20,\"bytes_printed\":268,\"matched_lines\":1,\"matches\":1}}}\n{\"data\":{\"elapsed_total\":{\"human\":\"0.003020s\",\"nanos\":3020417,\"secs\":0},\"stats\":{\"bytes_printed\":725,\"bytes_searched\":63,\"elapsed\":{\"human\":\"0.000030s\",\"nanos\":29542,\"secs\":0},\"matched_lines\":3,\"matches\":3,\"searches\":2,\"searches_with_match\":2}},\"type\":\"summary\"}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 1494,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "rg",
+          "--json",
+          "needle",
+          "dir"
+        ],
+        "exit": 0,
+        "stdout": "{\"type\":\"begin\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"}}}\n{\"type\":\"match\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"},\"lines\":{\"text\":\"needle context-before\\n\"},\"line_number\":1,\"absolute_offset\":0,\"submatches\":[{\"match\":{\"text\":\"needle\"},\"start\":0,\"end\":6}]}}\n{\"type\":\"match\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"},\"lines\":{\"text\":\"needle context-after\\n\"},\"line_number\":2,\"absolute_offset\":22,\"submatches\":[{\"match\":{\"text\":\"needle\"},\"start\":0,\"end\":6}]}}\n{\"type\":\"end\",\"data\":{\"path\":{\"text\":\"dir/nested.txt\"},\"binary_offset\":null,\"stats\":{\"elapsed\":{\"secs\":0,\"nanos\":15792,\"human\":\"0.000016s\"},\"searches\":1,\"searches_with_match\":1,\"bytes_searched\":43,\"bytes_printed\":457,\"matched_lines\":2,\"matches\":2}}}\n{\"type\":\"begin\",\"data\":{\"path\":{\"text\":\"dir/secret\\nname.txt\"}}}\n{\"type\":\"match\",\"data\":{\"path\":{\"text\":\"dir/secret\\nname.txt\"},\"lines\":{\"text\":\"needle newline-path\\n\"},\"line_number\":1,\"absolute_offset\":0,\"submatches\":[{\"match\":{\"text\":\"needle\"},\"start\":0,\"end\":6}]}}\n{\"type\":\"end\",\"data\":{\"path\":{\"text\":\"dir/secret\\nname.txt\"},\"binary_offset\":null,\"stats\":{\"elapsed\":{\"secs\":0,\"nanos\":14958,\"human\":\"0.000015s\"},\"searches\":1,\"searches_with_match\":1,\"bytes_searched\":20,\"bytes_printed\":268,\"matched_lines\":1,\"matches\":1}}}\n{\"data\":{\"elapsed_total\":{\"human\":\"0.001866s\",\"nanos\":1865833,\"secs\":0},\"stats\":{\"bytes_printed\":725,\"bytes_searched\":63,\"elapsed\":{\"human\":\"0.000031s\",\"nanos\":30750,\"secs\":0},\"matched_lines\":3,\"matches\":3,\"searches\":2,\"searches_with_match\":2}},\"type\":\"summary\"}\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 1494,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "rg_bad_pattern",
+      "native": {
+        "argv": [
+          "rg",
+          "[",
+          "dir"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "rg: regex parse error:\n    (?:[)\n       ^\nerror: unclosed character class\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 74
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "rg",
+          "[",
+          "dir"
+        ],
+        "exit": 2,
+        "stdout": "",
+        "stderr": "rg: regex parse error:\n    (?:[)\n       ^\nerror: unclosed character class\n",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 74
+      },
+      "same_exit": true
+    },
+    {
+      "case": "find_hidden",
+      "native": {
+        "argv": [
+          "find",
+          ".",
+          "-type",
+          "f"
+        ],
+        "exit": 0,
+        "stdout": "./.hidden\n./line\nbreak.txt\n./dir/nested.txt\n./dir/.dotfile\n./dir/secret\nname.txt\n./space name.txt\n./.git/config\n./.git/objects/56/26abf0f72e58d7a153368ba57db4c673c0e171\n./.git/objects/cb/13911de47d9ccbf6cbdf88efc270c4f59cf3cf\n./.git/objects/46/28ca9dcd558a89739f716267c76719133c4ccb\n./.git/objects/83/8566523788b3a89e01503fd9fa35a35cb60b41\n./.git/objects/85/c30401ce288f253613cb07ee32e62128089caa\n./.git/objects/13/6c05e0d0290e2dc7eb89bceaa27b5f011e780a\n./.git/HEAD\n./.git/info/exclude\n./.git/logs/HEAD\n./.git/logs/refs/heads/main\n./.git/description\n./.git/hooks/commit-msg.sample\n./.git/hooks/pre-rebase.sample\n./.git/hooks/sendemail-validate.sample\n./.git/hooks/pre-commit.sample\n./.git/hooks/applypatch-msg.sample\n./.git/hooks/fsmonitor-watchman.sample\n./.git/hooks/pre-receive.sample\n./.git/hooks/prepare-commit-msg.sample\n./.git/hooks/post-update.sample\n./.git/hooks/pre-merge-commit.sample\n./.git/hooks/pre-applypatch.sample\n./.git/hooks/pre-push.sample\n./.git/hooks/update.sample\n./.git/hooks/push-to-checkout.sample\n./.git/refs/heads/main\n./.git/index\n./.git/COMMIT_EDITMSG\n./untracked file.txt\n./normal.txt\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 1116,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "find",
+          ".",
+          "-type",
+          "f"
+        ],
+        "exit": 0,
+        "stdout": "line\nbreak.txt\nnormal.txt\nspace name.txt\nuntracked file.txt\ndir/nested.txt\ndir/secret\nname.txt\n... (2 filtered)\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 112,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "find_newline_name",
+      "native": {
+        "argv": [
+          "find",
+          ".",
+          "-type",
+          "f",
+          "-name",
+          "*name*"
+        ],
+        "exit": 0,
+        "stdout": "./dir/secret\nname.txt\n./space name.txt\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 39,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "find",
+          ".",
+          "-type",
+          "f",
+          "-name",
+          "*name*"
+        ],
+        "exit": 0,
+        "stdout": "space name.txt\ndir/secret\nname.txt\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 35,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "ls_all",
+      "native": {
+        "argv": [
+          "ls",
+          "-la"
+        ],
+        "exit": 0,
+        "stdout": "total 40\ndrwxr-xr-x@  9 user  wheel  288 Oct 31 11:07 .\ndrwxr-xr-x@  4 user  wheel  128 Oct 31 11:07 ..\ndrwxr-xr-x@ 12 user  wheel  384 Oct 31 11:07 .git\n-rw-r--r--@  1 user  wheel    7 Oct 31 11:07 .hidden\ndrwxr-xr-x@  5 user  wheel  160 Oct 31 11:07 dir\n-rw-r--r--@  1 user  wheel   24 Oct 31 11:07 line\nbreak.txt\n-rw-r--r--@  1 user  wheel   31 Oct 31 11:07 normal.txt\n-rw-r--r--@  1 user  wheel   23 Oct 31 11:07 space name.txt\n-rw-r--r--@  1 user  wheel   24 Oct 31 11:07 untracked file.txt\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 577,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "ls",
+          "-la"
+        ],
+        "exit": 0,
+        "stdout": "755  .git/\n755  dir/\n644  .hidden  7B\n644  line  24B\n644  normal.txt  31B\n644  space name.txt  23B\n644  untracked file.txt  24B\n... (1 filtered)\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 145,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "wc",
+      "native": {
+        "argv": [
+          "wc",
+          "-l",
+          "normal.txt",
+          "untracked file.txt"
+        ],
+        "exit": 0,
+        "stdout": "       4 normal.txt\n       2 untracked file.txt\n       6 total\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 63,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "wc",
+          "-l",
+          "normal.txt",
+          "untracked file.txt"
+        ],
+        "exit": 0,
+        "stdout": "4 normal.txt\n2 file.txt\n\u03a3 6\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 29,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_diff_check",
+      "native": {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 0,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_status_special_names",
+      "native": {
+        "argv": [
+          "git",
+          "status",
+          "--short"
+        ],
+        "exit": 0,
+        "stdout": " M \"line\\nbreak.txt\"\n M normal.txt\n M \"space name.txt\"\n?? dir/\n?? \"untracked file.txt\"\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 87,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "status",
+          "--short"
+        ],
+        "exit": 0,
+        "stdout": " M \"line\\nbreak.txt\"\n M normal.txt\n M \"space name.txt\"\n?? dir/\n?? \"untracked file.txt\"",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 86,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_status_special_nul",
+      "native": {
+        "argv": [
+          "git",
+          "status",
+          "--porcelain=v1",
+          "-z"
+        ],
+        "exit": 0,
+        "stdout": " M line\nbreak.txt\u0000 M normal.txt\u0000 M space name.txt\u0000?? dir/\u0000?? untracked file.txt\u0000",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 80,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "status",
+          "--porcelain=v1",
+          "-z"
+        ],
+        "exit": 0,
+        "stdout": " M line\nbreak.txt\u0000 M normal.txt\u0000 M space name.txt\u0000?? dir/\u0000?? untracked file.txt\u0000",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 80,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    },
+    {
+      "case": "git_diff_special_names",
+      "native": {
+        "argv": [
+          "git",
+          "diff",
+          "--"
+        ],
+        "exit": 0,
+        "stdout": "diff --git \"a/line\\nbreak.txt\" \"b/line\\nbreak.txt\"\nindex 8385665..f1f9ef6 100644\n--- \"a/line\\nbreak.txt\"\n+++ \"b/line\\nbreak.txt\"\n@@ -1 +1 @@\n-newline fixture\n+changed in newline path\ndiff --git a/normal.txt b/normal.txt\nindex 85c3040..418a74a 100644\n--- a/normal.txt\n+++ b/normal.txt\n@@ -1,3 +1,4 @@\n alpha\n-beta\n+BETA changed\n gamma\n+delta\ndiff --git a/space name.txt b/space name.txt\nindex 5626abf..cc57a43 100644\n--- a/space name.txt\t\n+++ b/space name.txt\t\n@@ -1 +1 @@\n-one\n+changed in spaced path\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 501,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "rtk": {
+        "argv": [
+          "/opt/homebrew/bin/rtk",
+          "git",
+          "diff",
+          "--"
+        ],
+        "exit": 0,
+        "stdout": "\"line\\nbreak.txt\" | 2 +-\n normal.txt        | 3 ++-\n space name.txt    | 2 +-\n 3 files changed, 4 insertions(+), 3 deletions(-)\n\nChanges:\n\nline\nbreak.txt\n@@ -1 +1 @@\n-newline fixture\n+changed in newline path\n  +1 -1\n\nnormal.txt\n@@ -1,3 +1,4 @@\n alpha\n-beta\n+BETA changed\n gamma\n+delta\n  +2 -1\n\nspace name.txt\n@@ -1 +1 @@\n-one\n+changed in spaced path\n  +1 -1\n",
+        "stderr": "",
+        "stdout_bytes_ansi_stripped": 358,
+        "stderr_bytes_ansi_stripped": 0
+      },
+      "same_exit": true
+    }
+  ],
+  "hook_rewrite_routes": [
+    {
+      "command": "git status --short",
+      "exit": 3,
+      "rewrite": "rtk git status --short",
+      "stderr": ""
+    },
+    {
+      "command": "git status --porcelain=v2 -z",
+      "exit": 3,
+      "rewrite": "rtk git status --porcelain=v2 -z",
+      "stderr": ""
+    },
+    {
+      "command": "git diff -- normal.txt",
+      "exit": 3,
+      "rewrite": "rtk git diff -- normal.txt",
+      "stderr": ""
+    },
+    {
+      "command": "git log --format=%H%x00%an%x00%s -2",
+      "exit": 3,
+      "rewrite": "rtk git log --format=%H%x00%an%x00%s -2",
+      "stderr": ""
+    },
+    {
+      "command": "rg -n -C 1 needle dir",
+      "exit": 3,
+      "rewrite": "rtk rg -n -C 1 needle dir",
+      "stderr": ""
+    },
+    {
+      "command": "rg --json needle dir",
+      "exit": 3,
+      "rewrite": "rtk rg --json needle dir",
+      "stderr": ""
+    },
+    {
+      "command": "find . -type f",
+      "exit": 3,
+      "rewrite": "rtk find . -type f",
+      "stderr": ""
+    },
+    {
+      "command": "ls -la",
+      "exit": 3,
+      "rewrite": "rtk ls -la",
+      "stderr": ""
+    },
+    {
+      "command": "wc -l normal.txt",
+      "exit": 3,
+      "rewrite": "rtk wc -l normal.txt",
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+ESLint: 2 errors, 0 warnings in 1 files
+/private/tmp/rtk-more-token-measure/fixture/bad.js
+  1:7 error [no-unused-vars] 'unused' is assigned a value but never used.
+  2:1 error [no-undef] 'missingAmount' is not defined.

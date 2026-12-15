@@ -1,0 +1,20 @@
+.sF                                                                      [100%]
+=================================== FAILURES ===================================
+__________________________________ test_fail ___________________________________
+
+>   def test_fail(): assert 4 == 9, "ASSERT_PRESERVE"
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: ASSERT_PRESERVE
+E   assert 4 == 9
+
+test_diagnostic.py:4: AssertionError
+=============================== warnings summary ===============================
+test_diagnostic.py::test_warn
+  /private/tmp/rtk-more-token-measure/fixture/test_diagnostic.py:2: UserWarning: WARNING_PRESERVE
+    def test_warn(): warnings.warn("WARNING_PRESERVE")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] test_diagnostic.py:3: SKIP_PRESERVE
+FAILED test_diagnostic.py::test_fail - AssertionError: ASSERT_PRESERVE
+1 failed, 1 passed, 1 skipped, 1 warning in 0.02s

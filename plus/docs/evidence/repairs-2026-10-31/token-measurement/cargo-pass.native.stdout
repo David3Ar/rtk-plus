@@ -1,0 +1,35 @@
+
+running 30 tests
+test identity_00 ... ok
+test identity_02 ... ok
+test identity_01 ... ok
+test identity_03 ... ok
+test identity_04 ... ok
+test identity_05 ... ok
+test identity_06 ... ok
+test identity_07 ... ok
+test identity_08 ... ok
+test identity_09 ... ok
+test identity_10 ... ok
+test identity_11 ... ok
+test identity_12 ... ok
+test identity_13 ... ok
+test identity_14 ... ok
+test identity_15 ... ok
+test identity_16 ... ok
+test identity_17 ... ok
+test identity_18 ... ok
+test identity_19 ... ok
+test identity_20 ... ok
+test identity_21 ... ok
+test identity_22 ... ok
+test identity_23 ... ok
+test identity_24 ... ok
+test identity_25 ... ok
+test identity_26 ... ok
+test identity_27 ... ok
+test identity_28 ... ok
+test identity_29 ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+

@@ -1,0 +1,594 @@
+{
+  "method": "Fresh isolated Berry fixture, each command once; raw streams persisted immediately. Network disabled; private home/config/cache under ROOT.",
+  "version": "4.18.1",
+  "yarn_path": "/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js",
+  "cases": [
+    {
+      "id": "berry-final-install-json",
+      "argv": [
+        "yarn",
+        "install",
+        "--json"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 0,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-install-json.stdout",
+          "text": "{\"type\":\"info\",\"name\":0,\"displayName\":\"YN0000\",\"indent\":\"· \",\"data\":\"Yarn 4.18.1\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"┌ Resolution step\"}\n{\"type\":\"info\",\"name\":85,\"displayName\":\"YN0085\",\"indent\":\"│ \",\"data\":\"+ rtk-yarn-audit-dep@file:../berry-4.18.1-dep#../berry-4.18.1-dep::hash=39e47c&locator=rtk-yarn-audit-app%40workspace%3A.\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"└ Completed\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"┌ Fetch step\"}\n{\"type\":\"info\",\"name\":13,\"displayName\":\"YN0013\",\"indent\":\"│ \",\"data\":\"A package was added to the project (+ 0.95 KiB).\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"└ Completed\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"┌ Link step\"}\n{\"type\":\"info\",\"name\":7,\"displayName\":\"YN0007\",\"indent\":\"│ \",\"data\":\"rtk-yarn-audit-dep@file:../berry-4.18.1-dep#../berry-4.18.1-dep::hash=39e47c&locator=rtk-yarn-audit-app%40workspace%3A. must be built because it never has been before or the last one failed\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"└ Completed\"}\n{\"type\":\"info\",\"name\":0,\"displayName\":\"YN0000\",\"indent\":\"· \",\"data\":\"Done in 0s 70ms\"}\n",
+          "base64": "eyJ0eXBlIjoiaW5mbyIsIm5hbWUiOjAsImRpc3BsYXlOYW1lIjoiWU4wMDAwIiwiaW5kZW50IjoiwrcgIiwiZGF0YSI6Illhcm4gNC4xOC4xIn0KeyJ0eXBlIjoiaW5mbyIsIm5hbWUiOm51bGwsImRpc3BsYXlOYW1lIjoiWU4wMDAwIiwiaW5kZW50IjoiIiwiZGF0YSI6IuKUjCBSZXNvbHV0aW9uIHN0ZXAifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6ODUsImRpc3BsYXlOYW1lIjoiWU4wMDg1IiwiaW5kZW50Ijoi4pSCICIsImRhdGEiOiIrIHJ0ay15YXJuLWF1ZGl0LWRlcEBmaWxlOi4uL2JlcnJ5LTQuMTguMS1kZXAjLi4vYmVycnktNC4xOC4xLWRlcDo6aGFzaD0zOWU0N2MmbG9jYXRvcj1ydGsteWFybi1hdWRpdC1hcHAlNDB3b3Jrc3BhY2UlM0EuIn0KeyJ0eXBlIjoiaW5mbyIsIm5hbWUiOm51bGwsImRpc3BsYXlOYW1lIjoiWU4wMDAwIiwiaW5kZW50IjoiIiwiZGF0YSI6IuKUlCBDb21wbGV0ZWQifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6bnVsbCwiZGlzcGxheU5hbWUiOiJZTjAwMDAiLCJpbmRlbnQiOiIiLCJkYXRhIjoi4pSMIEZldGNoIHN0ZXAifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6MTMsImRpc3BsYXlOYW1lIjoiWU4wMDEzIiwiaW5kZW50Ijoi4pSCICIsImRhdGEiOiJBIHBhY2thZ2Ugd2FzIGFkZGVkIHRvIHRoZSBwcm9qZWN0ICgrIDAuOTUgS2lCKS4ifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6bnVsbCwiZGlzcGxheU5hbWUiOiJZTjAwMDAiLCJpbmRlbnQiOiIiLCJkYXRhIjoi4pSUIENvbXBsZXRlZCJ9CnsidHlwZSI6ImluZm8iLCJuYW1lIjpudWxsLCJkaXNwbGF5TmFtZSI6IllOMDAwMCIsImluZGVudCI6IiIsImRhdGEiOiLilIwgTGluayBzdGVwIn0KeyJ0eXBlIjoiaW5mbyIsIm5hbWUiOjcsImRpc3BsYXlOYW1lIjoiWU4wMDA3IiwiaW5kZW50Ijoi4pSCICIsImRhdGEiOiJydGsteWFybi1hdWRpdC1kZXBAZmlsZTouLi9iZXJyeS00LjE4LjEtZGVwIy4uL2JlcnJ5LTQuMTguMS1kZXA6Omhhc2g9MzllNDdjJmxvY2F0b3I9cnRrLXlhcm4tYXVkaXQtYXBwJTQwd29ya3NwYWNlJTNBLiBtdXN0IGJlIGJ1aWx0IGJlY2F1c2UgaXQgbmV2ZXIgaGFzIGJlZW4gYmVmb3JlIG9yIHRoZSBsYXN0IG9uZSBmYWlsZWQifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6bnVsbCwiZGlzcGxheU5hbWUiOiJZTjAwMDAiLCJpbmRlbnQiOiIiLCJkYXRhIjoi4pSUIENvbXBsZXRlZCJ9CnsidHlwZSI6ImluZm8iLCJuYW1lIjowLCJkaXNwbGF5TmFtZSI6IllOMDAwMCIsImluZGVudCI6IsK3ICIsImRhdGEiOiJEb25lIGluIDBzIDcwbXMifQo=",
+          "sha256": "21c96ba21eaee7d93007b7a6a9308eb8e56d3a046f5cdec2557eb42966acb4b6",
+          "bytes": 1277,
+          "tokens": {
+            "native": 419,
+            "encoding": "o200k_base"
+          }
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-install-json.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "tokens": {
+            "native": 0,
+            "encoding": "o200k_base"
+          }
+        }
+      },
+      "lifecycle_counter": "1",
+      "build_counter": null,
+      "codec_candidate": {
+        "stdout": {
+          "text": "{\"type\":\"info\",\"name\":0,\"displayName\":\"YN0000\",\"indent\":\"· \",\"data\":\"Yarn 4.18.1\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"┌ Resolution step\"}\n{\"type\":\"info\",\"name\":85,\"displayName\":\"YN0085\",\"indent\":\"│ \",\"data\":\"+ rtk-yarn-audit-dep@file:../berry-4.18.1-dep#../berry-4.18.1-dep::hash=39e47c&locator=rtk-yarn-audit-app%40workspace%3A.\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"└ Completed\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"┌ Fetch step\"}\n{\"type\":\"info\",\"name\":13,\"displayName\":\"YN0013\",\"indent\":\"│ \",\"data\":\"A package was added to the project (+ 0.95 KiB).\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"└ Completed\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"┌ Link step\"}\n{\"type\":\"info\",\"name\":7,\"displayName\":\"YN0007\",\"indent\":\"│ \",\"data\":\"rtk-yarn-audit-dep@file:../berry-4.18.1-dep#../berry-4.18.1-dep::hash=39e47c&locator=rtk-yarn-audit-app%40workspace%3A. must be built because it never has been before or the last one failed\"}\n{\"type\":\"info\",\"name\":null,\"displayName\":\"YN0000\",\"indent\":\"\",\"data\":\"└ Completed\"}\n{\"type\":\"info\",\"name\":0,\"displayName\":\"YN0000\",\"indent\":\"· \",\"data\":\"Done in 0s 70ms\"}\n",
+          "base64": "eyJ0eXBlIjoiaW5mbyIsIm5hbWUiOjAsImRpc3BsYXlOYW1lIjoiWU4wMDAwIiwiaW5kZW50IjoiwrcgIiwiZGF0YSI6Illhcm4gNC4xOC4xIn0KeyJ0eXBlIjoiaW5mbyIsIm5hbWUiOm51bGwsImRpc3BsYXlOYW1lIjoiWU4wMDAwIiwiaW5kZW50IjoiIiwiZGF0YSI6IuKUjCBSZXNvbHV0aW9uIHN0ZXAifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6ODUsImRpc3BsYXlOYW1lIjoiWU4wMDg1IiwiaW5kZW50Ijoi4pSCICIsImRhdGEiOiIrIHJ0ay15YXJuLWF1ZGl0LWRlcEBmaWxlOi4uL2JlcnJ5LTQuMTguMS1kZXAjLi4vYmVycnktNC4xOC4xLWRlcDo6aGFzaD0zOWU0N2MmbG9jYXRvcj1ydGsteWFybi1hdWRpdC1hcHAlNDB3b3Jrc3BhY2UlM0EuIn0KeyJ0eXBlIjoiaW5mbyIsIm5hbWUiOm51bGwsImRpc3BsYXlOYW1lIjoiWU4wMDAwIiwiaW5kZW50IjoiIiwiZGF0YSI6IuKUlCBDb21wbGV0ZWQifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6bnVsbCwiZGlzcGxheU5hbWUiOiJZTjAwMDAiLCJpbmRlbnQiOiIiLCJkYXRhIjoi4pSMIEZldGNoIHN0ZXAifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6MTMsImRpc3BsYXlOYW1lIjoiWU4wMDEzIiwiaW5kZW50Ijoi4pSCICIsImRhdGEiOiJBIHBhY2thZ2Ugd2FzIGFkZGVkIHRvIHRoZSBwcm9qZWN0ICgrIDAuOTUgS2lCKS4ifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6bnVsbCwiZGlzcGxheU5hbWUiOiJZTjAwMDAiLCJpbmRlbnQiOiIiLCJkYXRhIjoi4pSUIENvbXBsZXRlZCJ9CnsidHlwZSI6ImluZm8iLCJuYW1lIjpudWxsLCJkaXNwbGF5TmFtZSI6IllOMDAwMCIsImluZGVudCI6IiIsImRhdGEiOiLilIwgTGluayBzdGVwIn0KeyJ0eXBlIjoiaW5mbyIsIm5hbWUiOjcsImRpc3BsYXlOYW1lIjoiWU4wMDA3IiwiaW5kZW50Ijoi4pSCICIsImRhdGEiOiJydGsteWFybi1hdWRpdC1kZXBAZmlsZTouLi9iZXJyeS00LjE4LjEtZGVwIy4uL2JlcnJ5LTQuMTguMS1kZXA6Omhhc2g9MzllNDdjJmxvY2F0b3I9cnRrLXlhcm4tYXVkaXQtYXBwJTQwd29ya3NwYWNlJTNBLiBtdXN0IGJlIGJ1aWx0IGJlY2F1c2UgaXQgbmV2ZXIgaGFzIGJlZW4gYmVmb3JlIG9yIHRoZSBsYXN0IG9uZSBmYWlsZWQifQp7InR5cGUiOiJpbmZvIiwibmFtZSI6bnVsbCwiZGlzcGxheU5hbWUiOiJZTjAwMDAiLCJpbmRlbnQiOiIiLCJkYXRhIjoi4pSUIENvbXBsZXRlZCJ9CnsidHlwZSI6ImluZm8iLCJuYW1lIjowLCJkaXNwbGF5TmFtZSI6IllOMDAwMCIsImluZGVudCI6IsK3ICIsImRhdGEiOiJEb25lIGluIDBzIDcwbXMifQo=",
+          "bytes": 1277,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 419,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 0,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0
+          }
+        }
+      },
+      "json_parse": {
+        "stdout": {
+          "records": [
+            {
+              "type": "info",
+              "name": 0,
+              "displayName": "YN0000",
+              "indent": "· ",
+              "data": "Yarn 4.18.1"
+            },
+            {
+              "type": "info",
+              "name": null,
+              "displayName": "YN0000",
+              "indent": "",
+              "data": "┌ Resolution step"
+            },
+            {
+              "type": "info",
+              "name": 85,
+              "displayName": "YN0085",
+              "indent": "│ ",
+              "data": "+ rtk-yarn-audit-dep@file:../berry-4.18.1-dep#../berry-4.18.1-dep::hash=39e47c&locator=rtk-yarn-audit-app%40workspace%3A."
+            },
+            {
+              "type": "info",
+              "name": null,
+              "displayName": "YN0000",
+              "indent": "",
+              "data": "└ Completed"
+            },
+            {
+              "type": "info",
+              "name": null,
+              "displayName": "YN0000",
+              "indent": "",
+              "data": "┌ Fetch step"
+            },
+            {
+              "type": "info",
+              "name": 13,
+              "displayName": "YN0013",
+              "indent": "│ ",
+              "data": "A package was added to the project (+ 0.95 KiB)."
+            },
+            {
+              "type": "info",
+              "name": null,
+              "displayName": "YN0000",
+              "indent": "",
+              "data": "└ Completed"
+            },
+            {
+              "type": "info",
+              "name": null,
+              "displayName": "YN0000",
+              "indent": "",
+              "data": "┌ Link step"
+            },
+            {
+              "type": "info",
+              "name": 7,
+              "displayName": "YN0007",
+              "indent": "│ ",
+              "data": "rtk-yarn-audit-dep@file:../berry-4.18.1-dep#../berry-4.18.1-dep::hash=39e47c&locator=rtk-yarn-audit-app%40workspace%3A. must be built because it never has been before or the last one failed"
+            },
+            {
+              "type": "info",
+              "name": null,
+              "displayName": "YN0000",
+              "indent": "",
+              "data": "└ Completed"
+            },
+            {
+              "type": "info",
+              "name": 0,
+              "displayName": "YN0000",
+              "indent": "· ",
+              "data": "Done in 0s 70ms"
+            }
+          ],
+          "invalid_lines": []
+        },
+        "stderr": {
+          "records": [],
+          "invalid_lines": []
+        }
+      },
+      "argv_forwarding": {
+        "expected": [
+          "YARN_ARG_ALPHA",
+          "YARN_ARG_BETA"
+        ],
+        "found": false
+      },
+      "env_forwarding": false
+    },
+    {
+      "id": "berry-final-build-forwarded",
+      "argv": [
+        "yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 0,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-build-forwarded.stdout",
+          "text": "YARN_BUILD_CHILD_MARKER\nYARN_ARGV=[\"--\",\"YARN_ARG_ALPHA\",\"YARN_ARG_BETA\"]\nYARN_ENV=YARN_ENV_FORWARD_MARKER\nvery_long_shared_asset_directory/chunk-0.js emitted (1200 bytes)\nvery_long_shared_asset_directory/chunk-1.js emitted (1201 bytes)\nvery_long_shared_asset_directory/chunk-2.js emitted (1202 bytes)\nvery_long_shared_asset_directory/chunk-3.js emitted (1203 bytes)\nvery_long_shared_asset_directory/chunk-4.js emitted (1204 bytes)\nvery_long_shared_asset_directory/chunk-5.js emitted (1205 bytes)\nvery_long_shared_asset_directory/chunk-6.js emitted (1206 bytes)\nvery_long_shared_asset_directory/chunk-7.js emitted (1207 bytes)\nvery_long_shared_asset_directory/chunk-8.js emitted (1208 bytes)\nvery_long_shared_asset_directory/chunk-9.js emitted (1209 bytes)\nvery_long_shared_asset_directory/chunk-10.js emitted (1210 bytes)\nvery_long_shared_asset_directory/chunk-11.js emitted (1211 bytes)\nvery_long_shared_asset_directory/chunk-12.js emitted (1212 bytes)\nvery_long_shared_asset_directory/chunk-13.js emitted (1213 bytes)\nvery_long_shared_asset_directory/chunk-14.js emitted (1214 bytes)\nvery_long_shared_asset_directory/chunk-15.js emitted (1215 bytes)\nvery_long_shared_asset_directory/chunk-16.js emitted (1216 bytes)\nvery_long_shared_asset_directory/chunk-17.js emitted (1217 bytes)\nvery_long_shared_asset_directory/chunk-18.js emitted (1218 bytes)\nvery_long_shared_asset_directory/chunk-19.js emitted (1219 bytes)\nvery_long_shared_asset_directory/chunk-20.js emitted (1220 bytes)\nvery_long_shared_asset_directory/chunk-21.js emitted (1221 bytes)\nvery_long_shared_asset_directory/chunk-22.js emitted (1222 bytes)\nvery_long_shared_asset_directory/chunk-23.js emitted (1223 bytes)\nvery_long_shared_asset_directory/chunk-24.js emitted (1224 bytes)\n",
+          "base64": "WUFSTl9CVUlMRF9DSElMRF9NQVJLRVIKWUFSTl9BUkdWPVsiLS0iLCJZQVJOX0FSR19BTFBIQSIsIllBUk5fQVJHX0JFVEEiXQpZQVJOX0VOVj1ZQVJOX0VOVl9GT1JXQVJEX01BUktFUgp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay0wLmpzIGVtaXR0ZWQgKDEyMDAgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEuanMgZW1pdHRlZCAoMTIwMSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMi5qcyBlbWl0dGVkICgxMjAyIGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay0zLmpzIGVtaXR0ZWQgKDEyMDMgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTQuanMgZW1pdHRlZCAoMTIwNCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstNS5qcyBlbWl0dGVkICgxMjA1IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay02LmpzIGVtaXR0ZWQgKDEyMDYgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTcuanMgZW1pdHRlZCAoMTIwNyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstOC5qcyBlbWl0dGVkICgxMjA4IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay05LmpzIGVtaXR0ZWQgKDEyMDkgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEwLmpzIGVtaXR0ZWQgKDEyMTAgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTExLmpzIGVtaXR0ZWQgKDEyMTEgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEyLmpzIGVtaXR0ZWQgKDEyMTIgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEzLmpzIGVtaXR0ZWQgKDEyMTMgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE0LmpzIGVtaXR0ZWQgKDEyMTQgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE1LmpzIGVtaXR0ZWQgKDEyMTUgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE2LmpzIGVtaXR0ZWQgKDEyMTYgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE3LmpzIGVtaXR0ZWQgKDEyMTcgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE4LmpzIGVtaXR0ZWQgKDEyMTggYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE5LmpzIGVtaXR0ZWQgKDEyMTkgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIwLmpzIGVtaXR0ZWQgKDEyMjAgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIxLmpzIGVtaXR0ZWQgKDEyMjEgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIyLmpzIGVtaXR0ZWQgKDEyMjIgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIzLmpzIGVtaXR0ZWQgKDEyMjMgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTI0LmpzIGVtaXR0ZWQgKDEyMjQgYnl0ZXMpCg==",
+          "sha256": "c62213aa5c8252f673eacec2d886dbaaa0580149ad776776983de657dc0b0346",
+          "bytes": 1747,
+          "tokens": {
+            "native": 436,
+            "encoding": "o200k_base"
+          }
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-build-forwarded.stderr",
+          "text": "YARN_BUILD_WARNING_MARKER\n",
+          "base64": "WUFSTl9CVUlMRF9XQVJOSU5HX01BUktFUgo=",
+          "sha256": "3de06c29c70ccae68113096d28c9a41340629b0b826a7575c64fd3c9827a230e",
+          "bytes": 26,
+          "tokens": {
+            "native": 7,
+            "encoding": "o200k_base"
+          }
+        }
+      },
+      "lifecycle_counter": "1",
+      "build_counter": "1",
+      "codec_candidate": {
+        "stdout": {
+          "text": "YARN_BUILD_CHILD_MARKER\nYARN_ARGV=[\"--\",\"YARN_ARG_ALPHA\",\"YARN_ARG_BETA\"]\nYARN_ENV=YARN_ENV_FORWARD_MARKER\nvery_long_shared_asset_directory/chunk-0.js emitted (1200 bytes)\nvery_long_shared_asset_directory/chunk-1.js emitted (1201 bytes)\nvery_long_shared_asset_directory/chunk-2.js emitted (1202 bytes)\nvery_long_shared_asset_directory/chunk-3.js emitted (1203 bytes)\nvery_long_shared_asset_directory/chunk-4.js emitted (1204 bytes)\nvery_long_shared_asset_directory/chunk-5.js emitted (1205 bytes)\nvery_long_shared_asset_directory/chunk-6.js emitted (1206 bytes)\nvery_long_shared_asset_directory/chunk-7.js emitted (1207 bytes)\nvery_long_shared_asset_directory/chunk-8.js emitted (1208 bytes)\nvery_long_shared_asset_directory/chunk-9.js emitted (1209 bytes)\nvery_long_shared_asset_directory/chunk-10.js emitted (1210 bytes)\nvery_long_shared_asset_directory/chunk-11.js emitted (1211 bytes)\nvery_long_shared_asset_directory/chunk-12.js emitted (1212 bytes)\nvery_long_shared_asset_directory/chunk-13.js emitted (1213 bytes)\nvery_long_shared_asset_directory/chunk-14.js emitted (1214 bytes)\nvery_long_shared_asset_directory/chunk-15.js emitted (1215 bytes)\nvery_long_shared_asset_directory/chunk-16.js emitted (1216 bytes)\nvery_long_shared_asset_directory/chunk-17.js emitted (1217 bytes)\nvery_long_shared_asset_directory/chunk-18.js emitted (1218 bytes)\nvery_long_shared_asset_directory/chunk-19.js emitted (1219 bytes)\nvery_long_shared_asset_directory/chunk-20.js emitted (1220 bytes)\nvery_long_shared_asset_directory/chunk-21.js emitted (1221 bytes)\nvery_long_shared_asset_directory/chunk-22.js emitted (1222 bytes)\nvery_long_shared_asset_directory/chunk-23.js emitted (1223 bytes)\nvery_long_shared_asset_directory/chunk-24.js emitted (1224 bytes)\n",
+          "base64": "WUFSTl9CVUlMRF9DSElMRF9NQVJLRVIKWUFSTl9BUkdWPVsiLS0iLCJZQVJOX0FSR19BTFBIQSIsIllBUk5fQVJHX0JFVEEiXQpZQVJOX0VOVj1ZQVJOX0VOVl9GT1JXQVJEX01BUktFUgp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay0wLmpzIGVtaXR0ZWQgKDEyMDAgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEuanMgZW1pdHRlZCAoMTIwMSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMi5qcyBlbWl0dGVkICgxMjAyIGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay0zLmpzIGVtaXR0ZWQgKDEyMDMgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTQuanMgZW1pdHRlZCAoMTIwNCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstNS5qcyBlbWl0dGVkICgxMjA1IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay02LmpzIGVtaXR0ZWQgKDEyMDYgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTcuanMgZW1pdHRlZCAoMTIwNyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstOC5qcyBlbWl0dGVkICgxMjA4IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay05LmpzIGVtaXR0ZWQgKDEyMDkgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEwLmpzIGVtaXR0ZWQgKDEyMTAgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTExLmpzIGVtaXR0ZWQgKDEyMTEgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEyLmpzIGVtaXR0ZWQgKDEyMTIgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTEzLmpzIGVtaXR0ZWQgKDEyMTMgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE0LmpzIGVtaXR0ZWQgKDEyMTQgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE1LmpzIGVtaXR0ZWQgKDEyMTUgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE2LmpzIGVtaXR0ZWQgKDEyMTYgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE3LmpzIGVtaXR0ZWQgKDEyMTcgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE4LmpzIGVtaXR0ZWQgKDEyMTggYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTE5LmpzIGVtaXR0ZWQgKDEyMTkgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIwLmpzIGVtaXR0ZWQgKDEyMjAgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIxLmpzIGVtaXR0ZWQgKDEyMjEgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIyLmpzIGVtaXR0ZWQgKDEyMjIgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTIzLmpzIGVtaXR0ZWQgKDEyMjMgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTI0LmpzIGVtaXR0ZWQgKDEyMjQgYnl0ZXMpCg==",
+          "bytes": 1747,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 436,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        },
+        "stderr": {
+          "text": "YARN_BUILD_WARNING_MARKER\n",
+          "base64": "WUFSTl9CVUlMRF9XQVJOSU5HX01BUktFUgo=",
+          "bytes": 26,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 7,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        }
+      },
+      "argv_forwarding": {
+        "expected": [
+          "YARN_ARG_ALPHA",
+          "YARN_ARG_BETA"
+        ],
+        "found": false
+      },
+      "env_forwarding": true
+    },
+    {
+      "id": "berry-final-test-failure-skip",
+      "argv": [
+        "yarn",
+        "test"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 1,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-test-failure-skip.stdout",
+          "text": "YARN_TEST_PASS_MARKER\n✔ pass marker (0.560709ms)\n﹣ skip marker (0.050792ms) # YARN_SKIP_REASON_MARKER\n✖ failure marker (0.277958ms)\nℹ tests 3\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 1\nℹ todo 0\nℹ duration_ms 42.867666\n\n✖ failing tests:\n\ntest at test/fixture.test.js:4:1\n✖ failure marker (0.277958ms)\n  AssertionError [ERR_ASSERTION]: YARN_TEST_FAILURE_MARKER\n      at TestContext.<anonymous> (file:///private/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1/test/fixture.test.js:4:35)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'fail',\n    diff: 'simple'\n  }\n",
+          "base64": "WUFSTl9URVNUX1BBU1NfTUFSS0VSCuKclCBwYXNzIG1hcmtlciAoMC41NjA3MDltcykK77mjIHNraXAgbWFya2VyICgwLjA1MDc5Mm1zKSAjIFlBUk5fU0tJUF9SRUFTT05fTUFSS0VSCuKcliBmYWlsdXJlIG1hcmtlciAoMC4yNzc5NThtcykK4oS5IHRlc3RzIDMK4oS5IHN1aXRlcyAwCuKEuSBwYXNzIDEK4oS5IGZhaWwgMQrihLkgY2FuY2VsbGVkIDAK4oS5IHNraXBwZWQgMQrihLkgdG9kbyAwCuKEuSBkdXJhdGlvbl9tcyA0Mi44Njc2NjYKCuKcliBmYWlsaW5nIHRlc3RzOgoKdGVzdCBhdCB0ZXN0L2ZpeHR1cmUudGVzdC5qczo0OjEK4pyWIGZhaWx1cmUgbWFya2VyICgwLjI3Nzk1OG1zKQogIEFzc2VydGlvbkVycm9yIFtFUlJfQVNTRVJUSU9OXTogWUFSTl9URVNUX0ZBSUxVUkVfTUFSS0VSCiAgICAgIGF0IFRlc3RDb250ZXh0Ljxhbm9ueW1vdXM+IChmaWxlOi8vL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmVzLWZpbmFsL2JlcnJ5LTQuMTguMS90ZXN0L2ZpeHR1cmUudGVzdC5qczo0OjM1KQogICAgICBhdCBUZXN0LnJ1bkluQXN5bmNTY29wZSAobm9kZTphc3luY19ob29rczoyMjY6MTQpCiAgICAgIGF0IFRlc3QucnVuIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6MTM5NzoyNSkKICAgICAgYXQgVGVzdC5wcm9jZXNzUGVuZGluZ1N1YnRlc3RzIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6OTY5OjE4KQogICAgICBhdCBUZXN0LnBvc3RSdW4gKG5vZGU6aW50ZXJuYWwvdGVzdF9ydW5uZXIvdGVzdDoxNTM3OjE5KQogICAgICBhdCBUZXN0LnJ1biAobm9kZTppbnRlcm5hbC90ZXN0X3J1bm5lci90ZXN0OjE0NjI6MTIpCiAgICAgIGF0IGFzeW5jIFRlc3QucHJvY2Vzc1BlbmRpbmdTdWJ0ZXN0cyAobm9kZTppbnRlcm5hbC90ZXN0X3J1bm5lci90ZXN0Ojk2OTo3KSB7CiAgICBnZW5lcmF0ZWRNZXNzYWdlOiBmYWxzZSwKICAgIGNvZGU6ICdFUlJfQVNTRVJUSU9OJywKICAgIGFjdHVhbDogdW5kZWZpbmVkLAogICAgZXhwZWN0ZWQ6IHVuZGVmaW5lZCwKICAgIG9wZXJhdG9yOiAnZmFpbCcsCiAgICBkaWZmOiAnc2ltcGxlJwogIH0K",
+          "sha256": "818c92400a91da397f9f3599b83e42d18cacc7b683f9d6615eafffd1585d20d8",
+          "bytes": 1077,
+          "tokens": {
+            "native": 333,
+            "encoding": "o200k_base"
+          }
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-test-failure-skip.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "tokens": {
+            "native": 0,
+            "encoding": "o200k_base"
+          }
+        }
+      },
+      "lifecycle_counter": "1",
+      "build_counter": "1",
+      "codec_candidate": {
+        "stdout": {
+          "text": "YARN_TEST_PASS_MARKER\n✔ pass marker (0.560709ms)\n﹣ skip marker (0.050792ms) # YARN_SKIP_REASON_MARKER\n✖ failure marker (0.277958ms)\nℹ tests 3\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 1\nℹ todo 0\nℹ duration_ms 42.867666\n\n✖ failing tests:\n\ntest at test/fixture.test.js:4:1\n✖ failure marker (0.277958ms)\n  AssertionError [ERR_ASSERTION]: YARN_TEST_FAILURE_MARKER\n      at TestContext.<anonymous> (file:///private/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1/test/fixture.test.js:4:35)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'fail',\n    diff: 'simple'\n  }\n",
+          "base64": "WUFSTl9URVNUX1BBU1NfTUFSS0VSCuKclCBwYXNzIG1hcmtlciAoMC41NjA3MDltcykK77mjIHNraXAgbWFya2VyICgwLjA1MDc5Mm1zKSAjIFlBUk5fU0tJUF9SRUFTT05fTUFSS0VSCuKcliBmYWlsdXJlIG1hcmtlciAoMC4yNzc5NThtcykK4oS5IHRlc3RzIDMK4oS5IHN1aXRlcyAwCuKEuSBwYXNzIDEK4oS5IGZhaWwgMQrihLkgY2FuY2VsbGVkIDAK4oS5IHNraXBwZWQgMQrihLkgdG9kbyAwCuKEuSBkdXJhdGlvbl9tcyA0Mi44Njc2NjYKCuKcliBmYWlsaW5nIHRlc3RzOgoKdGVzdCBhdCB0ZXN0L2ZpeHR1cmUudGVzdC5qczo0OjEK4pyWIGZhaWx1cmUgbWFya2VyICgwLjI3Nzk1OG1zKQogIEFzc2VydGlvbkVycm9yIFtFUlJfQVNTRVJUSU9OXTogWUFSTl9URVNUX0ZBSUxVUkVfTUFSS0VSCiAgICAgIGF0IFRlc3RDb250ZXh0Ljxhbm9ueW1vdXM+IChmaWxlOi8vL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmVzLWZpbmFsL2JlcnJ5LTQuMTguMS90ZXN0L2ZpeHR1cmUudGVzdC5qczo0OjM1KQogICAgICBhdCBUZXN0LnJ1bkluQXN5bmNTY29wZSAobm9kZTphc3luY19ob29rczoyMjY6MTQpCiAgICAgIGF0IFRlc3QucnVuIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6MTM5NzoyNSkKICAgICAgYXQgVGVzdC5wcm9jZXNzUGVuZGluZ1N1YnRlc3RzIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6OTY5OjE4KQogICAgICBhdCBUZXN0LnBvc3RSdW4gKG5vZGU6aW50ZXJuYWwvdGVzdF9ydW5uZXIvdGVzdDoxNTM3OjE5KQogICAgICBhdCBUZXN0LnJ1biAobm9kZTppbnRlcm5hbC90ZXN0X3J1bm5lci90ZXN0OjE0NjI6MTIpCiAgICAgIGF0IGFzeW5jIFRlc3QucHJvY2Vzc1BlbmRpbmdTdWJ0ZXN0cyAobm9kZTppbnRlcm5hbC90ZXN0X3J1bm5lci90ZXN0Ojk2OTo3KSB7CiAgICBnZW5lcmF0ZWRNZXNzYWdlOiBmYWxzZSwKICAgIGNvZGU6ICdFUlJfQVNTRVJUSU9OJywKICAgIGFjdHVhbDogdW5kZWZpbmVkLAogICAgZXhwZWN0ZWQ6IHVuZGVmaW5lZCwKICAgIG9wZXJhdG9yOiAnZmFpbCcsCiAgICBkaWZmOiAnc2ltcGxlJwogIH0K",
+          "bytes": 1077,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 333,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 0,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0
+          }
+        }
+      },
+      "argv_forwarding": {
+        "expected": [
+          "YARN_ARG_ALPHA",
+          "YARN_ARG_BETA"
+        ],
+        "found": false
+      },
+      "env_forwarding": false
+    },
+    {
+      "id": "berry-final-lint-warning",
+      "argv": [
+        "yarn",
+        "run",
+        "lint"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 0,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-lint-warning.stdout",
+          "text": "YARN_LINT_SUCCESS_MARKER\n",
+          "base64": "WUFSTl9MSU5UX1NVQ0NFU1NfTUFSS0VSCg==",
+          "sha256": "33a44a96cde19fb43273204cb98ec6545bbc351f4748e04cce6056bcb54b40c7",
+          "bytes": 25,
+          "tokens": {
+            "native": 8,
+            "encoding": "o200k_base"
+          }
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-lint-warning.stderr",
+          "text": "YARN_LINT_WARNING_MARKER\n",
+          "base64": "WUFSTl9MSU5UX1dBUk5JTkdfTUFSS0VSCg==",
+          "sha256": "1a6aa2e089178e576b01163e17b8886ba913569b9c83f180f1581e9894bc0fcd",
+          "bytes": 25,
+          "tokens": {
+            "native": 8,
+            "encoding": "o200k_base"
+          }
+        }
+      },
+      "lifecycle_counter": "1",
+      "build_counter": "1",
+      "codec_candidate": {
+        "stdout": {
+          "text": "YARN_LINT_SUCCESS_MARKER\n",
+          "base64": "WUFSTl9MSU5UX1NVQ0NFU1NfTUFSS0VSCg==",
+          "bytes": 25,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 8,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        },
+        "stderr": {
+          "text": "YARN_LINT_WARNING_MARKER\n",
+          "base64": "WUFSTl9MSU5UX1dBUk5JTkdfTUFSS0VSCg==",
+          "bytes": 25,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 8,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        }
+      },
+      "argv_forwarding": {
+        "expected": [
+          "YARN_ARG_ALPHA",
+          "YARN_ARG_BETA"
+        ],
+        "found": false
+      },
+      "env_forwarding": false
+    },
+    {
+      "id": "berry-final-typecheck-errors",
+      "argv": [
+        "yarn",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 1,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-typecheck-errors.stdout",
+          "text": "very_long_shared_source_directory/diagnostics.ts(1,1): error TS2304: Cannot find name 'unknown_symbol_0'.\nvery_long_shared_source_directory/diagnostics.ts(2,1): error TS2304: Cannot find name 'unknown_symbol_1'.\nvery_long_shared_source_directory/diagnostics.ts(3,1): error TS2304: Cannot find name 'unknown_symbol_2'.\nvery_long_shared_source_directory/diagnostics.ts(4,1): error TS2304: Cannot find name 'unknown_symbol_3'.\nvery_long_shared_source_directory/diagnostics.ts(5,1): error TS2304: Cannot find name 'unknown_symbol_4'.\nvery_long_shared_source_directory/diagnostics.ts(6,1): error TS2304: Cannot find name 'unknown_symbol_5'.\nvery_long_shared_source_directory/diagnostics.ts(7,1): error TS2304: Cannot find name 'unknown_symbol_6'.\nvery_long_shared_source_directory/diagnostics.ts(8,1): error TS2304: Cannot find name 'unknown_symbol_7'.\nvery_long_shared_source_directory/diagnostics.ts(9,1): error TS2304: Cannot find name 'unknown_symbol_8'.\nvery_long_shared_source_directory/diagnostics.ts(10,1): error TS2304: Cannot find name 'unknown_symbol_9'.\nvery_long_shared_source_directory/diagnostics.ts(11,1): error TS2304: Cannot find name 'unknown_symbol_10'.\nvery_long_shared_source_directory/diagnostics.ts(12,1): error TS2304: Cannot find name 'unknown_symbol_11'.\nvery_long_shared_source_directory/diagnostics.ts(13,1): error TS2304: Cannot find name 'unknown_symbol_12'.\nvery_long_shared_source_directory/diagnostics.ts(14,1): error TS2304: Cannot find name 'unknown_symbol_13'.\nvery_long_shared_source_directory/diagnostics.ts(15,1): error TS2304: Cannot find name 'unknown_symbol_14'.\nvery_long_shared_source_directory/diagnostics.ts(16,1): error TS2304: Cannot find name 'unknown_symbol_15'.\nvery_long_shared_source_directory/diagnostics.ts(17,1): error TS2304: Cannot find name 'unknown_symbol_16'.\nvery_long_shared_source_directory/diagnostics.ts(18,1): error TS2304: Cannot find name 'unknown_symbol_17'.\nvery_long_shared_source_directory/diagnostics.ts(19,1): error TS2304: Cannot find name 'unknown_symbol_18'.\nvery_long_shared_source_directory/diagnostics.ts(20,1): error TS2304: Cannot find name 'unknown_symbol_19'.\nvery_long_shared_source_directory/diagnostics.ts(21,1): error TS2304: Cannot find name 'unknown_symbol_20'.\nvery_long_shared_source_directory/diagnostics.ts(22,1): error TS2304: Cannot find name 'unknown_symbol_21'.\nvery_long_shared_source_directory/diagnostics.ts(23,1): error TS2304: Cannot find name 'unknown_symbol_22'.\nvery_long_shared_source_directory/diagnostics.ts(24,1): error TS2304: Cannot find name 'unknown_symbol_23'.\nvery_long_shared_source_directory/diagnostics.ts(25,1): error TS2304: Cannot find name 'unknown_symbol_24'.\n",
+          "base64": "dmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDEsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMCcuCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cygyLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMywxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF8yJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDQsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMycuCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cyg1LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzQnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoNiwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF81Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDcsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfNicuCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cyg4LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzcnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoOSwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF84Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDEwLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzknLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTEsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTAnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTIsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTEnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTMsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTInLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTQsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTMnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTUsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTQnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTYsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTUnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTcsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTYnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTgsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTcnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMTksMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTgnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMjAsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTknLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMjEsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjAnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMjIsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjEnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMjMsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjInLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMjQsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjMnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMjUsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjQnLgo=",
+          "sha256": "f355782efaa246adceb01b7390a5c0abc5c30b3d99d19272c8d450f0a67ff887",
+          "bytes": 2681,
+          "tokens": {
+            "native": 700,
+            "encoding": "o200k_base"
+          }
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-typecheck-errors.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "tokens": {
+            "native": 0,
+            "encoding": "o200k_base"
+          }
+        }
+      },
+      "lifecycle_counter": "1",
+      "build_counter": "1",
+      "codec_candidate": {
+        "stdout": {
+          "text": "RTK-PREFIX-v1 typescript (expand @N: at line start; other lines unchanged)\n@0=\"very_long_shared_source_directory/diagnostics.ts\"\n@0:(1,1): error TS2304: Cannot find name 'unknown_symbol_0'.\n@0:(2,1): error TS2304: Cannot find name 'unknown_symbol_1'.\n@0:(3,1): error TS2304: Cannot find name 'unknown_symbol_2'.\n@0:(4,1): error TS2304: Cannot find name 'unknown_symbol_3'.\n@0:(5,1): error TS2304: Cannot find name 'unknown_symbol_4'.\n@0:(6,1): error TS2304: Cannot find name 'unknown_symbol_5'.\n@0:(7,1): error TS2304: Cannot find name 'unknown_symbol_6'.\n@0:(8,1): error TS2304: Cannot find name 'unknown_symbol_7'.\n@0:(9,1): error TS2304: Cannot find name 'unknown_symbol_8'.\n@0:(10,1): error TS2304: Cannot find name 'unknown_symbol_9'.\n@0:(11,1): error TS2304: Cannot find name 'unknown_symbol_10'.\n@0:(12,1): error TS2304: Cannot find name 'unknown_symbol_11'.\n@0:(13,1): error TS2304: Cannot find name 'unknown_symbol_12'.\n@0:(14,1): error TS2304: Cannot find name 'unknown_symbol_13'.\n@0:(15,1): error TS2304: Cannot find name 'unknown_symbol_14'.\n@0:(16,1): error TS2304: Cannot find name 'unknown_symbol_15'.\n@0:(17,1): error TS2304: Cannot find name 'unknown_symbol_16'.\n@0:(18,1): error TS2304: Cannot find name 'unknown_symbol_17'.\n@0:(19,1): error TS2304: Cannot find name 'unknown_symbol_18'.\n@0:(20,1): error TS2304: Cannot find name 'unknown_symbol_19'.\n@0:(21,1): error TS2304: Cannot find name 'unknown_symbol_20'.\n@0:(22,1): error TS2304: Cannot find name 'unknown_symbol_21'.\n@0:(23,1): error TS2304: Cannot find name 'unknown_symbol_22'.\n@0:(24,1): error TS2304: Cannot find name 'unknown_symbol_23'.\n@0:(25,1): error TS2304: Cannot find name 'unknown_symbol_24'.\n",
+          "base64": "UlRLLVBSRUZJWC12MSB0eXBlc2NyaXB0IChleHBhbmQgQE46IGF0IGxpbmUgc3RhcnQ7IG90aGVyIGxpbmVzIHVuY2hhbmdlZCkKQDA9InZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cyIKQDA6KDEsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMCcuCkAwOigyLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEnLgpAMDooMywxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF8yJy4KQDA6KDQsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMycuCkAwOig1LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzQnLgpAMDooNiwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF81Jy4KQDA6KDcsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfNicuCkAwOig4LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzcnLgpAMDooOSwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF84Jy4KQDA6KDEwLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzknLgpAMDooMTEsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTAnLgpAMDooMTIsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTEnLgpAMDooMTMsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTInLgpAMDooMTQsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTMnLgpAMDooMTUsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTQnLgpAMDooMTYsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTUnLgpAMDooMTcsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTYnLgpAMDooMTgsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTcnLgpAMDooMTksMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTgnLgpAMDooMjAsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMTknLgpAMDooMjEsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjAnLgpAMDooMjIsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjEnLgpAMDooMjMsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjInLgpAMDooMjQsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjMnLgpAMDooMjUsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMjQnLgo=",
+          "bytes": 1685,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 559,
+            "encoding": "o200k_base",
+            "saved": 141,
+            "saved_percent": 20.14
+          }
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 0,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0
+          }
+        }
+      },
+      "argv_forwarding": {
+        "expected": [
+          "YARN_ARG_ALPHA",
+          "YARN_ARG_BETA"
+        ],
+        "found": false
+      },
+      "env_forwarding": false
+    },
+    {
+      "id": "berry-final-unknown-script",
+      "argv": [
+        "yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 1,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-unknown-script.stdout",
+          "text": "Usage Error: Couldn't find a script named \"rtk-audit-unknown-script\".\n\n$ yarn run [--inspect] [--inspect-brk] [-T,--top-level] [-B,--binaries-only] [--require #0] <scriptName> ...\n",
+          "base64": "VXNhZ2UgRXJyb3I6IENvdWxkbid0IGZpbmQgYSBzY3JpcHQgbmFtZWQgInJ0ay1hdWRpdC11bmtub3duLXNjcmlwdCIuCgokIHlhcm4gcnVuIFstLWluc3BlY3RdIFstLWluc3BlY3QtYnJrXSBbLVQsLS10b3AtbGV2ZWxdIFstQiwtLWJpbmFyaWVzLW9ubHldIFstLXJlcXVpcmUgIzBdIDxzY3JpcHROYW1lPiAuLi4K",
+          "sha256": "b43048902a9b28a7d9d7ed1eee9b2538c1bc704f791a84cb7ba7aaaefc433e83",
+          "bytes": 180,
+          "tokens": {
+            "native": 54,
+            "encoding": "o200k_base"
+          }
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-berry-final/berry-final-unknown-script.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "tokens": {
+            "native": 0,
+            "encoding": "o200k_base"
+          }
+        }
+      },
+      "lifecycle_counter": "1",
+      "build_counter": "1",
+      "codec_candidate": {
+        "stdout": {
+          "text": "Usage Error: Couldn't find a script named \"rtk-audit-unknown-script\".\n\n$ yarn run [--inspect] [--inspect-brk] [-T,--top-level] [-B,--binaries-only] [--require #0] <scriptName> ...\n",
+          "base64": "VXNhZ2UgRXJyb3I6IENvdWxkbid0IGZpbmQgYSBzY3JpcHQgbmFtZWQgInJ0ay1hdWRpdC11bmtub3duLXNjcmlwdCIuCgokIHlhcm4gcnVuIFstLWluc3BlY3RdIFstLWluc3BlY3QtYnJrXSBbLVQsLS10b3AtbGV2ZWxdIFstQiwtLWJpbmFyaWVzLW9ubHldIFstLXJlcXVpcmUgIzBdIDxzY3JpcHROYW1lPiAuLi4K",
+          "bytes": 180,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 54,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0.0
+          }
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "exact_expand": true,
+          "tokens": {
+            "candidate": 0,
+            "encoding": "o200k_base",
+            "saved": 0,
+            "saved_percent": 0
+          }
+        }
+      },
+      "argv_forwarding": {
+        "expected": [
+          "YARN_ARG_ALPHA",
+          "YARN_ARG_BETA"
+        ],
+        "found": false
+      },
+      "env_forwarding": false
+    }
+  ],
+  "summary": {
+    "install_status": 0,
+    "lifecycle_counter": "1",
+    "script_statuses": {
+      "build-forwarded": 0,
+      "test-failure-skip": 1,
+      "lint-warning": 0,
+      "typecheck-errors": 1,
+      "unknown-script": 1
+    },
+    "build_counter": "1",
+    "build_arg_forwarding": {
+      "expected": [
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "found": false
+    },
+    "build_env_forwarding": true
+  },
+  "token_encoding": "o200k_base",
+  "candidate_token_summary": [
+    {
+      "id": "berry-final-install-json",
+      "status": 0,
+      "native_tokens": 419,
+      "candidate_tokens": 419,
+      "saved_tokens": 0,
+      "saved_percent": 0.0
+    },
+    {
+      "id": "berry-final-build-forwarded",
+      "status": 0,
+      "native_tokens": 443,
+      "candidate_tokens": 443,
+      "saved_tokens": 0,
+      "saved_percent": 0.0
+    },
+    {
+      "id": "berry-final-test-failure-skip",
+      "status": 1,
+      "native_tokens": 333,
+      "candidate_tokens": 333,
+      "saved_tokens": 0,
+      "saved_percent": 0.0
+    },
+    {
+      "id": "berry-final-lint-warning",
+      "status": 0,
+      "native_tokens": 16,
+      "candidate_tokens": 16,
+      "saved_tokens": 0,
+      "saved_percent": 0.0
+    },
+    {
+      "id": "berry-final-typecheck-errors",
+      "status": 1,
+      "native_tokens": 700,
+      "candidate_tokens": 559,
+      "saved_tokens": 141,
+      "saved_percent": 20.14
+    },
+    {
+      "id": "berry-final-unknown-script",
+      "status": 1,
+      "native_tokens": 54,
+      "candidate_tokens": 54,
+      "saved_tokens": 0,
+      "saved_percent": 0.0
+    }
+  ]
+}

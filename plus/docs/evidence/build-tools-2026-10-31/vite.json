@@ -1,0 +1,120 @@
+{
+  "method": "Real synthetic Vite output frozen and replayed through hook-selected adapter",
+  "encoding": "o200k_base",
+  "scope": "Output content only; repeated asset paths favor this fixture, not billed savings",
+  "version": "vite/8.3.1 darwin-arm64 node-v26.7.0",
+  "cases": [
+    {
+      "case": "success",
+      "command": [
+        "vite",
+        "build"
+      ],
+      "exit": 0,
+      "streams": {
+        "stdout": {
+          "native": "vite v8.3.1 building client environment for production...\ntransforming...\n✓ 35 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                                  0.12 kB │ gzip: 0.12 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_0.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_1.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_2.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_3.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_4.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_5.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_6.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_7.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_8.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_9.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_10.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_11.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_12.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_13.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_14.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_15.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_16.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_17.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_18.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_19.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_20.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_21.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_22.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_23.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_24.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_25.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_26.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_27.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_28.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_29.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/index.js     5.49 kB │ gzip: 1.57 kB\n\n✓ built in 20ms\n",
+          "filtered": "RTK-PREFIX-v1 vite (expand @N: at line start; other lines unchanged)\n@0=\"dist/assets/deep_component_directory/shared_generated_chunk_outputs/\"\nvite v8.3.1 building client environment for production...\ntransforming...\n✓ 35 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                                  0.12 kB │ gzip: 0.12 kB\n@0:chunk_0.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_1.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_2.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_3.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_4.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_5.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_6.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_7.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_8.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_9.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_10.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_11.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_12.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_13.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_14.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_15.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_16.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_17.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_18.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_19.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_20.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_21.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_22.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_23.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_24.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_25.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_26.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_27.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_28.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_29.js  0.08 kB │ gzip: 0.09 kB\n@0:index.js     5.49 kB │ gzip: 1.57 kB\n\n✓ built in 20ms\n"
+        },
+        "stderr": {
+          "native": "",
+          "filtered": ""
+        }
+      },
+      "tokens": {
+        "native": 1047,
+        "filtered": 833,
+        "percent": 20.44
+      }
+    },
+    {
+      "case": "local-npx",
+      "command": [
+        "npx",
+        "--no-install",
+        "vite",
+        "build"
+      ],
+      "exit": 0,
+      "streams": {
+        "stdout": {
+          "native": "vite v8.3.1 building client environment for production...\ntransforming...\n✓ 35 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                                  0.12 kB │ gzip: 0.12 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_0.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_1.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_2.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_3.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_4.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_5.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_6.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_7.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_8.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_9.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_10.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_11.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_12.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_13.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_14.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_15.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_16.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_17.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_18.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_19.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_20.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_21.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_22.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_23.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_24.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_25.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_26.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_27.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_28.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_29.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/index.js     5.49 kB │ gzip: 1.57 kB\n\n✓ built in 25ms\n",
+          "filtered": "RTK-PREFIX-v1 vite (expand @N: at line start; other lines unchanged)\n@0=\"dist/assets/deep_component_directory/shared_generated_chunk_outputs/\"\nvite v8.3.1 building client environment for production...\ntransforming...\n✓ 35 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                                  0.12 kB │ gzip: 0.12 kB\n@0:chunk_0.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_1.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_2.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_3.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_4.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_5.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_6.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_7.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_8.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_9.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_10.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_11.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_12.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_13.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_14.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_15.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_16.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_17.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_18.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_19.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_20.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_21.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_22.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_23.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_24.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_25.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_26.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_27.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_28.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_29.js  0.08 kB │ gzip: 0.09 kB\n@0:index.js     5.49 kB │ gzip: 1.57 kB\n\n✓ built in 25ms\n"
+        },
+        "stderr": {
+          "native": "",
+          "filtered": ""
+        }
+      },
+      "tokens": {
+        "native": 1047,
+        "filtered": 833,
+        "percent": 20.44
+      }
+    },
+    {
+      "case": "warning",
+      "command": [
+        "vite",
+        "build"
+      ],
+      "exit": 0,
+      "streams": {
+        "stdout": {
+          "native": "vite v8.3.1 building client environment for production...\ntransforming...\n✓ 35 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                                  0.12 kB │ gzip: 0.12 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_0.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_1.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_2.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_3.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_4.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_5.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_6.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_7.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_8.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_9.js   0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_10.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_11.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_12.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_13.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_14.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_15.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_16.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_17.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_18.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_19.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_20.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_21.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_22.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_23.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_24.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_25.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_26.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_27.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_28.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/chunk_29.js  0.08 kB │ gzip: 0.09 kB\ndist/assets/deep_component_directory/shared_generated_chunk_outputs/index.js     5.49 kB │ gzip: 1.57 kB\n\n✓ built in 26ms\n",
+          "filtered": "RTK-PREFIX-v1 vite (expand @N: at line start; other lines unchanged)\n@0=\"dist/assets/deep_component_directory/shared_generated_chunk_outputs/\"\nvite v8.3.1 building client environment for production...\ntransforming...\n✓ 35 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                                  0.12 kB │ gzip: 0.12 kB\n@0:chunk_0.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_1.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_2.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_3.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_4.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_5.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_6.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_7.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_8.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_9.js   0.08 kB │ gzip: 0.09 kB\n@0:chunk_10.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_11.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_12.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_13.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_14.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_15.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_16.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_17.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_18.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_19.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_20.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_21.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_22.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_23.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_24.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_25.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_26.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_27.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_28.js  0.08 kB │ gzip: 0.09 kB\n@0:chunk_29.js  0.08 kB │ gzip: 0.09 kB\n@0:index.js     5.49 kB │ gzip: 1.57 kB\n\n✓ built in 26ms\n"
+        },
+        "stderr": {
+          "native": "[plugin rtk-warning] VITE_WARNING_MARKER\n",
+          "filtered": "[plugin rtk-warning] VITE_WARNING_MARKER\n"
+        }
+      },
+      "tokens": {
+        "native": 1059,
+        "filtered": 845,
+        "percent": 20.21
+      }
+    },
+    {
+      "case": "build-error",
+      "command": [
+        "vite",
+        "build"
+      ],
+      "exit": 1,
+      "streams": {
+        "stdout": {
+          "native": "vite v8.3.1 building client environment for production...\ntransforming...\n✓ 4 modules transformed.\n",
+          "filtered": "vite v8.3.1 building client environment for production...\ntransforming...\n✓ 4 modules transformed.\n"
+        },
+        "stderr": {
+          "native": "[plugin rtk-warning] VITE_WARNING_MARKER\n✗ Build failed in 15ms\nerror during build:\nBuild failed with 1 error:\n\n\u001b[31m[UNRESOLVED_IMPORT] \u001b[0mCould not resolve './MISSING_IMPORT_MARKER.js' in main.js\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m main.js:1:8 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m1 │\u001b[0m \u001b[38;5;249mi\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249mo\u001b[0m\u001b[38;5;249mr\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m \u001b[0m\"./MISSING_IMPORT_MARKER.js\"\u001b[38;5;249m;\u001b[0m\n \u001b[38;5;240m  │\u001b[0m        ──────────────┬─────────────  \n \u001b[38;5;240m  │\u001b[0m                      ╰─────────────── Module not found.\n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: 'main.js' is imported by the following path:\n \u001b[38;5;240m  │\u001b[0m         - main.js\n \u001b[38;5;240m  │\u001b[0m         - index.html\n\u001b[38;5;246m───╯\u001b[0m\n\n    at aggregateBindingErrorsIntoJsError (file://~/.agents/harness-skills/toolbox/node/node_modules/rolldown/dist/shared/error-C7pxws0W.mjs:48:18)\n    at unwrapBindingResult (file://~/.agents/harness-skills/toolbox/node/node_modules/rolldown/dist/shared/error-C7pxws0W.mjs:18:128)\n    at #build (file://~/.agents/harness-skills/toolbox/node/node_modules/rolldown/dist/shared/rolldown-CgWItHdG.mjs:133:34)\n    at async buildEnvironment (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/chunks/node.js:34445:66)\n    at async Object.build (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/chunks/node.js:34866:19)\n    at async Object.buildApp (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/chunks/node.js:34863:153)\n    at async CAC.<anonymous> (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/cli.js:780:3) {\n  errors: [Getter/Setter]\n}\n",
+          "filtered": "[plugin rtk-warning] VITE_WARNING_MARKER\n✗ Build failed in 15ms\nerror during build:\nBuild failed with 1 error:\n\n\u001b[31m[UNRESOLVED_IMPORT] \u001b[0mCould not resolve './MISSING_IMPORT_MARKER.js' in main.js\n   \u001b[38;5;246m╭\u001b[0m\u001b[38;5;246m─\u001b[0m\u001b[38;5;246m[\u001b[0m main.js:1:8 \u001b[38;5;246m]\u001b[0m\n   \u001b[38;5;246m│\u001b[0m\n \u001b[38;5;246m1 │\u001b[0m \u001b[38;5;249mi\u001b[0m\u001b[38;5;249mm\u001b[0m\u001b[38;5;249mp\u001b[0m\u001b[38;5;249mo\u001b[0m\u001b[38;5;249mr\u001b[0m\u001b[38;5;249mt\u001b[0m\u001b[38;5;249m \u001b[0m\"./MISSING_IMPORT_MARKER.js\"\u001b[38;5;249m;\u001b[0m\n \u001b[38;5;240m  │\u001b[0m        ──────────────┬─────────────  \n \u001b[38;5;240m  │\u001b[0m                      ╰─────────────── Module not found.\n \u001b[38;5;240m  │\u001b[0m \n \u001b[38;5;240m  │\u001b[0m \u001b[38;5;115mHelp\u001b[0m: 'main.js' is imported by the following path:\n \u001b[38;5;240m  │\u001b[0m         - main.js\n \u001b[38;5;240m  │\u001b[0m         - index.html\n\u001b[38;5;246m───╯\u001b[0m\n\n    at aggregateBindingErrorsIntoJsError (file://~/.agents/harness-skills/toolbox/node/node_modules/rolldown/dist/shared/error-C7pxws0W.mjs:48:18)\n    at unwrapBindingResult (file://~/.agents/harness-skills/toolbox/node/node_modules/rolldown/dist/shared/error-C7pxws0W.mjs:18:128)\n    at #build (file://~/.agents/harness-skills/toolbox/node/node_modules/rolldown/dist/shared/rolldown-CgWItHdG.mjs:133:34)\n    at async buildEnvironment (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/chunks/node.js:34445:66)\n    at async Object.build (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/chunks/node.js:34866:19)\n    at async Object.buildApp (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/chunks/node.js:34863:153)\n    at async CAC.<anonymous> (file://~/.agents/harness-skills/toolbox/node/node_modules/vite/dist/node/cli.js:780:3) {\n  errors: [Getter/Setter]\n}\n"
+        }
+      },
+      "tokens": {
+        "native": 768,
+        "filtered": 768,
+        "percent": 0.0
+      }
+    }
+  ],
+  "adapter_sha256": {
+    "vite_routes.py": "ddd6afca1f65df22b221b21cbc2e044578dfdc3cebe19ff55323412d6307372d",
+    "prefix_output.py": "176ba1e15c71da3d6781a47185447589603671ea32cf4a7371ce3f63a38ceef4",
+    "exact_routes.py": "b9fd0e152f0a73f81c04c5db9bf1a483322625cdb9376fe0b6f719f10e08f90b",
+    "hook.py": "7561baff7ef39bbd8ba6e73913165dbc1cd2f54bde295973f6a233e602175c78"
+  },
+  "tokenizer_version": "0.14.0",
+  "final_adapter_sha256": {
+    "hook.py": "7561baff7ef39bbd8ba6e73913165dbc1cd2f54bde295973f6a233e602175c78",
+    "exact_routes.py": "b9fd0e152f0a73f81c04c5db9bf1a483322625cdb9376fe0b6f719f10e08f90b",
+    "prefix_output.py": "176ba1e15c71da3d6781a47185447589603671ea32cf4a7371ce3f63a38ceef4",
+    "cpp_routes.py": "7ab7495bf4b2b19aaa3c8bf9c6b0f10456eb61c6fc2212e900a76bded55cf799",
+    "cmake_routes.py": "817a7fdc9bb6937cd1fbb5e370bd11d2c9df2273769ba34ac2dd7c339a928414",
+    "build_routes.py": "b308cb17f8f5359120e9d6b487dced85e23c53ae09135b2b864fae08d75f6979",
+    "java_routes.py": "f64a4383a90626bc9e2b1a28e46e7324d267aa4e05b316b7988967a75d8e5bde",
+    "vite_routes.py": "ddd6afca1f65df22b221b21cbc2e044578dfdc3cebe19ff55323412d6307372d"
+  },
+  "final_recheck": "Final filter bytes identical to frozen evidence; every original stream reconstructed exactly"
+}

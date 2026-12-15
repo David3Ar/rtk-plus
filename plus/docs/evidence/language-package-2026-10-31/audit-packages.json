@@ -1,0 +1,947 @@
+{
+  "audit": "RTK Luna package-manager candidate audit",
+  "created_utc": "2026-10-31T21:52:15.312834+00:00",
+  "scope": "Synthetic projects under /tmp only; local/path packages and offline mode; no global installs; raw streams and statuses captured.",
+  "inventory": {
+    "node": {
+      "available": true,
+      "path": "/opt/homebrew/bin/node"
+    },
+    "npm": {
+      "available": true,
+      "path": "/opt/homebrew/bin/npm"
+    },
+    "pnpm": {
+      "available": true,
+      "path": "/opt/homebrew/bin/pnpm"
+    },
+    "yarn": {
+      "available": false,
+      "path": null
+    },
+    "bun": {
+      "available": false,
+      "path": null
+    },
+    "uv": {
+      "available": true,
+      "path": "/opt/homebrew/bin/uv"
+    },
+    "pip": {
+      "available": true,
+      "path": "~/.agents/harness-skills/toolbox/python/.venv/bin/pip"
+    },
+    "pip3": {
+      "available": true,
+      "path": "/opt/homebrew/bin/pip3"
+    },
+    "poetry": {
+      "available": false,
+      "path": null
+    },
+    "python3": {
+      "available": true,
+      "path": "/opt/homebrew/bin/python3"
+    },
+    "pytest": {
+      "available": true,
+      "path": "~/.agents/harness-skills/toolbox/python/.venv/bin/pytest"
+    },
+    "ruff": {
+      "available": true,
+      "path": "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff"
+    },
+    "mypy": {
+      "available": false,
+      "path": null
+    },
+    "pyright": {
+      "available": false,
+      "path": null
+    }
+  },
+  "tokenizer": {
+    "name": "o200k_base",
+    "available": true
+  },
+  "current_hook_eligible": {
+    "npm install": false,
+    "npm ci": false,
+    "npm run build": false,
+    "npm run test": false,
+    "npm run lint": false,
+    "npm run typecheck": false,
+    "pnpm install": false,
+    "pnpm exec pytest": false,
+    "yarn install": false,
+    "bun install": false,
+    "uv sync": false,
+    "uv run pytest": false,
+    "uv run ruff check": false,
+    "uv pip install .": false,
+    "pip install .": false,
+    "poetry install": false,
+    "poetry run pytest": false
+  },
+  "candidate_scope": {
+    "local_install_forms": [
+      "npm install --offline",
+      "pnpm install --offline",
+      "uv sync --offline",
+      "uv pip install --offline --no-deps --target <tmp> <local-wheel>",
+      "pip install --no-index --no-deps --target <tmp> <local-wheel>"
+    ],
+    "script_wrappers": [
+      "npm run <script> [-- args]",
+      "pnpm run <script> [-- args]",
+      "pnpm exec <tool> args",
+      "uv run <tool> args",
+      "poetry run <tool> args"
+    ],
+    "conservative_scope": "only plain executable argv forms and finite non-watch operations; parse outer argv strictly, preserve entire original command/environment/args, invoke manager exactly once, preserve status and both streams; shell syntax and structured reporters remain native"
+  },
+  "results": [
+    {
+      "name": "version:node",
+      "category": "version",
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "v26.7.0\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 7,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:npm",
+      "category": "version",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "11.19.0\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 6,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:pnpm",
+      "category": "version",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "11.22.0\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 6,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:uv",
+      "category": "version",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "uv 0.13.1 (Homebrew 2026-10-14 aarch64-apple-darwin)\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 26,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:pip",
+      "category": "version",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/pip",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "pip 26.2.2 from ~/.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/pip (python 3.14)\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 45,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:pip3",
+      "category": "version",
+      "argv": [
+        "/opt/homebrew/bin/pip3",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "pip 26.2.1 from /opt/homebrew/lib/python3.14/site-packages/pip (python 3.14)\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 29,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:python3",
+      "category": "version",
+      "argv": [
+        "/opt/homebrew/bin/python3",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "Python 3.14.7\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 8,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:pytest",
+      "category": "version",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/pytest",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "pytest 9.1.1\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 8,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "version:ruff",
+      "category": "version",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff",
+        "--version"
+      ],
+      "cwd": null,
+      "status": 0,
+      "stdout": "ruff 0.16.8\n",
+      "stderr": "",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 8,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "npm:install-local-with-lifecycle-warning",
+      "category": "install-success",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "install",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--foreground-scripts"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-project",
+      "status": 0,
+      "stdout": "\n> rtk-local-warning-package@1.0.0 postinstall\n> node postinstall.js\n\nLOCAL_LIFECYCLE_STDOUT_MARKER\n\nadded 1 package in 185ms\n",
+      "stderr": "LOCAL_LIFECYCLE_WARNING_MARKER: postinstall diagnostic\nnpm warn install-scripts 1 package has install scripts not yet covered by allowScripts:\nnpm warn install-scripts   rtk-local-warning-package@1.0.0 (postinstall: node postinstall.js)\nnpm warn install-scripts\nnpm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 41,
+        "stderr": 92
+      }
+    },
+    {
+      "name": "npm:install-missing-local-dependency",
+      "category": "install-failure",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "install",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "file:../definitely-missing-package"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-project",
+      "status": 254,
+      "stdout": "",
+      "stderr": "npm error code ENOENT\nnpm error syscall open\nnpm error path /private/tmp/rtk-luna-packages-next/projects/definitely-missing-package/package.json\nnpm error errno -2\nnpm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/private/tmp/rtk-luna-packages-next/projects/definitely-missing-package/package.json'\nnpm error enoent This is related to npm not being able to find a file.\nnpm error enoent\nnpm error A complete log of this run can be found in: /tmp/rtk-luna-packages-next/projects/npm-cache/_logs/2026-10-31T21_52_10_437Z-debug-0.log\n",
+      "expected_status": 254,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 157
+      }
+    },
+    {
+      "name": "npm:run:build",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "run",
+        "build",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-scripts-project",
+      "status": 0,
+      "stdout": "\n> rtk-package-audit@1.0.0 build\n> node scripts/build.js WRAPPER_ARG_MARKER\n\nBUILD_SUCCESS_MARKER cwd=/private/tmp/rtk-luna-packages-next/projects/npm-scripts-project arg=WRAPPER_ARG_MARKER\n",
+      "stderr": "BUILD_WARNING_MARKER: preserve this warning\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 55,
+        "stderr": 9
+      }
+    },
+    {
+      "name": "npm:run:test",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "run",
+        "test",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-scripts-project",
+      "status": 0,
+      "stdout": "\n> rtk-package-audit@1.0.0 test\n> node scripts/test.js WRAPPER_ARG_MARKER\n\nTEST_SUCCESS_MARKER\nPASS test_identity_1\nSKIP test_identity_2 reason=fixture\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 47,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "npm:run:lint",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "run",
+        "lint",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-scripts-project",
+      "status": 0,
+      "stdout": "\n> rtk-package-audit@1.0.0 lint\n> node scripts/lint.js WRAPPER_ARG_MARKER\n\nLINT_SUCCESS_MARKER\nsrc/example.js:2:3 warning: FIXTURE_LINT_WARNING\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 48,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "npm:run:typecheck",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "run",
+        "typecheck",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-scripts-project",
+      "status": 0,
+      "stdout": "\n> rtk-package-audit@1.0.0 typecheck\n> node scripts/typecheck.js WRAPPER_ARG_MARKER\n\nTYPECHECK_SUCCESS_MARKER\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 34,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "npm:run:build:fail",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/npm",
+        "run",
+        "build:fail",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/npm-scripts-project",
+      "status": 23,
+      "stdout": "\n> rtk-package-audit@1.0.0 build:fail\n> node scripts/fail.js WRAPPER_ARG_MARKER\n\nCHILD_FAILURE_STDOUT_MARKER\n",
+      "stderr": "CHILD_FAILURE_STDERR_MARKER\n",
+      "expected_status": 23,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 37,
+        "stderr": 8
+      }
+    },
+    {
+      "name": "pnpm:install-local-with-lifecycle-warning",
+      "category": "install-success",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "install",
+        "--offline",
+        "--store-dir",
+        "/tmp/rtk-luna-packages-next/projects/pnpm-store",
+        "--ignore-scripts=false",
+        "--reporter=append-only"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-project",
+      "status": 1,
+      "stdout": "Progress: resolved 1, reused 0, downloaded 0, added 0\nPackages: +1\n+\nPackages are cloned from the content-addressable store to the virtual store.\n  Content-addressable store is at: /tmp/rtk-luna-packages-next/projects/pnpm-store/v11\n  Virtual store is at:             node_modules/.pnpm\nProgress: resolved 1, reused 1, downloaded 0, added 1, done\n\ndependencies:\n+ rtk-local-warning-package 1.0.0\n\n[ERR_PNPM_IGNORED_BUILDS] Ignored build scripts: rtk-local-warning-package@file:../local-warning-package\n\nRun \"pnpm approve-builds\" to pick which dependencies should be allowed to run scripts.\n",
+      "stderr": "",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 161,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "pnpm:install-missing-local-dependency",
+      "category": "install-failure",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "add",
+        "--offline",
+        "--store-dir",
+        "/tmp/rtk-luna-packages-next/projects/pnpm-store",
+        "file:../definitely-missing-package"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-project",
+      "status": 1,
+      "stdout": "[ERR_PNPM_LINKED_PKG_DIR_NOT_FOUND] Could not install from \"/private/tmp/rtk-luna-packages-next/projects/definitely-missing-package\" as it does not exist.\n\nThis error happened while installing a direct dependency of /private/tmp/rtk-luna-packages-next/projects/pnpm-project\n",
+      "stderr": "",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 67,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "pnpm:install-scripts-only-project",
+      "category": "install-success",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "install",
+        "--offline",
+        "--store-dir",
+        "/tmp/rtk-luna-packages-next/projects/pnpm-store",
+        "--reporter=append-only"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 0,
+      "stdout": "Already up to date\n\nDone in 222ms using pnpm v11.22.0\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 20,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "pnpm:run:build",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "run",
+        "build",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 0,
+      "stdout": "BUILD_SUCCESS_MARKER cwd=/private/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project arg=--\n",
+      "stderr": "$ node scripts/build.js -- WRAPPER_ARG_MARKER\nBUILD_WARNING_MARKER: preserve this warning\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 25,
+        "stderr": 21
+      }
+    },
+    {
+      "name": "pnpm:run:test",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "run",
+        "test",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 0,
+      "stdout": "TEST_SUCCESS_MARKER\nPASS test_identity_1\nSKIP test_identity_2 reason=fixture\n",
+      "stderr": "$ node scripts/test.js -- WRAPPER_ARG_MARKER\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 21,
+        "stderr": 12
+      }
+    },
+    {
+      "name": "pnpm:run:lint",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "run",
+        "lint",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 0,
+      "stdout": "LINT_SUCCESS_MARKER\nsrc/example.js:2:3 warning: FIXTURE_LINT_WARNING\n",
+      "stderr": "$ node scripts/lint.js -- WRAPPER_ARG_MARKER\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 21,
+        "stderr": 13
+      }
+    },
+    {
+      "name": "pnpm:run:typecheck",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "run",
+        "typecheck",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 0,
+      "stdout": "TYPECHECK_SUCCESS_MARKER\n",
+      "stderr": "$ node scripts/typecheck.js -- WRAPPER_ARG_MARKER\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 6,
+        "stderr": 13
+      }
+    },
+    {
+      "name": "pnpm:run:build:fail",
+      "category": "script-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "run",
+        "build:fail",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 23,
+      "stdout": "CHILD_FAILURE_STDOUT_MARKER\n[ELIFECYCLE] Command failed with exit code 23.\n",
+      "stderr": "$ node scripts/fail.js -- WRAPPER_ARG_MARKER\nCHILD_FAILURE_STDERR_MARKER\n",
+      "expected_status": 23,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 22,
+        "stderr": 21
+      }
+    },
+    {
+      "name": "pnpm:exec-node",
+      "category": "tool-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "exec",
+        "node",
+        "-e",
+        "console.log('PNPM_EXEC_MARKER '+process.argv.slice(1).join(','))",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 0,
+      "stdout": "PNPM_EXEC_MARKER WRAPPER_ARG_MARKER\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 11,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "pnpm:exec-child-failure",
+      "category": "tool-wrapper-failure",
+      "argv": [
+        "/opt/homebrew/bin/pnpm",
+        "exec",
+        "node",
+        "-e",
+        "console.log('PNPM_CHILD_OUT');console.error('PNPM_CHILD_ERR');process.exit(17)"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/pnpm-scripts-project",
+      "status": 17,
+      "stdout": "PNPM_CHILD_OUT\n",
+      "stderr": "PNPM_CHILD_ERR\n",
+      "expected_status": 17,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 5,
+        "stderr": 5
+      }
+    },
+    {
+      "name": "uv:sync-local-no-deps",
+      "category": "sync-success",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "sync",
+        "--offline",
+        "--no-install-project",
+        "--no-install-workspace"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.14.7 interpreter at: /opt/homebrew/opt/python@3.14/bin/python3.14\nCreating virtual environment at: .venv\nResolved 1 package in 1ms\nChecked in 0.00ms\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 55
+      }
+    },
+    {
+      "name": "uv:run-pytest",
+      "category": "tool-wrapper",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "/opt/homebrew/bin/python3",
+        "pytest",
+        "-q",
+        "-W",
+        "default"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 0,
+      "stdout": "...                                                                      [100%]\n=============================== warnings summary ===============================\ntest_audit.py::test_warning_preserved\n  /private/tmp/rtk-luna-packages-next/projects/python-project/test_audit.py:5: UserWarning: PYTEST_WARNING_MARKER\n    warnings.warn('PYTEST_WARNING_MARKER', UserWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n3 passed, 1 warning in 0.00s\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 99,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "uv:run-pytest-child-failure",
+      "category": "tool-wrapper-failure",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "/opt/homebrew/bin/python3",
+        "pytest",
+        "-q",
+        "-W",
+        "default"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 1,
+      "stdout": "..F                                                                      [100%]\n=================================== FAILURES ===================================\n_____________________________ test_failure_marker ______________________________\n\n    def test_failure_marker():\n        import os\n        if os.getenv('RTK_FIXTURE_FAIL') == '1':\n>           assert False, 'PYTEST_FAILURE_MARKER'\nE           AssertionError: PYTEST_FAILURE_MARKER\nE           assert False\n\ntest_audit.py:10: AssertionError\n=============================== warnings summary ===============================\ntest_audit.py::test_warning_preserved\n  /private/tmp/rtk-luna-packages-next/projects/python-project/test_audit.py:5: UserWarning: PYTEST_WARNING_MARKER\n    warnings.warn('PYTEST_WARNING_MARKER', UserWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED test_audit.py::test_failure_marker - AssertionError: PYTEST_FAILURE_MARKER\nassert False\n1 failed, 2 passed, 1 warning in 0.01s\n",
+      "stderr": "",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 213,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "uv:run-ruff",
+      "category": "tool-wrapper-structured",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "/opt/homebrew/bin/python3",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "bad.py"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 1,
+      "stdout": "bad.py:1:12: invalid-syntax: Expected a parameter or the end of the parameter list\nbad.py:1:13: invalid-syntax: Expected `)`, found newline\nFound 2 errors.\n",
+      "stderr": "",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 45,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "pip:install-missing-local",
+      "category": "install-failure",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "/tmp/rtk-luna-packages-next/projects/missing-python-package"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 1,
+      "stdout": "",
+      "stderr": "ERROR: Invalid requirement: '/tmp/rtk-luna-packages-next/projects/missing-python-package': Expected package name at the start of dependency specifier\n    /tmp/rtk-luna-packages-next/projects/missing-python-package\n    ^\nHint: It looks like a path. File '/tmp/rtk-luna-packages-next/projects/missing-python-package' does not exist.\n",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 80
+      }
+    },
+    {
+      "name": "direct:ruff:check --output-format concise bad.py",
+      "category": "direct-python-tool",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "bad.py"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 1,
+      "stdout": "bad.py:1:12: invalid-syntax: Expected a parameter or the end of the parameter list\nbad.py:1:13: invalid-syntax: Expected `)`, found newline\nFound 2 errors.\n",
+      "stderr": "",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 45,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "direct:ruff:format --check bad.py",
+      "category": "direct-python-tool",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff",
+        "format",
+        "--check",
+        "bad.py"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 2,
+      "stdout": "invalid-syntax: Expected a parameter or the end of the parameter list\n --> bad.py:1:12\n  |\n1 | def broken(:\n  |            ^\n2 |     pass\n  |\n\n",
+      "stderr": "",
+      "expected_status": 2,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 42,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "pip:install-local-wheel",
+      "category": "install-success",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--target",
+        "/tmp/rtk-luna-packages-next/projects/pip-target",
+        "/tmp/rtk-luna-packages-next/projects/rtk_package_audit-0.1.0-py3-none-any.whl"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 0,
+      "stdout": "Processing /tmp/rtk-luna-packages-next/projects/rtk_package_audit-0.1.0-py3-none-any.whl\nInstalling collected packages: rtk-package-audit\nSuccessfully installed rtk-package-audit-0.1.0\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 56,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "uv:pip-install-local-wheel",
+      "category": "install-success",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--target",
+        "/tmp/rtk-luna-packages-next/projects/uv-pip-target",
+        "/tmp/rtk-luna-packages-next/projects/rtk_package_audit-0.1.0-py3-none-any.whl"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 0,
+      "stdout": "",
+      "stderr": "Using CPython 3.14.7 interpreter at: .venv/bin/python\nResolved 1 package in 0.48ms\nPrepared 1 package in 1ms\nInstalled 1 package in 0.92ms\n + rtk-package-audit==0.1.0 (from file:///tmp/rtk-luna-packages-next/projects/rtk_package_audit-0.1.0-py3-none-any.whl)\n",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 95
+      }
+    },
+    {
+      "name": "direct:ruff:check --output-format concise good.py",
+      "category": "direct-python-tool",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "good.py"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 4,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "direct:ruff:format --check good.py",
+      "category": "direct-python-tool",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff",
+        "format",
+        "--check",
+        "good.py"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 0,
+      "stdout": "1 file already formatted\n",
+      "stderr": "",
+      "expected_status": 0,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 5,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "direct:ruff:check --output-format json bad.py",
+      "category": "direct-python-tool",
+      "argv": [
+        "~/.agents/harness-skills/toolbox/python/.venv/bin/ruff",
+        "check",
+        "--output-format",
+        "json",
+        "bad.py"
+      ],
+      "cwd": "/tmp/rtk-luna-packages-next/projects/python-project",
+      "status": 1,
+      "stdout": "[\n  {\n    \"cell\": null,\n    \"code\": \"invalid-syntax\",\n    \"end_location\": {\n      \"column\": 13,\n      \"row\": 1\n    },\n    \"filename\": \"/private/tmp/rtk-luna-packages-next/projects/python-project/bad.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 12,\n      \"row\": 1\n    },\n    \"message\": \"Expected a parameter or the end of the parameter list\",\n    \"name\": \"invalid-syntax\",\n    \"noqa_row\": null,\n    \"severity\": \"error\",\n    \"url\": null\n  },\n  {\n    \"cell\": null,\n    \"code\": \"invalid-syntax\",\n    \"end_location\": {\n      \"column\": 1,\n      \"row\": 2\n    },\n    \"filename\": \"/private/tmp/rtk-luna-packages-next/projects/python-project/bad.py\",\n    \"fix\": null,\n    \"location\": {\n      \"column\": 13,\n      \"row\": 1\n    },\n    \"message\": \"Expected `)`, found newline\",\n    \"name\": \"invalid-syntax\",\n    \"noqa_row\": null,\n    \"severity\": \"error\",\n    \"url\": null\n  }\n]",
+      "stderr": "",
+      "expected_status": 1,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 270,
+        "stderr": 0
+      }
+    },
+    {
+      "name": "availability:yarn",
+      "category": "availability",
+      "argv": [],
+      "cwd": null,
+      "status": null,
+      "stdout": "",
+      "stderr": "tool unavailable; no experiments run\n",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 7
+      }
+    },
+    {
+      "name": "availability:bun",
+      "category": "availability",
+      "argv": [],
+      "cwd": null,
+      "status": null,
+      "stdout": "",
+      "stderr": "tool unavailable; no experiments run\n",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 7
+      }
+    },
+    {
+      "name": "availability:poetry",
+      "category": "availability",
+      "argv": [],
+      "cwd": null,
+      "status": null,
+      "stdout": "",
+      "stderr": "tool unavailable; no experiments run\n",
+      "expected_status": null,
+      "expectation_met": true,
+      "o200k_base_tokens": {
+        "stdout": 0,
+        "stderr": 7
+      }
+    }
+  ]
+}

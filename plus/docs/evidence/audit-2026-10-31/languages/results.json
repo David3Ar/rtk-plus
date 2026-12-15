@@ -1,0 +1,701 @@
+[
+  {
+    "name": "pytest_mixed_statuses",
+    "argv": [
+      "~/.agents/harness-skills/toolbox/python/.venv/bin/pytest",
+      "-q",
+      "-ra",
+      "/tmp/rtk-luna-languages/fixtures/pytest/test_mix.py"
+    ],
+    "wrapper": "pytest",
+    "native": {
+      "exit": 1,
+      "stdout": ".sx.F                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________________ test_fail ___________________________________\n\n>   def test_fail(): assert 4 == 9, \"assertion marker distinctive\"\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: assertion marker distinctive\nE   assert 4 == 9\n\n/tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:7: AssertionError\n=============================== warnings summary ===============================\ntest_mix.py::test_warn\n  /tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:6: UserWarning: warning marker\n    def test_warn(): warnings.warn(\"warning marker\", UserWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:3: intentional skip marker\nXFAIL ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py::test_xfail - expected marker\nFAILED ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py::test_fail\n1 failed, 2 passed, 1 skipped, 1 xfailed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 1267,
+      "markers": {
+        "FAIL": true,
+        "ERROR": false,
+        "SKIPPED": true,
+        "XFAIL": true,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 1,
+      "stdout": "Pytest: 2 passed, 1 failed, 1 skipped, 1 xfailed in 0.01s\n\nExpected-failure outcomes:\n  XFAIL ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py::test_xfail - expected marker\n\nFailures:\n1. [FAIL] test_fail\n     /tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:7: in test_fail\n     def test_fail(): assert 4 == 9, \"assertion marker distinctive\"\n     E   AssertionError: assertion marker distinctive\n\n2. [FAIL] ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py::test_fail\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 498,
+      "markers": {
+        "FAIL": true,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": true,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 769,
+    "bypass": {
+      "exit": 1,
+      "stdout": ".sx.F                                                                    [100%]\n=================================== FAILURES ===================================\n__________________________________ test_fail ___________________________________\n\n>   def test_fail(): assert 4 == 9, \"assertion marker distinctive\"\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   AssertionError: assertion marker distinctive\nE   assert 4 == 9\n\n/tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:7: AssertionError\n=============================== warnings summary ===============================\ntest_mix.py::test_warn\n  /tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:6: UserWarning: warning marker\n    def test_warn(): warnings.warn(\"warning marker\", UserWarning)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py:3: intentional skip marker\nXFAIL ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py::test_xfail - expected marker\nFAILED ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_mix.py::test_fail\n1 failed, 2 passed, 1 skipped, 1 xfailed, 1 warning in 0.02s\n",
+      "stderr": "",
+      "has_assertion_marker": true,
+      "has_warning_marker": true,
+      "has_skip_reason": true,
+      "has_failure_name": false
+    }
+  },
+  {
+    "name": "pytest_collection_syntax_error",
+    "argv": [
+      "~/.agents/harness-skills/toolbox/python/.venv/bin/pytest",
+      "-q",
+      "/tmp/rtk-luna-languages/fixtures/pytest/test_collection.py"
+    ],
+    "wrapper": "pytest",
+    "native": {
+      "exit": 2,
+      "stdout": "\n==================================== ERRORS ====================================\n_____________________ ERROR collecting test_collection.py ______________________\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/python.py:508: in importtestmodule\n    mod = import_path(\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/pathlib.py:596: in import_path\n    importlib.import_module(module_name)\n/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:179: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:348: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ast.py:46: in parse\n    return compile(source, filename, mode, flags,\nE     File \"/tmp/rtk-luna-languages/fixtures/pytest/test_collection.py\", line 2\nE       def test_broken(:\nE                       ^\nE   SyntaxError: invalid syntax\n=========================== short test summary info ============================\nERROR ../../../../tmp/rtk-luna-languages/fixtures/pytest/test_collection.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.09s\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 2028,
+      "markers": {
+        "FAIL": false,
+        "ERROR": true,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 2,
+      "stdout": "==================================== ERRORS ====================================\n_____________________ ERROR collecting test_collection.py ______________________\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/python.py:508: in importtestmodule\n    mod = import_path(\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/pathlib.py:596: in import_path\n    importlib.import_module(module_name)\n/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n<frozen importlib._bootstrap>:1406: in _gcd_import\n    ???\n<frozen importlib._bootstrap>:1371: in _find_and_load\n    ???\n<frozen importlib._bootstrap>:1342: in _find_and_load_unlocked\n    ???\n<frozen importlib._bootstrap>:938: in _load_unlocked\n    ???\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:179: in exec_module\n    source_stat, co = _rewrite_test(fn, self.config)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n../../.agents/harness-skills/toolbox/python/.venv/lib/python3.14/site-packages/_pytest/assertion/rewrite.py:348: in _rewrite_test\n    tree = ast.parse(source, filename=strfn)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/ast.py:46: in parse\n    return compile(source, filename, mode, flags,\nE     File \"/tmp/rtk-luna-languages/fixtures/pytest/test_collection.py\", line 2\nE       def test_broken(:\nE                       ^\nE   SyntaxError: invalid syntax\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.10s\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 1870,
+      "markers": {
+        "FAIL": false,
+        "ERROR": true,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 158
+  },
+  {
+    "name": "clang_warning",
+    "argv": [
+      "clang",
+      "-Wall",
+      "-Wextra",
+      "-c",
+      "/tmp/rtk-luna-languages/fixtures/c/warn.c",
+      "-o",
+      "/tmp/rtk-luna-languages/fixtures/c/warn.o"
+    ],
+    "wrapper": "err",
+    "native": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-languages/fixtures/c/warn.c:2:22: warning: unused variable 'unused' [-Wunused-variable]\n    2 | int main(void) { int unused = 7; printf(\"marker\\n\"); return 0; }\n      |                      ^~~~~~\n1 warning generated.\n",
+      "bytes_ansi_stripped": 232,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": true,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-languages/fixtures/c/warn.c:2:22: warning: unused variable 'unused' [-Wunused-variable]\n    2 | int main(void) { int unused = 7; printf(\"marker\\n\"); return 0; }\n      |                      ^~~~~~\n1 warning generated.\n",
+      "bytes_ansi_stripped": 232,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": true,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 0
+  },
+  {
+    "name": "clang_compile_error",
+    "argv": [
+      "clang",
+      "-Wall",
+      "-c",
+      "/tmp/rtk-luna-languages/fixtures/c/bad.c",
+      "-o",
+      "/tmp/rtk-luna-languages/fixtures/c/bad.o"
+    ],
+    "wrapper": "err",
+    "native": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-languages/fixtures/c/bad.c:1:18: error: call to undeclared function 'missing_symbol'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n    1 | int main(void) { missing_symbol(); return 0; }\n      |                  ^\n1 error generated.\n",
+      "bytes_ansi_stripped": 299,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": true,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-languages/fixtures/c/bad.c:1:18: error: call to undeclared function 'missing_symbol'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n    1 | int main(void) { missing_symbol(); return 0; }\n      |                  ^\n1 error generated.\n",
+      "bytes_ansi_stripped": 299,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": true,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 0
+  },
+  {
+    "name": "shellcheck_warnings",
+    "argv": [
+      "shellcheck",
+      "-s",
+      "sh",
+      "/tmp/rtk-luna-languages/fixtures/shell/bad.sh"
+    ],
+    "wrapper": "err",
+    "native": {
+      "exit": 1,
+      "stdout": "\nIn /tmp/rtk-luna-languages/fixtures/shell/bad.sh line 2:\nif [ \"$x\" = \"y\" ]; then\n      ^-- SC2154 (warning): x is referenced but not assigned.\n\n\nIn /tmp/rtk-luna-languages/fixtures/shell/bad.sh line 3:\n  echo \"$missing\"\n        ^------^ SC2154 (warning): missing is referenced but not assigned.\n\nFor more information:\n  https://www.shellcheck.net/wiki/SC2154 -- missing is referenced but not ass...\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 400,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 1,
+      "stdout": "[FAIL] Command failed (exit code: 1)\n  if [ \"$x\" = \"y\" ]; then\n        ^-- SC2154 (warning): x is referenced but not assigned.\n  \n  \n  In /tmp/rtk-luna-languages/fixtures/shell/bad.sh line 3:\n    echo \"$missing\"\n          ^------^ SC2154 (warning): missing is referenced but not assigned.\n  \n  For more information:\n    https://www.shellcheck.net/wiki/SC2154 -- missing is referenced but not ass...\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 399,
+      "markers": {
+        "FAIL": true,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 1
+  },
+  {
+    "name": "go_build_undefined",
+    "argv": [
+      "go",
+      "build",
+      "-o",
+      "/tmp/rtk-luna-languages/fixtures/go/app",
+      "."
+    ],
+    "wrapper": "go",
+    "native": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "# fixture.local/audit\n./main.go:2:15: undefined: missing\n",
+      "bytes_ansi_stripped": 57,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": true,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 1,
+      "stdout": "Go build: 1 errors\n1. ./main.go:2:15: undefined: missing\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 57,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": true,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 0
+  },
+  {
+    "name": "go_test_assertion",
+    "argv": [
+      "go",
+      "test",
+      "-count=1",
+      "-v",
+      "."
+    ],
+    "wrapper": "go",
+    "native": {
+      "exit": 1,
+      "stdout": "FAIL\tfixture.local/audit [setup failed]\nFAIL\n",
+      "stderr": "# fixture.local/audit\nmain_test.go:2:8: package testing is not in std (/opt/homebrew/Cellar/go/1.26.6/libexec/src/testing)\n",
+      "bytes_ansi_stripped": 168,
+      "markers": {
+        "FAIL": true,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 1,
+      "stdout": "Go test: 0 passed, 1 failed in 1 packages\n\naudit [build failed]\n  main_test.go:2:8: package testing is not in std (/opt/homebrew/Cellar/go/1.26.6/libexec/src/testing)\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 167,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 1
+  },
+  {
+    "name": "cargo_check_type_error",
+    "argv": [
+      "cargo",
+      "check",
+      "--offline",
+      "--manifest-path",
+      "/tmp/rtk-luna-languages/fixtures/cargo/Cargo.toml"
+    ],
+    "wrapper": "cargo",
+    "native": {
+      "exit": 101,
+      "stdout": "",
+      "stderr": "    Checking rtk_audit_fixture v0.1.0 (/tmp/rtk-luna-languages/fixtures/cargo)\nerror[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 | fn main() { let x: u8 = \"wrong\"; println!(\"{}\", x); }\n  |                    --   ^^^^^^^ expected `u8`, found `&str`\n  |                    |\n  |                    expected due to this\n\nFor more information about this error, try `rustc --explain E0308`.\nerror: could not compile `rtk_audit_fixture` (bin \"rtk_audit_fixture\") due to 1 previous error\n",
+      "bytes_ansi_stripped": 491,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": true,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 101,
+      "stdout": "",
+      "stderr": "error[E0308]: mismatched types\n --> src/main.rs:1:25\n  |\n1 | fn main() { let x: u8 = \"wrong\"; println!(\"{}\", x); }\n  |                    --   ^^^^^^^ expected `u8`, found `&str`\n  |                    |\n  |                    expected due to this\ncargo check: 1 errors, 0 warnings (1 crates)\n",
+      "bytes_ansi_stripped": 293,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 198
+  },
+  {
+    "name": "cargo_test_assertion",
+    "argv": [
+      "cargo",
+      "test",
+      "--offline",
+      "--manifest-path",
+      "/tmp/rtk-luna-languages/fixtures/cargo/Cargo.toml",
+      "--",
+      "--nocapture"
+    ],
+    "wrapper": "cargo",
+    "native": {
+      "exit": 101,
+      "stdout": "\nrunning 1 test\ntest tests::distinctive_failure ... FAILED\n\nfailures:\n\nfailures:\n    tests::distinctive_failure\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling rtk_audit_fixture v0.1.0 (/tmp/rtk-luna-languages/fixtures/cargo)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s\n     Running unittests src/lib.rs (/tmp/rtk-luna-languages/fixtures/cargo/target/debug/deps/rtk_audit_fixture-cb6993d03097f4e6)\n\nthread 'tests::distinctive_failure' (3379445) panicked at src/lib.rs:1:61:\nassertion `left == right` failed: assertion marker rust\n  left: 2\n right: 3\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--lib`\n",
+      "bytes_ansi_stripped": 764,
+      "markers": {
+        "FAIL": true,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": true,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 101,
+      "stdout": "",
+      "stderr": "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n",
+      "bytes_ansi_stripped": 98,
+      "markers": {
+        "FAIL": true,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 666,
+    "bypass": {
+      "exit": 101,
+      "stdout": "\nrunning 1 test\ntest tests::distinctive_failure ... FAILED\n\nfailures:\n\nfailures:\n    tests::distinctive_failure\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests src/lib.rs (/tmp/rtk-luna-languages/fixtures/cargo/target/debug/deps/rtk_audit_fixture-cb6993d03097f4e6)\n\nthread 'tests::distinctive_failure' (3379951) panicked at src/lib.rs:1:61:\nassertion `left == right` failed: assertion marker rust\n  left: 2\n right: 3\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `--lib`\n",
+      "has_assertion_marker": true,
+      "has_warning_marker": false,
+      "has_skip_reason": false,
+      "has_failure_name": true
+    }
+  },
+  {
+    "name": "pytest_bad_option",
+    "argv": [
+      "~/.agents/harness-skills/toolbox/python/.venv/bin/pytest",
+      "--definitely-not-an-option"
+    ],
+    "wrapper": "pytest",
+    "native": {
+      "exit": 4,
+      "stdout": "",
+      "stderr": "ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --definitely-not-an-option\n  inifile: None\n  rootdir: ~/.codex/skills\n\n",
+      "bytes_ansi_stripped": 194,
+      "markers": {
+        "FAIL": false,
+        "ERROR": true,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": true,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 4,
+      "stdout": "",
+      "stderr": "ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --definitely-not-an-option\n  inifile: None\n  rootdir: ~/.codex/skills\n\n",
+      "bytes_ansi_stripped": 194,
+      "markers": {
+        "FAIL": false,
+        "ERROR": true,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": true,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 0
+  },
+  {
+    "name": "go_vet_format",
+    "argv": [
+      "go",
+      "vet",
+      "."
+    ],
+    "wrapper": "go",
+    "native": {
+      "exit": 1,
+      "stdout": "",
+      "stderr": "main_test.go:2:8: package testing is not in std (/opt/homebrew/Cellar/go/1.26.6/libexec/src/testing)\n",
+      "bytes_ansi_stripped": 101,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 1,
+      "stdout": "main_test.go:2:8: package testing is not in std (/opt/homebrew/Cellar/go/1.26.6/libexec/src/testing)\n",
+      "stderr": "",
+      "bytes_ansi_stripped": 101,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": 0
+  },
+  {
+    "name": "clang_success_silent",
+    "argv": [
+      "clang",
+      "-Wall",
+      "-c",
+      "/tmp/rtk-luna-languages/fixtures/c/ok.c",
+      "-o",
+      "/tmp/rtk-luna-languages/fixtures/c/ok.o"
+    ],
+    "wrapper": "err",
+    "native": {
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "bytes_ansi_stripped": 0,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "rtk": {
+      "exit": 0,
+      "stdout": "[ok] Command completed successfully (no errors)",
+      "stderr": "",
+      "bytes_ansi_stripped": 47,
+      "markers": {
+        "FAIL": false,
+        "ERROR": false,
+        "SKIPPED": false,
+        "XFAIL": false,
+        "XPASS": false,
+        "warning:": false,
+        "error:": false,
+        "assertion failed": false,
+        "undefined:": false,
+        "undefined reference": false,
+        "undefined function": false,
+        "go vet": false,
+        "PASS": false,
+        "ok\t": false
+      }
+    },
+    "exit_matches": true,
+    "ansi_stripped_savings": -47
+  }
+]

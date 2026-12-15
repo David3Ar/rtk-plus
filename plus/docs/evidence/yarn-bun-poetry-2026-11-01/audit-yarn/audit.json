@@ -1,0 +1,1134 @@
+{
+  "method": "Each real Yarn command is invoked once using capture_output. stdout/stderr bytes, text, argv and exit status are persisted immediately before any next command. Local file dependency and all caches/config are under this audit directory.",
+  "date": "2026-11-01",
+  "versions": {
+    "classic-1.22.22": {
+      "path": "/tmp/rtk-yarn-audit-20261101/yarn-classic/node_modules/yarn/bin/yarn.js",
+      "exists": true,
+      "node": "/opt/homebrew/bin/node",
+      "version_status": 0,
+      "version_stdout": "1.22.22\n",
+      "version_stderr": "",
+      "install_status": 0,
+      "install_lifecycle_counter": "1",
+      "script_statuses": {
+        "build": 1,
+        "test": 1,
+        "lint": 0,
+        "typecheck": 1,
+        "unknown": 1
+      },
+      "build_counter": null,
+      "build_forwarding": {
+        "argv_marker": false,
+        "env_marker": false
+      },
+      "test_markers": {
+        "YARN_TEST_PASS_MARKER": true,
+        "YARN_SKIP_REASON_MARKER": true,
+        "YARN_TEST_FAILURE_MARKER": true
+      },
+      "typecheck_diagnostic_count": 25
+    },
+    "berry-4.18.1": {
+      "path": "/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js",
+      "exists": true,
+      "node": "/opt/homebrew/bin/node",
+      "version_status": 0,
+      "version_stdout": "4.18.1\n",
+      "version_stderr": "",
+      "install_status": 1,
+      "install_lifecycle_counter": null,
+      "script_statuses": {
+        "build": 1,
+        "test": 1,
+        "lint": 1,
+        "typecheck": 1,
+        "unknown": 1
+      },
+      "build_counter": null,
+      "build_forwarding": {
+        "argv_marker": false,
+        "env_marker": false
+      },
+      "test_markers": {
+        "YARN_TEST_PASS_MARKER": false,
+        "YARN_SKIP_REASON_MARKER": false,
+        "YARN_TEST_FAILURE_MARKER": false
+      },
+      "typecheck_diagnostic_count": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "classic-1.22.22-00-version",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "--version"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "--version"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-00-version.stdout",
+          "text": "1.22.22\n",
+          "base64": "MS4yMi4yMgo=",
+          "sha256": "84f7e5842635f748545ad7ca26b31b147aeba83c9cc4a8652c9852b2b8f8b0c1",
+          "bytes": 8
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-00-version.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 0,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "1.22.22\n",
+          "base64": "MS4yMi4yMgo=",
+          "bytes": 8,
+          "sha256": "84f7e5842635f748545ad7ca26b31b147aeba83c9cc4a8652c9852b2b8f8b0c1",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "classic-1.22.22-01-install-json",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "install",
+        "--json",
+        "--offline",
+        "--non-interactive"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "install",
+        "--json",
+        "--offline",
+        "--non-interactive"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-01-install-json.stdout",
+          "text": "{\"type\":\"info\",\"data\":\"No lockfile found.\"}\n{\"type\":\"step\",\"data\":{\"message\":\"Resolving packages\",\"current\":1,\"total\":4}}\n{\"type\":\"step\",\"data\":{\"message\":\"Fetching packages\",\"current\":2,\"total\":4}}\n{\"type\":\"step\",\"data\":{\"message\":\"Linking dependencies\",\"current\":3,\"total\":4}}\n{\"type\":\"step\",\"data\":{\"message\":\"Building fresh packages\",\"current\":4,\"total\":4}}\n{\"type\":\"success\",\"data\":\"Saved lockfile.\"}\n",
+          "base64": "eyJ0eXBlIjoiaW5mbyIsImRhdGEiOiJObyBsb2NrZmlsZSBmb3VuZC4ifQp7InR5cGUiOiJzdGVwIiwiZGF0YSI6eyJtZXNzYWdlIjoiUmVzb2x2aW5nIHBhY2thZ2VzIiwiY3VycmVudCI6MSwidG90YWwiOjR9fQp7InR5cGUiOiJzdGVwIiwiZGF0YSI6eyJtZXNzYWdlIjoiRmV0Y2hpbmcgcGFja2FnZXMiLCJjdXJyZW50IjoyLCJ0b3RhbCI6NH19CnsidHlwZSI6InN0ZXAiLCJkYXRhIjp7Im1lc3NhZ2UiOiJMaW5raW5nIGRlcGVuZGVuY2llcyIsImN1cnJlbnQiOjMsInRvdGFsIjo0fX0KeyJ0eXBlIjoic3RlcCIsImRhdGEiOnsibWVzc2FnZSI6IkJ1aWxkaW5nIGZyZXNoIHBhY2thZ2VzIiwiY3VycmVudCI6NCwidG90YWwiOjR9fQp7InR5cGUiOiJzdWNjZXNzIiwiZGF0YSI6IlNhdmVkIGxvY2tmaWxlLiJ9Cg==",
+          "sha256": "eea3f87c238c29967ac2a4c6b6707b12c50078636877f07675debfa2cd11f261",
+          "bytes": 406
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-01-install-json.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 0,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": "1",
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "{\"type\":\"info\",\"data\":\"No lockfile found.\"}\n{\"type\":\"step\",\"data\":{\"message\":\"Resolving packages\",\"current\":1,\"total\":4}}\n{\"type\":\"step\",\"data\":{\"message\":\"Fetching packages\",\"current\":2,\"total\":4}}\n{\"type\":\"step\",\"data\":{\"message\":\"Linking dependencies\",\"current\":3,\"total\":4}}\n{\"type\":\"step\",\"data\":{\"message\":\"Building fresh packages\",\"current\":4,\"total\":4}}\n{\"type\":\"success\",\"data\":\"Saved lockfile.\"}\n",
+          "base64": "eyJ0eXBlIjoiaW5mbyIsImRhdGEiOiJObyBsb2NrZmlsZSBmb3VuZC4ifQp7InR5cGUiOiJzdGVwIiwiZGF0YSI6eyJtZXNzYWdlIjoiUmVzb2x2aW5nIHBhY2thZ2VzIiwiY3VycmVudCI6MSwidG90YWwiOjR9fQp7InR5cGUiOiJzdGVwIiwiZGF0YSI6eyJtZXNzYWdlIjoiRmV0Y2hpbmcgcGFja2FnZXMiLCJjdXJyZW50IjoyLCJ0b3RhbCI6NH19CnsidHlwZSI6InN0ZXAiLCJkYXRhIjp7Im1lc3NhZ2UiOiJMaW5raW5nIGRlcGVuZGVuY2llcyIsImN1cnJlbnQiOjMsInRvdGFsIjo0fX0KeyJ0eXBlIjoic3RlcCIsImRhdGEiOnsibWVzc2FnZSI6IkJ1aWxkaW5nIGZyZXNoIHBhY2thZ2VzIiwiY3VycmVudCI6NCwidG90YWwiOjR9fQp7InR5cGUiOiJzdWNjZXNzIiwiZGF0YSI6IlNhdmVkIGxvY2tmaWxlLiJ9Cg==",
+          "bytes": 406,
+          "sha256": "eea3f87c238c29967ac2a4c6b6707b12c50078636877f07675debfa2cd11f261",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      },
+      "structured_output_parse": [
+        {
+          "stream": "stdout",
+          "json_lines": 6,
+          "non_json_lines": []
+        },
+        {
+          "stream": "stderr",
+          "json_lines": 0,
+          "non_json_lines": []
+        }
+      ]
+    },
+    {
+      "id": "classic-1.22.22-02-run-build-forwarded",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-02-run-build-forwarded.stdout",
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node scripts/build.js YARN_ARG_ALPHA YARN_ARG_BETA\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdHMvYnVpbGQuanMgWUFSTl9BUkdfQUxQSEEgWUFSTl9BUkdfQkVUQQppbmZvIFZpc2l0IGh0dHBzOi8veWFybnBrZy5jb20vZW4vZG9jcy9jbGkvcnVuIGZvciBkb2N1bWVudGF0aW9uIGFib3V0IHRoaXMgY29tbWFuZC4K",
+          "sha256": "d0252f0c2035ab9a78f300b6114c9e011514ffc62f07c075e7cd6bf0558b4690",
+          "bytes": 174
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-02-run-build-forwarded.stderr",
+          "text": "warning From Yarn 1.0 onwards, scripts don't require \"--\" for options to be forwarded. In a future version, any explicit \"--\" will be forwarded as-is to the scripts.\nfile:///private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/scripts/build.js:1\nconst fs=require(\"fs\"); let n=+(fs.existsSync(\"BUILD_COUNTER\")?fs.readFileSync(\"BUILD_COUNTER\",\"utf8\"):0); fs.writeFileSync(\"BUILD_COUNTER\",String(n+1)); console.log(\"YARN_BUILD_CHILD_MARKER\"); console.log(\"YARN_ARGV=\"+JSON.stringify(process.argv.slice(2))); console.log(\"YARN_ENV=\"+process.env.RTK_YARN_ENV); console.error(\"YARN_BUILD_WARNING_MARKER\"); for(let i=0;i<25;i++) console.log(\"very_long_shared_asset_directory/chunk-\"+i+\".js emitted (\"+(1200+i)+\" bytes)\");\n         ^\n\nReferenceError: require is not defined in ES module scope, you can use import instead\nThis file is being treated as an ES module because it has a '.js' file extension and '/private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.\n    at file:///private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/scripts/build.js:1:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v26.7.0\nerror Command failed with exit code 1.\n",
+          "base64": "d2FybmluZyBGcm9tIFlhcm4gMS4wIG9ud2FyZHMsIHNjcmlwdHMgZG9uJ3QgcmVxdWlyZSAiLS0iIGZvciBvcHRpb25zIHRvIGJlIGZvcndhcmRlZC4gSW4gYSBmdXR1cmUgdmVyc2lvbiwgYW55IGV4cGxpY2l0ICItLSIgd2lsbCBiZSBmb3J3YXJkZWQgYXMtaXMgdG8gdGhlIHNjcmlwdHMuCmZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEvZml4dHVyZXMvY2xhc3NpYy0xLjIyLjIyL3NjcmlwdHMvYnVpbGQuanM6MQpjb25zdCBmcz1yZXF1aXJlKCJmcyIpOyBsZXQgbj0rKGZzLmV4aXN0c1N5bmMoIkJVSUxEX0NPVU5URVIiKT9mcy5yZWFkRmlsZVN5bmMoIkJVSUxEX0NPVU5URVIiLCJ1dGY4Iik6MCk7IGZzLndyaXRlRmlsZVN5bmMoIkJVSUxEX0NPVU5URVIiLFN0cmluZyhuKzEpKTsgY29uc29sZS5sb2coIllBUk5fQlVJTERfQ0hJTERfTUFSS0VSIik7IGNvbnNvbGUubG9nKCJZQVJOX0FSR1Y9IitKU09OLnN0cmluZ2lmeShwcm9jZXNzLmFyZ3Yuc2xpY2UoMikpKTsgY29uc29sZS5sb2coIllBUk5fRU5WPSIrcHJvY2Vzcy5lbnYuUlRLX1lBUk5fRU5WKTsgY29uc29sZS5lcnJvcigiWUFSTl9CVUlMRF9XQVJOSU5HX01BUktFUiIpOyBmb3IobGV0IGk9MDtpPDI1O2krKykgY29uc29sZS5sb2coInZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLSIraSsiLmpzIGVtaXR0ZWQgKCIrKDEyMDAraSkrIiBieXRlcykiKTsKICAgICAgICAgXgoKUmVmZXJlbmNlRXJyb3I6IHJlcXVpcmUgaXMgbm90IGRlZmluZWQgaW4gRVMgbW9kdWxlIHNjb3BlLCB5b3UgY2FuIHVzZSBpbXBvcnQgaW5zdGVhZApUaGlzIGZpbGUgaXMgYmVpbmcgdHJlYXRlZCBhcyBhbiBFUyBtb2R1bGUgYmVjYXVzZSBpdCBoYXMgYSAnLmpzJyBmaWxlIGV4dGVuc2lvbiBhbmQgJy9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlcy9jbGFzc2ljLTEuMjIuMjIvcGFja2FnZS5qc29uJyBjb250YWlucyAidHlwZSI6ICJtb2R1bGUiLiBUbyB0cmVhdCBpdCBhcyBhIENvbW1vbkpTIHNjcmlwdCwgcmVuYW1lIGl0IHRvIHVzZSB0aGUgJy5janMnIGZpbGUgZXh0ZW5zaW9uLgogICAgYXQgZmlsZTovLy9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlcy9jbGFzc2ljLTEuMjIuMjIvc2NyaXB0cy9idWlsZC5qczoxOjEwCiAgICBhdCBNb2R1bGVKb2IucnVuIChub2RlOmludGVybmFsL21vZHVsZXMvZXNtL21vZHVsZV9qb2I6NTY5OjI1KQogICAgYXQgYXN5bmMgbm9kZTppbnRlcm5hbC9tb2R1bGVzL2VzbS9sb2FkZXI6NjUwOjI2CiAgICBhdCBhc3luYyBhc3luY1J1bkVudHJ5UG9pbnRXaXRoRVNNTG9hZGVyIChub2RlOmludGVybmFsL21vZHVsZXMvcnVuX21haW46MTAxOjUpCgpOb2RlLmpzIHYyNi43LjAKZXJyb3IgQ29tbWFuZCBmYWlsZWQgd2l0aCBleGl0IGNvZGUgMS4K",
+          "sha256": "a1873e82a55bec0b52186aee29674f7457ead30b1b1602f9bb1e66a35143eef2",
+          "bytes": 1446
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": "1",
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node scripts/build.js YARN_ARG_ALPHA YARN_ARG_BETA\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdHMvYnVpbGQuanMgWUFSTl9BUkdfQUxQSEEgWUFSTl9BUkdfQkVUQQppbmZvIFZpc2l0IGh0dHBzOi8veWFybnBrZy5jb20vZW4vZG9jcy9jbGkvcnVuIGZvciBkb2N1bWVudGF0aW9uIGFib3V0IHRoaXMgY29tbWFuZC4K",
+          "bytes": 174,
+          "sha256": "d0252f0c2035ab9a78f300b6114c9e011514ffc62f07c075e7cd6bf0558b4690",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "warning From Yarn 1.0 onwards, scripts don't require \"--\" for options to be forwarded. In a future version, any explicit \"--\" will be forwarded as-is to the scripts.\nfile:///private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/scripts/build.js:1\nconst fs=require(\"fs\"); let n=+(fs.existsSync(\"BUILD_COUNTER\")?fs.readFileSync(\"BUILD_COUNTER\",\"utf8\"):0); fs.writeFileSync(\"BUILD_COUNTER\",String(n+1)); console.log(\"YARN_BUILD_CHILD_MARKER\"); console.log(\"YARN_ARGV=\"+JSON.stringify(process.argv.slice(2))); console.log(\"YARN_ENV=\"+process.env.RTK_YARN_ENV); console.error(\"YARN_BUILD_WARNING_MARKER\"); for(let i=0;i<25;i++) console.log(\"very_long_shared_asset_directory/chunk-\"+i+\".js emitted (\"+(1200+i)+\" bytes)\");\n         ^\n\nReferenceError: require is not defined in ES module scope, you can use import instead\nThis file is being treated as an ES module because it has a '.js' file extension and '/private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/package.json' contains \"type\": \"module\". To treat it as a CommonJS script, rename it to use the '.cjs' file extension.\n    at file:///private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/scripts/build.js:1:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v26.7.0\nerror Command failed with exit code 1.\n",
+          "base64": "d2FybmluZyBGcm9tIFlhcm4gMS4wIG9ud2FyZHMsIHNjcmlwdHMgZG9uJ3QgcmVxdWlyZSAiLS0iIGZvciBvcHRpb25zIHRvIGJlIGZvcndhcmRlZC4gSW4gYSBmdXR1cmUgdmVyc2lvbiwgYW55IGV4cGxpY2l0ICItLSIgd2lsbCBiZSBmb3J3YXJkZWQgYXMtaXMgdG8gdGhlIHNjcmlwdHMuCmZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEvZml4dHVyZXMvY2xhc3NpYy0xLjIyLjIyL3NjcmlwdHMvYnVpbGQuanM6MQpjb25zdCBmcz1yZXF1aXJlKCJmcyIpOyBsZXQgbj0rKGZzLmV4aXN0c1N5bmMoIkJVSUxEX0NPVU5URVIiKT9mcy5yZWFkRmlsZVN5bmMoIkJVSUxEX0NPVU5URVIiLCJ1dGY4Iik6MCk7IGZzLndyaXRlRmlsZVN5bmMoIkJVSUxEX0NPVU5URVIiLFN0cmluZyhuKzEpKTsgY29uc29sZS5sb2coIllBUk5fQlVJTERfQ0hJTERfTUFSS0VSIik7IGNvbnNvbGUubG9nKCJZQVJOX0FSR1Y9IitKU09OLnN0cmluZ2lmeShwcm9jZXNzLmFyZ3Yuc2xpY2UoMikpKTsgY29uc29sZS5sb2coIllBUk5fRU5WPSIrcHJvY2Vzcy5lbnYuUlRLX1lBUk5fRU5WKTsgY29uc29sZS5lcnJvcigiWUFSTl9CVUlMRF9XQVJOSU5HX01BUktFUiIpOyBmb3IobGV0IGk9MDtpPDI1O2krKykgY29uc29sZS5sb2coInZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLSIraSsiLmpzIGVtaXR0ZWQgKCIrKDEyMDAraSkrIiBieXRlcykiKTsKICAgICAgICAgXgoKUmVmZXJlbmNlRXJyb3I6IHJlcXVpcmUgaXMgbm90IGRlZmluZWQgaW4gRVMgbW9kdWxlIHNjb3BlLCB5b3UgY2FuIHVzZSBpbXBvcnQgaW5zdGVhZApUaGlzIGZpbGUgaXMgYmVpbmcgdHJlYXRlZCBhcyBhbiBFUyBtb2R1bGUgYmVjYXVzZSBpdCBoYXMgYSAnLmpzJyBmaWxlIGV4dGVuc2lvbiBhbmQgJy9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlcy9jbGFzc2ljLTEuMjIuMjIvcGFja2FnZS5qc29uJyBjb250YWlucyAidHlwZSI6ICJtb2R1bGUiLiBUbyB0cmVhdCBpdCBhcyBhIENvbW1vbkpTIHNjcmlwdCwgcmVuYW1lIGl0IHRvIHVzZSB0aGUgJy5janMnIGZpbGUgZXh0ZW5zaW9uLgogICAgYXQgZmlsZTovLy9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlcy9jbGFzc2ljLTEuMjIuMjIvc2NyaXB0cy9idWlsZC5qczoxOjEwCiAgICBhdCBNb2R1bGVKb2IucnVuIChub2RlOmludGVybmFsL21vZHVsZXMvZXNtL21vZHVsZV9qb2I6NTY5OjI1KQogICAgYXQgYXN5bmMgbm9kZTppbnRlcm5hbC9tb2R1bGVzL2VzbS9sb2FkZXI6NjUwOjI2CiAgICBhdCBhc3luYyBhc3luY1J1bkVudHJ5UG9pbnRXaXRoRVNNTG9hZGVyIChub2RlOmludGVybmFsL21vZHVsZXMvcnVuX21haW46MTAxOjUpCgpOb2RlLmpzIHYyNi43LjAKZXJyb3IgQ29tbWFuZCBmYWlsZWQgd2l0aCBleGl0IGNvZGUgMS4K",
+          "bytes": 1446,
+          "sha256": "a1873e82a55bec0b52186aee29674f7457ead30b1b1602f9bb1e66a35143eef2",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "classic-1.22.22-03-test-pass-skip-failure",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "test"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-03-test-pass-skip-failure.stdout",
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node --test test/*.test.js\nYARN_TEST_PASS_MARKER\n✔ pass marker (0.622875ms)\n﹣ skip marker (0.053583ms) # YARN_SKIP_REASON_MARKER\n✖ failure marker (0.274208ms)\nℹ tests 3\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 1\nℹ todo 0\nℹ duration_ms 46.938209\n\n✖ failing tests:\n\ntest at test/fixture.test.js:4:1\n✖ failure marker (0.274208ms)\n  AssertionError [ERR_ASSERTION]: YARN_TEST_FAILURE_MARKER\n      at TestContext.<anonymous> (file:///private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/test/fixture.test.js:4:39)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'fail',\n    diff: 'simple'\n  }\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIC0tdGVzdCB0ZXN0LyoudGVzdC5qcwpZQVJOX1RFU1RfUEFTU19NQVJLRVIK4pyUIHBhc3MgbWFya2VyICgwLjYyMjg3NW1zKQrvuaMgc2tpcCBtYXJrZXIgKDAuMDUzNTgzbXMpICMgWUFSTl9TS0lQX1JFQVNPTl9NQVJLRVIK4pyWIGZhaWx1cmUgbWFya2VyICgwLjI3NDIwOG1zKQrihLkgdGVzdHMgMwrihLkgc3VpdGVzIDAK4oS5IHBhc3MgMQrihLkgZmFpbCAxCuKEuSBjYW5jZWxsZWQgMArihLkgc2tpcHBlZCAxCuKEuSB0b2RvIDAK4oS5IGR1cmF0aW9uX21zIDQ2LjkzODIwOQoK4pyWIGZhaWxpbmcgdGVzdHM6Cgp0ZXN0IGF0IHRlc3QvZml4dHVyZS50ZXN0LmpzOjQ6MQrinJYgZmFpbHVyZSBtYXJrZXIgKDAuMjc0MjA4bXMpCiAgQXNzZXJ0aW9uRXJyb3IgW0VSUl9BU1NFUlRJT05dOiBZQVJOX1RFU1RfRkFJTFVSRV9NQVJLRVIKICAgICAgYXQgVGVzdENvbnRleHQuPGFub255bW91cz4gKGZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEvZml4dHVyZXMvY2xhc3NpYy0xLjIyLjIyL3Rlc3QvZml4dHVyZS50ZXN0LmpzOjQ6MzkpCiAgICAgIGF0IFRlc3QucnVuSW5Bc3luY1Njb3BlIChub2RlOmFzeW5jX2hvb2tzOjIyNjoxNCkKICAgICAgYXQgVGVzdC5ydW4gKG5vZGU6aW50ZXJuYWwvdGVzdF9ydW5uZXIvdGVzdDoxMzk3OjI1KQogICAgICBhdCBUZXN0LnByb2Nlc3NQZW5kaW5nU3VidGVzdHMgKG5vZGU6aW50ZXJuYWwvdGVzdF9ydW5uZXIvdGVzdDo5Njk6MTgpCiAgICAgIGF0IFRlc3QucG9zdFJ1biAobm9kZTppbnRlcm5hbC90ZXN0X3J1bm5lci90ZXN0OjE1Mzc6MTkpCiAgICAgIGF0IFRlc3QucnVuIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6MTQ2MjoxMikKICAgICAgYXQgYXN5bmMgVGVzdC5wcm9jZXNzUGVuZGluZ1N1YnRlc3RzIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6OTY5OjcpIHsKICAgIGdlbmVyYXRlZE1lc3NhZ2U6IGZhbHNlLAogICAgY29kZTogJ0VSUl9BU1NFUlRJT04nLAogICAgYWN0dWFsOiB1bmRlZmluZWQsCiAgICBleHBlY3RlZDogdW5kZWZpbmVkLAogICAgb3BlcmF0b3I6ICdmYWlsJywKICAgIGRpZmY6ICdzaW1wbGUnCiAgfQppbmZvIFZpc2l0IGh0dHBzOi8veWFybnBrZy5jb20vZW4vZG9jcy9jbGkvcnVuIGZvciBkb2N1bWVudGF0aW9uIGFib3V0IHRoaXMgY29tbWFuZC4K",
+          "sha256": "efcb38f80a1a425d16e2037c753f9110a42aad356447a1468efe7f8cb1d18db5",
+          "bytes": 1224
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-03-test-pass-skip-failure.stderr",
+          "text": "error Command failed with exit code 1.\n",
+          "base64": "ZXJyb3IgQ29tbWFuZCBmYWlsZWQgd2l0aCBleGl0IGNvZGUgMS4K",
+          "sha256": "01d54e8ead15ee75712c704d5c0651ec14479ccd33dcb0de7c93985a6d484daa",
+          "bytes": 39
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": "1",
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node --test test/*.test.js\nYARN_TEST_PASS_MARKER\n✔ pass marker (0.622875ms)\n﹣ skip marker (0.053583ms) # YARN_SKIP_REASON_MARKER\n✖ failure marker (0.274208ms)\nℹ tests 3\nℹ suites 0\nℹ pass 1\nℹ fail 1\nℹ cancelled 0\nℹ skipped 1\nℹ todo 0\nℹ duration_ms 46.938209\n\n✖ failing tests:\n\ntest at test/fixture.test.js:4:1\n✖ failure marker (0.274208ms)\n  AssertionError [ERR_ASSERTION]: YARN_TEST_FAILURE_MARKER\n      at TestContext.<anonymous> (file:///private/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22/test/fixture.test.js:4:39)\n      at Test.runInAsyncScope (node:async_hooks:226:14)\n      at Test.run (node:internal/test_runner/test:1397:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n      at Test.postRun (node:internal/test_runner/test:1537:19)\n      at Test.run (node:internal/test_runner/test:1462:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: undefined,\n    operator: 'fail',\n    diff: 'simple'\n  }\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIC0tdGVzdCB0ZXN0LyoudGVzdC5qcwpZQVJOX1RFU1RfUEFTU19NQVJLRVIK4pyUIHBhc3MgbWFya2VyICgwLjYyMjg3NW1zKQrvuaMgc2tpcCBtYXJrZXIgKDAuMDUzNTgzbXMpICMgWUFSTl9TS0lQX1JFQVNPTl9NQVJLRVIK4pyWIGZhaWx1cmUgbWFya2VyICgwLjI3NDIwOG1zKQrihLkgdGVzdHMgMwrihLkgc3VpdGVzIDAK4oS5IHBhc3MgMQrihLkgZmFpbCAxCuKEuSBjYW5jZWxsZWQgMArihLkgc2tpcHBlZCAxCuKEuSB0b2RvIDAK4oS5IGR1cmF0aW9uX21zIDQ2LjkzODIwOQoK4pyWIGZhaWxpbmcgdGVzdHM6Cgp0ZXN0IGF0IHRlc3QvZml4dHVyZS50ZXN0LmpzOjQ6MQrinJYgZmFpbHVyZSBtYXJrZXIgKDAuMjc0MjA4bXMpCiAgQXNzZXJ0aW9uRXJyb3IgW0VSUl9BU1NFUlRJT05dOiBZQVJOX1RFU1RfRkFJTFVSRV9NQVJLRVIKICAgICAgYXQgVGVzdENvbnRleHQuPGFub255bW91cz4gKGZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEvZml4dHVyZXMvY2xhc3NpYy0xLjIyLjIyL3Rlc3QvZml4dHVyZS50ZXN0LmpzOjQ6MzkpCiAgICAgIGF0IFRlc3QucnVuSW5Bc3luY1Njb3BlIChub2RlOmFzeW5jX2hvb2tzOjIyNjoxNCkKICAgICAgYXQgVGVzdC5ydW4gKG5vZGU6aW50ZXJuYWwvdGVzdF9ydW5uZXIvdGVzdDoxMzk3OjI1KQogICAgICBhdCBUZXN0LnByb2Nlc3NQZW5kaW5nU3VidGVzdHMgKG5vZGU6aW50ZXJuYWwvdGVzdF9ydW5uZXIvdGVzdDo5Njk6MTgpCiAgICAgIGF0IFRlc3QucG9zdFJ1biAobm9kZTppbnRlcm5hbC90ZXN0X3J1bm5lci90ZXN0OjE1Mzc6MTkpCiAgICAgIGF0IFRlc3QucnVuIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6MTQ2MjoxMikKICAgICAgYXQgYXN5bmMgVGVzdC5wcm9jZXNzUGVuZGluZ1N1YnRlc3RzIChub2RlOmludGVybmFsL3Rlc3RfcnVubmVyL3Rlc3Q6OTY5OjcpIHsKICAgIGdlbmVyYXRlZE1lc3NhZ2U6IGZhbHNlLAogICAgY29kZTogJ0VSUl9BU1NFUlRJT04nLAogICAgYWN0dWFsOiB1bmRlZmluZWQsCiAgICBleHBlY3RlZDogdW5kZWZpbmVkLAogICAgb3BlcmF0b3I6ICdmYWlsJywKICAgIGRpZmY6ICdzaW1wbGUnCiAgfQppbmZvIFZpc2l0IGh0dHBzOi8veWFybnBrZy5jb20vZW4vZG9jcy9jbGkvcnVuIGZvciBkb2N1bWVudGF0aW9uIGFib3V0IHRoaXMgY29tbWFuZC4K",
+          "bytes": 1224,
+          "sha256": "efcb38f80a1a425d16e2037c753f9110a42aad356447a1468efe7f8cb1d18db5",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "error Command failed with exit code 1.\n",
+          "base64": "ZXJyb3IgQ29tbWFuZCBmYWlsZWQgd2l0aCBleGl0IGNvZGUgMS4K",
+          "bytes": 39,
+          "sha256": "01d54e8ead15ee75712c704d5c0651ec14479ccd33dcb0de7c93985a6d484daa",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "classic-1.22.22-04-lint-warning",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "run",
+        "lint"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "run",
+        "lint"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-04-lint-warning.stdout",
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node scripts/lint.js\nYARN_LINT_SUCCESS_MARKER\nDone in 0.05s.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdHMvbGludC5qcwpZQVJOX0xJTlRfU1VDQ0VTU19NQVJLRVIKRG9uZSBpbiAwLjA1cy4K",
+          "sha256": "672ec063ff382a21c51196e9fc4cc130072f416fea4729899763c60aa2decf63",
+          "bytes": 99
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-04-lint-warning.stderr",
+          "text": "YARN_LINT_WARNING_MARKER\n",
+          "base64": "WUFSTl9MSU5UX1dBUk5JTkdfTUFSS0VSCg==",
+          "sha256": "1a6aa2e089178e576b01163e17b8886ba913569b9c83f180f1581e9894bc0fcd",
+          "bytes": 25
+        }
+      },
+      "status": 0,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": "1",
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node scripts/lint.js\nYARN_LINT_SUCCESS_MARKER\nDone in 0.05s.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdHMvbGludC5qcwpZQVJOX0xJTlRfU1VDQ0VTU19NQVJLRVIKRG9uZSBpbiAwLjA1cy4K",
+          "bytes": 99,
+          "sha256": "672ec063ff382a21c51196e9fc4cc130072f416fea4729899763c60aa2decf63",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "YARN_LINT_WARNING_MARKER\n",
+          "base64": "WUFSTl9MSU5UX1dBUk5JTkdfTUFSS0VSCg==",
+          "bytes": 25,
+          "sha256": "1a6aa2e089178e576b01163e17b8886ba913569b9c83f180f1581e9894bc0fcd",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "classic-1.22.22-05-typecheck-diagnostics",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "run",
+        "typecheck"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-05-typecheck-diagnostics.stdout",
+          "text": "yarn run v1.22.22\n$ tsc --noEmit --pretty false --skipLibCheck very_long_shared_source_directory/diagnostics.ts\nvery_long_shared_source_directory/diagnostics.ts(1,1): error TS2304: Cannot find name 'unknown_symbol_0'.\nvery_long_shared_source_directory/diagnostics.ts(2,1): error TS2304: Cannot find name 'unknown_symbol_1'.\nvery_long_shared_source_directory/diagnostics.ts(3,1): error TS2304: Cannot find name 'unknown_symbol_2'.\nvery_long_shared_source_directory/diagnostics.ts(4,1): error TS2304: Cannot find name 'unknown_symbol_3'.\nvery_long_shared_source_directory/diagnostics.ts(5,1): error TS2304: Cannot find name 'unknown_symbol_4'.\nvery_long_shared_source_directory/diagnostics.ts(6,1): error TS2304: Cannot find name 'unknown_symbol_5'.\nvery_long_shared_source_directory/diagnostics.ts(7,1): error TS2304: Cannot find name 'unknown_symbol_6'.\nvery_long_shared_source_directory/diagnostics.ts(8,1): error TS2304: Cannot find name 'unknown_symbol_7'.\nvery_long_shared_source_directory/diagnostics.ts(9,1): error TS2304: Cannot find name 'unknown_symbol_8'.\nvery_long_shared_source_directory/diagnostics.ts(10,1): error TS2304: Cannot find name 'unknown_symbol_9'.\nvery_long_shared_source_directory/diagnostics.ts(11,1): error TS2304: Cannot find name 'unknown_symbol_10'.\nvery_long_shared_source_directory/diagnostics.ts(12,1): error TS2304: Cannot find name 'unknown_symbol_11'.\nvery_long_shared_source_directory/diagnostics.ts(13,1): error TS2304: Cannot find name 'unknown_symbol_12'.\nvery_long_shared_source_directory/diagnostics.ts(14,1): error TS2304: Cannot find name 'unknown_symbol_13'.\nvery_long_shared_source_directory/diagnostics.ts(15,1): error TS2304: Cannot find name 'unknown_symbol_14'.\nvery_long_shared_source_directory/diagnostics.ts(16,1): error TS2304: Cannot find name 'unknown_symbol_15'.\nvery_long_shared_source_directory/diagnostics.ts(17,1): error TS2304: Cannot find name 'unknown_symbol_16'.\nvery_long_shared_source_directory/diagnostics.ts(18,1): error TS2304: Cannot find name 'unknown_symbol_17'.\nvery_long_shared_source_directory/diagnostics.ts(19,1): error TS2304: Cannot find name 'unknown_symbol_18'.\nvery_long_shared_source_directory/diagnostics.ts(20,1): error TS2304: Cannot find name 'unknown_symbol_19'.\nvery_long_shared_source_directory/diagnostics.ts(21,1): error TS2304: Cannot find name 'unknown_symbol_20'.\nvery_long_shared_source_directory/diagnostics.ts(22,1): error TS2304: Cannot find name 'unknown_symbol_21'.\nvery_long_shared_source_directory/diagnostics.ts(23,1): error TS2304: Cannot find name 'unknown_symbol_22'.\nvery_long_shared_source_directory/diagnostics.ts(24,1): error TS2304: Cannot find name 'unknown_symbol_23'.\nvery_long_shared_source_directory/diagnostics.ts(25,1): error TS2304: Cannot find name 'unknown_symbol_24'.\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCB0c2MgLS1ub0VtaXQgLS1wcmV0dHkgZmFsc2UgLS1za2lwTGliQ2hlY2sgdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cygxLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzAnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoMiwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF8xJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDMsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMicuCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cyg0LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzMnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoNSwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF80Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDYsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfNScuCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cyg3LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzYnLgp2ZXJ5X2xvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvZGlhZ25vc3RpY3MudHMoOCwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF83Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDksMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfOCcuCnZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cygxMCwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF85Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDExLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEwJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDEyLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzExJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDEzLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEyJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDE0LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEzJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDE1LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE0Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDE2LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE1Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDE3LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE2Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDE4LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE3Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDE5LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE4Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDIwLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE5Jy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDIxLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIwJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDIyLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIxJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDIzLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIyJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDI0LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIzJy4KdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzKDI1LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzI0Jy4KaW5mbyBWaXNpdCBodHRwczovL3lhcm5wa2cuY29tL2VuL2RvY3MvY2xpL3J1biBmb3IgZG9jdW1lbnRhdGlvbiBhYm91dCB0aGlzIGNvbW1hbmQuCg==",
+          "sha256": "77ce0e7925a6966ad60a8f83383244db54ecb787ca9e185f3469c3663ab713a5",
+          "bytes": 2878
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-05-typecheck-diagnostics.stderr",
+          "text": "error Command failed with exit code 1.\n",
+          "base64": "ZXJyb3IgQ29tbWFuZCBmYWlsZWQgd2l0aCBleGl0IGNvZGUgMS4K",
+          "sha256": "01d54e8ead15ee75712c704d5c0651ec14479ccd33dcb0de7c93985a6d484daa",
+          "bytes": 39
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": "1",
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "RTK-PREFIX-v1 typescript (expand @N: at line start; other lines unchanged)\n@0=\"very_long_shared_source_directory/diagnostics.ts\"\nyarn run v1.22.22\n$ tsc --noEmit --pretty false --skipLibCheck very_long_shared_source_directory/diagnostics.ts\n@0:(1,1): error TS2304: Cannot find name 'unknown_symbol_0'.\n@0:(2,1): error TS2304: Cannot find name 'unknown_symbol_1'.\n@0:(3,1): error TS2304: Cannot find name 'unknown_symbol_2'.\n@0:(4,1): error TS2304: Cannot find name 'unknown_symbol_3'.\n@0:(5,1): error TS2304: Cannot find name 'unknown_symbol_4'.\n@0:(6,1): error TS2304: Cannot find name 'unknown_symbol_5'.\n@0:(7,1): error TS2304: Cannot find name 'unknown_symbol_6'.\n@0:(8,1): error TS2304: Cannot find name 'unknown_symbol_7'.\n@0:(9,1): error TS2304: Cannot find name 'unknown_symbol_8'.\n@0:(10,1): error TS2304: Cannot find name 'unknown_symbol_9'.\n@0:(11,1): error TS2304: Cannot find name 'unknown_symbol_10'.\n@0:(12,1): error TS2304: Cannot find name 'unknown_symbol_11'.\n@0:(13,1): error TS2304: Cannot find name 'unknown_symbol_12'.\n@0:(14,1): error TS2304: Cannot find name 'unknown_symbol_13'.\n@0:(15,1): error TS2304: Cannot find name 'unknown_symbol_14'.\n@0:(16,1): error TS2304: Cannot find name 'unknown_symbol_15'.\n@0:(17,1): error TS2304: Cannot find name 'unknown_symbol_16'.\n@0:(18,1): error TS2304: Cannot find name 'unknown_symbol_17'.\n@0:(19,1): error TS2304: Cannot find name 'unknown_symbol_18'.\n@0:(20,1): error TS2304: Cannot find name 'unknown_symbol_19'.\n@0:(21,1): error TS2304: Cannot find name 'unknown_symbol_20'.\n@0:(22,1): error TS2304: Cannot find name 'unknown_symbol_21'.\n@0:(23,1): error TS2304: Cannot find name 'unknown_symbol_22'.\n@0:(24,1): error TS2304: Cannot find name 'unknown_symbol_23'.\n@0:(25,1): error TS2304: Cannot find name 'unknown_symbol_24'.\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "UlRLLVBSRUZJWC12MSB0eXBlc2NyaXB0IChleHBhbmQgQE46IGF0IGxpbmUgc3RhcnQ7IG90aGVyIGxpbmVzIHVuY2hhbmdlZCkKQDA9InZlcnlfbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9kaWFnbm9zdGljcy50cyIKeWFybiBydW4gdjEuMjIuMjIKJCB0c2MgLS1ub0VtaXQgLS1wcmV0dHkgZmFsc2UgLS1za2lwTGliQ2hlY2sgdmVyeV9sb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L2RpYWdub3N0aWNzLnRzCkAwOigxLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzAnLgpAMDooMiwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF8xJy4KQDA6KDMsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfMicuCkAwOig0LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzMnLgpAMDooNSwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF80Jy4KQDA6KDYsMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfNScuCkAwOig3LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzYnLgpAMDooOCwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF83Jy4KQDA6KDksMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93bl9zeW1ib2xfOCcuCkAwOigxMCwxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duX3N5bWJvbF85Jy4KQDA6KDExLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEwJy4KQDA6KDEyLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzExJy4KQDA6KDEzLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEyJy4KQDA6KDE0LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzEzJy4KQDA6KDE1LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE0Jy4KQDA6KDE2LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE1Jy4KQDA6KDE3LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE2Jy4KQDA6KDE4LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE3Jy4KQDA6KDE5LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE4Jy4KQDA6KDIwLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzE5Jy4KQDA6KDIxLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIwJy4KQDA6KDIyLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIxJy4KQDA6KDIzLDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIyJy4KQDA6KDI0LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzIzJy4KQDA6KDI1LDEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25fc3ltYm9sXzI0Jy4KaW5mbyBWaXNpdCBodHRwczovL3lhcm5wa2cuY29tL2VuL2RvY3MvY2xpL3J1biBmb3IgZG9jdW1lbnRhdGlvbiBhYm91dCB0aGlzIGNvbW1hbmQuCg==",
+          "bytes": 1882,
+          "sha256": "c89ce70e9fe69a0810c7f8fff9e87e585bce1f6f93de92b64f1d10a5082326f5",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "error Command failed with exit code 1.\n",
+          "base64": "ZXJyb3IgQ29tbWFuZCBmYWlsZWQgd2l0aCBleGl0IGNvZGUgMS4K",
+          "bytes": 39,
+          "sha256": "01d54e8ead15ee75712c704d5c0651ec14479ccd33dcb0de7c93985a6d484daa",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "classic-1.22.22-06-unknown-script-failure",
+      "yarn": "classic-1.22.22",
+      "command": [
+        "yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/classic-1.22.22/yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/classic-1.22.22",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-06-unknown-script-failure.stdout",
+          "text": "yarn run v1.22.22\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKaW5mbyBWaXNpdCBodHRwczovL3lhcm5wa2cuY29tL2VuL2RvY3MvY2xpL3J1biBmb3IgZG9jdW1lbnRhdGlvbiBhYm91dCB0aGlzIGNvbW1hbmQuCg==",
+          "sha256": "a8908bb487a7d0d57724b5898ef1073af48f02f233da203367b3a7da1c85261b",
+          "bytes": 103
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/classic-1.22.22-06-unknown-script-failure.stderr",
+          "text": "error Command \"rtk-audit-unknown-script\" not found.\n",
+          "base64": "ZXJyb3IgQ29tbWFuZCAicnRrLWF1ZGl0LXVua25vd24tc2NyaXB0IiBub3QgZm91bmQuCg==",
+          "sha256": "ad4a443ead53bcab669a565d06829d0ce5aff29295e442a870bbc455024755a1",
+          "bytes": 52
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/classic-1.22.22",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": "1",
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "yarn run v1.22.22\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKaW5mbyBWaXNpdCBodHRwczovL3lhcm5wa2cuY29tL2VuL2RvY3MvY2xpL3J1biBmb3IgZG9jdW1lbnRhdGlvbiBhYm91dCB0aGlzIGNvbW1hbmQuCg==",
+          "bytes": 103,
+          "sha256": "a8908bb487a7d0d57724b5898ef1073af48f02f233da203367b3a7da1c85261b",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "error Command \"rtk-audit-unknown-script\" not found.\n",
+          "base64": "ZXJyb3IgQ29tbWFuZCAicnRrLWF1ZGl0LXVua25vd24tc2NyaXB0IiBub3QgZm91bmQuCg==",
+          "bytes": 52,
+          "sha256": "ad4a443ead53bcab669a565d06829d0ce5aff29295e442a870bbc455024755a1",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "berry-4.18.1-07-version",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "--version"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "--version"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-07-version.stdout",
+          "text": "4.18.1\n",
+          "base64": "NC4xOC4xCg==",
+          "sha256": "1dc6ecaaf89f583fd99219d6e984dc795cac20814c897af2417a6cd355cc84d0",
+          "bytes": 7
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-07-version.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 0,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "4.18.1\n",
+          "base64": "NC4xOC4xCg==",
+          "bytes": 7,
+          "sha256": "1dc6ecaaf89f583fd99219d6e984dc795cac20814c897af2417a6cd355cc84d0",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "berry-4.18.1-08-install-json",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "install",
+        "--json",
+        "--immutable-cache"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "install",
+        "--json",
+        "--immutable-cache"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-08-install-json.stdout",
+          "text": "Internal Error: Cache path does not exist.\n    at t.setup (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:197:3242)\n    at async t.find (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:197:2144)\n    at async t1.execute (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:488:17400)\n    at async t1.validateAndExecute (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:96:787)\n    at async t.run (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:100:3263)\n    at async Njt (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:773:8146)\n    at async _O (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:774:142)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IENhY2hlIHBhdGggZG9lcyBub3QgZXhpc3QuCiAgICBhdCB0LnNldHVwICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTk3OjMyNDIpCiAgICBhdCBhc3luYyB0LmZpbmQgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoxOTc6MjE0NCkKICAgIGF0IGFzeW5jIHQxLmV4ZWN1dGUgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczo0ODg6MTc0MDApCiAgICBhdCBhc3luYyB0MS52YWxpZGF0ZUFuZEV4ZWN1dGUgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczo5Njo3ODcpCiAgICBhdCBhc3luYyB0LnJ1biAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjEwMDozMjYzKQogICAgYXQgYXN5bmMgTmp0ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6NzczOjgxNDYpCiAgICBhdCBhc3luYyBfTyAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjc3NDoxNDIpCg==",
+          "sha256": "d555b36b58cc192a9b19fb32b9aa1afb32bee7efcd5de0c5841dced15bda626c",
+          "bytes": 901
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-08-install-json.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "Internal Error: Cache path does not exist.\n    at t.setup (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:197:3242)\n    at async t.find (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:197:2144)\n    at async t1.execute (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:488:17400)\n    at async t1.validateAndExecute (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:96:787)\n    at async t.run (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:100:3263)\n    at async Njt (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:773:8146)\n    at async _O (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:774:142)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IENhY2hlIHBhdGggZG9lcyBub3QgZXhpc3QuCiAgICBhdCB0LnNldHVwICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTk3OjMyNDIpCiAgICBhdCBhc3luYyB0LmZpbmQgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoxOTc6MjE0NCkKICAgIGF0IGFzeW5jIHQxLmV4ZWN1dGUgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczo0ODg6MTc0MDApCiAgICBhdCBhc3luYyB0MS52YWxpZGF0ZUFuZEV4ZWN1dGUgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczo5Njo3ODcpCiAgICBhdCBhc3luYyB0LnJ1biAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjEwMDozMjYzKQogICAgYXQgYXN5bmMgTmp0ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6NzczOjgxNDYpCiAgICBhdCBhc3luYyBfTyAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjc3NDoxNDIpCg==",
+          "bytes": 901,
+          "sha256": "d555b36b58cc192a9b19fb32b9aa1afb32bee7efcd5de0c5841dced15bda626c",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      },
+      "structured_output_parse": [
+        {
+          "stream": "stdout",
+          "json_lines": 0,
+          "non_json_lines": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "stream": "stderr",
+          "json_lines": 0,
+          "non_json_lines": []
+        }
+      ]
+    },
+    {
+      "id": "berry-4.18.1-09-run-build-forwarded",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-09-run-build-forwarded.stdout",
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "bytes": 1282
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-09-run-build-forwarded.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "bytes": 1282,
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "berry-4.18.1-10-test-pass-skip-failure",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "test"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-10-test-pass-skip-failure.stdout",
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "bytes": 1282
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-10-test-pass-skip-failure.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "bytes": 1282,
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "berry-4.18.1-11-lint-warning",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "run",
+        "lint"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "run",
+        "lint"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-11-lint-warning.stdout",
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "bytes": 1282
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-11-lint-warning.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "bytes": 1282,
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "berry-4.18.1-12-typecheck-diagnostics",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "run",
+        "typecheck"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "run",
+        "typecheck"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-12-typecheck-diagnostics.stdout",
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "bytes": 1282
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-12-typecheck-diagnostics.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "bytes": 1282,
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    },
+    {
+      "id": "berry-4.18.1-13-unknown-script-failure",
+      "yarn": "berry-4.18.1",
+      "command": [
+        "yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "actual_argv": [
+        "/tmp/rtk-yarn-audit-20261101/bin/berry-4.18.1/yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures/berry-4.18.1",
+      "hook_eligible": false,
+      "captured": true,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-13-unknown-script-failure.stdout",
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "bytes": 1282
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams/berry-4.18.1-13-unknown-script-failure.stderr",
+          "text": "",
+          "base64": "",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0
+        }
+      },
+      "status": 1,
+      "environment": {
+        "RTK_YARN_ENV": "YARN_ENV_FORWARD_MARKER",
+        "HOME": "/tmp/rtk-yarn-audit-20261101/homes/berry-4.18.1",
+        "YARN_ENABLE_NETWORK": "0"
+      },
+      "counter_after": null,
+      "build_counter_after": null,
+      "package_codec_candidate": {
+        "stdout": {
+          "text": "Internal Error: rtk-yarn-audit-app@workspace:.: This package doesn't seem to be present in your lockfile; run \"yarn install\" to update the lockfile\n    at QO.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:206:4607)\n    at Dy.getCandidates (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:143:1311)\n    at /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8429\n    at Fw (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:45058)\n    at ot (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:8409)\n    at async Promise.allSettled (index 0)\n    at async bf (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:44386)\n    at async /private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:9175\n    at async rs.startProgressPromise (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:142:130224)\n    at async t.resolveEverything (/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js:211:7147)\n",
+          "base64": "SW50ZXJuYWwgRXJyb3I6IHJ0ay15YXJuLWF1ZGl0LWFwcEB3b3Jrc3BhY2U6LjogVGhpcyBwYWNrYWdlIGRvZXNuJ3Qgc2VlbSB0byBiZSBwcmVzZW50IGluIHlvdXIgbG9ja2ZpbGU7IHJ1biAieWFybiBpbnN0YWxsIiB0byB1cGRhdGUgdGhlIGxvY2tmaWxlCiAgICBhdCBRTy5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjA2OjQ2MDcpCiAgICBhdCBEeS5nZXRDYW5kaWRhdGVzICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQzOjEzMTEpCiAgICBhdCAvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjg0MjkKICAgIGF0IEZ3ICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ1MDU4KQogICAgYXQgb3QgKC9wcml2YXRlL3RtcC9ydGsteWFybi1hdWRpdC0yMDI2MTEwMS95YXJuLWJlcnJ5L25vZGVfbW9kdWxlcy9AeWFybnBrZy9jbGktZGlzdC9iaW4veWFybi5qczoyMTE6ODQwOSkKICAgIGF0IGFzeW5jIFByb21pc2UuYWxsU2V0dGxlZCAoaW5kZXggMCkKICAgIGF0IGFzeW5jIGJmICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MTQyOjQ0Mzg2KQogICAgYXQgYXN5bmMgL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjIxMTo5MTc1CiAgICBhdCBhc3luYyBycy5zdGFydFByb2dyZXNzUHJvbWlzZSAoL3ByaXZhdGUvdG1wL3J0ay15YXJuLWF1ZGl0LTIwMjYxMTAxL3lhcm4tYmVycnkvbm9kZV9tb2R1bGVzL0B5YXJucGtnL2NsaS1kaXN0L2Jpbi95YXJuLmpzOjE0MjoxMzAyMjQpCiAgICBhdCBhc3luYyB0LnJlc29sdmVFdmVyeXRoaW5nICgvcHJpdmF0ZS90bXAvcnRrLXlhcm4tYXVkaXQtMjAyNjExMDEveWFybi1iZXJyeS9ub2RlX21vZHVsZXMvQHlhcm5wa2cvY2xpLWRpc3QvYmluL3lhcm4uanM6MjExOjcxNDcpCg==",
+          "bytes": 1282,
+          "sha256": "fe31fe4cdedeb2b086fc0b13cd8f38b8f1e0c386bf4165602e193b42c108263c",
+          "exact_expand": true
+        },
+        "stderr": {
+          "text": "",
+          "base64": "",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "exact_expand": true
+        }
+      }
+    }
+  ],
+  "routing_probes": [
+    {
+      "command": [
+        "yarn",
+        "--version"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "install",
+        "--json",
+        "--offline",
+        "--non-interactive"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "lint"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "typecheck"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "--version"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "install",
+        "--json",
+        "--immutable-cache"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "build",
+        "--",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "test"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "lint"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "typecheck"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "rtk-audit-unknown-script"
+      ],
+      "hook_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "install",
+        "--json",
+        "--offline"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "install",
+        "--immutable"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "build",
+        "--watch"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "test",
+        "--json"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "run",
+        "dev"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "workspaces",
+        "foreach",
+        "-A",
+        "run",
+        "test"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    },
+    {
+      "command": [
+        "yarn",
+        "plugin",
+        "import",
+        "interactive-tools"
+      ],
+      "hook_eligible": false,
+      "exact_eligible": false
+    }
+  ],
+  "limits": [
+    "Yarn is not currently a reviewed hook route; all Yarn calls are native. package_routes.compact is evaluated only as a reversible candidate on frozen output.",
+    "Token counts use o200k_base if the optional local tiktoken environment is available."
+  ],
+  "host_tools": {
+    "node": "/opt/homebrew/bin/node",
+    "npm": "/opt/homebrew/bin/npm",
+    "pnpm": "/opt/homebrew/bin/pnpm",
+    "yarn": null,
+    "corepack": null,
+    "tsc": "~/.agents/harness-skills/toolbox/node/node_modules/.bin/tsc"
+  },
+  "toolchain_versions": {
+    "node": {
+      "argv": [
+        "/opt/homebrew/bin/node",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "v26.7.0\n",
+      "stderr": ""
+    },
+    "npm": {
+      "argv": [
+        "npm",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "11.19.0\n",
+      "stderr": ""
+    },
+    "pnpm": {
+      "argv": [
+        "pnpm",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "11.22.0\n",
+      "stderr": ""
+    }
+  }
+}

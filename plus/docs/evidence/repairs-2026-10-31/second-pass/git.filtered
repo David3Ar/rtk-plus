@@ -1,0 +1,32 @@
+RTK-PREFIX-v1 git (expand @N after Git status columns; before rg line)
+@0="long_directory/another_directory/"
+A  @0:file_0.txt
+A  @0:file_1.txt
+A  @0:file_10.txt
+A  @0:file_11.txt
+A  @0:file_12.txt
+A  @0:file_13.txt
+A  @0:file_14.txt
+A  @0:file_15.txt
+A  @0:file_16.txt
+A  @0:file_17.txt
+A  @0:file_18.txt
+A  @0:file_19.txt
+A  @0:file_2.txt
+A  @0:file_20.txt
+A  @0:file_21.txt
+A  @0:file_22.txt
+A  @0:file_23.txt
+A  @0:file_24.txt
+A  @0:file_25.txt
+A  @0:file_26.txt
+A  @0:file_27.txt
+A  @0:file_28.txt
+A  @0:file_29.txt
+A  @0:file_3.txt
+A  @0:file_4.txt
+A  @0:file_5.txt
+A  @0:file_6.txt
+A  @0:file_7.txt
+A  @0:file_8.txt
+A  @0:file_9.txt

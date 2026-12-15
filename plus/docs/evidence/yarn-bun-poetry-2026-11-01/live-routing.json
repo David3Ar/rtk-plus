@@ -1,0 +1,50 @@
+{
+  "method": "Ordinary unprefixed calls in active host. Tool output is combined display; independent frozen verifiers cover separate stream equality. Known deliberate errors return status1.",
+  "runs": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "yarn",
+        "command": "/tmp/rtk-live-managers-20261101/bin/yarn run typecheck",
+        "cwd": "/tmp/rtk-live-managers-20261101/yarn",
+        "result": {
+          "chunk_id": "ef02dd",
+          "wall_time_seconds": 0.433647792,
+          "exit_code": 1,
+          "original_token_count": 630,
+          "output": "RTK-PREFIX-v1 typescript (expand @N: at line start; other lines unchanged)\n@0=\"long_source_directory/repeated_filename_for_live_manager_routing.ts\"\nyarn run v1.22.22\n$ node run.cjs\n@0:(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(2,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(3,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(4,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(5,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(6,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(7,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(8,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(9,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(10,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(11,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(12,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(13,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(14,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(15,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(16,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(17,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(18,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(19,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(20,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(21,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(22,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(23,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(24,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(25,7): error TS2322: Type 'string' is not assignable to type 'number'.\ninfo Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.\nwarning Skipping preferred cache folder \"~/Library/Caches/Yarn\" because it is not writable.\nwarning Selected the next writable cache folder in the list, will be \"/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/.yarn-cache-501\".\nwarning Cannot find a suitable global folder. Tried these: \"/usr/local, ~/.yarn\"\nerror Command failed with exit code 1.\n"
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "bun",
+        "command": "/tmp/rtk-bun-audit-20261101/bin/bun run typecheck",
+        "cwd": "/tmp/rtk-live-managers-20261101/bun",
+        "result": {
+          "chunk_id": "777213",
+          "wall_time_seconds": 0.192822958,
+          "exit_code": 1,
+          "original_token_count": 519,
+          "output": "RTK-PREFIX-v1 typescript (expand @N: at line start; other lines unchanged)\n@0=\"long_source_directory/repeated_filename_for_live_manager_routing.ts\"\n@0:(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(2,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(3,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(4,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(5,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(6,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(7,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(8,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(9,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(10,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(11,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(12,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(13,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(14,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(15,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(16,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(17,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(18,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(19,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(20,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(21,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(22,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(23,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(24,7): error TS2322: Type 'string' is not assignable to type 'number'.\n@0:(25,7): error TS2322: Type 'string' is not assignable to type 'number'.\n$ node run.cjs\nerror: script \"typecheck\" exited with code 1\n"
+        }
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "name": "poetry",
+        "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format concise long_source_directory/repeated_filename_for_live_manager_routing.py",
+        "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+        "result": {
+          "chunk_id": "465f0d",
+          "wall_time_seconds": 0.335184375,
+          "exit_code": 1,
+          "original_token_count": 265,
+          "output": "RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)\n@0=\"long_source_directory/repeated_filename_for_live_manager_routing.py:\"\n@0:1:14: F401 [*] `os` imported but unused\n@0:2:14: F401 [*] `os` imported but unused\n@0:3:14: F401 [*] `os` imported but unused\n@0:4:14: F401 [*] `os` imported but unused\n@0:5:14: F401 [*] `os` imported but unused\n@0:6:14: F401 [*] `os` imported but unused\n@0:7:14: F401 [*] `os` imported but unused\n@0:8:14: F401 [*] `os` imported but unused\n@0:9:14: F401 [*] `os` imported but unused\n@0:10:14: F401 [*] `os` imported but unused\n@0:11:14: F401 [*] `os` imported but unused\n@0:12:14: F401 [*] `os` imported but unused\n@0:13:14: F401 [*] `os` imported but unused\n@0:14:14: F401 [*] `os` imported but unused\n@0:15:14: F401 [*] `os` imported but unused\n@0:16:14: F401 [*] `os` imported but unused\n@0:17:14: F401 [*] `os` imported but unused\n@0:18:14: F401 [*] `os` imported but unused\n@0:19:14: F401 [*] `os` imported but unused\n@0:20:14: F401 [*] `os` imported but unused\nFound 20 errors.\n[*] 20 fixable with `--fix`.\n"
+        }
+      }
+    }
+  ]
+}

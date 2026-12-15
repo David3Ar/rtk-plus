@@ -1,0 +1,96 @@
+{
+  "audit": "Maintained harness hardening miniverification",
+  "created_utc": "2026-11-01T10:38:32Z",
+  "project": "~/.codex/skills",
+  "source_input": "/tmp/rtk-sol-managers-20261101/continued/results.json",
+  "native_bun_jobs_run": false,
+  "focused_test": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.14/bin/python3.14",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "~/.codex/skills/rtk/scripts",
+      "-p",
+      "test_manager_routes.py"
+    ],
+    "cwd": "~/.codex/skills",
+    "returncode": 0,
+    "stdout_b64": "",
+    "stderr_b64": "Li4uLi4KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpSYW4gNSB0ZXN0cyBpbiAwLjgyMHMKCk9LCg==",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "b1a60c5eaa4b0e8322fd7e3c8835c831d3f400c4c56d2573cb47bac66a8d3a69",
+    "stdout": "",
+    "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.820s\n\nOK\n"
+  },
+  "frozen_replay": {
+    "case": "bun-typecheck-25-errors",
+    "command": [
+      "/tmp/rtk-bun-audit-20261101/bin/bun",
+      "run",
+      "typecheck"
+    ],
+    "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+    "replay_cwd": "/private/tmp/rtk-final-harness-verify-20261101/fresh-replay-cwd",
+    "cwd_substituted": true,
+    "native_status": 1,
+    "native_route": false,
+    "native_sha256": {
+      "stdout": "cb7185825693f147f011a34593d237ea1102bffa0e8baf2990434b025c9277b3",
+      "stderr": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e"
+    },
+    "sol_filtered_sha256_expected": {
+      "stdout": "babd6057cd0222e3a1153fc5062729afc79eea9678855dbe200c226f33f3637e",
+      "stderr": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e"
+    },
+    "sol_token_measurement_expected": {
+      "native": 987,
+      "filtered": 726,
+      "percent": 26.44
+    },
+    "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run typecheck",
+    "replay_count": 1,
+    "filtered_status": 1,
+    "filtered_sha256": {
+      "stdout": "babd6057cd0222e3a1153fc5062729afc79eea9678855dbe200c226f33f3637e",
+      "stderr": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e"
+    },
+    "filtered_b64": {
+      "stdout": "UlRLLVBSRUZJWC12MSB0eXBlc2NyaXB0IChleHBhbmQgQE46IGF0IGxpbmUgc3RhcnQ7IG90aGVyIGxpbmVzIHVuY2hhbmdlZCkKQDA9Imxvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvcmVwZWF0ZWRfZGlhZ25vc3RpY19maWxlbmFtZV9mb3JfbWFuYWdlcl9ldmlkZW5jZS50cyIKQDA6KDEsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpAMDooMiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCkAwOigzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDQsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpAMDooNSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCkAwOig2LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDcsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpAMDooOCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCkAwOig5LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDEwLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDExLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDEyLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDEzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE1LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE2LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE3LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE4LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE5LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIwLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIxLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIyLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDI0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDI1LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4K",
+      "stderr": "JCAvVXNlcnMvZGF2aWRlX2FpLWxhYi8uYWdlbnRzL2hhcm5lc3Mtc2tpbGxzL3Rvb2xib3gvbm9kZS9ub2RlX21vZHVsZXMvLmJpbi90c2MgLS1ub0VtaXQgLS1wcmV0dHkgZmFsc2UgLS1pZ25vcmVDb25maWcgbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzCmVycm9yOiBzY3JpcHQgInR5cGVjaGVjayIgZXhpdGVkIHdpdGggY29kZSAxCg=="
+    },
+    "expected_package_compact_sha256": {
+      "stdout": "babd6057cd0222e3a1153fc5062729afc79eea9678855dbe200c226f33f3637e",
+      "stderr": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e"
+    },
+    "tokens_measured_by_maintained_helper": null,
+    "checks": {
+      "full_hook_outer_argv_exact": true,
+      "absolute_shim_used": true,
+      "shim_basename_matches_bun": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "status_exact": true,
+      "stdout_expected_compact_sha256": true,
+      "stderr_expected_compact_sha256": true,
+      "stdout_filtered_bytes": 2028,
+      "stderr_filtered_bytes": 247,
+      "stdout_native_bytes": 3816,
+      "stderr_native_bytes": 247
+    }
+  },
+  "source_sha256": {
+    "rtk/scripts/manager_evidence.py": "92e76c72ff4eb100dfcc2977e12582713b927e25efd1dbb618d7ddba8af53c64",
+    "rtk/scripts/test_manager_routes.py": "cf6f8c20fecc5fd4200a0efd37ba0682bd9d9b49f12786fdfbfd8201e2290911",
+    "rtk/scripts/package_routes.py": "05bf519b9baba7b8e3671083655ffa50f8b6b247a852cded97af3e77750e0b4f",
+    "rtk/scripts/package_args.py": "2f7f03514d47414ebf079444396efaaa829548fd48600a66dbfbabeb18a1e8b2",
+    "rtk/scripts/exact_routes.py": "66d9f623714e53ed23f9db82f2d2d2b8d170c2318d567f1022269aaf94427c46",
+    "rtk/scripts/hook.py": "16d430703e40a6ca0adfce605f9b974e12588e0eb9cbd8a7074c0e17b20367bc"
+  },
+  "input_sha256": {
+    "/tmp/rtk-sol-managers-20261101/continued/results.json": "5d1beef09e5d77acc9bf9763307cf7c5588e14952391f32602ff4fb5f5871fbc"
+  },
+  "maintained_evidence_sha256": "98bc12dbbc7ec32a2de25ee870ed0b71b4239bba20ae12871577a32789362e7a",
+  "verifier_sha256": "2c50d20853974d9174d33f82475b83caa0302823026d9ec14a27947e1ef47f5b"
+}

@@ -1,0 +1,618 @@
+{
+  "method": "One native invocation per bounded synthetic case with RTK_DISABLED=1; captured stdout/stderr base64 and sha256, exit status, hook eligibility; no user projects.",
+  "date": "2026-10-31",
+  "versions": {
+    "cargo": {
+      "available": true,
+      "path": "/opt/homebrew/bin/cargo",
+      "status": 0,
+      "stdout": "cargo 1.97.1 (c980f4866 2026-06-30) (Homebrew)\n",
+      "stderr": ""
+    },
+    "rustc": {
+      "available": true,
+      "path": "/opt/homebrew/bin/rustc",
+      "status": 0,
+      "stdout": "rustc 1.97.1 (8bab26f4f 2026-07-14) (Homebrew)\n",
+      "stderr": ""
+    },
+    "rustfmt": {
+      "available": true,
+      "path": "/opt/homebrew/bin/rustfmt",
+      "status": 0,
+      "stdout": "rustfmt 1.9.0\n",
+      "stderr": ""
+    },
+    "go": {
+      "available": true,
+      "path": "/opt/homebrew/bin/go",
+      "status": 0,
+      "stdout": "go version go1.26.6 darwin/arm64\n",
+      "stderr": ""
+    },
+    "gcc": {
+      "available": true,
+      "path": "/usr/bin/gcc",
+      "status": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": ""
+    },
+    "gcc-16": {
+      "available": true,
+      "path": "/opt/homebrew/bin/gcc-16",
+      "status": 0,
+      "stdout": "gcc-16 (Homebrew GCC 16.2.0) 16.2.0\nCopyright (C) 2026 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "stderr": ""
+    },
+    "clang": {
+      "available": true,
+      "path": "/usr/bin/clang",
+      "status": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": ""
+    },
+    "cc": {
+      "available": true,
+      "path": "/usr/bin/cc",
+      "status": 0,
+      "stdout": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+      "stderr": ""
+    },
+    "dotnet": {
+      "available": false
+    },
+    "swift": {
+      "available": true,
+      "path": "/usr/bin/swift",
+      "status": 0,
+      "stdout": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0\n",
+      "stderr": "swift-driver version: 1.148.6 "
+    }
+  },
+  "cases": [
+    {
+      "name": "cargo check success + warning",
+      "argv": [
+        "cargo",
+        "check",
+        "--offline",
+        "--color",
+        "never"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/rust",
+      "status": 0,
+      "stdout": "",
+      "stderr": "    Checking rtk_rust_probe v0.1.0 (/private/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/rust)\nwarning: unused variable: `unused_binding`\n --> src/lib.rs:1:30\n  |\n1 | pub fn warning_probe() { let unused_binding = 7; }\n  |                              ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_unused_binding`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `rtk_rust_probe` (lib) generated 1 warning (run `cargo fix --lib -p rtk_rust_probe` to apply 1 suggestion)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s\n",
+      "stdout_b64": "",
+      "stderr_b64": "ICAgIENoZWNraW5nIHJ0a19ydXN0X3Byb2JlIHYwLjEuMCAoL3ByaXZhdGUvdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLW5hdGl2ZS0zODZ4bHkwNi9ydXN0KQp3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGU6IGB1bnVzZWRfYmluZGluZ2AKIC0tPiBzcmMvbGliLnJzOjE6MzAKICB8CjEgfCBwdWIgZm4gd2FybmluZ19wcm9iZSgpIHsgbGV0IHVudXNlZF9iaW5kaW5nID0gNzsgfQogIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBeXl5eXl5eXl5eXl5eXiBoZWxwOiBpZiB0aGlzIGlzIGludGVudGlvbmFsLCBwcmVmaXggaXQgd2l0aCBhbiB1bmRlcnNjb3JlOiBgX3VudXNlZF9iaW5kaW5nYAogIHwKICA9IG5vdGU6IGAjW3dhcm4odW51c2VkX3ZhcmlhYmxlcyldYCAocGFydCBvZiBgI1t3YXJuKHVudXNlZCldYCkgb24gYnkgZGVmYXVsdAoKd2FybmluZzogYHJ0a19ydXN0X3Byb2JlYCAobGliKSBnZW5lcmF0ZWQgMSB3YXJuaW5nIChydW4gYGNhcmdvIGZpeCAtLWxpYiAtcCBydGtfcnVzdF9wcm9iZWAgdG8gYXBwbHkgMSBzdWdnZXN0aW9uKQogICAgRmluaXNoZWQgYGRldmAgcHJvZmlsZSBbdW5vcHRpbWl6ZWQgKyBkZWJ1Z2luZm9dIHRhcmdldChzKSBpbiAwLjI0cwo=",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "03ff514d93f517c910fbb061e94d96b1c37b301bc62f7955ffe4b23c9a8e76bf",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "cargo test failure + ignored skip",
+      "argv": [
+        "cargo",
+        "test",
+        "--offline",
+        "--color",
+        "never"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/rust",
+      "status": 101,
+      "stdout": "\nrunning 2 tests\ntest tests::skipped ... ignored, RUST_SKIP_MARKER\ntest tests::fails_distinctively ... FAILED\n\nfailures:\n\n---- tests::fails_distinctively stdout ----\n\nthread 'tests::fails_distinctively' (4372534) panicked at src/lib.rs:2:60:\nassertion `left == right` failed: RUST_FAIL_MARKER\n  left: 1\n right: 2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    tests::fails_distinctively\n\ntest result: FAILED. 0 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n",
+      "stderr": "   Compiling rtk_rust_probe v0.1.0 (/private/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/rust)\nwarning: unused variable: `unused_binding`\n --> src/lib.rs:1:30\n  |\n1 | pub fn warning_probe() { let unused_binding = 7; }\n  |                              ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_unused_binding`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `rtk_rust_probe` (lib) generated 1 warning (run `cargo fix --lib -p rtk_rust_probe` to apply 1 suggestion)\nwarning: `rtk_rust_probe` (lib test) generated 1 warning (1 duplicate)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.29s\n     Running unittests src/lib.rs (/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/cargo-target/debug/deps/rtk_rust_probe-75b689f1d63b07ee)\nerror: test failed, to rerun pass `--lib`\n",
+      "stdout_b64": "CnJ1bm5pbmcgMiB0ZXN0cwp0ZXN0IHRlc3RzOjpza2lwcGVkIC4uLiBpZ25vcmVkLCBSVVNUX1NLSVBfTUFSS0VSCnRlc3QgdGVzdHM6OmZhaWxzX2Rpc3RpbmN0aXZlbHkgLi4uIEZBSUxFRAoKZmFpbHVyZXM6CgotLS0tIHRlc3RzOjpmYWlsc19kaXN0aW5jdGl2ZWx5IHN0ZG91dCAtLS0tCgp0aHJlYWQgJ3Rlc3RzOjpmYWlsc19kaXN0aW5jdGl2ZWx5JyAoNDM3MjUzNCkgcGFuaWNrZWQgYXQgc3JjL2xpYi5yczoyOjYwOgphc3NlcnRpb24gYGxlZnQgPT0gcmlnaHRgIGZhaWxlZDogUlVTVF9GQUlMX01BUktFUgogIGxlZnQ6IDEKIHJpZ2h0OiAyCm5vdGU6IHJ1biB3aXRoIGBSVVNUX0JBQ0tUUkFDRT0xYCBlbnZpcm9ubWVudCB2YXJpYWJsZSB0byBkaXNwbGF5IGEgYmFja3RyYWNlCgoKZmFpbHVyZXM6CiAgICB0ZXN0czo6ZmFpbHNfZGlzdGluY3RpdmVseQoKdGVzdCByZXN1bHQ6IEZBSUxFRC4gMCBwYXNzZWQ7IDEgZmFpbGVkOyAxIGlnbm9yZWQ7IDAgbWVhc3VyZWQ7IDAgZmlsdGVyZWQgb3V0OyBmaW5pc2hlZCBpbiAwLjAwcwoK",
+      "stderr_b64": "ICAgQ29tcGlsaW5nIHJ0a19ydXN0X3Byb2JlIHYwLjEuMCAoL3ByaXZhdGUvdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLW5hdGl2ZS0zODZ4bHkwNi9ydXN0KQp3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGU6IGB1bnVzZWRfYmluZGluZ2AKIC0tPiBzcmMvbGliLnJzOjE6MzAKICB8CjEgfCBwdWIgZm4gd2FybmluZ19wcm9iZSgpIHsgbGV0IHVudXNlZF9iaW5kaW5nID0gNzsgfQogIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBeXl5eXl5eXl5eXl5eXiBoZWxwOiBpZiB0aGlzIGlzIGludGVudGlvbmFsLCBwcmVmaXggaXQgd2l0aCBhbiB1bmRlcnNjb3JlOiBgX3VudXNlZF9iaW5kaW5nYAogIHwKICA9IG5vdGU6IGAjW3dhcm4odW51c2VkX3ZhcmlhYmxlcyldYCAocGFydCBvZiBgI1t3YXJuKHVudXNlZCldYCkgb24gYnkgZGVmYXVsdAoKd2FybmluZzogYHJ0a19ydXN0X3Byb2JlYCAobGliKSBnZW5lcmF0ZWQgMSB3YXJuaW5nIChydW4gYGNhcmdvIGZpeCAtLWxpYiAtcCBydGtfcnVzdF9wcm9iZWAgdG8gYXBwbHkgMSBzdWdnZXN0aW9uKQp3YXJuaW5nOiBgcnRrX3J1c3RfcHJvYmVgIChsaWIgdGVzdCkgZ2VuZXJhdGVkIDEgd2FybmluZyAoMSBkdXBsaWNhdGUpCiAgICBGaW5pc2hlZCBgdGVzdGAgcHJvZmlsZSBbdW5vcHRpbWl6ZWQgKyBkZWJ1Z2luZm9dIHRhcmdldChzKSBpbiAwLjI5cwogICAgIFJ1bm5pbmcgdW5pdHRlc3RzIHNyYy9saWIucnMgKC90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtbmF0aXZlLTM4NnhseTA2L2NhcmdvLXRhcmdldC9kZWJ1Zy9kZXBzL3J0a19ydXN0X3Byb2JlLTc1YjY4OWYxZDYzYjA3ZWUpCmVycm9yOiB0ZXN0IGZhaWxlZCwgdG8gcmVydW4gcGFzcyBgLS1saWJgCg==",
+      "stdout_sha256": "75b8d8ba9f5c54500e06721d8f06f3984b0f710ab76a87dab16bdd4fd7b1f6ca",
+      "stderr_sha256": "f0b7cc4cb4fa5ae48fab72663a5a774d96207cb46e3cc3a689ae06331bcb634b",
+      "hook_eligible": true,
+      "expected_action": "filter"
+    },
+    {
+      "name": "cargo check compile error",
+      "argv": [
+        "cargo",
+        "check",
+        "--offline",
+        "--color",
+        "never"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/rust",
+      "status": 101,
+      "stdout": "",
+      "stderr": "    Checking rtk_rust_probe v0.1.0 (/private/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/rust)\nerror[E0425]: cannot find function, tuple struct or tuple variant `MISSING_RUST_SYMBOL` in this scope\n --> src/lib.rs:1:23\n  |\n1 | pub fn fail_probe() { MISSING_RUST_SYMBOL(); }\n  |                       ^^^^^^^^^^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nerror: could not compile `rtk_rust_probe` (lib) due to 1 previous error\n",
+      "stdout_b64": "",
+      "stderr_b64": "ICAgIENoZWNraW5nIHJ0a19ydXN0X3Byb2JlIHYwLjEuMCAoL3ByaXZhdGUvdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLW5hdGl2ZS0zODZ4bHkwNi9ydXN0KQplcnJvcltFMDQyNV06IGNhbm5vdCBmaW5kIGZ1bmN0aW9uLCB0dXBsZSBzdHJ1Y3Qgb3IgdHVwbGUgdmFyaWFudCBgTUlTU0lOR19SVVNUX1NZTUJPTGAgaW4gdGhpcyBzY29wZQogLS0+IHNyYy9saWIucnM6MToyMwogIHwKMSB8IHB1YiBmbiBmYWlsX3Byb2JlKCkgeyBNSVNTSU5HX1JVU1RfU1lNQk9MKCk7IH0KICB8ICAgICAgICAgICAgICAgICAgICAgICBeXl5eXl5eXl5eXl5eXl5eXl5eIG5vdCBmb3VuZCBpbiB0aGlzIHNjb3BlCgpGb3IgbW9yZSBpbmZvcm1hdGlvbiBhYm91dCB0aGlzIGVycm9yLCB0cnkgYHJ1c3RjIC0tZXhwbGFpbiBFMDQyNWAuCmVycm9yOiBjb3VsZCBub3QgY29tcGlsZSBgcnRrX3J1c3RfcHJvYmVgIChsaWIpIGR1ZSB0byAxIHByZXZpb3VzIGVycm9yCg==",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cd6420e70a572b49681bb74ad99d3c7d5439016183fed7e8357f701df2606654",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "cargo fmt --check formatting failure",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/rust",
+      "status": 1,
+      "stdout": "Diff in /private/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/rust/src/lib.rs:1:\n-pub fn fail_probe() { MISSING_RUST_SYMBOL(); }\n+pub fn fail_probe() {\n+    MISSING_RUST_SYMBOL();\n+}\n \n",
+      "stderr": "",
+      "stdout_b64": "RGlmZiBpbiAvcHJpdmF0ZS90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtbmF0aXZlLTM4NnhseTA2L3J1c3Qvc3JjL2xpYi5yczoxOgotcHViIGZuIGZhaWxfcHJvYmUoKSB7IE1JU1NJTkdfUlVTVF9TWU1CT0woKTsgfQorcHViIGZuIGZhaWxfcHJvYmUoKSB7CisgICAgTUlTU0lOR19SVVNUX1NZTUJPTCgpOworfQogCg==",
+      "stderr_b64": "",
+      "stdout_sha256": "1a22fa98bc6b0a85c0c91adb3e609305d4c85f11c4f26923d35d41d939f67a11",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "cargo clippy success + warning",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--color",
+        "never"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/rust",
+      "status": 0,
+      "stdout": "",
+      "stderr": "    Checking rtk_rust_probe v0.1.0 (/private/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/rust)\nwarning: unused variable: `unused_binding`\n --> src/lib.rs:1:30\n  |\n1 | pub fn warning_probe() { let unused_binding = 7; }\n  |                              ^^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_unused_binding`\n  |\n  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: `rtk_rust_probe` (lib) generated 1 warning (run `cargo clippy --fix --lib -p rtk_rust_probe -- ` to apply 1 suggestion)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s\n",
+      "stdout_b64": "",
+      "stderr_b64": "ICAgIENoZWNraW5nIHJ0a19ydXN0X3Byb2JlIHYwLjEuMCAoL3ByaXZhdGUvdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLW5hdGl2ZS0zODZ4bHkwNi9ydXN0KQp3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGU6IGB1bnVzZWRfYmluZGluZ2AKIC0tPiBzcmMvbGliLnJzOjE6MzAKICB8CjEgfCBwdWIgZm4gd2FybmluZ19wcm9iZSgpIHsgbGV0IHVudXNlZF9iaW5kaW5nID0gNzsgfQogIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBeXl5eXl5eXl5eXl5eXiBoZWxwOiBpZiB0aGlzIGlzIGludGVudGlvbmFsLCBwcmVmaXggaXQgd2l0aCBhbiB1bmRlcnNjb3JlOiBgX3VudXNlZF9iaW5kaW5nYAogIHwKICA9IG5vdGU6IGAjW3dhcm4odW51c2VkX3ZhcmlhYmxlcyldYCAocGFydCBvZiBgI1t3YXJuKHVudXNlZCldYCkgb24gYnkgZGVmYXVsdAoKd2FybmluZzogYHJ0a19ydXN0X3Byb2JlYCAobGliKSBnZW5lcmF0ZWQgMSB3YXJuaW5nIChydW4gYGNhcmdvIGNsaXBweSAtLWZpeCAtLWxpYiAtcCBydGtfcnVzdF9wcm9iZSAtLSBgIHRvIGFwcGx5IDEgc3VnZ2VzdGlvbikKICAgIEZpbmlzaGVkIGBkZXZgIHByb2ZpbGUgW3Vub3B0aW1pemVkICsgZGVidWdpbmZvXSB0YXJnZXQocykgaW4gMC4xMHMK",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "57be368e041e4d53fc600c929ab51509e600779055481cc7c0281475deef30ec",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "go build success",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/go",
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdout_b64": "",
+      "stderr_b64": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "go test failure + skip",
+      "argv": [
+        "go",
+        "test",
+        "-v",
+        "./..."
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/go",
+      "status": 1,
+      "stdout": "=== RUN   TestFail\n    main_test.go:3: GO_FAIL_MARKER\n--- FAIL: TestFail (0.00s)\n=== RUN   TestSkip\n    main_test.go:4: GO_SKIP_MARKER\n--- SKIP: TestSkip (0.00s)\nFAIL\nFAIL\texample.test/rtkprobe\t0.361s\nFAIL\n",
+      "stderr": "",
+      "stdout_b64": "PT09IFJVTiAgIFRlc3RGYWlsCiAgICBtYWluX3Rlc3QuZ286MzogR09fRkFJTF9NQVJLRVIKLS0tIEZBSUw6IFRlc3RGYWlsICgwLjAwcykKPT09IFJVTiAgIFRlc3RTa2lwCiAgICBtYWluX3Rlc3QuZ286NDogR09fU0tJUF9NQVJLRVIKLS0tIFNLSVA6IFRlc3RTa2lwICgwLjAwcykKRkFJTApGQUlMCWV4YW1wbGUudGVzdC9ydGtwcm9iZQkwLjM2MXMKRkFJTAo=",
+      "stderr_b64": "",
+      "stdout_sha256": "dfa8e90914af680c3527626a632a1d4b7803a29f4f01433dfc5037fbf6e90435",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "go vet",
+      "argv": [
+        "go",
+        "vet",
+        "./..."
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/go",
+      "status": 0,
+      "stdout": "",
+      "stderr": "",
+      "stdout_b64": "",
+      "stderr_b64": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "go build compile error",
+      "argv": [
+        "go",
+        "build",
+        "./..."
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/go",
+      "status": 1,
+      "stdout": "",
+      "stderr": "# example.test/rtkprobe\n./main.go:2:15: undefined: MISSING_GO_SYMBOL\n",
+      "stdout_b64": "",
+      "stderr_b64": "IyBleGFtcGxlLnRlc3QvcnRrcHJvYmUKLi9tYWluLmdvOjI6MTU6IHVuZGVmaW5lZDogTUlTU0lOR19HT19TWU1CT0wK",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "53a4a17e73e4c083d36d6937f3d757cec3af6747cfdaa25c7a77e133dbed5191",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "gcc success + warning",
+      "argv": [
+        "gcc",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc/sample.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-gcc",
+      "status": 0,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc/sample.c:1:22: warning: unused variable 'unused' [-Wunused-variable]\n    1 | int main(void) { int unused; return 0; }\n      |                      ^~~~~~\n1 warning generated.\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1nY2Mvc2FtcGxlLmM6MToyMjogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDEgfCBpbnQgbWFpbih2b2lkKSB7IGludCB1bnVzZWQ7IHJldHVybiAwOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+CjEgd2FybmluZyBnZW5lcmF0ZWQuCg==",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8bc303726c3fa9825190656fe3c6b3e4f38e3353c1bb857c840881915f5cadf6",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "gcc compile error",
+      "argv": [
+        "gcc",
+        "-Wall",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc/bad.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-gcc",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc/sample.c:1:25: error: call to undeclared function 'missing_symbol'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n    1 | int main(void) { return missing_symbol(); }\n      |                         ^\n1 error generated.\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1nY2Mvc2FtcGxlLmM6MToyNTogZXJyb3I6IGNhbGwgdG8gdW5kZWNsYXJlZCBmdW5jdGlvbiAnbWlzc2luZ19zeW1ib2wnOyBJU08gQzk5IGFuZCBsYXRlciBkbyBub3Qgc3VwcG9ydCBpbXBsaWNpdCBmdW5jdGlvbiBkZWNsYXJhdGlvbnMgWy1XaW1wbGljaXQtZnVuY3Rpb24tZGVjbGFyYXRpb25dCiAgICAxIHwgaW50IG1haW4odm9pZCkgeyByZXR1cm4gbWlzc2luZ19zeW1ib2woKTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgIF4KMSBlcnJvciBnZW5lcmF0ZWQuCg==",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5674fcc67c8f18f046ae418475734fb25e8deeeae3404d20cdcdc33282ba4a8b",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "gcc-16 success + warning",
+      "argv": [
+        "gcc-16",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-gcc-16",
+      "status": 0,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.c: In function 'main':\n/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.c:1:22: warning: unused variable 'unused' [-Wunused-variable]\n    1 | int main(void) { int unused; return 0; }\n      |                      ^~~~~~\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1nY2MtMTYvc2FtcGxlLmM6IEluIGZ1bmN0aW9uICdtYWluJzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1nY2MtMTYvc2FtcGxlLmM6MToyMjogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDEgfCBpbnQgbWFpbih2b2lkKSB7IGludCB1bnVzZWQ7IHJldHVybiAwOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+Cg==",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5a03702af95796a24f5156583c3c41fe3d8270710f2458c71f3fc5635bca894c",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "gcc-16 compile error",
+      "argv": [
+        "gcc-16",
+        "-Wall",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/bad.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-gcc-16",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.c: In function 'main':\n/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-gcc-16/sample.c:1:25: error: implicit declaration of function 'missing_symbol' [-Wimplicit-function-declaration]\n    1 | int main(void) { return missing_symbol(); }\n      |                         ^~~~~~~~~~~~~~\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1nY2MtMTYvc2FtcGxlLmM6IEluIGZ1bmN0aW9uICdtYWluJzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1nY2MtMTYvc2FtcGxlLmM6MToyNTogZXJyb3I6IGltcGxpY2l0IGRlY2xhcmF0aW9uIG9mIGZ1bmN0aW9uICdtaXNzaW5nX3N5bWJvbCcgWy1XaW1wbGljaXQtZnVuY3Rpb24tZGVjbGFyYXRpb25dCiAgICAxIHwgaW50IG1haW4odm9pZCkgeyByZXR1cm4gbWlzc2luZ19zeW1ib2woKTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fn5+fn5+Cg==",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7d269d26d6ff67cbefd6853c1d323606da8a2cf25d144ea89411e169cc2de370",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "clang success + warning",
+      "argv": [
+        "clang",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-clang/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-clang/sample.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-clang",
+      "status": 0,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-clang/sample.c:1:22: warning: unused variable 'unused' [-Wunused-variable]\n    1 | int main(void) { int unused; return 0; }\n      |                      ^~~~~~\n1 warning generated.\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1jbGFuZy9zYW1wbGUuYzoxOjIyOiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgMSB8IGludCBtYWluKHZvaWQpIHsgaW50IHVudXNlZDsgcmV0dXJuIDA7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICBefn5+fn4KMSB3YXJuaW5nIGdlbmVyYXRlZC4K",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "f8051463018cec803a62ac4048fc3545f4037a44a02c07b2964b0b6339bbe471",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "clang compile error",
+      "argv": [
+        "clang",
+        "-Wall",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-clang/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-clang/bad.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-clang",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-clang/sample.c:1:25: error: call to undeclared function 'missing_symbol'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n    1 | int main(void) { return missing_symbol(); }\n      |                         ^\n1 error generated.\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1jbGFuZy9zYW1wbGUuYzoxOjI1OiBlcnJvcjogY2FsbCB0byB1bmRlY2xhcmVkIGZ1bmN0aW9uICdtaXNzaW5nX3N5bWJvbCc7IElTTyBDOTkgYW5kIGxhdGVyIGRvIG5vdCBzdXBwb3J0IGltcGxpY2l0IGZ1bmN0aW9uIGRlY2xhcmF0aW9ucyBbLVdpbXBsaWNpdC1mdW5jdGlvbi1kZWNsYXJhdGlvbl0KICAgIDEgfCBpbnQgbWFpbih2b2lkKSB7IHJldHVybiBtaXNzaW5nX3N5bWJvbCgpOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgXgoxIGVycm9yIGdlbmVyYXRlZC4K",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "cb84b9bc1e81be895c022af45ce1692da699479d295fa5f5c0805a4e34110bc0",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "cc success + warning",
+      "argv": [
+        "cc",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-cc/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-cc/sample.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-cc",
+      "status": 0,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-cc/sample.c:1:22: warning: unused variable 'unused' [-Wunused-variable]\n    1 | int main(void) { int unused; return 0; }\n      |                      ^~~~~~\n1 warning generated.\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1jYy9zYW1wbGUuYzoxOjIyOiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgMSB8IGludCBtYWluKHZvaWQpIHsgaW50IHVudXNlZDsgcmV0dXJuIDA7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICBefn5+fn4KMSB3YXJuaW5nIGdlbmVyYXRlZC4K",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ef228904f585d8231dba235387c89082bbb46996bea04aa35cf81bdb6c1b3ef6",
+      "hook_eligible": false,
+      "expected_action": "native"
+    },
+    {
+      "name": "cc compile error",
+      "argv": [
+        "cc",
+        "-Wall",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-cc/sample.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-cc/bad.o"
+      ],
+      "cwd_label": "rtk-luna-native-386xly06/c-cc",
+      "status": 1,
+      "stdout": "",
+      "stderr": "/tmp/rtk-luna-native-next/rtk-luna-native-386xly06/c-cc/sample.c:1:25: error: call to undeclared function 'missing_symbol'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]\n    1 | int main(void) { return missing_symbol(); }\n      |                         ^\n1 error generated.\n",
+      "stdout_b64": "",
+      "stderr_b64": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1uYXRpdmUtMzg2eGx5MDYvYy1jYy9zYW1wbGUuYzoxOjI1OiBlcnJvcjogY2FsbCB0byB1bmRlY2xhcmVkIGZ1bmN0aW9uICdtaXNzaW5nX3N5bWJvbCc7IElTTyBDOTkgYW5kIGxhdGVyIGRvIG5vdCBzdXBwb3J0IGltcGxpY2l0IGZ1bmN0aW9uIGRlY2xhcmF0aW9ucyBbLVdpbXBsaWNpdC1mdW5jdGlvbi1kZWNsYXJhdGlvbl0KICAgIDEgfCBpbnQgbWFpbih2b2lkKSB7IHJldHVybiBtaXNzaW5nX3N5bWJvbCgpOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgXgoxIGVycm9yIGdlbmVyYXRlZC4K",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2c33fa2177ebf0f6427533bf9a94abf387080fb5cef2d932945c72ca7f05ef71",
+      "hook_eligible": false,
+      "expected_action": "native"
+    }
+  ],
+  "limits": [
+    "Filtered route execution was not simulated; hook_eligible is the checked production eligibility boundary.",
+    "Cargo machine JSON not run; all selected commands request human output.",
+    "Toolchain probes may emit multiline native version output.",
+    "C prefix opportunities were measured by applying the existing C++ prefix codec to frozen direct-C output; this is not a proposed routing change and requires separate eligibility review."
+  ],
+  "prefix_opportunity_cases": [
+    {
+      "name": "gcc-16 30 C warnings; existing cpp codec opportunity only",
+      "argv": [
+        "gcc-16",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/gcc-16.o"
+      ],
+      "status": 0,
+      "hook_eligible": false,
+      "candidate_codec": "cpp_routes.compact/expand per stream; existing direct C routes do not select it",
+      "exact_reconstruction": true,
+      "native": {
+        "stdout": "",
+        "stderr": "/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_0':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:2:28: warning: unused variable 'unused_0' [-Wunused-variable]\n    2 | void warning_0(void) { int unused_0; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_1':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:3:28: warning: unused variable 'unused_1' [-Wunused-variable]\n    3 | void warning_1(void) { int unused_1; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_2':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:4:28: warning: unused variable 'unused_2' [-Wunused-variable]\n    4 | void warning_2(void) { int unused_2; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_3':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:5:28: warning: unused variable 'unused_3' [-Wunused-variable]\n    5 | void warning_3(void) { int unused_3; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_4':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:6:28: warning: unused variable 'unused_4' [-Wunused-variable]\n    6 | void warning_4(void) { int unused_4; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_5':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:7:28: warning: unused variable 'unused_5' [-Wunused-variable]\n    7 | void warning_5(void) { int unused_5; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_6':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:8:28: warning: unused variable 'unused_6' [-Wunused-variable]\n    8 | void warning_6(void) { int unused_6; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_7':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:9:28: warning: unused variable 'unused_7' [-Wunused-variable]\n    9 | void warning_7(void) { int unused_7; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_8':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:10:28: warning: unused variable 'unused_8' [-Wunused-variable]\n   10 | void warning_8(void) { int unused_8; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_9':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:11:28: warning: unused variable 'unused_9' [-Wunused-variable]\n   11 | void warning_9(void) { int unused_9; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_10':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:12:29: warning: unused variable 'unused_10' [-Wunused-variable]\n   12 | void warning_10(void) { int unused_10; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_11':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:13:29: warning: unused variable 'unused_11' [-Wunused-variable]\n   13 | void warning_11(void) { int unused_11; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_12':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:14:29: warning: unused variable 'unused_12' [-Wunused-variable]\n   14 | void warning_12(void) { int unused_12; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_13':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:15:29: warning: unused variable 'unused_13' [-Wunused-variable]\n   15 | void warning_13(void) { int unused_13; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_14':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:16:29: warning: unused variable 'unused_14' [-Wunused-variable]\n   16 | void warning_14(void) { int unused_14; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_15':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:17:29: warning: unused variable 'unused_15' [-Wunused-variable]\n   17 | void warning_15(void) { int unused_15; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_16':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:18:29: warning: unused variable 'unused_16' [-Wunused-variable]\n   18 | void warning_16(void) { int unused_16; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_17':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:19:29: warning: unused variable 'unused_17' [-Wunused-variable]\n   19 | void warning_17(void) { int unused_17; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_18':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:20:29: warning: unused variable 'unused_18' [-Wunused-variable]\n   20 | void warning_18(void) { int unused_18; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_19':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:21:29: warning: unused variable 'unused_19' [-Wunused-variable]\n   21 | void warning_19(void) { int unused_19; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_20':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:22:29: warning: unused variable 'unused_20' [-Wunused-variable]\n   22 | void warning_20(void) { int unused_20; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_21':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:23:29: warning: unused variable 'unused_21' [-Wunused-variable]\n   23 | void warning_21(void) { int unused_21; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_22':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:24:29: warning: unused variable 'unused_22' [-Wunused-variable]\n   24 | void warning_22(void) { int unused_22; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_23':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:25:29: warning: unused variable 'unused_23' [-Wunused-variable]\n   25 | void warning_23(void) { int unused_23; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_24':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:26:29: warning: unused variable 'unused_24' [-Wunused-variable]\n   26 | void warning_24(void) { int unused_24; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_25':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:27:29: warning: unused variable 'unused_25' [-Wunused-variable]\n   27 | void warning_25(void) { int unused_25; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_26':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:28:29: warning: unused variable 'unused_26' [-Wunused-variable]\n   28 | void warning_26(void) { int unused_26; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_27':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:29:29: warning: unused variable 'unused_27' [-Wunused-variable]\n   29 | void warning_27(void) { int unused_27; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_28':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:30:29: warning: unused variable 'unused_28' [-Wunused-variable]\n   30 | void warning_28(void) { int unused_28; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_29':\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:31:29: warning: unused variable 'unused_29' [-Wunused-variable]\n   31 | void warning_29(void) { int unused_29; }\n      |                             ^~~~~~~~~\n"
+      },
+      "candidate": {
+        "stdout": "",
+        "stderr": "RTK-PREFIX-v1 cpp (expand @N: at line start; other lines unchanged)\n@0=\"/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:\"\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_0':\n@0:2:28: warning: unused variable 'unused_0' [-Wunused-variable]\n    2 | void warning_0(void) { int unused_0; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_1':\n@0:3:28: warning: unused variable 'unused_1' [-Wunused-variable]\n    3 | void warning_1(void) { int unused_1; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_2':\n@0:4:28: warning: unused variable 'unused_2' [-Wunused-variable]\n    4 | void warning_2(void) { int unused_2; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_3':\n@0:5:28: warning: unused variable 'unused_3' [-Wunused-variable]\n    5 | void warning_3(void) { int unused_3; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_4':\n@0:6:28: warning: unused variable 'unused_4' [-Wunused-variable]\n    6 | void warning_4(void) { int unused_4; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_5':\n@0:7:28: warning: unused variable 'unused_5' [-Wunused-variable]\n    7 | void warning_5(void) { int unused_5; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_6':\n@0:8:28: warning: unused variable 'unused_6' [-Wunused-variable]\n    8 | void warning_6(void) { int unused_6; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_7':\n@0:9:28: warning: unused variable 'unused_7' [-Wunused-variable]\n    9 | void warning_7(void) { int unused_7; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_8':\n@0:10:28: warning: unused variable 'unused_8' [-Wunused-variable]\n   10 | void warning_8(void) { int unused_8; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_9':\n@0:11:28: warning: unused variable 'unused_9' [-Wunused-variable]\n   11 | void warning_9(void) { int unused_9; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_10':\n@0:12:29: warning: unused variable 'unused_10' [-Wunused-variable]\n   12 | void warning_10(void) { int unused_10; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_11':\n@0:13:29: warning: unused variable 'unused_11' [-Wunused-variable]\n   13 | void warning_11(void) { int unused_11; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_12':\n@0:14:29: warning: unused variable 'unused_12' [-Wunused-variable]\n   14 | void warning_12(void) { int unused_12; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_13':\n@0:15:29: warning: unused variable 'unused_13' [-Wunused-variable]\n   15 | void warning_13(void) { int unused_13; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_14':\n@0:16:29: warning: unused variable 'unused_14' [-Wunused-variable]\n   16 | void warning_14(void) { int unused_14; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_15':\n@0:17:29: warning: unused variable 'unused_15' [-Wunused-variable]\n   17 | void warning_15(void) { int unused_15; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_16':\n@0:18:29: warning: unused variable 'unused_16' [-Wunused-variable]\n   18 | void warning_16(void) { int unused_16; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_17':\n@0:19:29: warning: unused variable 'unused_17' [-Wunused-variable]\n   19 | void warning_17(void) { int unused_17; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_18':\n@0:20:29: warning: unused variable 'unused_18' [-Wunused-variable]\n   20 | void warning_18(void) { int unused_18; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_19':\n@0:21:29: warning: unused variable 'unused_19' [-Wunused-variable]\n   21 | void warning_19(void) { int unused_19; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_20':\n@0:22:29: warning: unused variable 'unused_20' [-Wunused-variable]\n   22 | void warning_20(void) { int unused_20; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_21':\n@0:23:29: warning: unused variable 'unused_21' [-Wunused-variable]\n   23 | void warning_21(void) { int unused_21; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_22':\n@0:24:29: warning: unused variable 'unused_22' [-Wunused-variable]\n   24 | void warning_22(void) { int unused_22; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_23':\n@0:25:29: warning: unused variable 'unused_23' [-Wunused-variable]\n   25 | void warning_23(void) { int unused_23; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_24':\n@0:26:29: warning: unused variable 'unused_24' [-Wunused-variable]\n   26 | void warning_24(void) { int unused_24; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_25':\n@0:27:29: warning: unused variable 'unused_25' [-Wunused-variable]\n   27 | void warning_25(void) { int unused_25; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_26':\n@0:28:29: warning: unused variable 'unused_26' [-Wunused-variable]\n   28 | void warning_26(void) { int unused_26; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_27':\n@0:29:29: warning: unused variable 'unused_27' [-Wunused-variable]\n   29 | void warning_27(void) { int unused_27; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_28':\n@0:30:29: warning: unused variable 'unused_28' [-Wunused-variable]\n   30 | void warning_28(void) { int unused_28; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c: In function 'warning_29':\n@0:31:29: warning: unused variable 'unused_29' [-Wunused-variable]\n   31 | void warning_29(void) { int unused_29; }\n      |                             ^~~~~~~~~\n"
+      },
+      "native_b64": {
+        "stdout": "",
+        "stderr": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMCc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MjoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgMiB8IHZvaWQgd2FybmluZ18wKHZvaWQpIHsgaW50IHVudXNlZF8wOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMSc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MzoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgMyB8IHZvaWQgd2FybmluZ18xKHZvaWQpIHsgaW50IHVudXNlZF8xOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMic6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6NDoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMicgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNCB8IHZvaWQgd2FybmluZ18yKHZvaWQpIHsgaW50IHVudXNlZF8yOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMyc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6NToyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNSB8IHZvaWQgd2FybmluZ18zKHZvaWQpIHsgaW50IHVudXNlZF8zOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfNCc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6NjoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNiB8IHZvaWQgd2FybmluZ180KHZvaWQpIHsgaW50IHVudXNlZF80OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfNSc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6NzoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNyB8IHZvaWQgd2FybmluZ181KHZvaWQpIHsgaW50IHVudXNlZF81OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfNic6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6ODoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNicgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgOCB8IHZvaWQgd2FybmluZ182KHZvaWQpIHsgaW50IHVudXNlZF82OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfNyc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6OToyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgOSB8IHZvaWQgd2FybmluZ183KHZvaWQpIHsgaW50IHVudXNlZF83OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfOCc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTA6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzgnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTAgfCB2b2lkIHdhcm5pbmdfOCh2b2lkKSB7IGludCB1bnVzZWRfODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzknOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjExOjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF85JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDExIHwgdm9pZCB3YXJuaW5nXzkodm9pZCkgeyBpbnQgdW51c2VkXzk7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xMCc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTI6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEwJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEyIHwgdm9pZCB3YXJuaW5nXzEwKHZvaWQpIHsgaW50IHVudXNlZF8xMDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMTEnOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjEzOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xMScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxMyB8IHZvaWQgd2FybmluZ18xMSh2b2lkKSB7IGludCB1bnVzZWRfMTE7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzEyJzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoxNDoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTInIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTQgfCB2b2lkIHdhcm5pbmdfMTIodm9pZCkgeyBpbnQgdW51c2VkXzEyOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xMyc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTU6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEzJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE1IHwgdm9pZCB3YXJuaW5nXzEzKHZvaWQpIHsgaW50IHVudXNlZF8xMzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMTQnOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjE2OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xNCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxNiB8IHZvaWQgd2FybmluZ18xNCh2b2lkKSB7IGludCB1bnVzZWRfMTQ7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzE1JzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoxNzoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTUnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTcgfCB2b2lkIHdhcm5pbmdfMTUodm9pZCkgeyBpbnQgdW51c2VkXzE1OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xNic6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTg6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE2JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE4IHwgdm9pZCB3YXJuaW5nXzE2KHZvaWQpIHsgaW50IHVudXNlZF8xNjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMTcnOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjE5OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xNycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxOSB8IHZvaWQgd2FybmluZ18xNyh2b2lkKSB7IGludCB1bnVzZWRfMTc7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzE4JzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyMDoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTgnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjAgfCB2b2lkIHdhcm5pbmdfMTgodm9pZCkgeyBpbnQgdW51c2VkXzE4OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xOSc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MjE6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE5JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIxIHwgdm9pZCB3YXJuaW5nXzE5KHZvaWQpIHsgaW50IHVudXNlZF8xOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjAnOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjIyOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yMCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyMiB8IHZvaWQgd2FybmluZ18yMCh2b2lkKSB7IGludCB1bnVzZWRfMjA7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzIxJzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyMzoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjEnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjMgfCB2b2lkIHdhcm5pbmdfMjEodm9pZCkgeyBpbnQgdW51c2VkXzIxOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18yMic6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MjQ6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIyJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI0IHwgdm9pZCB3YXJuaW5nXzIyKHZvaWQpIHsgaW50IHVudXNlZF8yMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjMnOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjI1OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yMycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyNSB8IHZvaWQgd2FybmluZ18yMyh2b2lkKSB7IGludCB1bnVzZWRfMjM7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzI0JzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyNjoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjYgfCB2b2lkIHdhcm5pbmdfMjQodm9pZCkgeyBpbnQgdW51c2VkXzI0OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18yNSc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6Mjc6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI1JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI3IHwgdm9pZCB3YXJuaW5nXzI1KHZvaWQpIHsgaW50IHVudXNlZF8yNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjYnOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjI4OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yNicgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyOCB8IHZvaWQgd2FybmluZ18yNih2b2lkKSB7IGludCB1bnVzZWRfMjY7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzI3JzoKL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyOToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjcnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjkgfCB2b2lkIHdhcm5pbmdfMjcodm9pZCkgeyBpbnQgdW51c2VkXzI3OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18yOCc6Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MzA6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI4JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDMwIHwgdm9pZCB3YXJuaW5nXzI4KHZvaWQpIHsgaW50IHVudXNlZF8yODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjknOgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjMxOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yOScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAzMSB8IHZvaWQgd2FybmluZ18yOSh2b2lkKSB7IGludCB1bnVzZWRfMjk7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Cg=="
+      },
+      "candidate_b64": {
+        "stdout": "",
+        "stderr": "UlRLLVBSRUZJWC12MSBjcHAgKGV4cGFuZCBATjogYXQgbGluZSBzdGFydDsgb3RoZXIgbGluZXMgdW5jaGFuZ2VkKQpAMD0iL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoiCi90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzAnOgpAMDoyOjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8wJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgICAyIHwgdm9pZCB3YXJuaW5nXzAodm9pZCkgeyBpbnQgdW51c2VkXzA7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xJzoKQDA6MzoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgMyB8IHZvaWQgd2FybmluZ18xKHZvaWQpIHsgaW50IHVudXNlZF8xOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMic6CkAwOjQ6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzInIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDQgfCB2b2lkIHdhcm5pbmdfMih2b2lkKSB7IGludCB1bnVzZWRfMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzMnOgpAMDo1OjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8zJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgICA1IHwgdm9pZCB3YXJuaW5nXzModm9pZCkgeyBpbnQgdW51c2VkXzM7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ180JzoKQDA6NjoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNiB8IHZvaWQgd2FybmluZ180KHZvaWQpIHsgaW50IHVudXNlZF80OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfNSc6CkAwOjc6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzUnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDcgfCB2b2lkIHdhcm5pbmdfNSh2b2lkKSB7IGludCB1bnVzZWRfNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzYnOgpAMDo4OjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF82JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgICA4IHwgdm9pZCB3YXJuaW5nXzYodm9pZCkgeyBpbnQgdW51c2VkXzY7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ183JzoKQDA6OToyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgOSB8IHZvaWQgd2FybmluZ183KHZvaWQpIHsgaW50IHVudXNlZF83OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfOCc6CkAwOjEwOjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF84JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEwIHwgdm9pZCB3YXJuaW5nXzgodm9pZCkgeyBpbnQgdW51c2VkXzg7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ185JzoKQDA6MTE6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzknIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTEgfCB2b2lkIHdhcm5pbmdfOSh2b2lkKSB7IGludCB1bnVzZWRfOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzEwJzoKQDA6MTI6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEwJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEyIHwgdm9pZCB3YXJuaW5nXzEwKHZvaWQpIHsgaW50IHVudXNlZF8xMDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMTEnOgpAMDoxMzoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTEnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTMgfCB2b2lkIHdhcm5pbmdfMTEodm9pZCkgeyBpbnQgdW51c2VkXzExOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xMic6CkAwOjE0OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xMicgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxNCB8IHZvaWQgd2FybmluZ18xMih2b2lkKSB7IGludCB1bnVzZWRfMTI7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzEzJzoKQDA6MTU6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEzJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE1IHwgdm9pZCB3YXJuaW5nXzEzKHZvaWQpIHsgaW50IHVudXNlZF8xMzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMTQnOgpAMDoxNjoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTYgfCB2b2lkIHdhcm5pbmdfMTQodm9pZCkgeyBpbnQgdW51c2VkXzE0OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xNSc6CkAwOjE3OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xNScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxNyB8IHZvaWQgd2FybmluZ18xNSh2b2lkKSB7IGludCB1bnVzZWRfMTU7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzE2JzoKQDA6MTg6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE2JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE4IHwgdm9pZCB3YXJuaW5nXzE2KHZvaWQpIHsgaW50IHVudXNlZF8xNjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMTcnOgpAMDoxOToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTcnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTkgfCB2b2lkIHdhcm5pbmdfMTcodm9pZCkgeyBpbnQgdW51c2VkXzE3OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18xOCc6CkAwOjIwOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xOCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyMCB8IHZvaWQgd2FybmluZ18xOCh2b2lkKSB7IGludCB1bnVzZWRfMTg7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzE5JzoKQDA6MjE6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE5JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIxIHwgdm9pZCB3YXJuaW5nXzE5KHZvaWQpIHsgaW50IHVudXNlZF8xOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjAnOgpAMDoyMjoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjAnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjIgfCB2b2lkIHdhcm5pbmdfMjAodm9pZCkgeyBpbnQgdW51c2VkXzIwOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18yMSc6CkAwOjIzOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yMScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyMyB8IHZvaWQgd2FybmluZ18yMSh2b2lkKSB7IGludCB1bnVzZWRfMjE7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzIyJzoKQDA6MjQ6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIyJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI0IHwgdm9pZCB3YXJuaW5nXzIyKHZvaWQpIHsgaW50IHVudXNlZF8yMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjMnOgpAMDoyNToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjMnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjUgfCB2b2lkIHdhcm5pbmdfMjModm9pZCkgeyBpbnQgdW51c2VkXzIzOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18yNCc6CkAwOjI2OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yNCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyNiB8IHZvaWQgd2FybmluZ18yNCh2b2lkKSB7IGludCB1bnVzZWRfMjQ7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzI1JzoKQDA6Mjc6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI1JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI3IHwgdm9pZCB3YXJuaW5nXzI1KHZvaWQpIHsgaW50IHVudXNlZF8yNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjYnOgpAMDoyODoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjYnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjggfCB2b2lkIHdhcm5pbmdfMjYodm9pZCkgeyBpbnQgdW51c2VkXzI2OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOiBJbiBmdW5jdGlvbiAnd2FybmluZ18yNyc6CkAwOjI5OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yNycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyOSB8IHZvaWQgd2FybmluZ18yNyh2b2lkKSB7IGludCB1bnVzZWRfMjc7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6IEluIGZ1bmN0aW9uICd3YXJuaW5nXzI4JzoKQDA6MzA6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI4JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDMwIHwgdm9pZCB3YXJuaW5nXzI4KHZvaWQpIHsgaW50IHVudXNlZF8yODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzogSW4gZnVuY3Rpb24gJ3dhcm5pbmdfMjknOgpAMDozMToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjknIFstV3VudXNlZC12YXJpYWJsZV0KICAgMzEgfCB2b2lkIHdhcm5pbmdfMjkodm9pZCkgeyBpbnQgdW51c2VkXzI5OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgo="
+      },
+      "sha256": {
+        "stdout": {
+          "native": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "candidate": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "native": "0fe362f7e206756d5cf644e3a10313f3e21a5aa4e9d92183ba4f2e3e8212a1be",
+          "candidate": "57032b85138163626d6ca8488169f9bafa45eb3d211032e2b8cece8a3cd8f192"
+        }
+      },
+      "tokens": {
+        "encoding": "o200k_base",
+        "streams": {
+          "stdout": {
+            "native": 0,
+            "candidate": 0
+          },
+          "stderr": {
+            "native": 3159,
+            "candidate": 2431
+          }
+        },
+        "native_total": 3159,
+        "candidate_total": 2431
+      }
+    },
+    {
+      "name": "clang 30 C warnings; existing cpp codec opportunity only",
+      "argv": [
+        "clang",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c",
+        "-o",
+        "/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/clang.o"
+      ],
+      "status": 0,
+      "hook_eligible": false,
+      "candidate_codec": "cpp_routes.compact/expand per stream; existing direct C routes do not select it",
+      "exact_reconstruction": true,
+      "native": {
+        "stdout": "",
+        "stderr": "/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:2:28: warning: unused variable 'unused_0' [-Wunused-variable]\n    2 | void warning_0(void) { int unused_0; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:3:28: warning: unused variable 'unused_1' [-Wunused-variable]\n    3 | void warning_1(void) { int unused_1; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:4:28: warning: unused variable 'unused_2' [-Wunused-variable]\n    4 | void warning_2(void) { int unused_2; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:5:28: warning: unused variable 'unused_3' [-Wunused-variable]\n    5 | void warning_3(void) { int unused_3; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:6:28: warning: unused variable 'unused_4' [-Wunused-variable]\n    6 | void warning_4(void) { int unused_4; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:7:28: warning: unused variable 'unused_5' [-Wunused-variable]\n    7 | void warning_5(void) { int unused_5; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:8:28: warning: unused variable 'unused_6' [-Wunused-variable]\n    8 | void warning_6(void) { int unused_6; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:9:28: warning: unused variable 'unused_7' [-Wunused-variable]\n    9 | void warning_7(void) { int unused_7; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:10:28: warning: unused variable 'unused_8' [-Wunused-variable]\n   10 | void warning_8(void) { int unused_8; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:11:28: warning: unused variable 'unused_9' [-Wunused-variable]\n   11 | void warning_9(void) { int unused_9; }\n      |                            ^~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:12:29: warning: unused variable 'unused_10' [-Wunused-variable]\n   12 | void warning_10(void) { int unused_10; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:13:29: warning: unused variable 'unused_11' [-Wunused-variable]\n   13 | void warning_11(void) { int unused_11; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:14:29: warning: unused variable 'unused_12' [-Wunused-variable]\n   14 | void warning_12(void) { int unused_12; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:15:29: warning: unused variable 'unused_13' [-Wunused-variable]\n   15 | void warning_13(void) { int unused_13; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:16:29: warning: unused variable 'unused_14' [-Wunused-variable]\n   16 | void warning_14(void) { int unused_14; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:17:29: warning: unused variable 'unused_15' [-Wunused-variable]\n   17 | void warning_15(void) { int unused_15; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:18:29: warning: unused variable 'unused_16' [-Wunused-variable]\n   18 | void warning_16(void) { int unused_16; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:19:29: warning: unused variable 'unused_17' [-Wunused-variable]\n   19 | void warning_17(void) { int unused_17; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:20:29: warning: unused variable 'unused_18' [-Wunused-variable]\n   20 | void warning_18(void) { int unused_18; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:21:29: warning: unused variable 'unused_19' [-Wunused-variable]\n   21 | void warning_19(void) { int unused_19; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:22:29: warning: unused variable 'unused_20' [-Wunused-variable]\n   22 | void warning_20(void) { int unused_20; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:23:29: warning: unused variable 'unused_21' [-Wunused-variable]\n   23 | void warning_21(void) { int unused_21; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:24:29: warning: unused variable 'unused_22' [-Wunused-variable]\n   24 | void warning_22(void) { int unused_22; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:25:29: warning: unused variable 'unused_23' [-Wunused-variable]\n   25 | void warning_23(void) { int unused_23; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:26:29: warning: unused variable 'unused_24' [-Wunused-variable]\n   26 | void warning_24(void) { int unused_24; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:27:29: warning: unused variable 'unused_25' [-Wunused-variable]\n   27 | void warning_25(void) { int unused_25; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:28:29: warning: unused variable 'unused_26' [-Wunused-variable]\n   28 | void warning_26(void) { int unused_26; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:29:29: warning: unused variable 'unused_27' [-Wunused-variable]\n   29 | void warning_27(void) { int unused_27; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:30:29: warning: unused variable 'unused_28' [-Wunused-variable]\n   30 | void warning_28(void) { int unused_28; }\n      |                             ^~~~~~~~~\n/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:31:29: warning: unused variable 'unused_29' [-Wunused-variable]\n   31 | void warning_29(void) { int unused_29; }\n      |                             ^~~~~~~~~\n30 warnings generated.\n"
+      },
+      "candidate": {
+        "stdout": "",
+        "stderr": "RTK-PREFIX-v1 cpp (expand @N: at line start; other lines unchanged)\n@0=\"/tmp/rtk-luna-native-next/rtk-luna-c-prefix-3izqg6pe/repeated_warning_fixture.c:\"\n@0:2:28: warning: unused variable 'unused_0' [-Wunused-variable]\n    2 | void warning_0(void) { int unused_0; }\n      |                            ^~~~~~~~\n@0:3:28: warning: unused variable 'unused_1' [-Wunused-variable]\n    3 | void warning_1(void) { int unused_1; }\n      |                            ^~~~~~~~\n@0:4:28: warning: unused variable 'unused_2' [-Wunused-variable]\n    4 | void warning_2(void) { int unused_2; }\n      |                            ^~~~~~~~\n@0:5:28: warning: unused variable 'unused_3' [-Wunused-variable]\n    5 | void warning_3(void) { int unused_3; }\n      |                            ^~~~~~~~\n@0:6:28: warning: unused variable 'unused_4' [-Wunused-variable]\n    6 | void warning_4(void) { int unused_4; }\n      |                            ^~~~~~~~\n@0:7:28: warning: unused variable 'unused_5' [-Wunused-variable]\n    7 | void warning_5(void) { int unused_5; }\n      |                            ^~~~~~~~\n@0:8:28: warning: unused variable 'unused_6' [-Wunused-variable]\n    8 | void warning_6(void) { int unused_6; }\n      |                            ^~~~~~~~\n@0:9:28: warning: unused variable 'unused_7' [-Wunused-variable]\n    9 | void warning_7(void) { int unused_7; }\n      |                            ^~~~~~~~\n@0:10:28: warning: unused variable 'unused_8' [-Wunused-variable]\n   10 | void warning_8(void) { int unused_8; }\n      |                            ^~~~~~~~\n@0:11:28: warning: unused variable 'unused_9' [-Wunused-variable]\n   11 | void warning_9(void) { int unused_9; }\n      |                            ^~~~~~~~\n@0:12:29: warning: unused variable 'unused_10' [-Wunused-variable]\n   12 | void warning_10(void) { int unused_10; }\n      |                             ^~~~~~~~~\n@0:13:29: warning: unused variable 'unused_11' [-Wunused-variable]\n   13 | void warning_11(void) { int unused_11; }\n      |                             ^~~~~~~~~\n@0:14:29: warning: unused variable 'unused_12' [-Wunused-variable]\n   14 | void warning_12(void) { int unused_12; }\n      |                             ^~~~~~~~~\n@0:15:29: warning: unused variable 'unused_13' [-Wunused-variable]\n   15 | void warning_13(void) { int unused_13; }\n      |                             ^~~~~~~~~\n@0:16:29: warning: unused variable 'unused_14' [-Wunused-variable]\n   16 | void warning_14(void) { int unused_14; }\n      |                             ^~~~~~~~~\n@0:17:29: warning: unused variable 'unused_15' [-Wunused-variable]\n   17 | void warning_15(void) { int unused_15; }\n      |                             ^~~~~~~~~\n@0:18:29: warning: unused variable 'unused_16' [-Wunused-variable]\n   18 | void warning_16(void) { int unused_16; }\n      |                             ^~~~~~~~~\n@0:19:29: warning: unused variable 'unused_17' [-Wunused-variable]\n   19 | void warning_17(void) { int unused_17; }\n      |                             ^~~~~~~~~\n@0:20:29: warning: unused variable 'unused_18' [-Wunused-variable]\n   20 | void warning_18(void) { int unused_18; }\n      |                             ^~~~~~~~~\n@0:21:29: warning: unused variable 'unused_19' [-Wunused-variable]\n   21 | void warning_19(void) { int unused_19; }\n      |                             ^~~~~~~~~\n@0:22:29: warning: unused variable 'unused_20' [-Wunused-variable]\n   22 | void warning_20(void) { int unused_20; }\n      |                             ^~~~~~~~~\n@0:23:29: warning: unused variable 'unused_21' [-Wunused-variable]\n   23 | void warning_21(void) { int unused_21; }\n      |                             ^~~~~~~~~\n@0:24:29: warning: unused variable 'unused_22' [-Wunused-variable]\n   24 | void warning_22(void) { int unused_22; }\n      |                             ^~~~~~~~~\n@0:25:29: warning: unused variable 'unused_23' [-Wunused-variable]\n   25 | void warning_23(void) { int unused_23; }\n      |                             ^~~~~~~~~\n@0:26:29: warning: unused variable 'unused_24' [-Wunused-variable]\n   26 | void warning_24(void) { int unused_24; }\n      |                             ^~~~~~~~~\n@0:27:29: warning: unused variable 'unused_25' [-Wunused-variable]\n   27 | void warning_25(void) { int unused_25; }\n      |                             ^~~~~~~~~\n@0:28:29: warning: unused variable 'unused_26' [-Wunused-variable]\n   28 | void warning_26(void) { int unused_26; }\n      |                             ^~~~~~~~~\n@0:29:29: warning: unused variable 'unused_27' [-Wunused-variable]\n   29 | void warning_27(void) { int unused_27; }\n      |                             ^~~~~~~~~\n@0:30:29: warning: unused variable 'unused_28' [-Wunused-variable]\n   30 | void warning_28(void) { int unused_28; }\n      |                             ^~~~~~~~~\n@0:31:29: warning: unused variable 'unused_29' [-Wunused-variable]\n   31 | void warning_29(void) { int unused_29; }\n      |                             ^~~~~~~~~\n30 warnings generated.\n"
+      },
+      "native_b64": {
+        "stdout": "",
+        "stderr": "L3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyOjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8wJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgICAyIHwgdm9pZCB3YXJuaW5nXzAodm9pZCkgeyBpbnQgdW51c2VkXzA7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjM6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDMgfCB2b2lkIHdhcm5pbmdfMSh2b2lkKSB7IGludCB1bnVzZWRfMTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6NDoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMicgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNCB8IHZvaWQgd2FybmluZ18yKHZvaWQpIHsgaW50IHVudXNlZF8yOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzo1OjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8zJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgICA1IHwgdm9pZCB3YXJuaW5nXzModm9pZCkgeyBpbnQgdW51c2VkXzM7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjY6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDYgfCB2b2lkIHdhcm5pbmdfNCh2b2lkKSB7IGludCB1bnVzZWRfNDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6NzoyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfNScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAgNyB8IHZvaWQgd2FybmluZ181KHZvaWQpIHsgaW50IHVudXNlZF81OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzo4OjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF82JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgICA4IHwgdm9pZCB3YXJuaW5nXzYodm9pZCkgeyBpbnQgdW51c2VkXzY7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjk6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzcnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDkgfCB2b2lkIHdhcm5pbmdfNyh2b2lkKSB7IGludCB1bnVzZWRfNzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTA6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzgnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTAgfCB2b2lkIHdhcm5pbmdfOCh2b2lkKSB7IGludCB1bnVzZWRfODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTE6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzknIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTEgfCB2b2lkIHdhcm5pbmdfOSh2b2lkKSB7IGludCB1bnVzZWRfOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTI6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEwJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEyIHwgdm9pZCB3YXJuaW5nXzEwKHZvaWQpIHsgaW50IHVudXNlZF8xMDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoxMzoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTEnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTMgfCB2b2lkIHdhcm5pbmdfMTEodm9pZCkgeyBpbnQgdW51c2VkXzExOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjE0OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xMicgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxNCB8IHZvaWQgd2FybmluZ18xMih2b2lkKSB7IGludCB1bnVzZWRfMTI7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTU6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEzJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE1IHwgdm9pZCB3YXJuaW5nXzEzKHZvaWQpIHsgaW50IHVudXNlZF8xMzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoxNjoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTYgfCB2b2lkIHdhcm5pbmdfMTQodm9pZCkgeyBpbnQgdW51c2VkXzE0OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjE3OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xNScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxNyB8IHZvaWQgd2FybmluZ18xNSh2b2lkKSB7IGludCB1bnVzZWRfMTU7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MTg6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE2JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE4IHwgdm9pZCB3YXJuaW5nXzE2KHZvaWQpIHsgaW50IHVudXNlZF8xNjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoxOToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMTcnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMTkgfCB2b2lkIHdhcm5pbmdfMTcodm9pZCkgeyBpbnQgdW51c2VkXzE3OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjIwOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8xOCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyMCB8IHZvaWQgd2FybmluZ18xOCh2b2lkKSB7IGludCB1bnVzZWRfMTg7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MjE6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE5JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIxIHwgdm9pZCB3YXJuaW5nXzE5KHZvaWQpIHsgaW50IHVudXNlZF8xOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyMjoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjAnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjIgfCB2b2lkIHdhcm5pbmdfMjAodm9pZCkgeyBpbnQgdW51c2VkXzIwOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjIzOjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yMScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyMyB8IHZvaWQgd2FybmluZ18yMSh2b2lkKSB7IGludCB1bnVzZWRfMjE7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MjQ6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIyJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI0IHwgdm9pZCB3YXJuaW5nXzIyKHZvaWQpIHsgaW50IHVudXNlZF8yMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyNToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjMnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjUgfCB2b2lkIHdhcm5pbmdfMjModm9pZCkgeyBpbnQgdW51c2VkXzIzOyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjI2OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yNCcgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyNiB8IHZvaWQgd2FybmluZ18yNCh2b2lkKSB7IGludCB1bnVzZWRfMjQ7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6Mjc6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI1JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI3IHwgdm9pZCB3YXJuaW5nXzI1KHZvaWQpIHsgaW50IHVudXNlZF8yNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoyODoyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjYnIFstV3VudXNlZC12YXJpYWJsZV0KICAgMjggfCB2b2lkIHdhcm5pbmdfMjYodm9pZCkgeyBpbnQgdW51c2VkXzI2OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgovdG1wL3J0ay1sdW5hLW5hdGl2ZS1uZXh0L3J0ay1sdW5hLWMtcHJlZml4LTNpenFnNnBlL3JlcGVhdGVkX3dhcm5pbmdfZml4dHVyZS5jOjI5OjI5OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF8yNycgWy1XdW51c2VkLXZhcmlhYmxlXQogICAyOSB8IHZvaWQgd2FybmluZ18yNyh2b2lkKSB7IGludCB1bnVzZWRfMjc7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn5+Ci90bXAvcnRrLWx1bmEtbmF0aXZlLW5leHQvcnRrLWx1bmEtYy1wcmVmaXgtM2l6cWc2cGUvcmVwZWF0ZWRfd2FybmluZ19maXh0dXJlLmM6MzA6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI4JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDMwIHwgdm9pZCB3YXJuaW5nXzI4KHZvaWQpIHsgaW50IHVudXNlZF8yODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzozMToyOTogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfMjknIFstV3VudXNlZC12YXJpYWJsZV0KICAgMzEgfCB2b2lkIHdhcm5pbmdfMjkodm9pZCkgeyBpbnQgdW51c2VkXzI5OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+fgozMCB3YXJuaW5ncyBnZW5lcmF0ZWQuCg=="
+      },
+      "candidate_b64": {
+        "stdout": "",
+        "stderr": "UlRLLVBSRUZJWC12MSBjcHAgKGV4cGFuZCBATjogYXQgbGluZSBzdGFydDsgb3RoZXIgbGluZXMgdW5jaGFuZ2VkKQpAMD0iL3RtcC9ydGstbHVuYS1uYXRpdmUtbmV4dC9ydGstbHVuYS1jLXByZWZpeC0zaXpxZzZwZS9yZXBlYXRlZF93YXJuaW5nX2ZpeHR1cmUuYzoiCkAwOjI6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzAnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDIgfCB2b2lkIHdhcm5pbmdfMCh2b2lkKSB7IGludCB1bnVzZWRfMDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjM6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDMgfCB2b2lkIHdhcm5pbmdfMSh2b2lkKSB7IGludCB1bnVzZWRfMTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjQ6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzInIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDQgfCB2b2lkIHdhcm5pbmdfMih2b2lkKSB7IGludCB1bnVzZWRfMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjU6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzMnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDUgfCB2b2lkIHdhcm5pbmdfMyh2b2lkKSB7IGludCB1bnVzZWRfMzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjY6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzQnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDYgfCB2b2lkIHdhcm5pbmdfNCh2b2lkKSB7IGludCB1bnVzZWRfNDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjc6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzUnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDcgfCB2b2lkIHdhcm5pbmdfNSh2b2lkKSB7IGludCB1bnVzZWRfNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjg6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzYnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDggfCB2b2lkIHdhcm5pbmdfNih2b2lkKSB7IGludCB1bnVzZWRfNjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjk6Mjg6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzcnIFstV3VudXNlZC12YXJpYWJsZV0KICAgIDkgfCB2b2lkIHdhcm5pbmdfNyh2b2lkKSB7IGludCB1bnVzZWRfNzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgIF5+fn5+fn5+CkAwOjEwOjI4OiB3YXJuaW5nOiB1bnVzZWQgdmFyaWFibGUgJ3VudXNlZF84JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEwIHwgdm9pZCB3YXJuaW5nXzgodm9pZCkgeyBpbnQgdW51c2VkXzg7IH0KICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fgpAMDoxMToyODogd2FybmluZzogdW51c2VkIHZhcmlhYmxlICd1bnVzZWRfOScgWy1XdW51c2VkLXZhcmlhYmxlXQogICAxMSB8IHZvaWQgd2FybmluZ185KHZvaWQpIHsgaW50IHVudXNlZF85OyB9CiAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgXn5+fn5+fn4KQDA6MTI6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEwJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEyIHwgdm9pZCB3YXJuaW5nXzEwKHZvaWQpIHsgaW50IHVudXNlZF8xMDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTM6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzExJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDEzIHwgdm9pZCB3YXJuaW5nXzExKHZvaWQpIHsgaW50IHVudXNlZF8xMTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTQ6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEyJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE0IHwgdm9pZCB3YXJuaW5nXzEyKHZvaWQpIHsgaW50IHVudXNlZF8xMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTU6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzEzJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE1IHwgdm9pZCB3YXJuaW5nXzEzKHZvaWQpIHsgaW50IHVudXNlZF8xMzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTY6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE0JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE2IHwgdm9pZCB3YXJuaW5nXzE0KHZvaWQpIHsgaW50IHVudXNlZF8xNDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTc6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE1JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE3IHwgdm9pZCB3YXJuaW5nXzE1KHZvaWQpIHsgaW50IHVudXNlZF8xNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTg6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE2JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE4IHwgdm9pZCB3YXJuaW5nXzE2KHZvaWQpIHsgaW50IHVudXNlZF8xNjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MTk6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE3JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDE5IHwgdm9pZCB3YXJuaW5nXzE3KHZvaWQpIHsgaW50IHVudXNlZF8xNzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjA6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE4JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIwIHwgdm9pZCB3YXJuaW5nXzE4KHZvaWQpIHsgaW50IHVudXNlZF8xODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjE6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzE5JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIxIHwgdm9pZCB3YXJuaW5nXzE5KHZvaWQpIHsgaW50IHVudXNlZF8xOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjI6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIwJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIyIHwgdm9pZCB3YXJuaW5nXzIwKHZvaWQpIHsgaW50IHVudXNlZF8yMDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjM6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIxJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDIzIHwgdm9pZCB3YXJuaW5nXzIxKHZvaWQpIHsgaW50IHVudXNlZF8yMTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjQ6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIyJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI0IHwgdm9pZCB3YXJuaW5nXzIyKHZvaWQpIHsgaW50IHVudXNlZF8yMjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjU6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzIzJyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI1IHwgdm9pZCB3YXJuaW5nXzIzKHZvaWQpIHsgaW50IHVudXNlZF8yMzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MjY6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI0JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI2IHwgdm9pZCB3YXJuaW5nXzI0KHZvaWQpIHsgaW50IHVudXNlZF8yNDsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6Mjc6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI1JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI3IHwgdm9pZCB3YXJuaW5nXzI1KHZvaWQpIHsgaW50IHVudXNlZF8yNTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6Mjg6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI2JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI4IHwgdm9pZCB3YXJuaW5nXzI2KHZvaWQpIHsgaW50IHVudXNlZF8yNjsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6Mjk6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI3JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDI5IHwgdm9pZCB3YXJuaW5nXzI3KHZvaWQpIHsgaW50IHVudXNlZF8yNzsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MzA6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI4JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDMwIHwgdm9pZCB3YXJuaW5nXzI4KHZvaWQpIHsgaW50IHVudXNlZF8yODsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KQDA6MzE6Mjk6IHdhcm5pbmc6IHVudXNlZCB2YXJpYWJsZSAndW51c2VkXzI5JyBbLVd1bnVzZWQtdmFyaWFibGVdCiAgIDMxIHwgdm9pZCB3YXJuaW5nXzI5KHZvaWQpIHsgaW50IHVudXNlZF8yOTsgfQogICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICBefn5+fn5+fn4KMzAgd2FybmluZ3MgZ2VuZXJhdGVkLgo="
+      },
+      "sha256": {
+        "stdout": {
+          "native": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "candidate": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "native": "0f6520f398614411a126c751df8e3b4278e912fe6cd173deb4221ed305ef965d",
+          "candidate": "0e0c814e702042d7a0a742d2298eab9c437da3084516aaa552bc81803ad86c92"
+        }
+      },
+      "tokens": {
+        "encoding": "o200k_base",
+        "streams": {
+          "stdout": {
+            "native": 0,
+            "candidate": 0
+          },
+          "stderr": {
+            "native": 2083,
+            "candidate": 1355
+          }
+        },
+        "native_total": 2083,
+        "candidate_total": 1355
+      }
+    }
+  ],
+  "routing_probes": [
+    {
+      "label": "cargo test human",
+      "command": "cargo test --offline",
+      "hook_eligible": true
+    },
+    {
+      "label": "cargo test JSON native",
+      "command": "cargo test --message-format=json",
+      "hook_eligible": false
+    },
+    {
+      "label": "cargo build",
+      "command": "cargo build",
+      "hook_eligible": false
+    },
+    {
+      "label": "cargo check",
+      "command": "cargo check",
+      "hook_eligible": false
+    },
+    {
+      "label": "cargo clippy",
+      "command": "cargo clippy",
+      "hook_eligible": false
+    },
+    {
+      "label": "cargo fmt check",
+      "command": "cargo fmt -- --check",
+      "hook_eligible": false
+    },
+    {
+      "label": "go build",
+      "command": "go build ./...",
+      "hook_eligible": false
+    },
+    {
+      "label": "go test",
+      "command": "go test ./...",
+      "hook_eligible": false
+    },
+    {
+      "label": "go vet",
+      "command": "go vet ./...",
+      "hook_eligible": false
+    },
+    {
+      "label": "gcc C",
+      "command": "gcc sample.c -c",
+      "hook_eligible": false
+    },
+    {
+      "label": "gcc-16 C",
+      "command": "gcc-16 sample.c -c",
+      "hook_eligible": false
+    },
+    {
+      "label": "clang C",
+      "command": "clang sample.c -c",
+      "hook_eligible": false
+    },
+    {
+      "label": "cc C",
+      "command": "cc sample.c -c",
+      "hook_eligible": false
+    },
+    {
+      "label": "g++-16 C++ analogue",
+      "command": "g++-16 sample.cpp -c",
+      "hook_eligible": true
+    },
+    {
+      "label": "g++ structured diagnostic native",
+      "command": "g++-16 -fdiagnostics-format=json sample.cpp -c",
+      "hook_eligible": false
+    }
+  ]
+}

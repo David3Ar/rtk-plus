@@ -1,0 +1,8 @@
+Undefined symbols for architecture arm64:
+  "CPP_LINK_MARKER()", referenced from:
+      _main in main.cpp.o
+ld: symbol(s) not found for architecture arm64
+collect2: error: ld returned 1 exit status
+make[2]: *** [fixture] Error 1
+make[1]: *** [CMakeFiles/fixture.dir/all] Error 2
+make: *** [all] Error 2

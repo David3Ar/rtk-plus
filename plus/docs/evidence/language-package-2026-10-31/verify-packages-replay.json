@@ -1,0 +1,1170 @@
+{
+  "method": "Replayed Sol frozen synthetic streams (no package command re-executed) through current hook rewrite and exact adapter; absolute executable replaced with a counting shim after asserting rewritten argv. Native and filtered streams/statuses independently checked.",
+  "source": "/tmp/rtk-sol-packages-next/results.json",
+  "source_sha256": "0553e637ecea64f965425cbb0162f4c53263fea415462ac10bffa4d4b24bd49b",
+  "cases": [
+    {
+      "index": 0,
+      "command": [
+        "npm",
+        "install",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--foreground-scripts"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "dcddb8dab79c36fc89afcc61b8abc9a393050d067a834c0e3a48998814788597",
+        "stderr": "9a9fbf742a004217ade0424082f91dc0b980ae5b987a06f148ac69e94bbd6866"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "dcddb8dab79c36fc89afcc61b8abc9a393050d067a834c0e3a48998814788597",
+        "stderr": "9a9fbf742a004217ade0424082f91dc0b980ae5b987a06f148ac69e94bbd6866"
+      },
+      "replayed_sha256": {
+        "stdout": "dcddb8dab79c36fc89afcc61b8abc9a393050d067a834c0e3a48998814788597",
+        "stderr": "9a9fbf742a004217ade0424082f91dc0b980ae5b987a06f148ac69e94bbd6866"
+      }
+    },
+    {
+      "index": 1,
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--foreground-scripts"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "87c2cfdaadf307068dc6e0e95b96f90ca6fcd8e1c759031ac165a1480604d543",
+        "stderr": "d85b7556beb3676d3f352479603d57496503b530f3340daf5c76a5ac15a0bb44"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "87c2cfdaadf307068dc6e0e95b96f90ca6fcd8e1c759031ac165a1480604d543",
+        "stderr": "d85b7556beb3676d3f352479603d57496503b530f3340daf5c76a5ac15a0bb44"
+      },
+      "replayed_sha256": {
+        "stdout": "87c2cfdaadf307068dc6e0e95b96f90ca6fcd8e1c759031ac165a1480604d543",
+        "stderr": "d85b7556beb3676d3f352479603d57496503b530f3340daf5c76a5ac15a0bb44"
+      }
+    },
+    {
+      "index": 2,
+      "command": [
+        "npm",
+        "install",
+        "--offline",
+        "--no-audit",
+        "--no-fund",
+        "--foreground-scripts",
+        "file:../missing"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 254,
+      "replay_status": 254,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "39276eb539185ce75e7ec617be44adc5474edcbce146adae66f4bbefd99b492b"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "39276eb539185ce75e7ec617be44adc5474edcbce146adae66f4bbefd99b492b"
+      },
+      "replayed_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "39276eb539185ce75e7ec617be44adc5474edcbce146adae66f4bbefd99b492b"
+      }
+    },
+    {
+      "index": 3,
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "4d1cd00fb5e4831f2ea6d23882691523f9dc432dda3acaffa00c60b06a17f0b4",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "4d1cd00fb5e4831f2ea6d23882691523f9dc432dda3acaffa00c60b06a17f0b4",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "replayed_sha256": {
+        "stdout": "4d1cd00fb5e4831f2ea6d23882691523f9dc432dda3acaffa00c60b06a17f0b4",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      }
+    },
+    {
+      "index": 4,
+      "command": [
+        "npm",
+        "run",
+        "test",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "c82e62ea882238a718888216167daf37ac88863ba1763fe833f0cec78eda2757",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "c82e62ea882238a718888216167daf37ac88863ba1763fe833f0cec78eda2757",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "replayed_sha256": {
+        "stdout": "c82e62ea882238a718888216167daf37ac88863ba1763fe833f0cec78eda2757",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      }
+    },
+    {
+      "index": 5,
+      "command": [
+        "npm",
+        "run",
+        "lint",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "ce1ae0f8a69b878d0071499089bee67dd18f5b08df89d8aa4928a0c8efe21887",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "ce1ae0f8a69b878d0071499089bee67dd18f5b08df89d8aa4928a0c8efe21887",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "replayed_sha256": {
+        "stdout": "ce1ae0f8a69b878d0071499089bee67dd18f5b08df89d8aa4928a0c8efe21887",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      }
+    },
+    {
+      "index": 6,
+      "command": [
+        "npm",
+        "run",
+        "typecheck",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "4bbb14f534b2fc7ca72837a9a195748faa08b7f284c7777ea60e3a2e303728df",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "4bbb14f534b2fc7ca72837a9a195748faa08b7f284c7777ea60e3a2e303728df",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "replayed_sha256": {
+        "stdout": "4bbb14f534b2fc7ca72837a9a195748faa08b7f284c7777ea60e3a2e303728df",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      }
+    },
+    {
+      "index": 7,
+      "command": [
+        "npm",
+        "test"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "9636afe1ab35d886e61f7b0d5b3fe5d484d0e09559e4badbd60cfdad5d388f1a",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "9636afe1ab35d886e61f7b0d5b3fe5d484d0e09559e4badbd60cfdad5d388f1a",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      },
+      "replayed_sha256": {
+        "stdout": "9636afe1ab35d886e61f7b0d5b3fe5d484d0e09559e4badbd60cfdad5d388f1a",
+        "stderr": "502cc2abe2ea55ce032a6efd99a192cfcbc7154c3192a4ca4a98b8a9ed1027aa"
+      }
+    },
+    {
+      "index": 8,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 23,
+      "replay_status": 23,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "de8cbf2fa03019e77f21c359343e1d9e0b2ea32e26324f9058c48ef768c56236",
+        "stderr": "1054e151658ae50a5010efcd5f1a837d3bdc801a87403d216c790a1a7b1acce9"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "de8cbf2fa03019e77f21c359343e1d9e0b2ea32e26324f9058c48ef768c56236",
+        "stderr": "1054e151658ae50a5010efcd5f1a837d3bdc801a87403d216c790a1a7b1acce9"
+      },
+      "replayed_sha256": {
+        "stdout": "de8cbf2fa03019e77f21c359343e1d9e0b2ea32e26324f9058c48ef768c56236",
+        "stderr": "1054e151658ae50a5010efcd5f1a837d3bdc801a87403d216c790a1a7b1acce9"
+      }
+    },
+    {
+      "index": 9,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "bc9fcf60a19748555c50491e4f803bba818f8f1be7bde9acdc25917e7728258d",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "aa68a20ba89b0eacd5435d1a5d1867dd765cc8ef93578728497c0eb0cd34a019",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "aa68a20ba89b0eacd5435d1a5d1867dd765cc8ef93578728497c0eb0cd34a019",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 10,
+      "command": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--store-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/store",
+        "--reporter=append-only"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "ad8b69a6bd3f8b954ef901caf5b004983df29fbb61b2ffd368e51f004f681fe7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "ad8b69a6bd3f8b954ef901caf5b004983df29fbb61b2ffd368e51f004f681fe7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "ad8b69a6bd3f8b954ef901caf5b004983df29fbb61b2ffd368e51f004f681fe7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 11,
+      "command": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--store-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/store",
+        "--reporter=append-only"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "581bad6ef7e8d7a25424eccfb21ac780cc8e97135e9c17811538dc0bd3371cc0",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "581bad6ef7e8d7a25424eccfb21ac780cc8e97135e9c17811538dc0bd3371cc0",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "581bad6ef7e8d7a25424eccfb21ac780cc8e97135e9c17811538dc0bd3371cc0",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 12,
+      "command": [
+        "pnpm",
+        "install",
+        "--offline",
+        "--store-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/store",
+        "--reporter=append-only"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "722ce2b467be8e49773130996a273af44f44e6cd50749aac018767f11e1356c7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "722ce2b467be8e49773130996a273af44f44e6cd50749aac018767f11e1356c7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "722ce2b467be8e49773130996a273af44f44e6cd50749aac018767f11e1356c7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 13,
+      "command": [
+        "pnpm",
+        "run",
+        "build",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "replayed_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      }
+    },
+    {
+      "index": 14,
+      "command": [
+        "pnpm",
+        "run",
+        "test",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "replayed_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      }
+    },
+    {
+      "index": 15,
+      "command": [
+        "pnpm",
+        "run",
+        "lint",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "replayed_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      }
+    },
+    {
+      "index": 16,
+      "command": [
+        "pnpm",
+        "run",
+        "typecheck",
+        "--",
+        "WRAPPER_ARG_MARKER"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      },
+      "replayed_sha256": {
+        "stdout": "faca83299cb1cf1c72e3487a8b47cd7cf14899fd89990bca8df78ea9eb76e5c8",
+        "stderr": "de7263ece7921e9041252479e3a71b5553ab85edfcf2c42a0572428a79932ba7"
+      }
+    },
+    {
+      "index": 17,
+      "command": [
+        "pnpm",
+        "build"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "replayed_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      }
+    },
+    {
+      "index": 18,
+      "command": [
+        "pnpm",
+        "test"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "replayed_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      }
+    },
+    {
+      "index": 19,
+      "command": [
+        "pnpm",
+        "lint"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "replayed_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      }
+    },
+    {
+      "index": 20,
+      "command": [
+        "pnpm",
+        "typecheck"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      },
+      "replayed_sha256": {
+        "stdout": "5fb3a92c527a6a6083e3dbd69746dc6b8a0d924215d0e15f0d2ff54595a29866",
+        "stderr": "cbf03c3251cf7a1faa063d7df7fe29eae356649e4babb24c17e81576a071ae22"
+      }
+    },
+    {
+      "index": 21,
+      "command": [
+        "pnpm",
+        "run",
+        "build"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 23,
+      "replay_status": 23,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "5040543a71a3c51059841ac3b8ebc2ad23a752d25533ce2ede4b06a44c83a3f8",
+        "stderr": "87541e6e3ab485ffccd3e27bc465e5129d27a0e08411b3fd9b50b512bc1d2bea"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "5040543a71a3c51059841ac3b8ebc2ad23a752d25533ce2ede4b06a44c83a3f8",
+        "stderr": "87541e6e3ab485ffccd3e27bc465e5129d27a0e08411b3fd9b50b512bc1d2bea"
+      },
+      "replayed_sha256": {
+        "stdout": "5040543a71a3c51059841ac3b8ebc2ad23a752d25533ce2ede4b06a44c83a3f8",
+        "stderr": "87541e6e3ab485ffccd3e27bc465e5129d27a0e08411b3fd9b50b512bc1d2bea"
+      }
+    },
+    {
+      "index": 22,
+      "command": [
+        "pnpm",
+        "run",
+        "typecheck"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "b0c27ea9a47998d0b8ca5e9976a568fb925536f6f45f18911bfd2095976079af",
+        "stderr": "9759f22b2e1b6e1906ce958af13a6db86cb30e6ec0c42c5831ca0401fa3a7318"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "9359342d764acd5a6aa45e03b7d014e3090392e48fe74238135fa159c512da18",
+        "stderr": "9759f22b2e1b6e1906ce958af13a6db86cb30e6ec0c42c5831ca0401fa3a7318"
+      },
+      "replayed_sha256": {
+        "stdout": "9359342d764acd5a6aa45e03b7d014e3090392e48fe74238135fa159c512da18",
+        "stderr": "9759f22b2e1b6e1906ce958af13a6db86cb30e6ec0c42c5831ca0401fa3a7318"
+      }
+    },
+    {
+      "index": 23,
+      "command": [
+        "pnpm",
+        "exec",
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/tsc",
+        "--noEmit",
+        "--pretty",
+        "false",
+        "--ignoreConfig",
+        "very_long_shared_source_directory/diagnostics_with_repeated_long_filename.ts"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "ccf7b90c8d12f984c6c0b53148566f923e681f519698e67e0f212e1f2c69be32",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "2beaaf148aede5e6c9d6819ddb08b6516905b305a25a51942534efc34ee28e8b",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "2beaaf148aede5e6c9d6819ddb08b6516905b305a25a51942534efc34ee28e8b",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 24,
+      "command": [
+        "ruff",
+        "check",
+        "--no-fix",
+        "--output-format",
+        "concise",
+        "very_long_shared_source_directory/diagnostics_with_repeated_long_filename.py"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "e05e34effe9df01af36a71963ab06e90cb260d978df781c74ddd2e1a0e048317",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "91b8fe98d4c1bde0012e523ccc75e2f5f0df64b9ada742f4a87853d0d4f5d57f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "91b8fe98d4c1bde0012e523ccc75e2f5f0df64b9ada742f4a87853d0d4f5d57f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 25,
+      "command": [
+        "ruff",
+        "check",
+        "--output-format",
+        "json",
+        "very_long_shared_source_directory/diagnostics_with_repeated_long_filename.py"
+      ],
+      "route_rewritten": false,
+      "recorded_native_route": true,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "6a4b1a4cf82ac671fc92671aebb79a0cb1de70c77fc7aa7cdda008883df0a9b3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "6a4b1a4cf82ac671fc92671aebb79a0cb1de70c77fc7aa7cdda008883df0a9b3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "6a4b1a4cf82ac671fc92671aebb79a0cb1de70c77fc7aa7cdda008883df0a9b3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 26,
+      "command": [
+        "ruff",
+        "check",
+        "good.py"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 27,
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "good.py"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 28,
+      "command": [
+        "ruff",
+        "format",
+        "--check",
+        "bad.py"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 2,
+      "replay_status": 2,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "4291734e2b7ee7537983a3517b2f78be030c79cc6a934d366f9d509d359254a3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "4291734e2b7ee7537983a3517b2f78be030c79cc6a934d366f9d509d359254a3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "4291734e2b7ee7537983a3517b2f78be030c79cc6a934d366f9d509d359254a3",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 29,
+      "command": [
+        "uv",
+        "sync",
+        "--offline",
+        "--no-install-project",
+        "--no-install-workspace"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "9abd54852edde0b40e0c1467c55757baaa657f8a28e1f8ef7a38b5e1ca65a80d"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "9abd54852edde0b40e0c1467c55757baaa657f8a28e1f8ef7a38b5e1ca65a80d"
+      },
+      "replayed_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "9abd54852edde0b40e0c1467c55757baaa657f8a28e1f8ef7a38b5e1ca65a80d"
+      }
+    },
+    {
+      "index": 30,
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "/opt/homebrew/bin/python3",
+        "ruff",
+        "check",
+        "--no-fix",
+        "--output-format",
+        "concise",
+        "very_long_shared_source_directory/diagnostics_with_repeated_long_filename.py"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "e05e34effe9df01af36a71963ab06e90cb260d978df781c74ddd2e1a0e048317",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "91b8fe98d4c1bde0012e523ccc75e2f5f0df64b9ada742f4a87853d0d4f5d57f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "91b8fe98d4c1bde0012e523ccc75e2f5f0df64b9ada742f4a87853d0d4f5d57f",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 31,
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "/opt/homebrew/bin/python3",
+        "pytest",
+        "test_fixture.py",
+        "-q",
+        "-rs",
+        "-W",
+        "default"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "468fcb50b484c2a93d49aa270af4dfaa35ef0e2395724fb7fffca72098a3faff",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "468fcb50b484c2a93d49aa270af4dfaa35ef0e2395724fb7fffca72098a3faff",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "468fcb50b484c2a93d49aa270af4dfaa35ef0e2395724fb7fffca72098a3faff",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 32,
+      "command": [
+        "uv",
+        "run",
+        "--offline",
+        "--no-project",
+        "--python",
+        "/opt/homebrew/bin/python3",
+        "pytest",
+        "test_fixture.py",
+        "-q",
+        "-rs",
+        "-W",
+        "default"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "b8e7874c71abb91eff6845c5de835cfa37ec2cd901d5c1631bc2d5cab40da475",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "b8e7874c71abb91eff6845c5de835cfa37ec2cd901d5c1631bc2d5cab40da475",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "replayed_sha256": {
+        "stdout": "b8e7874c71abb91eff6845c5de835cfa37ec2cd901d5c1631bc2d5cab40da475",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "index": 33,
+      "command": [
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--target",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/pip-target",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/rtk_local_fixture-0.0.0-py3-none-any.whl"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "4518ddfa4abee24981d9fbc8194553102ed325ba147ad66a5598551a79c14ece",
+        "stderr": "e8ccbb27a2d3808b7ca750f1c05b85e71f981d210586759d7f6dba6f9145d404"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "4518ddfa4abee24981d9fbc8194553102ed325ba147ad66a5598551a79c14ece",
+        "stderr": "e8ccbb27a2d3808b7ca750f1c05b85e71f981d210586759d7f6dba6f9145d404"
+      },
+      "replayed_sha256": {
+        "stdout": "4518ddfa4abee24981d9fbc8194553102ed325ba147ad66a5598551a79c14ece",
+        "stderr": "e8ccbb27a2d3808b7ca750f1c05b85e71f981d210586759d7f6dba6f9145d404"
+      }
+    },
+    {
+      "index": 34,
+      "command": [
+        "pip",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/missing"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 1,
+      "replay_status": 1,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "336dd80c3f30304bca94e932b41027304b341bbaee3655254b4bc039a3999576"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "336dd80c3f30304bca94e932b41027304b341bbaee3655254b4bc039a3999576"
+      },
+      "replayed_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "336dd80c3f30304bca94e932b41027304b341bbaee3655254b4bc039a3999576"
+      }
+    },
+    {
+      "index": 35,
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--offline",
+        "--no-deps",
+        "--target",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/uv-target",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-package-check-mczwqudj/rtk_local_fixture-0.0.0-py3-none-any.whl"
+      ],
+      "route_rewritten": true,
+      "recorded_native_route": false,
+      "status": 0,
+      "replay_status": 0,
+      "outer_args_exact": true,
+      "stub_count": 1,
+      "exact_stdout": true,
+      "exact_stderr": true,
+      "filtered_equals_sol_stdout": true,
+      "filtered_equals_sol_stderr": true,
+      "native_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "33a1d56a6ea4553a2ba24509f084f5915759ebae868ef9f248dc66d104bb846a"
+      },
+      "frozen_filtered_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "33a1d56a6ea4553a2ba24509f084f5915759ebae868ef9f248dc66d104bb846a"
+      },
+      "replayed_sha256": {
+        "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr": "33a1d56a6ea4553a2ba24509f084f5915759ebae868ef9f248dc66d104bb846a"
+      }
+    }
+  ],
+  "failures": []
+}

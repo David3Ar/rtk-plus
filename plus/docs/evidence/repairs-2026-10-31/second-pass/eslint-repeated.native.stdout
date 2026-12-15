@@ -1,0 +1,45 @@
+
+/private/tmp/rtk-more-token-measure/fixture/repeated.js
+   1:1  error  'missingAmount' is not defined  no-undef
+   2:1  error  'missingAmount' is not defined  no-undef
+   3:1  error  'missingAmount' is not defined  no-undef
+   4:1  error  'missingAmount' is not defined  no-undef
+   5:1  error  'missingAmount' is not defined  no-undef
+   6:1  error  'missingAmount' is not defined  no-undef
+   7:1  error  'missingAmount' is not defined  no-undef
+   8:1  error  'missingAmount' is not defined  no-undef
+   9:1  error  'missingAmount' is not defined  no-undef
+  10:1  error  'missingAmount' is not defined  no-undef
+  11:1  error  'missingAmount' is not defined  no-undef
+  12:1  error  'missingAmount' is not defined  no-undef
+  13:1  error  'missingAmount' is not defined  no-undef
+  14:1  error  'missingAmount' is not defined  no-undef
+  15:1  error  'missingAmount' is not defined  no-undef
+  16:1  error  'missingAmount' is not defined  no-undef
+  17:1  error  'missingAmount' is not defined  no-undef
+  18:1  error  'missingAmount' is not defined  no-undef
+  19:1  error  'missingAmount' is not defined  no-undef
+  20:1  error  'missingAmount' is not defined  no-undef
+  21:1  error  'missingAmount' is not defined  no-undef
+  22:1  error  'missingAmount' is not defined  no-undef
+  23:1  error  'missingAmount' is not defined  no-undef
+  24:1  error  'missingAmount' is not defined  no-undef
+  25:1  error  'missingAmount' is not defined  no-undef
+  26:1  error  'missingAmount' is not defined  no-undef
+  27:1  error  'missingAmount' is not defined  no-undef
+  28:1  error  'missingAmount' is not defined  no-undef
+  29:1  error  'missingAmount' is not defined  no-undef
+  30:1  error  'missingAmount' is not defined  no-undef
+  31:1  error  'missingAmount' is not defined  no-undef
+  32:1  error  'missingAmount' is not defined  no-undef
+  33:1  error  'missingAmount' is not defined  no-undef
+  34:1  error  'missingAmount' is not defined  no-undef
+  35:1  error  'missingAmount' is not defined  no-undef
+  36:1  error  'missingAmount' is not defined  no-undef
+  37:1  error  'missingAmount' is not defined  no-undef
+  38:1  error  'missingAmount' is not defined  no-undef
+  39:1  error  'missingAmount' is not defined  no-undef
+  40:1  error  'missingAmount' is not defined  no-undef
+
+✖ 40 problems (40 errors, 0 warnings)
+

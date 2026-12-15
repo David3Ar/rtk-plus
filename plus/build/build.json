@@ -1,0 +1,8 @@
+{
+  "upstream_revision": "4ef8730cf3a0dea11c8d64a9b90bc0616fe52100",
+  "upstream_version": "1.0.1",
+  "local_revision": "information-preservation-2",
+  "features": "no-default-features",
+  "patch_sha256": "c21e442ebf814b99ff5c1aeb64dc84e4914e8a06585b6ab1cd430ff55e078430",
+  "binary_sha256": "b35a33ee7513fde60c04dc50446cdd72ab396e33e0b9c7d0b2431d0b9f432aca"
+}

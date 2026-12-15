@@ -1,0 +1,32 @@
+{
+  "type": "superseded frozen replay harness issue",
+  "cause": "The earlier replay shim was named outer-shim. exact_routes rechecked argv[0] basename, so it did not recognize the substituted executable as poetry and emitted native output; the earlier expand(native)==native assertions were a trivial raw pass.",
+  "superseded_artifacts": {
+    "replay": "/tmp/rtk-poetry-verify-20261101/sol-replay-and-boundaries.json",
+    "replay_sha256": "b6ea5075eab3e2b85c1cb015ed27a702db90c5dc40cb11ab6ebb8054d7ae1fdb",
+    "verdict": "/tmp/rtk-poetry-verify-20261101/verdict.json",
+    "verdict_sha256": "b1909e67581ba8994803df7073dbee6b28f36ca3378b9ecb7f82ee073360a2f7"
+  },
+  "corrective_change": "Replay shim basename is now exactly poetry; script also asserts package_routes.eligible(replay argv[2:]) equals original eligibility, compares actual output byte-for-byte with Sol frozen filtered_b64 AND package_routes.compact(native), then independently decodes to native using both package_routes.expand and exact_routes.expand.",
+  "corrected_artifacts": {
+    "script": "/tmp/rtk-poetry-verify-20261101/replay_and_boundaries.py",
+    "replay": "/tmp/rtk-poetry-verify-20261101/sol-replay-and-boundaries-corrected.json",
+    "replay_sha256": "24e3b105acd07d1f3b3eee635ab3e279b90effda984009fe4620803b78b44114"
+  },
+  "corrected_results": {
+    "all_seven_cases_verified": true,
+    "all_counters_once": true,
+    "all_names_poetry": true,
+    "eligibility_matched": true,
+    "ruff_20": {
+      "native_bytes": 2508,
+      "packed_bytes": 1085,
+      "native_base64_characters": 3344,
+      "packed_base64_characters": 1448,
+      "equals_package_routes_compact": true,
+      "equals_stored_frozen_filtered_bytes": true,
+      "both_decoders_expand_exactly": true
+    }
+  },
+  "no_native_jobs_repeated": true
+}

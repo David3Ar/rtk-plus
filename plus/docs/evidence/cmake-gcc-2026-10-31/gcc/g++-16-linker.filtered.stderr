@@ -1,0 +1,5 @@
+Undefined symbols for architecture arm64:
+  "CPP_LINK_MARKER()", referenced from:
+      _main in ccCmHdJV.o
+ld: symbol(s) not found for architecture arm64
+collect2: error: ld returned 1 exit status

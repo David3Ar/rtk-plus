@@ -1,0 +1,69 @@
+{
+  "method": "Distinct no-separator script invocations; each command executed once in the already installed isolated project. Streams persisted immediately.",
+  "cases": [
+    {
+      "id": "classic-1.22.22-no-separator",
+      "argv": [
+        "yarn",
+        "run",
+        "build",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-fixed/classic-fixed",
+      "hook_eligible": false,
+      "status": 0,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-no-separator/classic-1.22.22-no-separator.stdout",
+          "text": "yarn run v1.22.22\n$ /opt/homebrew/bin/node scripts/build.mjs YARN_ARG_ALPHA YARN_ARG_BETA\nYARN_BUILD_CHILD_MARKER\nYARN_ARGV=[\"YARN_ARG_ALPHA\",\"YARN_ARG_BETA\"]\nYARN_ENV=YARN_ENV_NOSEP_MARKER\nvery_long_shared_asset_directory/chunk-0.js emitted (1200 bytes)\nvery_long_shared_asset_directory/chunk-1.js emitted (1201 bytes)\nvery_long_shared_asset_directory/chunk-2.js emitted (1202 bytes)\nvery_long_shared_asset_directory/chunk-3.js emitted (1203 bytes)\nvery_long_shared_asset_directory/chunk-4.js emitted (1204 bytes)\nvery_long_shared_asset_directory/chunk-5.js emitted (1205 bytes)\nvery_long_shared_asset_directory/chunk-6.js emitted (1206 bytes)\nvery_long_shared_asset_directory/chunk-7.js emitted (1207 bytes)\nvery_long_shared_asset_directory/chunk-8.js emitted (1208 bytes)\nvery_long_shared_asset_directory/chunk-9.js emitted (1209 bytes)\nvery_long_shared_asset_directory/chunk-10.js emitted (1210 bytes)\nvery_long_shared_asset_directory/chunk-11.js emitted (1211 bytes)\nvery_long_shared_asset_directory/chunk-12.js emitted (1212 bytes)\nvery_long_shared_asset_directory/chunk-13.js emitted (1213 bytes)\nvery_long_shared_asset_directory/chunk-14.js emitted (1214 bytes)\nvery_long_shared_asset_directory/chunk-15.js emitted (1215 bytes)\nvery_long_shared_asset_directory/chunk-16.js emitted (1216 bytes)\nvery_long_shared_asset_directory/chunk-17.js emitted (1217 bytes)\nvery_long_shared_asset_directory/chunk-18.js emitted (1218 bytes)\nvery_long_shared_asset_directory/chunk-19.js emitted (1219 bytes)\nvery_long_shared_asset_directory/chunk-20.js emitted (1220 bytes)\nvery_long_shared_asset_directory/chunk-21.js emitted (1221 bytes)\nvery_long_shared_asset_directory/chunk-22.js emitted (1222 bytes)\nvery_long_shared_asset_directory/chunk-23.js emitted (1223 bytes)\nvery_long_shared_asset_directory/chunk-24.js emitted (1224 bytes)\nDone in 0.06s.\n",
+          "base64": "eWFybiBydW4gdjEuMjIuMjIKJCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdHMvYnVpbGQubWpzIFlBUk5fQVJHX0FMUEhBIFlBUk5fQVJHX0JFVEEKWUFSTl9CVUlMRF9DSElMRF9NQVJLRVIKWUFSTl9BUkdWPVsiWUFSTl9BUkdfQUxQSEEiLCJZQVJOX0FSR19CRVRBIl0KWUFSTl9FTlY9WUFSTl9FTlZfTk9TRVBfTUFSS0VSCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTAuanMgZW1pdHRlZCAoMTIwMCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMS5qcyBlbWl0dGVkICgxMjAxIGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay0yLmpzIGVtaXR0ZWQgKDEyMDIgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTMuanMgZW1pdHRlZCAoMTIwMyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstNC5qcyBlbWl0dGVkICgxMjA0IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay01LmpzIGVtaXR0ZWQgKDEyMDUgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTYuanMgZW1pdHRlZCAoMTIwNiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstNy5qcyBlbWl0dGVkICgxMjA3IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay04LmpzIGVtaXR0ZWQgKDEyMDggYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTkuanMgZW1pdHRlZCAoMTIwOSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTAuanMgZW1pdHRlZCAoMTIxMCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTEuanMgZW1pdHRlZCAoMTIxMSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTIuanMgZW1pdHRlZCAoMTIxMiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTMuanMgZW1pdHRlZCAoMTIxMyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTQuanMgZW1pdHRlZCAoMTIxNCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTUuanMgZW1pdHRlZCAoMTIxNSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTYuanMgZW1pdHRlZCAoMTIxNiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTcuanMgZW1pdHRlZCAoMTIxNyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTguanMgZW1pdHRlZCAoMTIxOCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTkuanMgZW1pdHRlZCAoMTIxOSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjAuanMgZW1pdHRlZCAoMTIyMCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjEuanMgZW1pdHRlZCAoMTIyMSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjIuanMgZW1pdHRlZCAoMTIyMiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjMuanMgZW1pdHRlZCAoMTIyMyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjQuanMgZW1pdHRlZCAoMTIyNCBieXRlcykKRG9uZSBpbiAwLjA2cy4K",
+          "sha256": "664c14c0d96dd9ce45d647c071d11af62d83c301cefe3c46bd05e8356317bc81",
+          "bytes": 1845
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-no-separator/classic-1.22.22-no-separator.stderr",
+          "text": "YARN_BUILD_WARNING_MARKER\n",
+          "base64": "WUFSTl9CVUlMRF9XQVJOSU5HX01BUktFUgo=",
+          "sha256": "3de06c29c70ccae68113096d28c9a41340629b0b826a7575c64fd3c9827a230e",
+          "bytes": 26
+        }
+      },
+      "build_counter_after": "2",
+      "argv_marker_found": true,
+      "env_marker_found": true
+    },
+    {
+      "id": "berry-4.18.1-no-separator",
+      "argv": [
+        "yarn",
+        "run",
+        "build",
+        "YARN_ARG_ALPHA",
+        "YARN_ARG_BETA"
+      ],
+      "cwd": "/tmp/rtk-yarn-audit-20261101/fixtures-final/berry-4.18.1",
+      "hook_eligible": false,
+      "status": 0,
+      "streams": {
+        "stdout": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-no-separator/berry-4.18.1-no-separator.stdout",
+          "text": "YARN_BUILD_CHILD_MARKER\nYARN_ARGV=[\"YARN_ARG_ALPHA\",\"YARN_ARG_BETA\"]\nYARN_ENV=YARN_ENV_NOSEP_MARKER\nvery_long_shared_asset_directory/chunk-0.js emitted (1200 bytes)\nvery_long_shared_asset_directory/chunk-1.js emitted (1201 bytes)\nvery_long_shared_asset_directory/chunk-2.js emitted (1202 bytes)\nvery_long_shared_asset_directory/chunk-3.js emitted (1203 bytes)\nvery_long_shared_asset_directory/chunk-4.js emitted (1204 bytes)\nvery_long_shared_asset_directory/chunk-5.js emitted (1205 bytes)\nvery_long_shared_asset_directory/chunk-6.js emitted (1206 bytes)\nvery_long_shared_asset_directory/chunk-7.js emitted (1207 bytes)\nvery_long_shared_asset_directory/chunk-8.js emitted (1208 bytes)\nvery_long_shared_asset_directory/chunk-9.js emitted (1209 bytes)\nvery_long_shared_asset_directory/chunk-10.js emitted (1210 bytes)\nvery_long_shared_asset_directory/chunk-11.js emitted (1211 bytes)\nvery_long_shared_asset_directory/chunk-12.js emitted (1212 bytes)\nvery_long_shared_asset_directory/chunk-13.js emitted (1213 bytes)\nvery_long_shared_asset_directory/chunk-14.js emitted (1214 bytes)\nvery_long_shared_asset_directory/chunk-15.js emitted (1215 bytes)\nvery_long_shared_asset_directory/chunk-16.js emitted (1216 bytes)\nvery_long_shared_asset_directory/chunk-17.js emitted (1217 bytes)\nvery_long_shared_asset_directory/chunk-18.js emitted (1218 bytes)\nvery_long_shared_asset_directory/chunk-19.js emitted (1219 bytes)\nvery_long_shared_asset_directory/chunk-20.js emitted (1220 bytes)\nvery_long_shared_asset_directory/chunk-21.js emitted (1221 bytes)\nvery_long_shared_asset_directory/chunk-22.js emitted (1222 bytes)\nvery_long_shared_asset_directory/chunk-23.js emitted (1223 bytes)\nvery_long_shared_asset_directory/chunk-24.js emitted (1224 bytes)\n",
+          "base64": "WUFSTl9CVUlMRF9DSElMRF9NQVJLRVIKWUFSTl9BUkdWPVsiWUFSTl9BUkdfQUxQSEEiLCJZQVJOX0FSR19CRVRBIl0KWUFSTl9FTlY9WUFSTl9FTlZfTk9TRVBfTUFSS0VSCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTAuanMgZW1pdHRlZCAoMTIwMCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMS5qcyBlbWl0dGVkICgxMjAxIGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay0yLmpzIGVtaXR0ZWQgKDEyMDIgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTMuanMgZW1pdHRlZCAoMTIwMyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstNC5qcyBlbWl0dGVkICgxMjA0IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay01LmpzIGVtaXR0ZWQgKDEyMDUgYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTYuanMgZW1pdHRlZCAoMTIwNiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstNy5qcyBlbWl0dGVkICgxMjA3IGJ5dGVzKQp2ZXJ5X2xvbmdfc2hhcmVkX2Fzc2V0X2RpcmVjdG9yeS9jaHVuay04LmpzIGVtaXR0ZWQgKDEyMDggYnl0ZXMpCnZlcnlfbG9uZ19zaGFyZWRfYXNzZXRfZGlyZWN0b3J5L2NodW5rLTkuanMgZW1pdHRlZCAoMTIwOSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTAuanMgZW1pdHRlZCAoMTIxMCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTEuanMgZW1pdHRlZCAoMTIxMSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTIuanMgZW1pdHRlZCAoMTIxMiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTMuanMgZW1pdHRlZCAoMTIxMyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTQuanMgZW1pdHRlZCAoMTIxNCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTUuanMgZW1pdHRlZCAoMTIxNSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTYuanMgZW1pdHRlZCAoMTIxNiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTcuanMgZW1pdHRlZCAoMTIxNyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTguanMgZW1pdHRlZCAoMTIxOCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMTkuanMgZW1pdHRlZCAoMTIxOSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjAuanMgZW1pdHRlZCAoMTIyMCBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjEuanMgZW1pdHRlZCAoMTIyMSBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjIuanMgZW1pdHRlZCAoMTIyMiBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjMuanMgZW1pdHRlZCAoMTIyMyBieXRlcykKdmVyeV9sb25nX3NoYXJlZF9hc3NldF9kaXJlY3RvcnkvY2h1bmstMjQuanMgZW1pdHRlZCAoMTIyNCBieXRlcykK",
+          "sha256": "4e9265a1a52fff890cea22b72ced7f1846ac1cef7a1439c765776891f924eefe",
+          "bytes": 1740
+        },
+        "stderr": {
+          "path": "/tmp/rtk-yarn-audit-20261101/streams-no-separator/berry-4.18.1-no-separator.stderr",
+          "text": "YARN_BUILD_WARNING_MARKER\n",
+          "base64": "WUFSTl9CVUlMRF9XQVJOSU5HX01BUktFUgo=",
+          "sha256": "3de06c29c70ccae68113096d28c9a41340629b0b826a7575c64fd3c9827a230e",
+          "bytes": 26
+        }
+      },
+      "build_counter_after": "2",
+      "argv_marker_found": true,
+      "env_marker_found": true
+    }
+  ]
+}

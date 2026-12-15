@@ -1,0 +1,175 @@
+{
+  "method": "Real synthetic GCC/CMake/CTest runs frozen and replayed via selected hook; exact streams",
+  "encoding": "o200k_base",
+  "versions": {
+    "cmake": "cmake version 4.4.5",
+    "ctest": "ctest version 4.4.5",
+    "g++-16": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+  },
+  "scope": "Output content only; fixture-dependent, not billed savings",
+  "cases": [
+    {
+      "case": "configure",
+      "command": [
+        "cmake",
+        "-S",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples",
+        "-B",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build",
+        "-DCMAKE_CXX_COMPILER=g++-16"
+      ],
+      "exit": 0,
+      "routed": true,
+      "tokens": {
+        "native": 214,
+        "filtered": 214,
+        "percent": 0.0
+      }
+    },
+    {
+      "case": "build-warnings",
+      "command": [
+        "cmake",
+        "--build",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+      ],
+      "exit": 0,
+      "routed": true,
+      "tokens": {
+        "native": 4667,
+        "filtered": 3242,
+        "percent": 30.53
+      }
+    },
+    {
+      "case": "ctest-pass",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build",
+        "-R",
+        "descriptive"
+      ],
+      "exit": 0,
+      "routed": true,
+      "tokens": {
+        "native": 1264,
+        "filtered": 1104,
+        "percent": 12.66
+      }
+    },
+    {
+      "case": "ctest-mixed",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build",
+        "--output-on-failure"
+      ],
+      "exit": 8,
+      "routed": true,
+      "tokens": {
+        "native": 1408,
+        "filtered": 1248,
+        "percent": 11.36
+      }
+    },
+    {
+      "case": "ctest-verbose",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build",
+        "-V",
+        "-R",
+        "skipped"
+      ],
+      "exit": 0,
+      "routed": true,
+      "tokens": {
+        "native": 337,
+        "filtered": 337,
+        "percent": 0.0
+      }
+    },
+    {
+      "case": "ctest-json",
+      "command": [
+        "ctest",
+        "--test-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build",
+        "--show-only=json-v1"
+      ],
+      "exit": 0,
+      "routed": false,
+      "tokens": {
+        "native": 7005,
+        "filtered": 7005,
+        "percent": 0.0
+      }
+    },
+    {
+      "case": "build-errors",
+      "command": [
+        "cmake",
+        "--build",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+      ],
+      "exit": 2,
+      "routed": true,
+      "tokens": {
+        "native": 3147,
+        "filtered": 2222,
+        "percent": 29.39
+      }
+    },
+    {
+      "case": "build-linker",
+      "command": [
+        "cmake",
+        "--build",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+      ],
+      "exit": 2,
+      "routed": true,
+      "tokens": {
+        "native": 118,
+        "filtered": 118,
+        "percent": 0.0
+      }
+    },
+    {
+      "case": "configure-error",
+      "command": [
+        "cmake",
+        "-S",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples",
+        "-B",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/bad-build"
+      ],
+      "exit": 1,
+      "routed": true,
+      "tokens": {
+        "native": 355,
+        "filtered": 355,
+        "percent": 0.0
+      }
+    }
+  ],
+  "adapter_sha256": {
+    "cpp_routes.py": "f54e587332b694eaaa8a49e5cae909cd3890223e8f1ac8c2eede5200ae7bd0b9",
+    "cmake_routes.py": "817a7fdc9bb6937cd1fbb5e370bd11d2c9df2273769ba34ac2dd7c339a928414",
+    "exact_routes.py": "1b9612c4816c35aec23e19b92cdddf7cca2203cf2c60cef7017cf678234cc452",
+    "hook.py": "041191149c070079f57e79b7d2f62bee78379ca880390ce974a8b9e92afd3550"
+  },
+  "empty_stream_files": [
+    "ctest-pass.native.stderr",
+    "ctest-pass.filtered.stderr",
+    "ctest-verbose.native.stderr",
+    "ctest-verbose.filtered.stderr",
+    "ctest-json.native.stderr",
+    "ctest-json.filtered.stderr"
+  ],
+  "tokenizer_version": "0.14.0",
+  "final_recheck": "Final adapters reproduced frozen filtered streams byte-identically and reconstructed all native bytes"
+}

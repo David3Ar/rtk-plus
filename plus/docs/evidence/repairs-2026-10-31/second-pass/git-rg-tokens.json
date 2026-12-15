@@ -1,0 +1,16 @@
+[
+  {
+    "route": "git",
+    "native_tokens": 360,
+    "filtered_tokens": 299,
+    "saved_percent": 16.94,
+    "roundtrip": true
+  },
+  {
+    "route": "rg",
+    "native_tokens": 1440,
+    "filtered_tokens": 1130,
+    "saved_percent": 21.53,
+    "roundtrip": true
+  }
+]
