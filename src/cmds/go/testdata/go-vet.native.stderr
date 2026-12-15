@@ -1,0 +1,8 @@
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:5:25: fmt.Printf format %d has arg "GO_VET_0" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:6:25: fmt.Printf format %d has arg "GO_VET_1" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:7:25: fmt.Printf format %d has arg "GO_VET_2" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:8:25: fmt.Printf format %d has arg "GO_VET_3" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:9:25: fmt.Printf format %d has arg "GO_VET_4" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:10:25: fmt.Printf format %d has arg "GO_VET_5" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:11:25: fmt.Printf format %d has arg "GO_VET_6" of wrong type string
+workspace/packages/core-engine/src/modules/diagnostics/deep.go:12:25: fmt.Printf format %d has arg "GO_VET_7" of wrong type string

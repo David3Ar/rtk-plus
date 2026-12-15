@@ -1,0 +1,19 @@
+unformatted: File would be reformatted
+  --> workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:13:1
+   |
+12 | import module_11
+   - x = 1;
+13 +
+14 + x = 1
+   |
+
+unformatted: File would be reformatted
+  --> workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:13:1
+   |
+12 | import module_11
+   - x = 1;
+13 +
+14 + x = 1
+   |
+
+2 files would be reformatted
