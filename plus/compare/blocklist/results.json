@@ -1,0 +1,229 @@
+{
+  "rtk_version": "1.3.0",
+  "results": [
+    {
+      "command": "git status",
+      "rewritten_to": "rtk git status",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 304,
+      "rtk_bytes": 33,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "git log",
+      "rewritten_to": "rtk git log",
+      "verdict": "lossy",
+      "lost": [
+        "subject_truncated",
+        "trailers_dropped",
+        "full_hash_replaced_by_short",
+        "author_email_dropped"
+      ],
+      "native_bytes": 637,
+      "rtk_bytes": 241,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "git log --oneline -n 20",
+      "rewritten_to": "rtk git log --oneline -n 20",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 197,
+      "rtk_bytes": 197,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "git diff",
+      "rewritten_to": "rtk git diff",
+      "verdict": "lossy",
+      "lost": [
+        "patch_header:--- a/ (file header old)",
+        "patch_header:+++ b/ (file header new)",
+        "patch_header:diff --git header"
+      ],
+      "native_bytes": 158,
+      "rtk_bytes": 140,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "git show",
+      "rewritten_to": "rtk git show",
+      "verdict": "lossy",
+      "lost": [
+        "patch_header:+++ b/",
+        "diff_git_header",
+        "full_hash_replaced_by_short",
+        "author_email_dropped",
+        "commit_body_dropped",
+        "trailers_dropped"
+      ],
+      "native_bytes": 829,
+      "rtk_bytes": 402,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "git branch",
+      "rewritten_to": "rtk git branch",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 29,
+      "rtk_bytes": 29,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "grep -rn PATTERN <dir>",
+      "rewritten_to": "rtk grep -rn ...",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 528,
+      "rtk_bytes": 528,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "find <dir> -name '*.py'",
+      "rewritten_to": "rtk find ...",
+      "verdict": "lossy",
+      "lost": [
+        "absolute_paths_stripped_to_relative"
+      ],
+      "native_bytes": 198,
+      "rtk_bytes": 24,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "tree <dir>",
+      "rewritten_to": "rtk tree",
+      "verdict": "skipped",
+      "lost": [
+        "tree_not_installed"
+      ],
+      "native_bytes": 0,
+      "rtk_bytes": 0,
+      "native_exit": null,
+      "rtk_exit": null
+    },
+    {
+      "command": "jq . <file>",
+      "rewritten_to": "rtk jq . ...",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 268,
+      "rtk_bytes": 268,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "diff -u a b",
+      "rewritten_to": "rtk diff -u a b",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 294,
+      "rtk_bytes": 294,
+      "native_exit": 1,
+      "rtk_exit": 1
+    },
+    {
+      "command": "rg -n PATTERN <dir>",
+      "rewritten_to": "rtk rg -n ...",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 528,
+      "rtk_bytes": 528,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "rg -C 2 PATTERN <dir>",
+      "rewritten_to": "rtk rg -C 2 ...",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 450,
+      "rtk_bytes": 450,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "rg --json PATTERN <dir>",
+      "rewritten_to": "rtk rg --json ...",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 2889,
+      "rtk_bytes": 2889,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "rg -c PATTERN <dir>",
+      "rewritten_to": "rtk rg -c ...",
+      "verdict": "ok",
+      "lost": [],
+      "native_bytes": 301,
+      "rtk_bytes": 301,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "docker ps",
+      "rewritten_to": "rtk docker ps",
+      "verdict": "lossy",
+      "lost": [
+        "COMMAND_column_dropped",
+        "CREATED_time_dropped",
+        "port_host_binding_dropped(127.0.0.1)"
+      ],
+      "native_bytes": 771,
+      "rtk_bytes": 339,
+      "native_exit": 0,
+      "rtk_exit": 0
+    },
+    {
+      "command": "cat <file>",
+      "rewritten_to": null,
+      "verdict": "native",
+      "lost": [],
+      "native_bytes": 26,
+      "rtk_bytes": 0,
+      "native_exit": 0,
+      "rtk_exit": null
+    },
+    {
+      "command": "head <file>",
+      "rewritten_to": null,
+      "verdict": "native",
+      "lost": [],
+      "native_bytes": 0,
+      "rtk_bytes": 0,
+      "native_exit": 0,
+      "rtk_exit": null
+    },
+    {
+      "command": "env",
+      "rewritten_to": null,
+      "verdict": "native",
+      "lost": [],
+      "native_bytes": 0,
+      "rtk_bytes": 0,
+      "native_exit": 0,
+      "rtk_exit": null
+    },
+    {
+      "command": "curl <url>",
+      "rewritten_to": null,
+      "verdict": "native",
+      "lost": [],
+      "native_bytes": 0,
+      "rtk_bytes": 0,
+      "native_exit": 0,
+      "rtk_exit": null
+    }
+  ]
+}
