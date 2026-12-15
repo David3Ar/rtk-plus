@@ -1,0 +1,24 @@
+RTK-PREFIX-v1 git (expand @N after Git status columns; before rg line)
+@0="workspace/packages/core-engine/src/modules/diagnostics/widgets/"
+ M @0:widget_0.py
+ M @0:widget_1.py
+ M @0:widget_10.py
+ M @0:widget_11.py
+ M @0:widget_2.py
+ M @0:widget_3.py
+ M @0:widget_4.py
+ M @0:widget_5.py
+ M @0:widget_6.py
+ M @0:widget_7.py
+ M @0:widget_8.py
+ M @0:widget_9.py
+?? @0:handler_0.py
+?? @0:handler_1.py
+?? @0:handler_2.py
+?? @0:handler_3.py
+?? @0:handler_4.py
+?? @0:handler_5.py
+?? @0:handler_6.py
+?? @0:handler_7.py
+?? @0:handler_8.py
+?? @0:handler_9.py

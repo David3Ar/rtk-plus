@@ -1,4 +1,5 @@
 pub mod diff_cmd;
+pub mod exact_cmd;
 pub mod gh_cmd;
 pub mod git_cmd;
 pub mod glab_cmd;
