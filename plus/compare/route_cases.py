@@ -1,0 +1,260 @@
+"""Fixtures for routes.py, one or more per route family.
+
+Paths are deliberately deep: the legacy routes share repeated prefixes, so
+short paths would never be worth encoding. Families match the port units.
+"""
+import os
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+DEEP = "workspace/packages/core-engine/src/modules/diagnostics"
+
+
+@dataclass
+class Case:
+    name: str
+    family: str
+    argv: list
+    setup: callable
+    markers: list
+    tools: list = field(default_factory=list)
+    cwd: str = "."
+    unordered: bool = False
+
+    def __post_init__(self):
+        self.tools = self.tools or [self.argv[0]]
+
+
+def files(root, mapping):
+    for rel, text in mapping.items():
+        path = root / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+
+def sh(root, env, *argv):
+    subprocess.run(argv, cwd=root, env=env, check=True, capture_output=True, timeout=600)
+
+
+def node_modules(root, env):
+    os.symlink(Path(env["TOOLBOX"]) / "node/node_modules", root / "node_modules")
+
+
+# --- git / rg ---------------------------------------------------------------
+
+def git_repo(root, env):
+    sh(root, env, "git", "init", "-q", "-b", "main")
+    sh(root, env, "git", "config", "user.email", "fixture@example.com")
+    sh(root, env, "git", "config", "user.name", "Fixture")
+    files(root, {f"{DEEP}/widgets/widget_{i}.py": f"value = {i}\n" for i in range(12)})
+    sh(root, env, "git", "add", ".")
+    sh(root, env, "git", "commit", "-qm", "init")
+    files(root, {f"{DEEP}/widgets/widget_{i}.py": f"value = {i} + 1\n" for i in range(12)})
+    files(root, {f"{DEEP}/widgets/handler_{i}.py": "pass\n" for i in range(10)})
+
+
+def rg_tree(root, env):
+    files(root, {f"{DEEP}/parsers/parser_{i}.py":
+                 "".join(f"# TODO parser {i} step {j}\nx = {j}\n" for j in range(3))
+                 for i in range(8)})
+
+
+# --- C/C++ ------------------------------------------------------------------
+
+WARN_CPP = "".join(f"void warning_{i}() {{ int unused_{i}; }}\n" for i in range(30))
+ERROR_CPP = "".join(f"void error_{i}() {{ MISSING_{i}(); }}\n" for i in range(8))
+
+
+def cpp_sources(root, env):
+    files(root, {f"{DEEP}/native/compiler_warnings.cpp": WARN_CPP,
+                 f"{DEEP}/native/compiler_errors.cpp": ERROR_CPP,
+                 "link/main.cpp": "void CPP_LINK_MARKER();\nint main(){CPP_LINK_MARKER();}\n"})
+
+
+def make_project(root, env):
+    cpp_sources(root, env)
+    files(root, {"Makefile": f"all:\n\tc++ -Wall -fsyntax-only {DEEP}/native/compiler_warnings.cpp\n"})
+
+
+def ninja_project(root, env):
+    cpp_sources(root, env)
+    files(root, {"build.ninja": "rule cxx\n  command = c++ -Wall -fsyntax-only $in && touch $out\n"
+                                f"build stamp: cxx {DEEP}/native/compiler_warnings.cpp\n"})
+
+
+def cmake_build(root, env):
+    cpp_sources(root, env)
+    files(root, {f"{DEEP}/native/main.cpp": "int main(){return 0;}\n",
+                 "CMakeLists.txt": "cmake_minimum_required(VERSION 3.16)\nproject(fixture CXX)\n"
+                 f"add_compile_options(-Wall)\nadd_library(warn OBJECT {DEEP}/native/compiler_warnings.cpp)\n"})
+    sh(root, env, "cmake", "-S", ".", "-B", "build", "-G", "Ninja")
+
+
+def ctest_project(root, env):
+    tests = "".join(f"add_test(NAME integration_suite_component_case_{i:02} COMMAND true)\n"
+                    for i in range(40))
+    files(root, {"CMakeLists.txt": "cmake_minimum_required(VERSION 3.16)\nproject(fixture NONE)\n"
+                                   f"enable_testing()\n{tests}"})
+    sh(root, env, "cmake", "-S", ".", "-B", "build", "-G", "Ninja")
+
+
+# --- Java -------------------------------------------------------------------
+
+JAVA = "package com.example.deep.module;\npublic class App {\n" + "".join(
+    f"  void m{i}() {{ MissingType{i} x = null; }}\n" for i in range(6)) + "}\n"
+JAVA_PATH = "src/main/java/com/example/deep/module/App.java"
+POM = """<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<groupId>com.example</groupId><artifactId>fixture</artifactId><version>1.0</version>
+<properties><maven.compiler.release>17</maven.compiler.release>
+<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties></project>
+"""
+
+
+def maven_project(root, env):
+    files(root, {"pom.xml": POM, JAVA_PATH: JAVA})
+
+
+def gradle_project(root, env):
+    files(root, {"settings.gradle": "rootProject.name='fixture'\n",
+                 "build.gradle": "plugins { id 'java' }\n", JAVA_PATH: JAVA})
+
+
+# --- JavaScript / TypeScript ------------------------------------------------
+
+TS = "".join(f"const value_{i}: number = 'text_{i}';\n" for i in range(10))
+
+
+def ts_project(root, env):
+    node_modules(root, env)
+    files(root, {f"{DEEP}/types/alpha.ts": TS, f"{DEEP}/types/beta.ts": TS})
+
+
+def vite_project(root, env):
+    node_modules(root, env)
+    imports = "".join(f"import('./pages/page_{i}.js');\n" for i in range(20))
+    files(root, {"index.html": '<script type="module" src="/src/main.js"></script>\n',
+                 "src/main.js": imports,
+                 **{f"src/pages/page_{i}.js": f"export const page_{i} = 'page {i}';\n" for i in range(20)}})
+
+
+def vitest_project(root, env):
+    node_modules(root, env)
+    body = "import { test, expect } from 'vitest';\n" + "".join(
+        f"test('case {i}', () => expect({i}).toBe({i}));\n" for i in range(5))
+    files(root, {f"tests/unit/{DEEP}/suite_{i}.test.js": body for i in range(4)})
+    files(root, {f"tests/unit/{DEEP}/broken.test.js":
+                 "import { test, expect } from 'vitest';\n"
+                 "test('VITEST_FAIL_MARKER', () => expect(1).toBe(2));\n"})
+
+
+def deno_project(root, env):
+    tests = "".join(f"Deno.test('case {i}', () => {{ if ({i} % 3 === 0) throw new Error('DENO_FAIL_{i}'); }});\n"
+                    for i in range(9))
+    files(root, {f"{DEEP}/deno/suite_test.ts": tests, f"{DEEP}/deno/main.ts": TS})
+
+
+# --- Rust / Go / Python -----------------------------------------------------
+
+def cargo_project(root, env):
+    body = "".join(f"pub fn f{i}() {{ let unused_{i} = {i}; }}\n" for i in range(15))
+    files(root, {"Cargo.toml": '[package]\nname = "fixture"\nversion = "0.1.0"\nedition = "2021"\n',
+                 "src/lib.rs": "pub mod deep;\n", "src/deep/mod.rs": "pub mod diagnostics;\n",
+                 "src/deep/diagnostics.rs": body})
+
+
+def cargo_error(root, env):
+    cargo_project(root, env)
+    files(root, {"src/deep/diagnostics.rs": "".join(
+        f"pub fn f{i}() -> u32 {{ \"CARGO_ERR_{i}\" }}\n" for i in range(6))})
+
+
+def go_project(root, env):
+    vet = "package deep\n\nimport \"fmt\"\n\n" + "".join(
+        f"func F{i}() {{ fmt.Printf(\"%d\\n\", \"GO_VET_{i}\") }}\n" for i in range(8))
+    tests = "package deep\n\nimport \"testing\"\n\nfunc TestTable(t *testing.T) {\n" + "".join(
+        f"\tt.Run(\"sub_case_{i}\", func(t *testing.T) {{}})\n" for i in range(10)) + "}\n"
+    files(root, {"go.mod": "module example.com/fixture\n\ngo 1.21\n",
+                 f"{DEEP}/deep.go": vet, f"{DEEP}/deep_test.go": tests})
+
+
+def go_build_error(root, env):
+    files(root, {"go.mod": "module example.com/fixture\n\ngo 1.21\n",
+                 f"{DEEP}/broken.go": "package deep\n\n" + "".join(
+                     f"func G{i}() int {{ return GO_UNDEFINED_{i} }}\n" for i in range(8))})
+
+
+def ruff_project(root, env):
+    body = "".join(f"import module_{i}\n" for i in range(12)) + "x = 1;\n"
+    files(root, {f"{DEEP}/lint/a.py": body, f"{DEEP}/lint/b.py": body})
+
+
+# --- package-manager wrappers ----------------------------------------------
+
+def package_json(root, env, scripts):
+    files(root, {"package.json": '{"name":"fixture","version":"1.0.0","private":true,"scripts":'
+                                 + str(scripts).replace("'", '"') + "}\n"})
+
+
+def npm_build(root, env):
+    ts_project(root, env)
+    package_json(root, env, {"build": f"tsc --noEmit --strict {DEEP}/types/alpha.ts {DEEP}/types/beta.ts"})
+
+
+def npm_test(root, env):
+    vitest_project(root, env)
+    package_json(root, env, {"test": "vitest run"})
+
+
+def lint_script(root, env):
+    ruff_project(root, env)
+    package_json(root, env, {"lint": "ruff check --no-cache --output-format concise ."})
+
+
+TS_ARGS = ["--noEmit", "--strict", f"{DEEP}/types/alpha.ts", f"{DEEP}/types/beta.ts"]
+WARN = f"{DEEP}/native/compiler_warnings.cpp"
+ERRS = f"{DEEP}/native/compiler_errors.cpp"
+M2 = "-Dmaven.repo.local=/tmp/rtk-plus-routes-cache/m2"
+
+CASES = [
+    Case("git-status-short", "git", ["git", "status", "--short"], git_repo, ["widget_0.py", "handler_9.py"]),
+    Case("rg-n", "rg", ["rg", "-n", "TODO"], rg_tree, ["parser_0.py:1:", "parser 7 step 2"], unordered=True),
+    Case("cpp-warnings", "cpp", ["c++", "-Wall", "-fsyntax-only", WARN], cpp_sources, ["unused_0", "unused_29"]),
+    Case("cpp-errors", "cpp", ["clang++", "-fsyntax-only", ERRS], cpp_sources, ["MISSING_0", "MISSING_7"]),
+    Case("cpp-linker", "cpp", ["c++", "link/main.cpp"], cpp_sources, ["CPP_LINK_MARKER"]),
+    Case("make-warnings", "make", ["make"], make_project, ["unused_0", "unused_29"]),
+    Case("ninja-warnings", "make", ["ninja"], ninja_project, ["unused_0", "unused_29"]),
+    Case("cmake-build", "cmake", ["cmake", "--build", "build"], cmake_build, ["unused_0", "unused_29"],
+         tools=["cmake", "ninja"]),
+    Case("ctest-pass", "cmake", ["ctest", "--test-dir", "build"], ctest_project,
+         ["case_00", "case_39", "100% tests passed"], tools=["ctest", "cmake", "ninja"]),
+    Case("maven-compile-error", "java", ["mvn", "-B", "-ntp", M2, "compile"], maven_project,
+         ["MissingType0", "MissingType5", "BUILD FAILURE"]),
+    Case("gradle-compile-error", "java", ["gradle", "--no-daemon", "--offline", "--console=plain", "compileJava"],
+         gradle_project, ["MissingType0", "MissingType5", "BUILD FAILED"]),
+    Case("vite-build", "vite", ["vite", "build"], vite_project, ["page_0-", "page_19-"]),
+    Case("tsc-errors", "js", ["tsc", *TS_ARGS], ts_project, ["alpha.ts(1,7)", "beta.ts(10,7)", "TS2322"]),
+    Case("vitest-run", "js", ["vitest", "run"], vitest_project, ["VITEST_FAIL_MARKER", "suite_3.test.js"]),
+    Case("deno-test", "js", ["deno", "test", "--no-remote"], deno_project, ["DENO_FAIL_0", "DENO_FAIL_6"]),
+    Case("deno-check", "js", ["deno", "check", "--no-remote", f"{DEEP}/deno/main.ts"], deno_project,
+         ["TS2322", "main.ts"]),
+    Case("cargo-check-warnings", "rust-go", ["cargo", "check"], cargo_project, ["unused_0", "unused_14"]),
+    Case("cargo-clippy", "rust-go", ["cargo", "clippy"], cargo_project, ["unused_0", "unused_14"]),
+    Case("cargo-build-error", "rust-go", ["cargo", "build"], cargo_error, ["CARGO_ERR_0", "CARGO_ERR_5", "E0308"]),
+    Case("go-vet", "rust-go", ["go", "vet", "./..."], go_project, ["GO_VET_0", "GO_VET_7"]),
+    Case("go-test-v", "rust-go", ["go", "test", "-v", "-count", "1", "./..."], go_project,
+         ["sub_case_0", "sub_case_9", "PASS"]),
+    Case("go-build-error", "rust-go", ["go", "build", "./..."], go_build_error, ["GO_UNDEFINED_0"]),
+    Case("ruff-check", "ruff", ["ruff", "check", "--no-cache", "--output-format", "concise", "."], ruff_project,
+         ["a.py:1:8", "b.py:13", "F401"]),
+    Case("ruff-format-check", "ruff", ["ruff", "format", "--check", "--no-cache", "."], ruff_project,
+         ["a.py", "b.py"]),
+    Case("npm-run-build", "packages", ["npm", "run", "build"], npm_build, ["alpha.ts(1,7)", "TS2322"]),
+    Case("npm-test", "packages", ["npm", "test"], npm_test, ["VITEST_FAIL_MARKER"]),
+    Case("pnpm-run-lint", "packages", ["pnpm", "run", "lint"], lint_script, ["a.py:1:8", "F401"]),
+    Case("bun-run-build", "packages", ["bun", "run", "build"], npm_build, ["alpha.ts(1,7)", "TS2322"]),
+    Case("yarn-run-build", "packages", ["yarn", "run", "build"], npm_build, ["alpha.ts(1,7)"]),
+    Case("uv-run-ruff", "packages", ["uv", "run", "--no-project", "ruff", "check", "--no-cache",
+                                     "--output-format", "concise", "."], ruff_project, ["a.py:1:8", "F401"]),
+    Case("poetry-run-ruff", "packages", ["poetry", "run", "ruff", "check", "."], ruff_project, ["F401"]),
+]
