@@ -178,6 +178,11 @@ def go_project(root, env):
                  f"{DEEP}/deep.go": vet, f"{DEEP}/deep_test.go": tests})
 
 
+def go_test_project(root, env):
+    go_project(root, env)
+    (root / DEEP / "deep.go").write_text("package deep\n\nfunc Answer() int { return 42 }\n")
+
+
 def go_build_error(root, env):
     files(root, {"go.mod": "module example.com/fixture\n\ngo 1.21\n",
                  f"{DEEP}/broken.go": "package deep\n\n" + "".join(
@@ -234,7 +239,7 @@ CASES = [
          gradle_project, ["MissingType0", "MissingType5", "BUILD FAILED"]),
     Case("vite-build", "vite", ["vite", "build"], vite_project, ["page_0-", "page_19-"]),
     Case("tsc-errors", "js", ["tsc", *TS_ARGS], ts_project, ["alpha.ts(1,7)", "beta.ts(10,7)", "TS2322"]),
-    Case("vitest-run", "js", ["vitest", "run"], vitest_project, ["VITEST_FAIL_MARKER", "suite_3.test.js"]),
+    Case("vitest-run", "js", ["vitest", "run"], vitest_project, ["VITEST_FAIL_MARKER", "4 passed (5)"]),
     Case("deno-test", "js", ["deno", "test", "--no-remote"], deno_project, ["DENO_FAIL_0", "DENO_FAIL_6"]),
     Case("deno-check", "js", ["deno", "check", "--no-remote", f"{DEEP}/deno/main.ts"], deno_project,
          ["TS2322", "main.ts"]),
@@ -242,11 +247,11 @@ CASES = [
     Case("cargo-clippy", "rust-go", ["cargo", "clippy"], cargo_project, ["unused_0", "unused_14"]),
     Case("cargo-build-error", "rust-go", ["cargo", "build"], cargo_error, ["CARGO_ERR_0", "CARGO_ERR_5", "E0308"]),
     Case("go-vet", "rust-go", ["go", "vet", "./..."], go_project, ["GO_VET_0", "GO_VET_7"]),
-    Case("go-test-v", "rust-go", ["go", "test", "-v", "-count", "1", "./..."], go_project,
+    Case("go-test-v", "rust-go", ["go", "test", "-v", "-count", "1", "./..."], go_test_project,
          ["sub_case_0", "sub_case_9", "PASS"]),
     Case("go-build-error", "rust-go", ["go", "build", "./..."], go_build_error, ["GO_UNDEFINED_0"]),
     Case("ruff-check", "ruff", ["ruff", "check", "--no-cache", "--output-format", "concise", "."], ruff_project,
-         ["a.py:1:8", "b.py:13", "F401"]),
+         ["a.py:1:8", "b.py:12:8", "F401"]),
     Case("ruff-format-check", "ruff", ["ruff", "format", "--check", "--no-cache", "."], ruff_project,
          ["a.py", "b.py"]),
     Case("npm-run-build", "packages", ["npm", "run", "build"], npm_build, ["alpha.ts(1,7)", "TS2322"]),

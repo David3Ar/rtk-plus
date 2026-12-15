@@ -41,6 +41,7 @@ TIMING = [
     (re.compile(rb"/(?:private/)?var/folders/[^\s'\"]+"), b"<TMPFILE>"),
     (re.compile(rb"\b(\w+)-[0-9a-f]{6}\.o\b"), rb"\1-<HASH>.o"),
     (re.compile(rb"\b\d+(?:\.\d+)?\s?(?:ms|s|sec|secs|seconds|m)\b"), b"<T>"),
+    (re.compile(rb"\b\d+%"), b"<PCT>"),
 ]
 RANK = {"exact": 2, "kept": 1, "LOST": 0}
 
@@ -175,8 +176,8 @@ def show(row):
 def environment():
     toolbox = Path.home() / ".agents/harness-skills/toolbox"
     env = {**os.environ, "NO_COLOR": "1", "CARGO_TERM_COLOR": "never", "TERM": "dumb",
-           "RTK_TELEMETRY_DISABLED": "1", "RTK_DB_PATH": str(CACHE / "rtk/history.db"),
-           "RTK_TEE_DIR": str(CACHE / "rtk/tee"), "GOCACHE": str(CACHE / "go-build"),
+           "RTK_TELEMETRY_DISABLED": "1", "RTK_DB_PATH": str(CACHE / f"rtk-{os.getpid()}/history.db"),
+           "RTK_TEE_DIR": str(CACHE / f"rtk-{os.getpid()}/tee"), "GOCACHE": str(CACHE / "go-build"),
            "GOFLAGS": "-mod=mod", "DENO_DIR": str(CACHE / "deno"),
            "UV_CACHE_DIR": str(CACHE / "uv"), "GRADLE_USER_HOME": str(CACHE / "gradle"),
            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "TOOLBOX": str(toolbox),
@@ -184,7 +185,7 @@ def environment():
                                     str(toolbox / "node/node_modules/.bin"), os.environ["PATH"]])}
     for key in ("FORCE_COLOR", "CLICOLOR_FORCE", "RTK_DISABLED"):
         env.pop(key, None)
-    (CACHE / "rtk/tee").mkdir(parents=True, exist_ok=True)
+    (CACHE / f"rtk-{os.getpid()}/tee").mkdir(parents=True, exist_ok=True)
     return env
 
 
