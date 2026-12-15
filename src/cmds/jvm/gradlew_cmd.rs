@@ -119,6 +119,15 @@ impl StreamFilter for BuildLineFilter {
 }
 
 pub fn run(args: &[String], verbose: u8) -> Result<i32> {
+    // rtk-plus: reviewed finite builds keep every byte (prefix codec).
+    if super::exact::gradle_eligible(args) {
+        return crate::core::prefix_codec::run::run_exact(
+            new_gradle_command(args),
+            &crate::core::shell::with_args(gradlew_binary(), &display_args(args)),
+            super::exact::GRADLE,
+            super::exact::gradle_split,
+        );
+    }
     // Verbose flags bypass filtering — user wants full output
     if args
         .iter()

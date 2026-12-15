@@ -42,6 +42,8 @@ TIMING = [
     (re.compile(rb"\b(\w+)-[0-9a-f]{6}\.o\b"), rb"\1-<HASH>.o"),
     (re.compile(r"\b\d+(?:\.\d+)?\s?(?:ms|µs|us|ns|s|sec|secs|seconds|m)\b".encode()), b"<T>"),
     (re.compile(rb"\b\d+%"), b"<PCT>"),
+    # vitest lists only the phases it measured, in order of their share.
+    (re.compile(rb"(Duration\s+<T>) \([^)\n]*\)"), rb"\1 (<BREAKDOWN>)"),
 ]
 RANK = {"exact": 2, "kept": 1, "LOST": 0}
 
