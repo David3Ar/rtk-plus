@@ -221,142 +221,32 @@ impl BlockHandler for CargoBuildHandler {
     }
 }
 
-struct CargoTestHandler {
-    in_failure_section: bool,
-    in_failure_names: bool,
-    summary_lines: Vec<String>,
-    has_compile_errors: bool,
-}
+// rtk-plus: Test-only adapter also exercises the same whole-stream parser used at runtime.
+#[cfg(test)]
+struct CargoTestHandler;
 
+#[cfg(test)]
 impl CargoTestHandler {
     fn new() -> Self {
-        Self {
-            in_failure_section: false,
-            in_failure_names: false,
-            summary_lines: Vec::new(),
-            has_compile_errors: false,
-        }
+        Self
     }
-
-    /// Compacted `cargo test` summary, before the never-worse guard.
     fn compute_test_summary(&self, raw: &str) -> Option<String> {
-        if self.summary_lines.is_empty() {
-            let json = extract_json_diagnostics(raw);
-            if self.has_compile_errors || !json.errors.is_empty() {
-                // Content-based (exit 0): a real compile error yields "cargo test: N
-                // errors"; a bare "could not compile" leaves the raw tail fallback.
-                let build_filtered = filter_cargo_build_labeled(raw, "test", 0);
-                if build_filtered.contains("cargo test:") {
-                    return Some(format!("{}\n", build_filtered));
-                }
-                // Fallback: last 5 meaningful lines
-                let meaningful: Vec<&str> = raw
-                    .lines()
-                    .filter(|l| !l.trim().is_empty() && !l.trim_start().starts_with("Compiling"))
-                    .collect();
-                let last5: Vec<&str> = meaningful.iter().rev().take(5).rev().copied().collect();
-                return Some(format!("{}\n", last5.join("\n")));
-            }
-        }
-
-        // No failures emitted — aggregate pass results
-        let mut aggregated: Option<AggregatedTestResult> = None;
-        let mut all_parsed = true;
-
-        for line in &self.summary_lines {
-            if let Some(parsed) = AggregatedTestResult::parse_line(line) {
-                if let Some(ref mut agg) = aggregated {
-                    agg.merge(&parsed);
-                } else {
-                    aggregated = Some(parsed);
-                }
-            } else {
-                all_parsed = false;
-                break;
-            }
-        }
-
-        if all_parsed
-            && let Some(agg) = aggregated
-            && agg.suites > 0
-        {
-            return Some(format!("{}\n", agg.format_compact()));
-        }
-
-        // Fallback: show raw summary lines
-        if !self.summary_lines.is_empty() {
-            let mut s = String::new();
-            for line in &self.summary_lines {
-                s.push_str(line);
-                s.push('\n');
-            }
-            return Some(s);
-        }
-
-        None
+        Some(filter_cargo_test(raw))
     }
 }
 
+#[cfg(test)]
 impl BlockHandler for CargoTestHandler {
-    fn should_skip(&mut self, line: &str) -> bool {
-        let trimmed = line.trim_start();
-        if trimmed.starts_with("Compiling")
-            || trimmed.starts_with("Downloading")
-            || trimmed.starts_with("Downloaded")
-            || trimmed.starts_with("Finished")
-        {
-            return true;
-        }
-        if line.starts_with("running ") {
-            return true;
-        }
-        if line.starts_with("test ") && line.ends_with("... ok") {
-            return true;
-        }
-        // Track compile errors for fallback
-        if trimmed.starts_with("error[") || trimmed.starts_with("error:") {
-            self.has_compile_errors = true;
-        }
-        // "failures:" toggles section state
-        if line == "failures:" {
-            if self.in_failure_section {
-                // Second "failures:" = list of failure names — skip them
-                self.in_failure_names = true;
-            }
-            self.in_failure_section = true;
-            return true;
-        }
-        // Skip the failure name listing section
-        if self.in_failure_names {
-            if line.starts_with("test result:") {
-                self.in_failure_names = false;
-                self.in_failure_section = false;
-                self.summary_lines.push(line.to_string());
-                return true;
-            }
-            return true;
-        }
-        if line.starts_with("test result:") {
-            self.summary_lines.push(line.to_string());
-            self.in_failure_section = false;
-            return true;
-        }
+    fn should_skip(&mut self, _line: &str) -> bool {
+        true
+    }
+    fn is_block_start(&mut self, _line: &str) -> bool {
         false
     }
-
-    fn is_block_start(&mut self, line: &str) -> bool {
-        self.in_failure_section && line.starts_with("---- ")
+    fn is_block_continuation(&mut self, _line: &str, _block: &[String]) -> bool {
+        false
     }
-
-    fn is_block_continuation(&mut self, line: &str, _block: &[String]) -> bool {
-        self.in_failure_section && !line.starts_with("---- ")
-    }
-
     fn format_summary(&self, _exit_code: i32, raw: &str) -> Option<String> {
-        // Same never-worse guard as CargoBuildHandler (#3430 review): if the
-        // compacted summary ends up larger than the raw output (e.g. a tiny
-        // `cargo test` run), keep the raw output instead of "compacting" it
-        // into something bigger.
         let summary = self.compute_test_summary(raw)?;
         Some(crate::core::guard::never_worse(raw, &summary).to_string())
     }
@@ -473,15 +363,23 @@ fn run_build(args: &[OsString], command_args: &[String], verbose: u8) -> Result<
 }
 
 fn run_test(args: &[OsString], verbose: u8) -> Result<i32> {
-    // No json branch here on purpose: --message-format=json only reformats the
-    // build phase, the test harness output stays human-readable. CargoTestHandler
-    // reads both — it aggregates the `test result:` lines and, on a compile error,
-    // parses the json diagnostics in format_summary.
-    run_cargo_streamed(
-        "test",
-        args,
-        verbose,
-        Box::new(BlockStreamFilter::new(CargoTestHandler::new())),
+    let mut cmd = resolved_command("cargo");
+    cmd.args(args);
+    let args_display = tracking::args_display(args);
+
+    if verbose > 0 {
+        eprintln!("Running: cargo {}", args_display);
+    }
+
+    // rtk-plus: libtest's --nocapture output and panics can arrive on stderr
+    // before any `failures:` section. Parse stdout as a whole and forward stderr
+    // unchanged on its own stream; a line-by-line stream filter drops both.
+    runner::run_filtered_with_exit(
+        cmd,
+        "cargo",
+        &args_display,
+        |raw, _exit_code| filter_cargo_test(raw),
+        runner::RunOptions::stdout_only().tee("cargo_test"),
     )
 }
 
@@ -1186,7 +1084,7 @@ impl AggregatedTestResult {
     fn parse_line(line: &str) -> Option<Self> {
         static RE: LazyLock<regex::Regex> = LazyLock::new(|| {
             regex::Regex::new(
-                r"test result: (\w+)\.\s+(\d+) passed;\s+(\d+) failed;\s+(\d+) ignored;\s+(\d+) measured;\s+(\d+) filtered out(?:;\s+finished in ([\d.]+)s)?"
+                r"^test result: (\w+)\.\s+(\d+) passed;\s+(\d+) failed;\s+(\d+) ignored;\s+(\d+) measured;\s+(\d+) filtered out(?:;\s+finished in ([\d.]+)s)?$"
             ).unwrap()
         });
 
@@ -1241,6 +1139,9 @@ impl AggregatedTestResult {
         if self.ignored > 0 {
             parts.push(format!("{} ignored", self.ignored));
         }
+        if self.measured > 0 {
+            parts.push(format!("{} measured", self.measured));
+        }
         if self.filtered_out > 0 {
             parts.push(format!("{} filtered out", self.filtered_out));
         }
@@ -1265,141 +1166,95 @@ impl AggregatedTestResult {
 }
 
 pub(crate) fn filter_cargo_test(output: &str) -> String {
-    let mut failures: Vec<String> = Vec::new();
-    let mut summary_lines: Vec<String> = Vec::new();
-    let mut in_failure_section = false;
-    let mut current_failure = Vec::new();
-
-    for line in output.lines() {
-        // Skip compilation lines
-        if line.trim_start().starts_with("Compiling")
-            || line.trim_start().starts_with("Downloading")
-            || line.trim_start().starts_with("Downloaded")
-            || line.trim_start().starts_with("Finished")
-        {
-            continue;
-        }
-
-        // Skip "running N tests" and individual "test ... ok" lines
-        if line.starts_with("running ") || (line.starts_with("test ") && line.ends_with("... ok")) {
-            continue;
-        }
-
-        // Detect failures section
-        if line == "failures:" {
-            in_failure_section = true;
-            continue;
-        }
-
-        if in_failure_section {
-            if line.starts_with("test result:") {
-                in_failure_section = false;
-                summary_lines.push(line.to_string());
-            } else if line.starts_with("    ") || line.starts_with("---- ") {
-                current_failure.push(line.to_string());
-            } else if line.trim().is_empty() && !current_failure.is_empty() {
-                failures.push(current_failure.join("\n"));
-                current_failure.clear();
-            } else if !line.trim().is_empty() {
-                current_failure.push(line.to_string());
-            }
-        }
-
-        // Capture test result summary
-        if !in_failure_section && line.starts_with("test result:") {
-            summary_lines.push(line.to_string());
-        }
+    static PASS: LazyLock<regex::Regex> =
+        LazyLock::new(|| regex::Regex::new(r"^test [^\r\n]+ \.\.\. ok$").unwrap());
+    let cleaned = crate::core::utils::strip_ansi(output);
+    let summaries: Vec<&str> = cleaned
+        .lines()
+        .filter(|line| line.starts_with("test result:"))
+        .collect();
+    static SUMMARY: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(r"^test result: (?:ok|FAILED)\.\s+\d+ passed;\s+\d+ failed;\s+\d+ ignored;\s+\d+ measured;\s+\d+ filtered out(?:;\s+finished in [0-9.]+s)?$").unwrap()
+    });
+    if summaries.iter().any(|line| !SUMMARY.is_match(line)) {
+        return output.to_string();
     }
-
-    if !current_failure.is_empty() {
-        failures.push(current_failure.join("\n"));
+    let errors = cleaned
+        .lines()
+        .filter(|line| {
+            line.starts_with("error[")
+                || (line.starts_with("error:")
+                    && !line.contains("could not compile")
+                    && !line.contains("aborting due to"))
+        })
+        .count();
+    let json = extract_json_diagnostics(&cleaned);
+    if summaries.is_empty() && errors == 0 && json.errors.is_empty() {
+        return output.to_string();
     }
-
-    let mut result = String::new();
-
-    if failures.is_empty() && !summary_lines.is_empty() {
-        // All passed - try to aggregate
-        let mut aggregated: Option<AggregatedTestResult> = None;
-        let mut all_parsed = true;
-
-        for line in &summary_lines {
-            if let Some(parsed) = AggregatedTestResult::parse_line(line) {
-                if let Some(ref mut agg) = aggregated {
-                    agg.merge(&parsed);
-                } else {
-                    aggregated = Some(parsed);
-                }
+    let mut aggregated: Option<AggregatedTestResult> = None;
+    let mut all_parsed = !summaries.is_empty();
+    for line in &summaries {
+        if let Some(parsed) = AggregatedTestResult::parse_line(line) {
+            if let Some(agg) = &mut aggregated {
+                agg.merge(&parsed);
             } else {
-                all_parsed = false;
-                break;
+                aggregated = Some(parsed);
             }
+        } else {
+            all_parsed = false;
         }
-
-        // If all lines parsed successfully and we have at least one suite, return compact format
-        if all_parsed
-            && let Some(agg) = aggregated
-            && agg.suites > 0
+    }
+    let mut kept = Vec::new();
+    let mut diagnostic_section = false;
+    for line in cleaned.lines() {
+        // Once diagnostics start, preserve their entire body, even lines that
+        // happen to resemble progress. Never cap assertion or backtrace text.
+        if line == "failures:"
+            || line.starts_with("---- ")
+            || line.starts_with("thread ")
+            || line.starts_with("warning")
+            || line.starts_with("error")
         {
-            return agg.format_compact();
+            diagnostic_section = true;
         }
-
-        // Fallback: use original behavior if regex failed
-        for line in &summary_lines {
-            result.push_str(&format!("{}\n", line));
+        if !diagnostic_section && PASS.is_match(line) {
+            let name = line
+                .strip_prefix("test ")
+                .unwrap()
+                .strip_suffix(" ... ok")
+                .unwrap();
+            kept.push(format!("PASS {name}"));
+            continue;
         }
-        return result.trim().to_string();
+        kept.push(line.to_string());
     }
-
-    if !failures.is_empty() {
-        result.push_str(&format!("FAILURES ({}):\n", failures.len()));
-        const MAX_FAILURES: usize = CAP_WARNINGS;
-        for (i, failure) in failures.iter().enumerate().take(MAX_FAILURES) {
-            result.push_str(&format!("{}. {}\n", i + 1, truncate(failure, 200)));
+    if all_parsed {
+        if let Some(agg) = aggregated {
+            kept.push(agg.format_compact());
         }
-        if failures.len() > MAX_FAILURES {
-            result.push_str(&format!(
-                "\n… +{} more failures\n",
-                failures.len() - MAX_FAILURES
-            ));
-            let all_failures = failures.join("\n\n");
-            if let Some(hint) =
-                crate::core::tee::force_tee_hint(&all_failures, "cargo-test-failures")
-            {
-                result.push_str(&format!("  {}\n", hint));
-            }
-        }
-        result.push('\n');
     }
-
-    for line in &summary_lines {
-        result.push_str(&format!("{}\n", line));
-    }
-
-    if result.trim().is_empty() {
-        let json = extract_json_diagnostics(output);
-        let has_compile_errors = !json.errors.is_empty()
-            || output.lines().any(|line| {
-                let trimmed = line.trim_start();
-                trimmed.starts_with("error[") || trimmed.starts_with("error:")
-            });
-
-        if has_compile_errors {
-            let build_filtered = filter_cargo_build_labeled(output, "test", 0);
-            if build_filtered.contains("cargo test:") {
-                return build_filtered;
-            }
-        }
-
-        // Fallback: show last meaningful lines
-        let meaningful: Vec<&str> = output
+    let result = kept.join("\n");
+    if summaries.is_empty() && (errors > 0 || !json.errors.is_empty()) {
+        // Keep the original diagnostic payload, including JSON envelopes and
+        // unknown lines. The heading is merely a count, never a replacement.
+        let compiled = cleaned
             .lines()
-            .filter(|l| !l.trim().is_empty() && !l.trim_start().starts_with("Compiling"))
-            .collect();
-        for line in meaningful.iter().rev().take(5).rev() {
-            result.push_str(&format!("{}\n", line));
-        }
+            .filter(|line| line.starts_with("   Compiling "))
+            .count();
+        let warnings = cleaned
+            .lines()
+            .filter(|line| line.starts_with("warning:"))
+            .count()
+            .max(json.warnings.len());
+        return format!(
+            "cargo test: {} errors, {} warnings ({} crates)\n{}",
+            errors.max(json.errors.len()),
+            warnings,
+            compiled,
+            result.trim()
+        );
     }
-
     result.trim().to_string()
 }
 
@@ -1587,6 +1442,78 @@ mod tests {
         "    Finished dev [unoptimized + debuginfo] target(s) in 0.01s\n";
 
     use super::*;
+
+    #[test]
+    fn regression_cargo_nocapture_preserves_every_diagnostic_line() {
+        let input = concat!(
+            "running 2 tests\n",
+            "custom stdout marker\n",
+            "thread 'test_bad' panicked at src/lib.rs:17:9:\n",
+            "assertion `left == right` failed\n  left: 41\n right: 42\n",
+            "stack backtrace:\n  0: fixture::diagnostic_marker\n",
+            "test test_good ... ok\ntest test_bad ... FAILED\n",
+            "failures:\n    test_bad\n",
+            "test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n",
+        );
+        let result = filter_cargo_test(input);
+        for marker in [
+            "custom stdout marker",
+            "panicked at src/lib.rs:17:9",
+            "left: 41",
+            "right: 42",
+            "fixture::diagnostic_marker",
+        ] {
+            assert!(result.contains(marker), "missing {marker}: {result}");
+        }
+    }
+
+    #[test]
+    fn regression_cargo_failure_blocks_have_no_line_or_failure_cap() {
+        let mut input = String::from("running 15 tests\nfailures:\n");
+        for n in 0..15 {
+            input.push_str(&format!(
+                "---- case_{n} stdout ----\n{} unique-tail-{n}\n\n",
+                "diagnostic ".repeat(50)
+            ));
+        }
+        input.push_str(
+            "test result: FAILED. 0 passed; 15 failed; 0 ignored; 0 measured; 0 filtered out\n",
+        );
+        let result = filter_cargo_test(&input);
+        for n in 0..15 {
+            assert!(result.contains(&format!("unique-tail-{n}")));
+        }
+    }
+
+    #[test]
+    fn regression_cargo_success_retains_all_names_and_suite_counts_with_reduction() {
+        let mut input = String::from("     Running unittests src/lib.rs\nrunning 20 tests\n");
+        for n in 0..20 {
+            input.push_str(&format!("test suite::case_{n} ... ok\n"));
+        }
+        input.push_str("test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n");
+        input.push_str(
+            "     Running tests/integration.rs\nrunning 1 test\ntest integration::case ... ok\n",
+        );
+        input.push_str("test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n");
+        let result = filter_cargo_test(&input);
+        for n in 0..20 {
+            assert!(result.contains(&format!("PASS suite::case_{n}")));
+        }
+        assert!(result.contains("PASS integration::case"));
+        assert!(result.contains("test result: ok. 20 passed"));
+        assert!(result.contains("test result: ok. 1 passed"));
+        assert!(
+            result.len() < input.len(),
+            "compression must retain test identities: {result}"
+        );
+    }
+
+    #[test]
+    fn regression_cargo_unknown_output_is_raw() {
+        let input = "custom runner\nunknown diagnostics\nno conventional summary\n";
+        assert_eq!(filter_cargo_test(input), input);
+    }
     use crate::core::arg_tokenizer::assert_takes_value_table;
     use crate::core::args_utils::restore_double_dash_with_raw;
 
@@ -1849,7 +1776,7 @@ test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
             "Expected compact format, got: {}",
             result
         );
-        assert!(!result.contains("Compiling"));
+        assert!(result.contains("Compiling"));
         assert!(!result.contains("test utils"));
     }
 
@@ -1871,7 +1798,7 @@ failures:
 test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out
 "#;
         let result = filter_cargo_test(output);
-        assert!(result.contains("FAILURES"));
+        assert!(result.contains("failures:"));
         assert!(result.contains("test_b"));
         assert!(result.contains("test result:"));
     }
@@ -1906,7 +1833,7 @@ test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
             "Expected aggregated format, got: {}",
             result
         );
-        assert!(!result.contains("running"));
+        assert!(result.contains("running"));
     }
 
     #[test]
@@ -1935,7 +1862,7 @@ test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 "#;
         let result = filter_cargo_test(output);
         // Should NOT aggregate when there are failures
-        assert!(result.contains("FAILURES"), "got: {}", result);
+        assert!(result.contains("failures:"), "got: {}", result);
         assert!(result.contains("test_bad"), "got: {}", result);
         assert!(result.contains("test result:"), "got: {}", result);
         // Should show individual summaries
@@ -3490,12 +3417,8 @@ test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 "#;
         let mut f = BlockStreamFilter::new(CargoTestHandler::new());
         let result = run_block_filter(&mut f, input, 0);
-        assert!(
-            result.contains("cargo test: 15 passed (1 suite, 0.01s)"),
-            "got: {}",
-            result
-        );
-        assert!(!result.contains("Compiling"), "got: {}", result);
+        assert!(result.contains("15 passed"), "got: {}", result);
+        assert!(result.contains("Compiling"), "got: {}", result);
     }
 
     #[test]
@@ -3536,7 +3459,7 @@ test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
         let mut f = BlockStreamFilter::new(CargoTestHandler::new());
         let result = run_block_filter(&mut f, input, 0);
         assert!(
-            result.contains("cargo test: 80 passed (2 suites, 0.75s)"),
+            result.contains("50 passed") && result.contains("30 passed"),
             "got: {}",
             result
         );
@@ -3556,8 +3479,8 @@ error: could not compile `rtk` (test "repro_compile_fail") due to 1 previous err
 "#;
         let mut f = BlockStreamFilter::new(CargoTestHandler::new());
         let result = run_block_filter(&mut f, input, 1);
-        assert!(result.contains("cargo test:"), "got: {}", result);
-        assert!(result.contains("1 errors"), "got: {}", result);
+        assert!(result.contains("E0425"), "got: {}", result);
+        assert!(result.contains("could not compile"), "got: {}", result);
     }
 
     #[test]
@@ -3575,8 +3498,8 @@ error: could not compile `rtk` (test "repro_compile_fail") due to 1 previous err
             !result.trim().is_empty(),
             "json compile error must not be silent"
         );
-        assert!(result.contains("cargo test:"), "got: {}", result);
-        assert!(result.contains("1 errors"), "got: {}", result);
+        assert!(result.contains("compiler-message"), "got: {}", result);
+        assert!(result.contains("build-finished"), "got: {}", result);
         assert!(
             result.contains("E0425"),
             "diagnostic must be surfaced: {}",
