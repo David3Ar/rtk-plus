@@ -1,0 +1,1682 @@
+{
+  "source": "/tmp/rtk-poetry-audit-20261101/audit.json",
+  "source_sha256": "45deed4454b7e4ba008b32ee7c55d441c2cab05b1259c8d6c0edce21040bec90",
+  "native_records": [
+    {
+      "name": "install-poetry",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "tool",
+        "install",
+        "poetry",
+        "--python",
+        "python3"
+      ],
+      "returncode": 2,
+      "streams": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        },
+        "stderr": {
+          "bytes": 527,
+          "sha256": "862c74e6d28e587a53462bb927e6fbd1c49019da8cca35f8b9efccd3e81a3648",
+          "package_packed_bytes": 527,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "V0FSTiBSZXRyeSBhdHRlbXB0ICMwLiBTbGVlcGluZyAxLjI5NDY3NTQ2M3MgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKV0FSTiBSZXRyeSBhdHRlbXB0ICMxLiBTbGVlcGluZyAxLjMxNDQzMTI1NnMgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKV0FSTiBSZXRyeSBhdHRlbXB0ICMyLiBTbGVlcGluZyA2LjkwNDA0NzkwMXMgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKZXJyb3I6IFJlcXVlc3QgZmFpbGVkIGFmdGVyIDMgcmV0cmllcyBpbiA5LjdzCiAgY2F1c2U6IEZhaWxlZCB0byBmZXRjaDogaHR0cHM6Ly9weXBpLm9yZy9zaW1wbGUvcG9ldHJ5LwogIGNhdXNlOiBlcnJvciBzZW5kaW5nIHJlcXVlc3QgZm9yIHVybCAoaHR0cHM6Ly9weXBpLm9yZy9zaW1wbGUvcG9ldHJ5LykKICBjYXVzZTogY2xpZW50IGVycm9yIChDb25uZWN0KQogIGNhdXNlOiBkbnMgZXJyb3IKICBjYXVzZTogZmFpbGVkIHRvIGxvb2t1cCBhZGRyZXNzIGluZm9ybWF0aW9uOiBub2RlbmFtZSBub3Igc2Vydm5hbWUgcHJvdmlkZWQsIG9yIG5vdCBrbm93bgo=",
+          "candidate_base64": "V0FSTiBSZXRyeSBhdHRlbXB0ICMwLiBTbGVlcGluZyAxLjI5NDY3NTQ2M3MgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKV0FSTiBSZXRyeSBhdHRlbXB0ICMxLiBTbGVlcGluZyAxLjMxNDQzMTI1NnMgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKV0FSTiBSZXRyeSBhdHRlbXB0ICMyLiBTbGVlcGluZyA2LjkwNDA0NzkwMXMgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKZXJyb3I6IFJlcXVlc3QgZmFpbGVkIGFmdGVyIDMgcmV0cmllcyBpbiA5LjdzCiAgY2F1c2U6IEZhaWxlZCB0byBmZXRjaDogaHR0cHM6Ly9weXBpLm9yZy9zaW1wbGUvcG9ldHJ5LwogIGNhdXNlOiBlcnJvciBzZW5kaW5nIHJlcXVlc3QgZm9yIHVybCAoaHR0cHM6Ly9weXBpLm9yZy9zaW1wbGUvcG9ldHJ5LykKICBjYXVzZTogY2xpZW50IGVycm9yIChDb25uZWN0KQogIGNhdXNlOiBkbnMgZXJyb3IKICBjYXVzZTogZmFpbGVkIHRvIGxvb2t1cCBhZGRyZXNzIGluZm9ybWF0aW9uOiBub2RlbmFtZSBub3Igc2Vydm5hbWUgcHJvdmlkZWQsIG9yIG5vdCBrbm93bgo="
+        }
+      }
+    },
+    {
+      "name": "install-poetry-approved",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "tool",
+        "install",
+        "poetry",
+        "--python",
+        "python3"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        },
+        "stderr": {
+          "bytes": 1472,
+          "sha256": "8cbccc866bd4638083422483908c665471cfee9ca44b90fd247177ac60cdd33c",
+          "package_packed_bytes": 1472,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "V0FSTiBGaXhpbmcgaW52YWxpZCB2ZXJzaW9uIHNwZWNpZmllciBieSByZW1vdmluZyBzdHJheSBxdW90ZXMgKGJlZm9yZTogYD49ICcyLjcnYDsgYWZ0ZXI6IGA+PSAyLjdgKQpXQVJOIEZpeGluZyBpbnZhbGlkIHZlcnNpb24gc3BlY2lmaWVyIGJ5IHJlbW92aW5nIHN0YXIgYWZ0ZXIgY29tcGFyaXNvbiBvcGVyYXRvciBvdGhlciB0aGFuIGVxdWFsIGFuZCBub3QgZXF1YWwgKGJlZm9yZTogYD49My42LipgOyBhZnRlcjogYD49My42YCkKUmVzb2x2ZWQgNDQgcGFja2FnZXMgaW4gMS4zMnMKRG93bmxvYWRpbmcgdmlydHVhbGVudiAoNS4zTWlCKQpEb3dubG9hZGluZyByYXBpZGZ1enogKDEuMk1pQikKRG93bmxvYWRpbmcgZHVsd2ljaCAoMS40TWlCKQogRG93bmxvYWRlZCByYXBpZGZ1enoKIERvd25sb2FkZWQgZHVsd2ljaAogRG93bmxvYWRlZCB2aXJ0dWFsZW52ClByZXBhcmVkIDQ0IHBhY2thZ2VzIGluIDQuNjZzCkluc3RhbGxlZCA0NCBwYWNrYWdlcyBpbiA0M21zCiArIGFueWlvPT00LjE1LjEKICsgYnVpbGQ9PTEuNi4xCiArIGNhY2hlY29udHJvbD09MC4xNC40CiArIGNlcnRpZmk9PTIwMjYuMTAuMjMKICsgY2ZmaT09Mi4xLjEKICsgY2hhcnNldC1ub3JtYWxpemVyPT0zLjUuMgogKyBjbGVvPT0yLjEuMAogKyBjcmFzaHRlc3Q9PTAuNC4xCiArIGRpc3RsaWI9PTAuNC40CiArIGR1bHdpY2g9PTEuMi4yMAogKyBmYXN0anNvbnNjaGVtYT09Mi4yMi4yCiArIGZpbGVsb2NrPT00LjIuNgogKyBmaW5kcHl0aG9uPT0wLjguMAogKyBoMTE9PTAuMTYuMAogKyBodHRwY29yZTI9PTIuMTYuMAogKyBodHRweDI9PTIuMTYuMAogKyBpZG5hPT0zLjIwCiArIGluc3RhbGxlcj09MS4xLjAKICsgamFyYWNvLWNsYXNzZXM9PTMuNC4wCiArIGphcmFjby1jb250ZXh0PT02LjEuMgogKyBqYXJhY28tZnVuY3Rvb2xzPT00LjYuMAogKyBrZXlyaW5nPT0yNS43LjAKICsgbW9yZS1pdGVydG9vbHM9PTExLjIuMQogKyBtc2dwYWNrPT0xLjIuNAogKyBwYWNrYWdpbmc9PTI2LjMKICsgcGJzLWluc3RhbGxlcj09MjAyNi4xMC4yNQogKyBwa2dpbmZvPT0xLjEzLjMKICsgcGxhdGZvcm1kaXJzPT00LjE0LjIKICsgcG9ldHJ5PT0yLjUuMQogKyBwb2V0cnktY29yZT09Mi41LjAKICsgcHljcGFyc2VyPT0zLjEyCiArIHB5cHJvamVjdC1ob29rcz09MS4zLjMKICsgcHl0aG9uLWRpc2NvdmVyeT09MS45LjAKICsgcmFwaWRmdXp6PT0zLjE0LjYKICsgcmVxdWVzdHM9PTIuMzQuMgogKyByZXF1ZXN0cy10b29sYmVsdD09MS4wLjAKICsgc2hlbGxpbmdoYW09PTEuNS40CiArIHRvbWxraXQ9PTAuMTUuMgogKyB0cm92ZS1jbGFzc2lmaWVycz09MjAyNi45LjIxLjEzCiArIHRydXN0c3RvcmU9PTAuMTAuNQogKyB0eXBpbmctZXh0ZW5zaW9ucz09NC4xNi4wCiArIHVybGxpYjM9PTIuOC4wCiArIHZpcnR1YWxlbnY9PTIxLjE1LjIKICsgeGF0dHI9PTEuMy4wCkluc3RhbGxlZCAxIGV4ZWN1dGFibGU6IHBvZXRyeQo=",
+          "candidate_base64": "V0FSTiBGaXhpbmcgaW52YWxpZCB2ZXJzaW9uIHNwZWNpZmllciBieSByZW1vdmluZyBzdHJheSBxdW90ZXMgKGJlZm9yZTogYD49ICcyLjcnYDsgYWZ0ZXI6IGA+PSAyLjdgKQpXQVJOIEZpeGluZyBpbnZhbGlkIHZlcnNpb24gc3BlY2lmaWVyIGJ5IHJlbW92aW5nIHN0YXIgYWZ0ZXIgY29tcGFyaXNvbiBvcGVyYXRvciBvdGhlciB0aGFuIGVxdWFsIGFuZCBub3QgZXF1YWwgKGJlZm9yZTogYD49My42LipgOyBhZnRlcjogYD49My42YCkKUmVzb2x2ZWQgNDQgcGFja2FnZXMgaW4gMS4zMnMKRG93bmxvYWRpbmcgdmlydHVhbGVudiAoNS4zTWlCKQpEb3dubG9hZGluZyByYXBpZGZ1enogKDEuMk1pQikKRG93bmxvYWRpbmcgZHVsd2ljaCAoMS40TWlCKQogRG93bmxvYWRlZCByYXBpZGZ1enoKIERvd25sb2FkZWQgZHVsd2ljaAogRG93bmxvYWRlZCB2aXJ0dWFsZW52ClByZXBhcmVkIDQ0IHBhY2thZ2VzIGluIDQuNjZzCkluc3RhbGxlZCA0NCBwYWNrYWdlcyBpbiA0M21zCiArIGFueWlvPT00LjE1LjEKICsgYnVpbGQ9PTEuNi4xCiArIGNhY2hlY29udHJvbD09MC4xNC40CiArIGNlcnRpZmk9PTIwMjYuMTAuMjMKICsgY2ZmaT09Mi4xLjEKICsgY2hhcnNldC1ub3JtYWxpemVyPT0zLjUuMgogKyBjbGVvPT0yLjEuMAogKyBjcmFzaHRlc3Q9PTAuNC4xCiArIGRpc3RsaWI9PTAuNC40CiArIGR1bHdpY2g9PTEuMi4yMAogKyBmYXN0anNvbnNjaGVtYT09Mi4yMi4yCiArIGZpbGVsb2NrPT00LjIuNgogKyBmaW5kcHl0aG9uPT0wLjguMAogKyBoMTE9PTAuMTYuMAogKyBodHRwY29yZTI9PTIuMTYuMAogKyBodHRweDI9PTIuMTYuMAogKyBpZG5hPT0zLjIwCiArIGluc3RhbGxlcj09MS4xLjAKICsgamFyYWNvLWNsYXNzZXM9PTMuNC4wCiArIGphcmFjby1jb250ZXh0PT02LjEuMgogKyBqYXJhY28tZnVuY3Rvb2xzPT00LjYuMAogKyBrZXlyaW5nPT0yNS43LjAKICsgbW9yZS1pdGVydG9vbHM9PTExLjIuMQogKyBtc2dwYWNrPT0xLjIuNAogKyBwYWNrYWdpbmc9PTI2LjMKICsgcGJzLWluc3RhbGxlcj09MjAyNi4xMC4yNQogKyBwa2dpbmZvPT0xLjEzLjMKICsgcGxhdGZvcm1kaXJzPT00LjE0LjIKICsgcG9ldHJ5PT0yLjUuMQogKyBwb2V0cnktY29yZT09Mi41LjAKICsgcHljcGFyc2VyPT0zLjEyCiArIHB5cHJvamVjdC1ob29rcz09MS4zLjMKICsgcHl0aG9uLWRpc2NvdmVyeT09MS45LjAKICsgcmFwaWRmdXp6PT0zLjE0LjYKICsgcmVxdWVzdHM9PTIuMzQuMgogKyByZXF1ZXN0cy10b29sYmVsdD09MS4wLjAKICsgc2hlbGxpbmdoYW09PTEuNS40CiArIHRvbWxraXQ9PTAuMTUuMgogKyB0cm92ZS1jbGFzc2lmaWVycz09MjAyNi45LjIxLjEzCiArIHRydXN0c3RvcmU9PTAuMTAuNQogKyB0eXBpbmctZXh0ZW5zaW9ucz09NC4xNi4wCiArIHVybGxpYjM9PTIuOC4wCiArIHZpcnR1YWxlbnY9PTIxLjE1LjIKICsgeGF0dHI9PTEuMy4wCkluc3RhbGxlZCAxIGV4ZWN1dGFibGU6IHBvZXRyeQo="
+        }
+      }
+    },
+    {
+      "name": "poetry-version",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "--version"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 23,
+          "sha256": "6053e60da2870e4e6ec4cd2f7bbadb88613963a45c22e31f7b7eb1ba30e8a969",
+          "package_packed_bytes": 23,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "UG9ldHJ5ICh2ZXJzaW9uIDIuNS4xKQo=",
+          "candidate_base64": "UG9ldHJ5ICh2ZXJzaW9uIDIuNS4xKQo="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "poetry-install",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "install"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 125,
+          "sha256": "37b17d84a33dccc19b694020f0d33221d2b049896345f1b510d13298aeab724b",
+          "package_packed_bytes": 125,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "VXBkYXRpbmcgZGVwZW5kZW5jaWVzClJlc29sdmluZyBkZXBlbmRlbmNpZXMuLi4KCldyaXRpbmcgbG9jayBmaWxlCgpJbnN0YWxsaW5nIHRoZSBjdXJyZW50IHByb2plY3Q6IHJ0ay1wb2V0cnktYXVkaXQgKDAuMS4wKQo=",
+          "candidate_base64": "VXBkYXRpbmcgZGVwZW5kZW5jaWVzClJlc29sdmluZyBkZXBlbmRlbmNpZXMuLi4KCldyaXRpbmcgbG9jayBmaWxlCgpJbnN0YWxsaW5nIHRoZSBjdXJyZW50IHByb2plY3Q6IHJ0ay1wb2V0cnktYXVkaXQgKDAuMS4wKQo="
+        },
+        "stderr": {
+          "bytes": 93,
+          "sha256": "66c1cfd0d3677001262e9af3d6e8d662ffa76489a6ea8a0651c50ceb294f5a1f",
+          "package_packed_bytes": 93,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "Q3JlYXRpbmcgdmlydHVhbGVudiBydGstcG9ldHJ5LWF1ZGl0IGluIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYK",
+          "candidate_base64": "Q3JlYXRpbmcgdmlydHVhbGVudiBydGstcG9ldHJ5LWF1ZGl0IGluIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYK"
+        }
+      }
+    },
+    {
+      "name": "poetry-add-test-tools",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "add",
+        "--group",
+        "dev",
+        "pytest",
+        "ruff"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 374,
+          "sha256": "ea85ddcbbfc9bd8df841a440a79ee44830b37b2cc2278481accdc47ca29e1285",
+          "package_packed_bytes": 374,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "VXNpbmcgdmVyc2lvbiBeOS4yLjAgZm9yIHB5dGVzdApVc2luZyB2ZXJzaW9uIF4wLjE3LjMgZm9yIHJ1ZmYKClVwZGF0aW5nIGRlcGVuZGVuY2llcwpSZXNvbHZpbmcgZGVwZW5kZW5jaWVzLi4uCgpQYWNrYWdlIG9wZXJhdGlvbnM6IDYgaW5zdGFsbHMsIDAgdXBkYXRlcywgMCByZW1vdmFscwoKICAtIEluc3RhbGxpbmcgaW5pY29uZmlnICgyLjMuMSkKICAtIEluc3RhbGxpbmcgcGFja2FnaW5nICgyNi4zKQogIC0gSW5zdGFsbGluZyBwbHVnZ3kgKDEuNy4wKQogIC0gSW5zdGFsbGluZyBweWdtZW50cyAoMi4yMS4wKQogIC0gSW5zdGFsbGluZyBweXRlc3QgKDkuMi4wKQogIC0gSW5zdGFsbGluZyBydWZmICgwLjE3LjMpCgpXcml0aW5nIGxvY2sgZmlsZQo=",
+          "candidate_base64": "VXNpbmcgdmVyc2lvbiBeOS4yLjAgZm9yIHB5dGVzdApVc2luZyB2ZXJzaW9uIF4wLjE3LjMgZm9yIHJ1ZmYKClVwZGF0aW5nIGRlcGVuZGVuY2llcwpSZXNvbHZpbmcgZGVwZW5kZW5jaWVzLi4uCgpQYWNrYWdlIG9wZXJhdGlvbnM6IDYgaW5zdGFsbHMsIDAgdXBkYXRlcywgMCByZW1vdmFscwoKICAtIEluc3RhbGxpbmcgaW5pY29uZmlnICgyLjMuMSkKICAtIEluc3RhbGxpbmcgcGFja2FnaW5nICgyNi4zKQogIC0gSW5zdGFsbGluZyBwbHVnZ3kgKDEuNy4wKQogIC0gSW5zdGFsbGluZyBweWdtZW50cyAoMi4yMS4wKQogIC0gSW5zdGFsbGluZyBweXRlc3QgKDkuMi4wKQogIC0gSW5zdGFsbGluZyBydWZmICgwLjE3LjMpCgpXcml0aW5nIGxvY2sgZmlsZQo="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "poetry-sync",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "sync"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 135,
+          "sha256": "1c7942ca0bec34e60facdefe779d19011b000c687e13340743849e8f73e0ff97",
+          "package_packed_bytes": 135,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "SW5zdGFsbGluZyBkZXBlbmRlbmNpZXMgZnJvbSBsb2NrIGZpbGUKCk5vIGRlcGVuZGVuY2llcyB0byBpbnN0YWxsIG9yIHVwZGF0ZQoKSW5zdGFsbGluZyB0aGUgY3VycmVudCBwcm9qZWN0OiBydGstcG9ldHJ5LWF1ZGl0ICgwLjEuMCkK",
+          "candidate_base64": "SW5zdGFsbGluZyBkZXBlbmRlbmNpZXMgZnJvbSBsb2NrIGZpbGUKCk5vIGRlcGVuZGVuY2llcyB0byBpbnN0YWxsIG9yIHVwZGF0ZQoKSW5zdGFsbGluZyB0aGUgY3VycmVudCBwcm9qZWN0OiBydGstcG9ldHJ5LWF1ZGl0ICgwLjEuMCkK"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "pytest-success",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "-v",
+        "-ra",
+        "-k",
+        "test_add"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 540,
+          "sha256": "3b693f31247f5b2484a7332ed9b66ed4afbd5cd7ec98a3b43015ce17cf4db2fc",
+          "package_packed_bytes": 540,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA0IGl0ZW1zIC8gMyBkZXNlbGVjdGVkIC8gMSBzZWxlY3RlZAoKdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3RfYWRkIFBBU1NFRCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoKPT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQsIDMgZGVzZWxlY3RlZCBpbiAwLjAxcyA9PT09PT09PT09PT09PT09PT09PT09PT0K",
+          "candidate_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA0IGl0ZW1zIC8gMyBkZXNlbGVjdGVkIC8gMSBzZWxlY3RlZAoKdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3RfYWRkIFBBU1NFRCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoKPT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQsIDMgZGVzZWxlY3RlZCBpbiAwLjAxcyA9PT09PT09PT09PT09PT09PT09PT09PT0K"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "pytest-failure-warning-skip",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "-v",
+        "-ra",
+        "-W",
+        "default"
+      ],
+      "returncode": 1,
+      "streams": {
+        "stdout": {
+          "bytes": 1603,
+          "sha256": "4ed117552c9bae1265e3e9ed0897511ec399e77afe65d0145758c005332587fe",
+          "package_packed_bytes": 1603,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA0IGl0ZW1zCgp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF9hZGQgUEFTU0VEICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWyAyNSVdCnRlc3RzL3Rlc3Rfc2FtcGxlLnB5Ojp0ZXN0X3dhcm5pbmcgUEFTU0VEICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBbIDUwJV0KdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3Rfc2tpcCBTS0lQUEVEIChhdWRpdCBza2lwIHJlYXNvbiBtYXJrZXIpICAgICAgIFsgNzUlXQp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF9mYWlsdXJlIEZBSUxFRCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWzEwMCVdCgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSBGQUlMVVJFUyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18gdGVzdF9mYWlsdXJlIF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwoKICAgIGRlZiB0ZXN0X2ZhaWx1cmUoKToKPiAgICAgICBhc3NlcnQgYWRkKDIsIDIpID09IDUKRSAgICAgICBhc3NlcnQgNCA9PSA1CkUgICAgICAgICsgIHdoZXJlIDQgPSBhZGQoMiwgMikKCnRlc3RzL3Rlc3Rfc2FtcGxlLnB5OjE1OiBBc3NlcnRpb25FcnJvcgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IHdhcm5pbmdzIHN1bW1hcnkgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF93YXJuaW5nCiAgL3ByaXZhdGUvdG1wL3J0ay1wb2V0cnktYXVkaXQtMjAyNjExMDEvcHJvamVjdC90ZXN0cy90ZXN0X3NhbXBsZS5weTo5OiBVc2VyV2FybmluZzogYXVkaXQgd2FybmluZyBtYXJrZXIKICAgIHdhcm5pbmdzLndhcm4oImF1ZGl0IHdhcm5pbmcgbWFya2VyIikKCi0tIERvY3M6IGh0dHBzOi8vZG9jcy5weXRlc3Qub3JnL2VuL3N0YWJsZS9ob3ctdG8vY2FwdHVyZS13YXJuaW5ncy5odG1sCj09PT09PT09PT09PT09PT09PT09PT09PT09PSBzaG9ydCB0ZXN0IHN1bW1hcnkgaW5mbyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09ClNLSVBQRUQgWzFdIHRlc3RzL3Rlc3Rfc2FtcGxlLnB5OjEyOiBhdWRpdCBza2lwIHJlYXNvbiBtYXJrZXIKRkFJTEVEIHRlc3RzL3Rlc3Rfc2FtcGxlLnB5Ojp0ZXN0X2ZhaWx1cmUgLSBhc3NlcnQgNCA9PSA1Cj09PT09PT09PT09PT09IDEgZmFpbGVkLCAyIHBhc3NlZCwgMSBza2lwcGVkLCAxIHdhcm5pbmcgaW4gMC4wMnMgPT09PT09PT09PT09PT09Cg==",
+          "candidate_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA0IGl0ZW1zCgp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF9hZGQgUEFTU0VEICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWyAyNSVdCnRlc3RzL3Rlc3Rfc2FtcGxlLnB5Ojp0ZXN0X3dhcm5pbmcgUEFTU0VEICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBbIDUwJV0KdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3Rfc2tpcCBTS0lQUEVEIChhdWRpdCBza2lwIHJlYXNvbiBtYXJrZXIpICAgICAgIFsgNzUlXQp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF9mYWlsdXJlIEZBSUxFRCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWzEwMCVdCgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSBGQUlMVVJFUyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18gdGVzdF9mYWlsdXJlIF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwoKICAgIGRlZiB0ZXN0X2ZhaWx1cmUoKToKPiAgICAgICBhc3NlcnQgYWRkKDIsIDIpID09IDUKRSAgICAgICBhc3NlcnQgNCA9PSA1CkUgICAgICAgICsgIHdoZXJlIDQgPSBhZGQoMiwgMikKCnRlc3RzL3Rlc3Rfc2FtcGxlLnB5OjE1OiBBc3NlcnRpb25FcnJvcgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IHdhcm5pbmdzIHN1bW1hcnkgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF93YXJuaW5nCiAgL3ByaXZhdGUvdG1wL3J0ay1wb2V0cnktYXVkaXQtMjAyNjExMDEvcHJvamVjdC90ZXN0cy90ZXN0X3NhbXBsZS5weTo5OiBVc2VyV2FybmluZzogYXVkaXQgd2FybmluZyBtYXJrZXIKICAgIHdhcm5pbmdzLndhcm4oImF1ZGl0IHdhcm5pbmcgbWFya2VyIikKCi0tIERvY3M6IGh0dHBzOi8vZG9jcy5weXRlc3Qub3JnL2VuL3N0YWJsZS9ob3ctdG8vY2FwdHVyZS13YXJuaW5ncy5odG1sCj09PT09PT09PT09PT09PT09PT09PT09PT09PSBzaG9ydCB0ZXN0IHN1bW1hcnkgaW5mbyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09ClNLSVBQRUQgWzFdIHRlc3RzL3Rlc3Rfc2FtcGxlLnB5OjEyOiBhdWRpdCBza2lwIHJlYXNvbiBtYXJrZXIKRkFJTEVEIHRlc3RzL3Rlc3Rfc2FtcGxlLnB5Ojp0ZXN0X2ZhaWx1cmUgLSBhc3NlcnQgNCA9PSA1Cj09PT09PT09PT09PT09IDEgZmFpbGVkLCAyIHBhc3NlZCwgMSBza2lwcGVkLCAxIHdhcm5pbmcgaW4gMC4wMnMgPT09PT09PT09PT09PT09Cg=="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "ruff-success",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "demo",
+        "tests"
+      ],
+      "returncode": 1,
+      "streams": {
+        "stdout": {
+          "bytes": 120,
+          "sha256": "f59002c25e43863bb5141bb7a8f689141f26a46f3ce0dee2e882aa12ca1e6472",
+          "package_packed_bytes": 120,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "dGVzdHMvdGVzdF9zYW1wbGUucHk6MToxOiBJMDAxIFsqXSBJbXBvcnQgYmxvY2sgaXMgdW4tc29ydGVkIG9yIHVuLWZvcm1hdHRlZApGb3VuZCAxIGVycm9yLgpbKl0gMSBmaXhhYmxlIHdpdGggYC0tZml4YC4K",
+          "candidate_base64": "dGVzdHMvdGVzdF9zYW1wbGUucHk6MToxOiBJMDAxIFsqXSBJbXBvcnQgYmxvY2sgaXMgdW4tc29ydGVkIG9yIHVuLWZvcm1hdHRlZApGb3VuZCAxIGVycm9yLgpbKl0gMSBmaXhhYmxlIHdpdGggYC0tZml4YC4K"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "ruff-success-demo",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "demo"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 19,
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+          "package_packed_bytes": 19,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "QWxsIGNoZWNrcyBwYXNzZWQhCg==",
+          "candidate_base64": "QWxsIGNoZWNrcyBwYXNzZWQhCg=="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "ruff-error-concise",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "ruff_bad.py"
+      ],
+      "returncode": 1,
+      "streams": {
+        "stdout": {
+          "bytes": 94,
+          "sha256": "c9803d6e97cf85211eff47b77b4fc4c3d58c5df42a0efe71417a5fa1d3629f0e",
+          "package_packed_bytes": 94,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "cnVmZl9iYWQucHk6MTo4OiBGNDAxIFsqXSBgb3NgIGltcG9ydGVkIGJ1dCB1bnVzZWQKRm91bmQgMSBlcnJvci4KWypdIDEgZml4YWJsZSB3aXRoIGAtLWZpeGAuCg==",
+          "candidate_base64": "cnVmZl9iYWQucHk6MTo4OiBGNDAxIFsqXSBgb3NgIGltcG9ydGVkIGJ1dCB1bnVzZWQKRm91bmQgMSBlcnJvci4KWypdIDEgZml4YWJsZSB3aXRoIGAtLWZpeGAuCg=="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "ruff-json",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "json",
+        "ruff_bad.py"
+      ],
+      "returncode": 1,
+      "streams": {
+        "stdout": {
+          "bytes": 764,
+          "sha256": "77000c20d858e60ea09b4020c3d043662f9fc7e213b27627258d9cac3afeaf1d",
+          "package_packed_bytes": 764,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "WwogIHsKICAgICJjZWxsIjogbnVsbCwKICAgICJjb2RlIjogIkY0MDEiLAogICAgImVuZF9sb2NhdGlvbiI6IHsKICAgICAgImNvbHVtbiI6IDEwLAogICAgICAicm93IjogMQogICAgfSwKICAgICJmaWxlbmFtZSI6ICIvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0L3J1ZmZfYmFkLnB5IiwKICAgICJmaXgiOiB7CiAgICAgICJhcHBsaWNhYmlsaXR5IjogInNhZmUiLAogICAgICAiZWRpdHMiOiBbCiAgICAgICAgewogICAgICAgICAgImNvbnRlbnQiOiAiIiwKICAgICAgICAgICJlbmRfbG9jYXRpb24iOiB7CiAgICAgICAgICAgICJjb2x1bW4iOiAxLAogICAgICAgICAgICAicm93IjogMgogICAgICAgICAgfSwKICAgICAgICAgICJsb2NhdGlvbiI6IHsKICAgICAgICAgICAgImNvbHVtbiI6IDEsCiAgICAgICAgICAgICJyb3ciOiAxCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICBdLAogICAgICAibWVzc2FnZSI6ICJSZW1vdmUgdW51c2VkIGltcG9ydDogYG9zYCIKICAgIH0sCiAgICAibG9jYXRpb24iOiB7CiAgICAgICJjb2x1bW4iOiA4LAogICAgICAicm93IjogMQogICAgfSwKICAgICJtZXNzYWdlIjogImBvc2AgaW1wb3J0ZWQgYnV0IHVudXNlZCIsCiAgICAibmFtZSI6ICJ1bnVzZWQtaW1wb3J0IiwKICAgICJub3FhX3JvdyI6IDEsCiAgICAic2V2ZXJpdHkiOiAiZXJyb3IiLAogICAgInVybCI6ICJodHRwczovL2RvY3MuYXN0cmFsLnNoL3J1ZmYvcnVsZXMvdW51c2VkLWltcG9ydCIKICB9Cl0=",
+          "candidate_base64": "WwogIHsKICAgICJjZWxsIjogbnVsbCwKICAgICJjb2RlIjogIkY0MDEiLAogICAgImVuZF9sb2NhdGlvbiI6IHsKICAgICAgImNvbHVtbiI6IDEwLAogICAgICAicm93IjogMQogICAgfSwKICAgICJmaWxlbmFtZSI6ICIvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0L3J1ZmZfYmFkLnB5IiwKICAgICJmaXgiOiB7CiAgICAgICJhcHBsaWNhYmlsaXR5IjogInNhZmUiLAogICAgICAiZWRpdHMiOiBbCiAgICAgICAgewogICAgICAgICAgImNvbnRlbnQiOiAiIiwKICAgICAgICAgICJlbmRfbG9jYXRpb24iOiB7CiAgICAgICAgICAgICJjb2x1bW4iOiAxLAogICAgICAgICAgICAicm93IjogMgogICAgICAgICAgfSwKICAgICAgICAgICJsb2NhdGlvbiI6IHsKICAgICAgICAgICAgImNvbHVtbiI6IDEsCiAgICAgICAgICAgICJyb3ciOiAxCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICBdLAogICAgICAibWVzc2FnZSI6ICJSZW1vdmUgdW51c2VkIGltcG9ydDogYG9zYCIKICAgIH0sCiAgICAibG9jYXRpb24iOiB7CiAgICAgICJjb2x1bW4iOiA4LAogICAgICAicm93IjogMQogICAgfSwKICAgICJtZXNzYWdlIjogImBvc2AgaW1wb3J0ZWQgYnV0IHVudXNlZCIsCiAgICAibmFtZSI6ICJ1bnVzZWQtaW1wb3J0IiwKICAgICJub3FhX3JvdyI6IDEsCiAgICAic2V2ZXJpdHkiOiAiZXJyb3IiLAogICAgInVybCI6ICJodHRwczovL2RvY3MuYXN0cmFsLnNoL3J1ZmYvcnVsZXMvdW51c2VkLWltcG9ydCIKICB9Cl0="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "pytest-env-forwarding",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "-v",
+        "-k",
+        "test_env_argument"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 540,
+          "sha256": "36a4672ad51f31c9337a19c9c770d28fdc3b60351a7e602302e34b3f29dee3c3",
+          "package_packed_bytes": 540,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA1IGl0ZW1zIC8gNCBkZXNlbGVjdGVkIC8gMSBzZWxlY3RlZAoKdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3RfZW52X2FyZ3VtZW50IFBBU1NFRCAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoKPT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQsIDQgZGVzZWxlY3RlZCBpbiAwLjAxcyA9PT09PT09PT09PT09PT09PT09PT09PT0K",
+          "candidate_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA1IGl0ZW1zIC8gNCBkZXNlbGVjdGVkIC8gMSBzZWxlY3RlZAoKdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3RfZW52X2FyZ3VtZW50IFBBU1NFRCAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoKPT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQsIDQgZGVzZWxlY3RlZCBpbiAwLjAxcyA9PT09PT09PT09PT09PT09PT09PT09PT0K"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "pytest-junitxml",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "--junitxml=/tmp/rtk-poetry-audit-20261101/junit.xml",
+        "-q",
+        "-k",
+        "test_add"
+      ],
+      "returncode": 0,
+      "streams": {
+        "stdout": {
+          "bytes": 112,
+          "sha256": "29565cf54fc9c09915d475c13bd53c677923c7852796840a9534699eb9e639ef",
+          "package_packed_bytes": 112,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "LiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoxIHBhc3NlZCwgNCBkZXNlbGVjdGVkIGluIDAuMDBzCg==",
+          "candidate_base64": "LiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoxIHBhc3NlZCwgNCBkZXNlbGVjdGVkIGluIDAuMDBzCg=="
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        }
+      }
+    },
+    {
+      "name": "pytest-unknown-flag",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "--rtk-unknown-option"
+      ],
+      "returncode": 4,
+      "streams": {
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_packed_bytes": 0,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "",
+          "candidate_base64": ""
+        },
+        "stderr": {
+          "bytes": 257,
+          "sha256": "428f42b4c0e930325c5a9befbde79a842f561a02efc16fe4ecd7d66173311991",
+          "package_packed_bytes": 257,
+          "package_changed": false,
+          "package_expand_exact": true,
+          "exact_expand_exact": true,
+          "native_base64": "RVJST1I6IHVzYWdlOiBweXRlc3QgW29wdGlvbnNdIFtmaWxlX29yX2Rpcl0gW2ZpbGVfb3JfZGlyXSBbLi4uXQpweXRlc3Q6IGVycm9yOiB1bnJlY29nbml6ZWQgYXJndW1lbnRzOiAtLXJ0ay11bmtub3duLW9wdGlvbgogIGluaWZpbGU6IC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvcHlwcm9qZWN0LnRvbWwKICByb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0Cgo=",
+          "candidate_base64": "RVJST1I6IHVzYWdlOiBweXRlc3QgW29wdGlvbnNdIFtmaWxlX29yX2Rpcl0gW2ZpbGVfb3JfZGlyXSBbLi4uXQpweXRlc3Q6IGVycm9yOiB1bnJlY29nbml6ZWQgYXJndW1lbnRzOiAtLXJ0ay11bmtub3duLW9wdGlvbgogIGluaWZpbGU6IC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvcHlwcm9qZWN0LnRvbWwKICByb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0Cgo="
+        }
+      }
+    }
+  ],
+  "codec_records": [
+    {
+      "case": "install-poetry",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 527,
+      "packed_bytes_recorded": 527,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 527,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "862c74e6d28e587a53462bb927e6fbd1c49019da8cca35f8b9efccd3e81a3648"
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 527,
+      "packed_bytes_recorded": 527,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 527,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "862c74e6d28e587a53462bb927e6fbd1c49019da8cca35f8b9efccd3e81a3648"
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 527,
+      "packed_bytes_recorded": 527,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 527,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "862c74e6d28e587a53462bb927e6fbd1c49019da8cca35f8b9efccd3e81a3648"
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 1472,
+      "packed_bytes_recorded": 1472,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 1472,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "8cbccc866bd4638083422483908c665471cfee9ca44b90fd247177ac60cdd33c"
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 1472,
+      "packed_bytes_recorded": 1472,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 1472,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "8cbccc866bd4638083422483908c665471cfee9ca44b90fd247177ac60cdd33c"
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 1472,
+      "packed_bytes_recorded": 1472,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 1472,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "8cbccc866bd4638083422483908c665471cfee9ca44b90fd247177ac60cdd33c"
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 23,
+      "packed_bytes_recorded": 23,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 23,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "6053e60da2870e4e6ec4cd2f7bbadb88613963a45c22e31f7b7eb1ba30e8a969"
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 23,
+      "packed_bytes_recorded": 23,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 23,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "6053e60da2870e4e6ec4cd2f7bbadb88613963a45c22e31f7b7eb1ba30e8a969"
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 23,
+      "packed_bytes_recorded": 23,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 23,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "6053e60da2870e4e6ec4cd2f7bbadb88613963a45c22e31f7b7eb1ba30e8a969"
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 125,
+      "packed_bytes_recorded": 125,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 125,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "37b17d84a33dccc19b694020f0d33221d2b049896345f1b510d13298aeab724b"
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 125,
+      "packed_bytes_recorded": 125,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 125,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "37b17d84a33dccc19b694020f0d33221d2b049896345f1b510d13298aeab724b"
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 125,
+      "packed_bytes_recorded": 125,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 125,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "37b17d84a33dccc19b694020f0d33221d2b049896345f1b510d13298aeab724b"
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 93,
+      "packed_bytes_recorded": 93,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 93,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "66c1cfd0d3677001262e9af3d6e8d662ffa76489a6ea8a0651c50ceb294f5a1f"
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 93,
+      "packed_bytes_recorded": 93,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 93,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "66c1cfd0d3677001262e9af3d6e8d662ffa76489a6ea8a0651c50ceb294f5a1f"
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 93,
+      "packed_bytes_recorded": 93,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 93,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "66c1cfd0d3677001262e9af3d6e8d662ffa76489a6ea8a0651c50ceb294f5a1f"
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 374,
+      "packed_bytes_recorded": 374,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 374,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "ea85ddcbbfc9bd8df841a440a79ee44830b37b2cc2278481accdc47ca29e1285"
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 374,
+      "packed_bytes_recorded": 374,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 374,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "ea85ddcbbfc9bd8df841a440a79ee44830b37b2cc2278481accdc47ca29e1285"
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 374,
+      "packed_bytes_recorded": 374,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 374,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "ea85ddcbbfc9bd8df841a440a79ee44830b37b2cc2278481accdc47ca29e1285"
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 135,
+      "packed_bytes_recorded": 135,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 135,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "1c7942ca0bec34e60facdefe779d19011b000c687e13340743849e8f73e0ff97"
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 135,
+      "packed_bytes_recorded": 135,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 135,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "1c7942ca0bec34e60facdefe779d19011b000c687e13340743849e8f73e0ff97"
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 135,
+      "packed_bytes_recorded": 135,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 135,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "1c7942ca0bec34e60facdefe779d19011b000c687e13340743849e8f73e0ff97"
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 540,
+      "packed_bytes_recorded": 540,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 540,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "3b693f31247f5b2484a7332ed9b66ed4afbd5cd7ec98a3b43015ce17cf4db2fc"
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 540,
+      "packed_bytes_recorded": 540,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 540,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "3b693f31247f5b2484a7332ed9b66ed4afbd5cd7ec98a3b43015ce17cf4db2fc"
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 540,
+      "packed_bytes_recorded": 540,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 540,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "3b693f31247f5b2484a7332ed9b66ed4afbd5cd7ec98a3b43015ce17cf4db2fc"
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 1603,
+      "packed_bytes_recorded": 1603,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 1603,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "4ed117552c9bae1265e3e9ed0897511ec399e77afe65d0145758c005332587fe"
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 1603,
+      "packed_bytes_recorded": 1603,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 1603,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "4ed117552c9bae1265e3e9ed0897511ec399e77afe65d0145758c005332587fe"
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 1603,
+      "packed_bytes_recorded": 1603,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 1603,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "4ed117552c9bae1265e3e9ed0897511ec399e77afe65d0145758c005332587fe"
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 120,
+      "packed_bytes_recorded": 120,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 120,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "f59002c25e43863bb5141bb7a8f689141f26a46f3ce0dee2e882aa12ca1e6472"
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 120,
+      "packed_bytes_recorded": 120,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 120,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "f59002c25e43863bb5141bb7a8f689141f26a46f3ce0dee2e882aa12ca1e6472"
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 120,
+      "packed_bytes_recorded": 120,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 120,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "f59002c25e43863bb5141bb7a8f689141f26a46f3ce0dee2e882aa12ca1e6472"
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 19,
+      "packed_bytes_recorded": 19,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 19,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 19,
+      "packed_bytes_recorded": 19,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 19,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 19,
+      "packed_bytes_recorded": 19,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 19,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 94,
+      "packed_bytes_recorded": 94,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 94,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "c9803d6e97cf85211eff47b77b4fc4c3d58c5df42a0efe71417a5fa1d3629f0e"
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 94,
+      "packed_bytes_recorded": 94,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 94,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "c9803d6e97cf85211eff47b77b4fc4c3d58c5df42a0efe71417a5fa1d3629f0e"
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 94,
+      "packed_bytes_recorded": 94,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 94,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "c9803d6e97cf85211eff47b77b4fc4c3d58c5df42a0efe71417a5fa1d3629f0e"
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 764,
+      "packed_bytes_recorded": 764,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 764,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "77000c20d858e60ea09b4020c3d043662f9fc7e213b27627258d9cac3afeaf1d"
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 764,
+      "packed_bytes_recorded": 764,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 764,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "77000c20d858e60ea09b4020c3d043662f9fc7e213b27627258d9cac3afeaf1d"
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 764,
+      "packed_bytes_recorded": 764,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 764,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "77000c20d858e60ea09b4020c3d043662f9fc7e213b27627258d9cac3afeaf1d"
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 540,
+      "packed_bytes_recorded": 540,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 540,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "36a4672ad51f31c9337a19c9c770d28fdc3b60351a7e602302e34b3f29dee3c3"
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 540,
+      "packed_bytes_recorded": 540,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 540,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "36a4672ad51f31c9337a19c9c770d28fdc3b60351a7e602302e34b3f29dee3c3"
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 540,
+      "packed_bytes_recorded": 540,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 540,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "36a4672ad51f31c9337a19c9c770d28fdc3b60351a7e602302e34b3f29dee3c3"
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 112,
+      "packed_bytes_recorded": 112,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 112,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "29565cf54fc9c09915d475c13bd53c677923c7852796840a9534699eb9e639ef"
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 112,
+      "packed_bytes_recorded": 112,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 112,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "29565cf54fc9c09915d475c13bd53c677923c7852796840a9534699eb9e639ef"
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 112,
+      "packed_bytes_recorded": 112,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 112,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "29565cf54fc9c09915d475c13bd53c677923c7852796840a9534699eb9e639ef"
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stdout",
+      "codec_claim": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stdout",
+      "codec_claim": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stdout",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes_recorded": 0,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 0,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stderr",
+      "codec_claim": "package_routes",
+      "raw_bytes": 257,
+      "packed_bytes_recorded": 257,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 257,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "428f42b4c0e930325c5a9befbde79a842f561a02efc16fe4ecd7d66173311991"
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stderr",
+      "codec_claim": "python_routes",
+      "raw_bytes": 257,
+      "packed_bytes_recorded": 257,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 257,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "428f42b4c0e930325c5a9befbde79a842f561a02efc16fe4ecd7d66173311991"
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stderr",
+      "codec_claim": "pytest_exact_route",
+      "raw_bytes": 257,
+      "packed_bytes_recorded": 257,
+      "recorded_exact": true,
+      "current_package_candidate_bytes": 257,
+      "current_package_saves": false,
+      "current_package_expand_exact": true,
+      "current_exact_expand_exact": true,
+      "sha256": "428f42b4c0e930325c5a9befbde79a842f561a02efc16fe4ecd7d66173311991"
+    }
+  ]
+}

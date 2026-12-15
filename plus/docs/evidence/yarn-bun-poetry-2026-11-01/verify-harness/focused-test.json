@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "~/.codex/skills/rtk/scripts",
+    "-p",
+    "test_manager_routes.py"
+  ],
+  "cwd": "~/.codex/skills",
+  "returncode": 0,
+  "stdout_b64": "",
+  "stderr_b64": "Li4uLi4KLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpSYW4gNSB0ZXN0cyBpbiAwLjgyMHMKCk9LCg==",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "b1a60c5eaa4b0e8322fd7e3c8835c831d3f400c4c56d2573cb47bac66a8d3a69",
+  "stdout": "",
+  "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.820s\n\nOK\n"
+}

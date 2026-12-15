@@ -1,0 +1,186 @@
+TAP version 13
+ok 1 - identity_00
+  ---
+  duration_ms: 0.563292
+  type: 'test'
+  ...
+ok 2 - identity_01
+  ---
+  duration_ms: 0.05675
+  type: 'test'
+  ...
+ok 3 - identity_02
+  ---
+  duration_ms: 0.051167
+  type: 'test'
+  ...
+ok 4 - identity_03
+  ---
+  duration_ms: 0.052125
+  type: 'test'
+  ...
+ok 5 - identity_04
+  ---
+  duration_ms: 0.060583
+  type: 'test'
+  ...
+ok 6 - identity_05
+  ---
+  duration_ms: 0.036875
+  type: 'test'
+  ...
+ok 7 - identity_06
+  ---
+  duration_ms: 0.041791
+  type: 'test'
+  ...
+ok 8 - identity_07
+  ---
+  duration_ms: 0.052291
+  type: 'test'
+  ...
+ok 9 - identity_08
+  ---
+  duration_ms: 0.054125
+  type: 'test'
+  ...
+ok 10 - identity_09
+  ---
+  duration_ms: 0.080917
+  type: 'test'
+  ...
+ok 11 - identity_10
+  ---
+  duration_ms: 0.059833
+  type: 'test'
+  ...
+ok 12 - identity_11
+  ---
+  duration_ms: 0.038916
+  type: 'test'
+  ...
+ok 13 - identity_12
+  ---
+  duration_ms: 0.039834
+  type: 'test'
+  ...
+ok 14 - identity_13
+  ---
+  duration_ms: 0.025166
+  type: 'test'
+  ...
+ok 15 - identity_14
+  ---
+  duration_ms: 0.023167
+  type: 'test'
+  ...
+ok 16 - identity_15
+  ---
+  duration_ms: 0.027916
+  type: 'test'
+  ...
+ok 17 - identity_16
+  ---
+  duration_ms: 0.49575
+  type: 'test'
+  ...
+ok 18 - identity_17
+  ---
+  duration_ms: 0.06775
+  type: 'test'
+  ...
+ok 19 - identity_18
+  ---
+  duration_ms: 0.033458
+  type: 'test'
+  ...
+ok 20 - identity_19
+  ---
+  duration_ms: 0.02425
+  type: 'test'
+  ...
+ok 21 - identity_20
+  ---
+  duration_ms: 0.021
+  type: 'test'
+  ...
+ok 22 - identity_21
+  ---
+  duration_ms: 0.021208
+  type: 'test'
+  ...
+ok 23 - identity_22
+  ---
+  duration_ms: 0.019417
+  type: 'test'
+  ...
+ok 24 - identity_23
+  ---
+  duration_ms: 0.018917
+  type: 'test'
+  ...
+ok 25 - identity_24
+  ---
+  duration_ms: 0.018667
+  type: 'test'
+  ...
+ok 26 - identity_25
+  ---
+  duration_ms: 0.01825
+  type: 'test'
+  ...
+ok 27 - identity_26
+  ---
+  duration_ms: 0.018042
+  type: 'test'
+  ...
+ok 28 - identity_27
+  ---
+  duration_ms: 0.017917
+  type: 'test'
+  ...
+ok 29 - identity_28
+  ---
+  duration_ms: 0.018292
+  type: 'test'
+  ...
+ok 30 - identity_29
+  ---
+  duration_ms: 0.017834
+  type: 'test'
+  ...
+# Subtest: failing_identity
+not ok 31 - failing_identity
+  ---
+  duration_ms: 0.487
+  type: 'test'
+  location: '/private/tmp/rtk-more-token-measure/fixture/fixture.test.mjs:32:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    ASSERT_PRESERVE
+    
+    4 !== 9
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 9
+  actual: 4
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/rtk-more-token-measure/fixture/fixture.test.mjs:32:39)
+    Test.runInAsyncScope (node:async_hooks:226:14)
+    Test.run (node:internal/test_runner/test:1397:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+    Test.postRun (node:internal/test_runner/test:1537:19)
+    Test.run (node:internal/test_runner/test:1462:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 30
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 53.445375

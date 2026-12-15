@@ -1,0 +1,97 @@
+{
+  "method": "Frozen real compiler output via hook-selected adapter; exact per-stream roundtrip",
+  "encoding": "o200k_base",
+  "scope": "Synthetic fixtures; output content only, not billed savings",
+  "adapter_sha256": {
+    "cpp_routes.py": "f54e587332b694eaaa8a49e5cae909cd3890223e8f1ac8c2eede5200ae7bd0b9",
+    "cmake_routes.py": "817a7fdc9bb6937cd1fbb5e370bd11d2c9df2273769ba34ac2dd7c339a928414",
+    "exact_routes.py": "1b9612c4816c35aec23e19b92cdddf7cca2203cf2c60cef7017cf678234cc452",
+    "hook.py": "041191149c070079f57e79b7d2f62bee78379ca880390ce974a8b9e92afd3550"
+  },
+  "cases": [
+    {
+      "compiler": "g++-16",
+      "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+      "case": "success",
+      "exit": 0,
+      "tokens": {
+        "native": 0,
+        "filtered": 0,
+        "percent": 0
+      }
+    },
+    {
+      "compiler": "g++-16",
+      "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+      "case": "warnings",
+      "exit": 0,
+      "tokens": {
+        "native": 4570,
+        "filtered": 3174,
+        "percent": 30.55
+      }
+    },
+    {
+      "compiler": "g++-16",
+      "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+      "case": "errors",
+      "exit": 1,
+      "tokens": {
+        "native": 1232,
+        "filtered": 914,
+        "percent": 25.81
+      }
+    },
+    {
+      "compiler": "g++-16",
+      "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+      "case": "linker",
+      "exit": 1,
+      "tokens": {
+        "native": 51,
+        "filtered": 51,
+        "percent": 0.0
+      }
+    },
+    {
+      "compiler": "g++-16",
+      "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+      "case": "template",
+      "exit": 1,
+      "tokens": {
+        "native": 250,
+        "filtered": 250,
+        "percent": 0.0
+      }
+    },
+    {
+      "compiler": "g++-16",
+      "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+      "case": "structured",
+      "exit": 1,
+      "tokens": {
+        "native": 881,
+        "filtered": 881,
+        "percent": 0.0
+      }
+    }
+  ],
+  "empty_stream_files": [
+    "g++-16-success.native.stdout",
+    "g++-16-success.filtered.stdout",
+    "g++-16-success.native.stderr",
+    "g++-16-success.filtered.stderr",
+    "g++-16-warnings.native.stdout",
+    "g++-16-warnings.filtered.stdout",
+    "g++-16-errors.native.stdout",
+    "g++-16-errors.filtered.stdout",
+    "g++-16-linker.native.stdout",
+    "g++-16-linker.filtered.stdout",
+    "g++-16-template.native.stdout",
+    "g++-16-template.filtered.stdout",
+    "g++-16-structured.native.stdout",
+    "g++-16-structured.filtered.stdout"
+  ],
+  "tokenizer_version": "0.14.0",
+  "final_recheck": "Final adapters reproduced frozen filtered streams byte-identically and reconstructed all native bytes"
+}

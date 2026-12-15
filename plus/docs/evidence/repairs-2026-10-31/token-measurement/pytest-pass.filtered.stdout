@@ -1,0 +1,37 @@
+platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- ~/.agents/harness-skills/toolbox/python/.venv/bin/python3.14
+cachedir: .pytest_cache
+rootdir: /private/tmp/rtk-live-token-measure/fixture
+collecting ... collected 30 items
+
+test_pass.py::test_identity_00 PASSED                                    [  3%]
+test_pass.py::test_identity_01 PASSED                                    [  6%]
+test_pass.py::test_identity_02 PASSED                                    [ 10%]
+test_pass.py::test_identity_03 PASSED                                    [ 13%]
+test_pass.py::test_identity_04 PASSED                                    [ 16%]
+test_pass.py::test_identity_05 PASSED                                    [ 20%]
+test_pass.py::test_identity_06 PASSED                                    [ 23%]
+test_pass.py::test_identity_07 PASSED                                    [ 26%]
+test_pass.py::test_identity_08 PASSED                                    [ 30%]
+test_pass.py::test_identity_09 PASSED                                    [ 33%]
+test_pass.py::test_identity_10 PASSED                                    [ 36%]
+test_pass.py::test_identity_11 PASSED                                    [ 40%]
+test_pass.py::test_identity_12 PASSED                                    [ 43%]
+test_pass.py::test_identity_13 PASSED                                    [ 46%]
+test_pass.py::test_identity_14 PASSED                                    [ 50%]
+test_pass.py::test_identity_15 PASSED                                    [ 53%]
+test_pass.py::test_identity_16 PASSED                                    [ 56%]
+test_pass.py::test_identity_17 PASSED                                    [ 60%]
+test_pass.py::test_identity_18 PASSED                                    [ 63%]
+test_pass.py::test_identity_19 PASSED                                    [ 66%]
+test_pass.py::test_identity_20 PASSED                                    [ 70%]
+test_pass.py::test_identity_21 PASSED                                    [ 73%]
+test_pass.py::test_identity_22 PASSED                                    [ 76%]
+test_pass.py::test_identity_23 PASSED                                    [ 80%]
+test_pass.py::test_identity_24 PASSED                                    [ 83%]
+test_pass.py::test_identity_25 PASSED                                    [ 86%]
+test_pass.py::test_identity_26 PASSED                                    [ 90%]
+test_pass.py::test_identity_27 PASSED                                    [ 93%]
+test_pass.py::test_identity_28 PASSED                                    [ 96%]
+test_pass.py::test_identity_29 PASSED                                    [100%]
+
+Pytest: 30 passed in 0.02s

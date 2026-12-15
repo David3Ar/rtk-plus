@@ -1,0 +1,47 @@
+{
+  "install": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry install",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "sync": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry sync",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "pytest_success": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest -v -ra -k test_add",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "pytest_diagnostic": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest -v -ra -W default",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "pytest_junitxml": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest --junitxml=/tmp/rtk-poetry-audit-20261101/junit.xml -q -k test_add",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "pytest_unknown": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest --rtk-unknown-option",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "ruff_success": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format concise demo",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "ruff_diagnostic": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format concise ruff_bad.py",
+    "hook_output": {},
+    "rewritten": null
+  },
+  "ruff_json": {
+    "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format json ruff_bad.py",
+    "hook_output": {},
+    "rewritten": null
+  }
+}

@@ -1,0 +1,10 @@
+running 1 test
+STDOUT_PRESERVE
+test failing_identity ... FAILED
+
+failures:
+
+failures:
+    failing_identity
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s

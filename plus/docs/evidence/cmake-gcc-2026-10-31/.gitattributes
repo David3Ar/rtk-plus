@@ -1,0 +1,3 @@
+# Exact native/reconstructed fixture bytes include intentional whitespace.
+*.stdout -whitespace
+*.stderr -whitespace

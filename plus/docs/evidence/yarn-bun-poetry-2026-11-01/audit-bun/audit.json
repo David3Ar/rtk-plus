@@ -1,0 +1,1202 @@
+{
+  "audit": "RTK Bun first audit",
+  "date": "2026-11-01",
+  "binary": "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+  "binary_sha256": "0a2237cdcfa0d16ef501d9acca9f0026309ef348bea7393a64e8d1e3609565cc",
+  "scope": "Only synthetic local projects under this directory. Install commands are offline and use local paths. Each native command is executed once; streams/status are flushed to audit.json immediately.",
+  "native_commands": [
+    {
+      "name": "bun_version",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--version"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.007,
+      "stdout_b64": "MS40LjQK",
+      "stdout_bytes": 6,
+      "stderr_b64": "",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "bun_revision",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--revision"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.005,
+      "stdout_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+      "stdout_bytes": 16,
+      "stderr_b64": "",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "install_untrusted_lifecycle",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/install-untrusted",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.009,
+      "stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFszLjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+      "stdout_bytes": 175,
+      "stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "stderr_bytes": 15
+    },
+    {
+      "name": "install_trusted_lifecycle",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/install-trusted",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.022,
+      "stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFsxNi4wMG1zXQo=",
+      "stdout_bytes": 116,
+      "stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "stderr_bytes": 15,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/trusted-postinstall.count",
+        "exists": true,
+        "contents": "postinstall\n"
+      }
+    },
+    {
+      "name": "install_missing_local_package",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/install-missing",
+      "status": 1,
+      "expected_status": 1,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.007,
+      "stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "stdout_bytes": 31,
+      "stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL21pc3NpbmctbG9jYWwtcGFja2FnZSIgZGVwZW5kZW5jeSAicnRrLWJ1bi1taXNzaW5nIgplcnJvcjogcnRrLWJ1bi1taXNzaW5nQGZpbGU6Li4vbWlzc2luZy1sb2NhbC1wYWNrYWdlIGZhaWxlZCB0byByZXNvbHZlCg==",
+      "stderr_bytes": 166
+    },
+    {
+      "name": "run_build_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.015,
+      "stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX09ORSIsIk9VVEVSX0FSR19UV08iXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQo=",
+      "stdout_bytes": 164,
+      "stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfT05FIE9VVEVSX0FSR19UV08KQlVOX0JVSUxEX1dBUk5JTkdfTUFSS0VSIHByZXNlcnZlIHRoaXMgc3RkZXJyIGRpYWdub3N0aWMK",
+      "stderr_bytes": 108,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-build.txt",
+        "exists": true,
+        "contents": "BUN_BUILD\n"
+      }
+    },
+    {
+      "name": "run_test_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.014,
+      "stdout_b64": "QlVOX1RFU1RfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "stdout_bytes": 163,
+      "stderr_b64": "JCBidW4gc2NyaXB0cy90ZXN0LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fVEVTVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "stderr_bytes": 106,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-test.txt",
+        "exists": true,
+        "contents": "BUN_TEST\n"
+      }
+    },
+    {
+      "name": "run_lint_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.014,
+      "stdout_b64": "QlVOX0xJTlRfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "stdout_bytes": 163,
+      "stderr_b64": "JCBidW4gc2NyaXB0cy9saW50LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fTElOVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "stderr_bytes": 106,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-lint.txt",
+        "exists": true,
+        "contents": "BUN_LINT\n"
+      }
+    },
+    {
+      "name": "run_typecheck_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.014,
+      "stdout_b64": "QlVOX1RZUEVDSEVDS19TVUNDRVNTX01BUktFUiB7ImN3ZCI6Ii9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUiLCJhcmdzIjpbIk9VVEVSX0FSR19PTkUiLCJPVVRFUl9BUkdfVFdPIl0sImVudiI6IkJVTl9FTlZfTUFSS0VSXzIwMjYxMTAxIiwiY291bnRlciI6MX0K",
+      "stdout_bytes": 168,
+      "stderr_b64": "JCBidW4gc2NyaXB0cy90eXBlY2hlY2suanMgT1VURVJfQVJHX09ORSBPVVRFUl9BUkdfVFdPCkJVTl9UWVBFQ0hFQ0tfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwo=",
+      "stderr_bytes": 116,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-typecheck.txt",
+        "exists": true,
+        "contents": "BUN_TYPECHECK\n"
+      }
+    },
+    {
+      "name": "run_build_child_failure",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_FAIL"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 23,
+      "expected_status": 23,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.014,
+      "stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX0ZBSUwiXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERPVVQK",
+      "stdout_bytes": 180,
+      "stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfRkFJTApCVU5fQlVJTERfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERFUlIKZXJyb3I6IHNjcmlwdCAiYnVpbGQiIGV4aXRlZCB3aXRoIGNvZGUgMjMK",
+      "stderr_bytes": 168,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-build-fail.txt",
+        "exists": true,
+        "contents": "BUN_BUILD\n"
+      }
+    },
+    {
+      "name": "bun_test_pass_skip_custom_io",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.009,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stdout_bytes": 111,
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wNG1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "stderr_bytes": 291,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-bun-test-pass.txt",
+        "contents": "bun-test-file-loaded\n"
+      }
+    },
+    {
+      "name": "bun_test_child_failure",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 1,
+      "expected_status": 1,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.009,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stdout_bytes": 111,
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wM21zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKMiB8IGltcG9ydCBmcyBmcm9tICJub2RlOmZzIjsKMyB8IGNvbnN0IGNvdW50ZXI9cHJvY2Vzcy5lbnYuQlVOX0FVRElUX0NPVU5URVI7CjQgfCBpZiAoY291bnRlcikgZnMuYXBwZW5kRmlsZVN5bmMoY291bnRlciwiYnVuLXRlc3QtZmlsZS1sb2FkZWRcbiIpOwo1IHwgdGVzdCgiYnVuX3Bhc3NfaWRlbnRpdHlfMDAxIiwoKT0+e2NvbnNvbGUubG9nKCJCVU5fVEVTVF9DVVNUT01fU1RET1VUX01BUktFUiAvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZS90ZXN0L2J1bi50ZXN0LnRzIik7IGNvbnNvbGUuZXJyb3IoIkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMiKTsgZXhwZWN0KDErMSkudG9CZSgyKTt9KTsKNiB8IHRlc3Quc2tpcCgiYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUiLCgpPT57dGhyb3cgbmV3IEVycm9yKCJza2lwcGVkIHRlc3QgbXVzdCBub3QgcnVuIik7fSk7CjcgfCB0ZXN0KCJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiLCgpPT57aWYocHJvY2Vzcy5lbnYuQlVOX0FVRElUX0ZBSUw9PT0iMSIpIGV4cGVjdCgiYWN0dWFsIikudG9CZSgiQlVOX0VYUEVDVEVEX0ZBSUxVUkVfTUFSS0VSIik7IGVsc2UgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7fSk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgplcnJvcjogZXhwZWN0KHJlY2VpdmVkKS50b0JlKGV4cGVjdGVkKQoKRXhwZWN0ZWQ6ICJCVU5fRVhQRUNURURfRkFJTFVSRV9NQVJLRVIiClJlY2VpdmVkOiAiYWN0dWFsIgoKICAgICAgYXQgPGFub255bW91cz4gKC9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUvdGVzdC9idW4udGVzdC50czo3OjkyKQooZmFpbCkgYnVuX2ZhaWx1cmVfaWRlbnRpdHlfMDAyIFswLjU4bXNdCgogMSBwYXNzCiAxIHNraXAKIDEgZmFpbAogMiBleHBlY3QoKSBjYWxscwpSYW4gMyB0ZXN0cyBhY3Jvc3MgMSBmaWxlLiBbMy4wMG1zXQo=",
+      "stderr_bytes": 1265,
+      "counter": {
+        "path": "/private/tmp/rtk-bun-audit-20261101/counter-bun-test-fail.txt",
+        "contents": "bun-test-file-loaded\n"
+      }
+    },
+    {
+      "name": "bun_test_junit_structured",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml",
+        "./test/bun.test.ts"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.009,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stdout_bytes": 111,
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wMm1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "stderr_bytes": 291,
+      "artifacts": {
+        "/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml": {
+          "exists": true,
+          "bytes_b64": "PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHRlc3RzdWl0ZXMgbmFtZT0iYnVuIHRlc3QiIHRlc3RzPSIzIiBhc3NlcnRpb25zPSIyIiBmYWlsdXJlcz0iMCIgc2tpcHBlZD0iMSIgdGltZT0iMC4wMDM1NTYiPgogIDx0ZXN0c3VpdGUgbmFtZT0idGVzdC9idW4udGVzdC50cyIgZmlsZT0idGVzdC9idW4udGVzdC50cyIgdGVzdHM9IjMiIGFzc2VydGlvbnM9IjIiIGZhaWx1cmVzPSIwIiBza2lwcGVkPSIxIiB0aW1lPSIwLjAwMTc0MyIgaG9zdG5hbWU9Ik1hY0Jvb2stUHJvLXZvbi1kYXZpZGVhaS1sYWIuZnJpdHouYm94Ij4KICAgIDx0ZXN0Y2FzZSBuYW1lPSJidW5fcGFzc19pZGVudGl0eV8wMDEiIGNsYXNzbmFtZT0iIiB0aW1lPSIwLjAwMDAyNCIgZmlsZT0idGVzdC9idW4udGVzdC50cyIgbGluZT0iNSIgYXNzZXJ0aW9ucz0iMSIgLz4KICAgIDx0ZXN0Y2FzZSBuYW1lPSJidW5fc2tpcF9pZGVudGl0eV9yZWFzb25fZml4dHVyZSIgY2xhc3NuYW1lPSIiIHRpbWU9IjAiIGZpbGU9InRlc3QvYnVuLnRlc3QudHMiIGxpbmU9IjYiIGFzc2VydGlvbnM9IjAiPgogICAgICA8c2tpcHBlZCAvPgogICAgPC90ZXN0Y2FzZT4KICAgIDx0ZXN0Y2FzZSBuYW1lPSJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiIGNsYXNzbmFtZT0iIiB0aW1lPSIwLjAwMDAwOCIgZmlsZT0idGVzdC9idW4udGVzdC50cyIgbGluZT0iNyIgYXNzZXJ0aW9ucz0iMSIgLz4KICA8L3Rlc3RzdWl0ZT4KPC90ZXN0c3VpdGVzPgo=",
+          "length": 749
+        }
+      }
+    },
+    {
+      "name": "bun_test_dots_reporter",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=dots",
+        "./test/bun.test.ts"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.008,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stdout_bytes": 111,
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKLi4uCgoyIHBhc3MKMSBza2lwCjAgZmFpbAoyIGV4cGVjdCgpIGNhbGxzClJhbiAzIHRlc3RzIGFjcm9zcyAxIGZpbGUuIFszLjAwbXNdCg==",
+      "stderr_bytes": 181
+    },
+    {
+      "name": "bun_check_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/clean.ts"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.014,
+      "stdout_b64": "",
+      "stdout_bytes": 0,
+      "stderr_b64": "",
+      "stderr_bytes": 0
+    },
+    {
+      "name": "bun_check_type_error",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/type_error.ts"
+      ],
+      "cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 1,
+      "expected_status": 1,
+      "status_matches_expectation": true,
+      "timed_out": false,
+      "duration_seconds": 0.011,
+      "stdout_b64": "",
+      "stdout_bytes": 0,
+      "stderr_b64": "c3JjL3R5cGVfZXJyb3IudHMoMSwxNCk6IGVycm9yIFRTMjMyMjogVHlwZSAnbnVtYmVyJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdzdHJpbmcnLgpGb3VuZCAxIGVycm9yIGluIDEgZmlsZSwgY2hlY2tlZCAxIGZpbGUgWzQuNThtc10K",
+      "stderr_bytes": 138
+    },
+    {
+      "name": "bun_test_json_reporter_probe",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json",
+        "./test/bun.test.ts"
+      ],
+      "cwd": "/tmp/rtk-bun-audit-20261101/fixture",
+      "status": 1,
+      "expected_status": 1,
+      "duration_seconds": 0.006,
+      "stdout_b64": "",
+      "stdout_bytes": 0,
+      "stderr_b64": "ZXJyb3I6IHVuc3VwcG9ydGVkIHJlcG9ydGVyIGZvcm1hdCAnanNvbicuIEF2YWlsYWJsZSBvcHRpb25zOiAnanVuaXQnIChmb3IgWE1MIHRlc3QgcmVzdWx0cyksICdkb3RzJwo=",
+      "stderr_bytes": 101,
+      "counter": null,
+      "status_matches_expectation": true
+    },
+    {
+      "name": "install_untrusted_lifecycle_with_counter",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "cwd": "/tmp/rtk-bun-audit-20261101/fixture/install-untrusted-counter",
+      "status": 1,
+      "expected_status": 1,
+      "status_matches_expectation": true,
+      "duration_seconds": 0.025,
+      "stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "stdout_bytes": 31,
+      "stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlIiBkZXBlbmRlbmN5ICJydGstYnVuLWxvY2FsLWxpZmVjeWNsZSIKZXJyb3I6IHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQGZpbGU6Li4vbG9jYWwtbGlmZWN5Y2xlLXBhY2thZ2UgZmFpbGVkIHRvIHJlc29sdmUK",
+      "stderr_bytes": 186,
+      "postinstall_counter_exists": false,
+      "postinstall_counter_contents": null,
+      "setup_note": "This initial counter probe used a local file dependency path one directory too shallow; its output is a resolution failure. A separate corrected-path counter probe follows."
+    },
+    {
+      "name": "install_untrusted_lifecycle_with_counter_fixed_path",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "cwd": "/tmp/rtk-bun-audit-20261101/install-untrusted-counter-fixed",
+      "status": 0,
+      "expected_status": 0,
+      "status_matches_expectation": true,
+      "duration_seconds": 0.012,
+      "stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs2LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+      "stdout_bytes": 175,
+      "stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "stderr_bytes": 15,
+      "postinstall_counter_exists": false,
+      "postinstall_counter_contents": null,
+      "lifecycle_counter": null
+    }
+  ],
+  "replays": [
+    {
+      "name": "run_build_success",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/run_build_success/bun-once",
+        "run",
+        "build",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run build OUTER_ARG_ONE OUTER_ARG_TWO",
+      "absolute_executable_replaced": true,
+      "status": 0,
+      "native_status": 0,
+      "stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX09ORSIsIk9VVEVSX0FSR19UV08iXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQo=",
+      "stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfT05FIE9VVEVSX0FSR19UV08KQlVOX0JVSUxEX1dBUk5JTkdfTUFSS0VSIHByZXNlcnZlIHRoaXMgc3RkZXJyIGRpYWdub3N0aWMK",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "run_test_success",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/run_test_success/bun-once",
+        "run",
+        "test",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run test OUTER_ARG_ONE OUTER_ARG_TWO",
+      "absolute_executable_replaced": true,
+      "status": 0,
+      "native_status": 0,
+      "stdout_b64": "QlVOX1RFU1RfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "stderr_b64": "JCBidW4gc2NyaXB0cy90ZXN0LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fVEVTVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "run_build_child_failure",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_FAIL"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/run_build_child_failure/bun-once",
+        "run",
+        "build",
+        "OUTER_ARG_FAIL"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run build OUTER_ARG_FAIL",
+      "absolute_executable_replaced": true,
+      "status": 23,
+      "native_status": 23,
+      "stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX0ZBSUwiXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERPVVQK",
+      "stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfRkFJTApCVU5fQlVJTERfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERFUlIKZXJyb3I6IHNjcmlwdCAiYnVpbGQiIGV4aXRlZCB3aXRoIGNvZGUgMjMK",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "bun_test_pass_skip_custom_io",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/bun_test_pass_skip_custom_io/bun-once",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun test --timeout=5000 ./test/bun.test.ts",
+      "absolute_executable_replaced": true,
+      "status": 0,
+      "native_status": 0,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wNG1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "bun_test_child_failure",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/bun_test_child_failure/bun-once",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun test --timeout=5000 ./test/bun.test.ts",
+      "absolute_executable_replaced": true,
+      "status": 1,
+      "native_status": 1,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wM21zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKMiB8IGltcG9ydCBmcyBmcm9tICJub2RlOmZzIjsKMyB8IGNvbnN0IGNvdW50ZXI9cHJvY2Vzcy5lbnYuQlVOX0FVRElUX0NPVU5URVI7CjQgfCBpZiAoY291bnRlcikgZnMuYXBwZW5kRmlsZVN5bmMoY291bnRlciwiYnVuLXRlc3QtZmlsZS1sb2FkZWRcbiIpOwo1IHwgdGVzdCgiYnVuX3Bhc3NfaWRlbnRpdHlfMDAxIiwoKT0+e2NvbnNvbGUubG9nKCJCVU5fVEVTVF9DVVNUT01fU1RET1VUX01BUktFUiAvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZS90ZXN0L2J1bi50ZXN0LnRzIik7IGNvbnNvbGUuZXJyb3IoIkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMiKTsgZXhwZWN0KDErMSkudG9CZSgyKTt9KTsKNiB8IHRlc3Quc2tpcCgiYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUiLCgpPT57dGhyb3cgbmV3IEVycm9yKCJza2lwcGVkIHRlc3QgbXVzdCBub3QgcnVuIik7fSk7CjcgfCB0ZXN0KCJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiLCgpPT57aWYocHJvY2Vzcy5lbnYuQlVOX0FVRElUX0ZBSUw9PT0iMSIpIGV4cGVjdCgiYWN0dWFsIikudG9CZSgiQlVOX0VYUEVDVEVEX0ZBSUxVUkVfTUFSS0VSIik7IGVsc2UgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7fSk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgplcnJvcjogZXhwZWN0KHJlY2VpdmVkKS50b0JlKGV4cGVjdGVkKQoKRXhwZWN0ZWQ6ICJCVU5fRVhQRUNURURfRkFJTFVSRV9NQVJLRVIiClJlY2VpdmVkOiAiYWN0dWFsIgoKICAgICAgYXQgPGFub255bW91cz4gKC9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUvdGVzdC9idW4udGVzdC50czo3OjkyKQooZmFpbCkgYnVuX2ZhaWx1cmVfaWRlbnRpdHlfMDAyIFswLjU4bXNdCgogMSBwYXNzCiAxIHNraXAKIDEgZmFpbAogMiBleHBlY3QoKSBjYWxscwpSYW4gMyB0ZXN0cyBhY3Jvc3MgMSBmaWxlLiBbMy4wMG1zXQo=",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "bun_test_junit_structured",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml",
+        "./test/bun.test.ts"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/bun_test_junit_structured/bun-once",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml",
+        "./test/bun.test.ts"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun test --reporter=junit --reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml ./test/bun.test.ts",
+      "absolute_executable_replaced": true,
+      "status": 0,
+      "native_status": 0,
+      "stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wMm1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "bun_test_json_reporter_probe",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json",
+        "./test/bun.test.ts"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/bun_test_json_reporter_probe/bun-once",
+        "test",
+        "--reporter=json",
+        "./test/bun.test.ts"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun test --reporter=json ./test/bun.test.ts",
+      "absolute_executable_replaced": true,
+      "status": 1,
+      "native_status": 1,
+      "stdout_b64": "",
+      "stderr_b64": "ZXJyb3I6IHVuc3VwcG9ydGVkIHJlcG9ydGVyIGZvcm1hdCAnanNvbicuIEF2YWlsYWJsZSBvcHRpb25zOiAnanVuaXQnIChmb3IgWE1MIHRlc3QgcmVzdWx0cyksICdkb3RzJwo=",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "bun_check_type_error",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/type_error.ts"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/bun_check_type_error/bun-once",
+        "--check",
+        "src/type_error.ts"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun --check src/type_error.ts",
+      "absolute_executable_replaced": true,
+      "status": 1,
+      "native_status": 1,
+      "stdout_b64": "",
+      "stderr_b64": "c3JjL3R5cGVfZXJyb3IudHMoMSwxNCk6IGVycm9yIFRTMjMyMjogVHlwZSAnbnVtYmVyJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdzdHJpbmcnLgpGb3VuZCAxIGVycm9yIGluIDEgZmlsZSwgY2hlY2tlZCAxIGZpbGUgWzQuNThtc10K",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    },
+    {
+      "name": "install_missing_local_package",
+      "original_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "replay_full_hook_argv": [
+        "/opt/homebrew/opt/python@3.14/bin/python3.14",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/frozen-replay/install_missing_local_package/bun-once",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "hook_command_before_shim": "/opt/homebrew/opt/python@3.14/bin/python3.14 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /private/tmp/rtk-bun-audit-20261101/bun-cache",
+      "absolute_executable_replaced": true,
+      "status": 1,
+      "native_status": 1,
+      "stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL21pc3NpbmctbG9jYWwtcGFja2FnZSIgZGVwZW5kZW5jeSAicnRrLWJ1bi1taXNzaW5nIgplcnJvcjogcnRrLWJ1bi1taXNzaW5nQGZpbGU6Li4vbWlzc2luZy1sb2NhbC1wYWNrYWdlIGZhaWxlZCB0byByZXNvbHZlCg==",
+      "stdout_equal": true,
+      "stderr_equal": true,
+      "shim_count": "x",
+      "exactly_one_shim_execution": true
+    }
+  ],
+  "route_probes": [
+    {
+      "name": "bun install",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun install"
+    },
+    {
+      "name": "bun run build",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun run build"
+    },
+    {
+      "name": "bun run test",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun run test"
+    },
+    {
+      "name": "bun run lint",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun run lint"
+    },
+    {
+      "name": "bun run typecheck",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun run typecheck"
+    },
+    {
+      "name": "bun test",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun test"
+    },
+    {
+      "name": "bun test junit",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=out.xml"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun test --reporter=junit --reporter-outfile=out.xml"
+    },
+    {
+      "name": "bun test dots",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=dots"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun test --reporter=dots"
+    },
+    {
+      "name": "bun test json",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun test --reporter=json"
+    },
+    {
+      "name": "bun test watch",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--watch"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun test --watch"
+    },
+    {
+      "name": "bun run watch",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--watch",
+        "run",
+        "build"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun --watch run build"
+    },
+    {
+      "name": "bun run watch suffix",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "--watch"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun run build --watch"
+    },
+    {
+      "name": "bun serve",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "server.ts"
+      ],
+      "package_routes_eligible": false,
+      "hook_eligible": false,
+      "hook_command": "/private/tmp/rtk-bun-audit-20261101/bin/bun run server.ts"
+    }
+  ],
+  "codec_probes": [
+    {
+      "name": "bun_version",
+      "native_stdout_b64": "MS40LjQK",
+      "native_stderr_b64": "",
+      "candidate_stdout_b64": "MS40LjQK",
+      "candidate_stderr_b64": "",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 6,
+      "candidate_bytes": 6,
+      "o200k_base_tokens": {
+        "native_stdout": 6,
+        "native_stderr": 0,
+        "candidate_stdout": 6,
+        "candidate_stderr": 0
+      }
+    },
+    {
+      "name": "bun_revision",
+      "native_stdout_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+      "native_stderr_b64": "",
+      "candidate_stdout_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+      "candidate_stderr_b64": "",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 16,
+      "candidate_bytes": 16,
+      "o200k_base_tokens": {
+        "native_stdout": 13,
+        "native_stderr": 0,
+        "candidate_stdout": 13,
+        "candidate_stderr": 0
+      }
+    },
+    {
+      "name": "install_untrusted_lifecycle",
+      "native_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFszLjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+      "native_stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "candidate_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFszLjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+      "candidate_stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 190,
+      "candidate_bytes": 190,
+      "o200k_base_tokens": {
+        "native_stdout": 56,
+        "native_stderr": 4,
+        "candidate_stdout": 56,
+        "candidate_stderr": 4
+      }
+    },
+    {
+      "name": "install_trusted_lifecycle",
+      "native_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFsxNi4wMG1zXQo=",
+      "native_stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "candidate_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFsxNi4wMG1zXQo=",
+      "candidate_stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 131,
+      "candidate_bytes": 131,
+      "o200k_base_tokens": {
+        "native_stdout": 40,
+        "native_stderr": 4,
+        "candidate_stdout": 40,
+        "candidate_stderr": 4
+      }
+    },
+    {
+      "name": "install_missing_local_package",
+      "native_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "native_stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL21pc3NpbmctbG9jYWwtcGFja2FnZSIgZGVwZW5kZW5jeSAicnRrLWJ1bi1taXNzaW5nIgplcnJvcjogcnRrLWJ1bi1taXNzaW5nQGZpbGU6Li4vbWlzc2luZy1sb2NhbC1wYWNrYWdlIGZhaWxlZCB0byByZXNvbHZlCg==",
+      "candidate_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "candidate_stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL21pc3NpbmctbG9jYWwtcGFja2FnZSIgZGVwZW5kZW5jeSAicnRrLWJ1bi1taXNzaW5nIgplcnJvcjogcnRrLWJ1bi1taXNzaW5nQGZpbGU6Li4vbWlzc2luZy1sb2NhbC1wYWNrYWdlIGZhaWxlZCB0byByZXNvbHZlCg==",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 197,
+      "candidate_bytes": 197,
+      "o200k_base_tokens": {
+        "native_stdout": 16,
+        "native_stderr": 43,
+        "candidate_stdout": 16,
+        "candidate_stderr": 43
+      }
+    },
+    {
+      "name": "run_build_success",
+      "native_stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX09ORSIsIk9VVEVSX0FSR19UV08iXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQo=",
+      "native_stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfT05FIE9VVEVSX0FSR19UV08KQlVOX0JVSUxEX1dBUk5JTkdfTUFSS0VSIHByZXNlcnZlIHRoaXMgc3RkZXJyIGRpYWdub3N0aWMK",
+      "candidate_stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX09ORSIsIk9VVEVSX0FSR19UV08iXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQo=",
+      "candidate_stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfT05FIE9VVEVSX0FSR19UV08KQlVOX0JVSUxEX1dBUk5JTkdfTUFSS0VSIHByZXNlcnZlIHRoaXMgc3RkZXJyIGRpYWdub3N0aWMK",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 272,
+      "candidate_bytes": 272,
+      "o200k_base_tokens": {
+        "native_stdout": 55,
+        "native_stderr": 25,
+        "candidate_stdout": 55,
+        "candidate_stderr": 25
+      }
+    },
+    {
+      "name": "run_test_success",
+      "native_stdout_b64": "QlVOX1RFU1RfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "native_stderr_b64": "JCBidW4gc2NyaXB0cy90ZXN0LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fVEVTVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "candidate_stdout_b64": "QlVOX1RFU1RfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "candidate_stderr_b64": "JCBidW4gc2NyaXB0cy90ZXN0LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fVEVTVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 269,
+      "candidate_bytes": 269,
+      "o200k_base_tokens": {
+        "native_stdout": 55,
+        "native_stderr": 25,
+        "candidate_stdout": 55,
+        "candidate_stderr": 25
+      }
+    },
+    {
+      "name": "run_lint_success",
+      "native_stdout_b64": "QlVOX0xJTlRfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "native_stderr_b64": "JCBidW4gc2NyaXB0cy9saW50LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fTElOVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "candidate_stdout_b64": "QlVOX0xJTlRfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+      "candidate_stderr_b64": "JCBidW4gc2NyaXB0cy9saW50LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fTElOVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 269,
+      "candidate_bytes": 269,
+      "o200k_base_tokens": {
+        "native_stdout": 56,
+        "native_stderr": 27,
+        "candidate_stdout": 56,
+        "candidate_stderr": 27
+      }
+    },
+    {
+      "name": "run_typecheck_success",
+      "native_stdout_b64": "QlVOX1RZUEVDSEVDS19TVUNDRVNTX01BUktFUiB7ImN3ZCI6Ii9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUiLCJhcmdzIjpbIk9VVEVSX0FSR19PTkUiLCJPVVRFUl9BUkdfVFdPIl0sImVudiI6IkJVTl9FTlZfTUFSS0VSXzIwMjYxMTAxIiwiY291bnRlciI6MX0K",
+      "native_stderr_b64": "JCBidW4gc2NyaXB0cy90eXBlY2hlY2suanMgT1VURVJfQVJHX09ORSBPVVRFUl9BUkdfVFdPCkJVTl9UWVBFQ0hFQ0tfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwo=",
+      "candidate_stdout_b64": "QlVOX1RZUEVDSEVDS19TVUNDRVNTX01BUktFUiB7ImN3ZCI6Ii9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUiLCJhcmdzIjpbIk9VVEVSX0FSR19PTkUiLCJPVVRFUl9BUkdfVFdPIl0sImVudiI6IkJVTl9FTlZfTUFSS0VSXzIwMjYxMTAxIiwiY291bnRlciI6MX0K",
+      "candidate_stderr_b64": "JCBidW4gc2NyaXB0cy90eXBlY2hlY2suanMgT1VURVJfQVJHX09ORSBPVVRFUl9BUkdfVFdPCkJVTl9UWVBFQ0hFQ0tfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwo=",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 284,
+      "candidate_bytes": 284,
+      "o200k_base_tokens": {
+        "native_stdout": 56,
+        "native_stderr": 27,
+        "candidate_stdout": 56,
+        "candidate_stderr": 27
+      }
+    },
+    {
+      "name": "run_build_child_failure",
+      "native_stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX0ZBSUwiXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERPVVQK",
+      "native_stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfRkFJTApCVU5fQlVJTERfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERFUlIKZXJyb3I6IHNjcmlwdCAiYnVpbGQiIGV4aXRlZCB3aXRoIGNvZGUgMjMK",
+      "candidate_stdout_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX0ZBSUwiXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERPVVQK",
+      "candidate_stderr_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfRkFJTApCVU5fQlVJTERfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERFUlIKZXJyb3I6IHNjcmlwdCAiYnVpbGQiIGV4aXRlZCB3aXRoIGNvZGUgMjMK",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 348,
+      "candidate_bytes": 348,
+      "o200k_base_tokens": {
+        "native_stdout": 58,
+        "native_stderr": 41,
+        "candidate_stdout": 58,
+        "candidate_stderr": 41
+      }
+    },
+    {
+      "name": "bun_test_pass_skip_custom_io",
+      "native_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "native_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wNG1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "candidate_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "candidate_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wNG1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 402,
+      "candidate_bytes": 402,
+      "o200k_base_tokens": {
+        "native_stdout": 45,
+        "native_stderr": 98,
+        "candidate_stdout": 45,
+        "candidate_stderr": 98
+      }
+    },
+    {
+      "name": "bun_test_child_failure",
+      "native_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "native_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wM21zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKMiB8IGltcG9ydCBmcyBmcm9tICJub2RlOmZzIjsKMyB8IGNvbnN0IGNvdW50ZXI9cHJvY2Vzcy5lbnYuQlVOX0FVRElUX0NPVU5URVI7CjQgfCBpZiAoY291bnRlcikgZnMuYXBwZW5kRmlsZVN5bmMoY291bnRlciwiYnVuLXRlc3QtZmlsZS1sb2FkZWRcbiIpOwo1IHwgdGVzdCgiYnVuX3Bhc3NfaWRlbnRpdHlfMDAxIiwoKT0+e2NvbnNvbGUubG9nKCJCVU5fVEVTVF9DVVNUT01fU1RET1VUX01BUktFUiAvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZS90ZXN0L2J1bi50ZXN0LnRzIik7IGNvbnNvbGUuZXJyb3IoIkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMiKTsgZXhwZWN0KDErMSkudG9CZSgyKTt9KTsKNiB8IHRlc3Quc2tpcCgiYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUiLCgpPT57dGhyb3cgbmV3IEVycm9yKCJza2lwcGVkIHRlc3QgbXVzdCBub3QgcnVuIik7fSk7CjcgfCB0ZXN0KCJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiLCgpPT57aWYocHJvY2Vzcy5lbnYuQlVOX0FVRElUX0ZBSUw9PT0iMSIpIGV4cGVjdCgiYWN0dWFsIikudG9CZSgiQlVOX0VYUEVDVEVEX0ZBSUxVUkVfTUFSS0VSIik7IGVsc2UgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7fSk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgplcnJvcjogZXhwZWN0KHJlY2VpdmVkKS50b0JlKGV4cGVjdGVkKQoKRXhwZWN0ZWQ6ICJCVU5fRVhQRUNURURfRkFJTFVSRV9NQVJLRVIiClJlY2VpdmVkOiAiYWN0dWFsIgoKICAgICAgYXQgPGFub255bW91cz4gKC9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUvdGVzdC9idW4udGVzdC50czo3OjkyKQooZmFpbCkgYnVuX2ZhaWx1cmVfaWRlbnRpdHlfMDAyIFswLjU4bXNdCgogMSBwYXNzCiAxIHNraXAKIDEgZmFpbAogMiBleHBlY3QoKSBjYWxscwpSYW4gMyB0ZXN0cyBhY3Jvc3MgMSBmaWxlLiBbMy4wMG1zXQo=",
+      "candidate_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "candidate_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wM21zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKMiB8IGltcG9ydCBmcyBmcm9tICJub2RlOmZzIjsKMyB8IGNvbnN0IGNvdW50ZXI9cHJvY2Vzcy5lbnYuQlVOX0FVRElUX0NPVU5URVI7CjQgfCBpZiAoY291bnRlcikgZnMuYXBwZW5kRmlsZVN5bmMoY291bnRlciwiYnVuLXRlc3QtZmlsZS1sb2FkZWRcbiIpOwo1IHwgdGVzdCgiYnVuX3Bhc3NfaWRlbnRpdHlfMDAxIiwoKT0+e2NvbnNvbGUubG9nKCJCVU5fVEVTVF9DVVNUT01fU1RET1VUX01BUktFUiAvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZS90ZXN0L2J1bi50ZXN0LnRzIik7IGNvbnNvbGUuZXJyb3IoIkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMiKTsgZXhwZWN0KDErMSkudG9CZSgyKTt9KTsKNiB8IHRlc3Quc2tpcCgiYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUiLCgpPT57dGhyb3cgbmV3IEVycm9yKCJza2lwcGVkIHRlc3QgbXVzdCBub3QgcnVuIik7fSk7CjcgfCB0ZXN0KCJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiLCgpPT57aWYocHJvY2Vzcy5lbnYuQlVOX0FVRElUX0ZBSUw9PT0iMSIpIGV4cGVjdCgiYWN0dWFsIikudG9CZSgiQlVOX0VYUEVDVEVEX0ZBSUxVUkVfTUFSS0VSIik7IGVsc2UgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7fSk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgplcnJvcjogZXhwZWN0KHJlY2VpdmVkKS50b0JlKGV4cGVjdGVkKQoKRXhwZWN0ZWQ6ICJCVU5fRVhQRUNURURfRkFJTFVSRV9NQVJLRVIiClJlY2VpdmVkOiAiYWN0dWFsIgoKICAgICAgYXQgPGFub255bW91cz4gKC9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUvdGVzdC9idW4udGVzdC50czo3OjkyKQooZmFpbCkgYnVuX2ZhaWx1cmVfaWRlbnRpdHlfMDAyIFswLjU4bXNdCgogMSBwYXNzCiAxIHNraXAKIDEgZmFpbAogMiBleHBlY3QoKSBjYWxscwpSYW4gMyB0ZXN0cyBhY3Jvc3MgMSBmaWxlLiBbMy4wMG1zXQo=",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 1376,
+      "candidate_bytes": 1376,
+      "o200k_base_tokens": {
+        "native_stdout": 45,
+        "native_stderr": 367,
+        "candidate_stdout": 45,
+        "candidate_stderr": 367
+      }
+    },
+    {
+      "name": "bun_test_junit_structured",
+      "native_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "native_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wMm1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "candidate_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "candidate_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wMm1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 402,
+      "candidate_bytes": 402,
+      "o200k_base_tokens": {
+        "native_stdout": 45,
+        "native_stderr": 98,
+        "candidate_stdout": 45,
+        "candidate_stderr": 98
+      }
+    },
+    {
+      "name": "bun_test_dots_reporter",
+      "native_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "native_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKLi4uCgoyIHBhc3MKMSBza2lwCjAgZmFpbAoyIGV4cGVjdCgpIGNhbGxzClJhbiAzIHRlc3RzIGFjcm9zcyAxIGZpbGUuIFszLjAwbXNdCg==",
+      "candidate_stdout_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+      "candidate_stderr_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKLi4uCgoyIHBhc3MKMSBza2lwCjAgZmFpbAoyIGV4cGVjdCgpIGNhbGxzClJhbiAzIHRlc3RzIGFjcm9zcyAxIGZpbGUuIFszLjAwbXNdCg==",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 292,
+      "candidate_bytes": 292,
+      "o200k_base_tokens": {
+        "native_stdout": 45,
+        "native_stderr": 66,
+        "candidate_stdout": 45,
+        "candidate_stderr": 66
+      }
+    },
+    {
+      "name": "bun_check_success",
+      "native_stdout_b64": "",
+      "native_stderr_b64": "",
+      "candidate_stdout_b64": "",
+      "candidate_stderr_b64": "",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 0,
+      "candidate_bytes": 0,
+      "o200k_base_tokens": {
+        "native_stdout": 0,
+        "native_stderr": 0,
+        "candidate_stdout": 0,
+        "candidate_stderr": 0
+      }
+    },
+    {
+      "name": "bun_check_type_error",
+      "native_stdout_b64": "",
+      "native_stderr_b64": "c3JjL3R5cGVfZXJyb3IudHMoMSwxNCk6IGVycm9yIFRTMjMyMjogVHlwZSAnbnVtYmVyJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdzdHJpbmcnLgpGb3VuZCAxIGVycm9yIGluIDEgZmlsZSwgY2hlY2tlZCAxIGZpbGUgWzQuNThtc10K",
+      "candidate_stdout_b64": "",
+      "candidate_stderr_b64": "c3JjL3R5cGVfZXJyb3IudHMoMSwxNCk6IGVycm9yIFRTMjMyMjogVHlwZSAnbnVtYmVyJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdzdHJpbmcnLgpGb3VuZCAxIGVycm9yIGluIDEgZmlsZSwgY2hlY2tlZCAxIGZpbGUgWzQuNThtc10K",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 138,
+      "candidate_bytes": 138,
+      "o200k_base_tokens": {
+        "native_stdout": 0,
+        "native_stderr": 46,
+        "candidate_stdout": 0,
+        "candidate_stderr": 46
+      }
+    },
+    {
+      "name": "bun_test_json_reporter_probe",
+      "native_stdout_b64": "",
+      "native_stderr_b64": "ZXJyb3I6IHVuc3VwcG9ydGVkIHJlcG9ydGVyIGZvcm1hdCAnanNvbicuIEF2YWlsYWJsZSBvcHRpb25zOiAnanVuaXQnIChmb3IgWE1MIHRlc3QgcmVzdWx0cyksICdkb3RzJwo=",
+      "candidate_stdout_b64": "",
+      "candidate_stderr_b64": "ZXJyb3I6IHVuc3VwcG9ydGVkIHJlcG9ydGVyIGZvcm1hdCAnanNvbicuIEF2YWlsYWJsZSBvcHRpb25zOiAnanVuaXQnIChmb3IgWE1MIHRlc3QgcmVzdWx0cyksICdkb3RzJwo=",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 101,
+      "candidate_bytes": 101,
+      "o200k_base_tokens": {
+        "native_stdout": 0,
+        "native_stderr": 24,
+        "candidate_stdout": 0,
+        "candidate_stderr": 24
+      }
+    },
+    {
+      "name": "install_untrusted_lifecycle_with_counter",
+      "native_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "native_stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlIiBkZXBlbmRlbmN5ICJydGstYnVuLWxvY2FsLWxpZmVjeWNsZSIKZXJyb3I6IHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQGZpbGU6Li4vbG9jYWwtbGlmZWN5Y2xlLXBhY2thZ2UgZmFpbGVkIHRvIHJlc29sdmUK",
+      "candidate_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+      "candidate_stderr_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlIiBkZXBlbmRlbmN5ICJydGstYnVuLWxvY2FsLWxpZmVjeWNsZSIKZXJyb3I6IHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQGZpbGU6Li4vbG9jYWwtbGlmZWN5Y2xlLXBhY2thZ2UgZmFpbGVkIHRvIHJlc29sdmUK",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 217,
+      "candidate_bytes": 217,
+      "o200k_base_tokens": {
+        "native_stdout": 16,
+        "native_stderr": 47,
+        "candidate_stdout": 16,
+        "candidate_stderr": 47
+      }
+    },
+    {
+      "name": "install_untrusted_lifecycle_with_counter_fixed_path",
+      "native_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs2LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+      "native_stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "candidate_stdout_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs2LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+      "candidate_stderr_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+      "stdout_roundtrip": true,
+      "stderr_roundtrip": true,
+      "native_bytes": 190,
+      "candidate_bytes": 190,
+      "o200k_base_tokens": {
+        "native_stdout": 56,
+        "native_stderr": 4,
+        "candidate_stdout": 56,
+        "candidate_stderr": 4
+      }
+    }
+  ],
+  "tool_versions": {
+    "version": {
+      "status": 0,
+      "stdout_b64": "MS40LjQK",
+      "stderr_b64": ""
+    },
+    "revision": {
+      "status": 0,
+      "stdout_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+      "stderr_b64": ""
+    }
+  },
+  "notes": [
+    "No Bun filter was evaluated as active: current package_routes/hook rejects Bun commands. codec_probes are frozen-output comparisons against existing codecs only."
+  ],
+  "summary": {
+    "native_command_count": 19,
+    "status_expectations_met": true,
+    "replay_count": 9,
+    "all_replays_exact": true,
+    "all_candidate_codec_roundtrips": true,
+    "o200k_base_tokenizer_available": true
+  },
+  "audit_script": "/tmp/rtk-bun-audit-20261101/audit.py",
+  "frozen_replay_script": "/tmp/rtk-bun-audit-20261101/replay_frozen.py",
+  "binary_source": "Official Bun v1.4.4 GitHub release bun-darwin-aarch64.zip downloaded to task-owned /tmp",
+  "source_hashes_sha256": {
+    "package_routes.py": "abbc0c5537d1fd6f28394224de1f6194bd09b73e4611682eef51a7ac2b1eafc0",
+    "prefix_output.py": "a8fcd9fb191d0d46a244704ace230f2ae1cab3772a879fc4c751aeaf3c128971",
+    "hook.py": "16d430703e40a6ca0adfce605f9b974e12588e0eb9cbd8a7074c0e17b20367bc",
+    "exact_routes.py": "66d9f623714e53ed23f9db82f2d2d2b8d170c2318d567f1022269aaf94427c46"
+  }
+}

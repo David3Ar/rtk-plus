@@ -1,0 +1,561 @@
+{
+  "method": "Recompute exact candidate bytes from each original frozen stream using final source, then compare both decoders. No command replay or native execution.",
+  "count": 111,
+  "cases": [
+    {
+      "case": "yarn-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "poetry-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "tsc-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-install-lifecycle",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-run-build",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-run-test",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-run-lint",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-run-typecheck",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-run-build-other-separator",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-test-shorthand",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-child-failure",
+      "exact_final_streams": true,
+      "exit": 23
+    },
+    {
+      "case": "yarn-typecheck-25-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "yarn-berry-install-lifecycle",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "yarn-berry-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "poetry-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "tsc-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-install-lifecycle",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-run-build",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-run-test",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-run-lint",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-run-typecheck",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-run-build-other-separator",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-test-shorthand",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "yarn-berry-child-failure",
+      "exact_final_streams": true,
+      "exit": 23
+    },
+    {
+      "case": "yarn-berry-typecheck-25-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "bun-install-lifecycle",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-install-untrusted-default",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-run-build",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-run-test",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-run-lint",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-run-typecheck",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-run-build-other-separator",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "bun-child-failure",
+      "exact_final_streams": true,
+      "exit": 23
+    },
+    {
+      "case": "bun-typecheck-25-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "poetry-install-local",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "poetry-sync-local",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "poetry-ruff-20-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "poetry-ruff-json-native",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "poetry-pytest-pass",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "poetry-pytest-failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-00-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-01-install-json",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-02-run-build-forwarded",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-03-test-pass-skip-failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-04-lint-warning",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-05-typecheck-diagnostics",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-06-unknown-script-failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-07-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-08-install-json",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-09-run-build-forwarded",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-10-test-pass-skip-failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-11-lint-warning",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-12-typecheck-diagnostics",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-13-unknown-script-failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-fixed-install-json",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-fixed-build-forwarded",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-fixed-test-failure-skip",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-fixed-lint-warning",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-fixed-typecheck-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-fixed-unknown-script",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-fixed-install-json",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-fixed-build-forwarded",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-fixed-test-failure-skip",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-fixed-lint-warning",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-fixed-typecheck-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-fixed-unknown-script",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-final-install-json",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-final-build-forwarded",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-final-test-failure-skip",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-final-lint-warning",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-final-typecheck-errors",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-final-unknown-script",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-no-separator",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-no-separator",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-classic-1.22.22-lifecycle-failure",
+      "exact_final_streams": true,
+      "exit": 23
+    },
+    {
+      "case": "rtk-yarn-audit-20261101-berry-4.18.1-lifecycle-failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_revision",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-install_untrusted_lifecycle",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-install_trusted_lifecycle",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-install_missing_local_package",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-bun-audit-20261101-run_build_success",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-run_test_success",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-run_lint_success",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-run_typecheck_success",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-run_build_child_failure",
+      "exact_final_streams": true,
+      "exit": 23
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_test_pass_skip_custom_io",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_test_child_failure",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_test_junit_structured",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_test_dots_reporter",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_check_success",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_check_type_error",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-bun-audit-20261101-bun_test_json_reporter_probe",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-bun-audit-20261101-install_untrusted_lifecycle_with_counter",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-bun-audit-20261101-install_untrusted_lifecycle_with_counter_fixed_path",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-poetry-version",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-poetry-install",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-poetry-add-test-tools",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-poetry-sync",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-pytest-success",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-pytest-failure-warning-skip",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-ruff-success",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-ruff-success-demo",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-ruff-error-concise",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-ruff-json",
+      "exact_final_streams": true,
+      "exit": 1
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-pytest-env-forwarding",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-pytest-junitxml",
+      "exact_final_streams": true,
+      "exit": 0
+    },
+    {
+      "case": "rtk-poetry-audit-20261101-pytest-unknown-flag",
+      "exact_final_streams": true,
+      "exit": 4
+    }
+  ]
+}

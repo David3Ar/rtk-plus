@@ -1,0 +1,7 @@
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In instantiation of 'void call(T) [with T = int]':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:2:16:   required from here
+    2 | int main(){call(1);}
+      |            ~~~~^~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:1:36: error: request for member 'missing' in 't', which is of non-class type 'int'
+    1 | template<class T> void call(T t){t.missing();}
+      |                                  ~~^~~~~~~

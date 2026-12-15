@@ -1,0 +1,5 @@
+Undefined symbols for architecture arm64:
+  "CPP_LINK_MARKER()", referenced from:
+      _main in compiler_diagnostics-dc7d92.o
+ld: symbol(s) not found for architecture arm64
+clang++: error: linker command failed with exit code 1 (use -v to see invocation)

@@ -1,0 +1,1142 @@
+{
+  "phase": "Luna native baseline, before Sol implementation",
+  "project": "~/.codex/skills",
+  "poetry": "2.5.1",
+  "fixture": "/private/tmp/rtk-poetry-audit-20261101/project",
+  "isolation": {
+    "superseded_prior_claim": {
+      "statement": "No global config/install touched.",
+      "valid": false,
+      "correction": "The isolated uv install created a global CLI symlink because UV_TOOL_BIN_DIR was unset; root removed that exact link."
+    },
+    "poetry_binary": "/private/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+    "poetry_config_cache_venvs": "under /tmp/rtk-poetry-audit-20261101",
+    "global_user_configuration_written": false,
+    "global_executable_symlink_incident": {
+      "path": "~/.local/bin/poetry",
+      "observed_target": "/private/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+      "cause": "UV_TOOL_DIR was isolated but UV_TOOL_BIN_DIR was omitted, so uv used its default CLI link directory.",
+      "created_by_isolated_install": true,
+      "removed_by_root_with_guarded_escalation": true,
+      "current_state": "removed"
+    },
+    "tracked_files_changed_by_auditor": false
+  },
+  "native_invocations": [
+    {
+      "name": "install-poetry",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "tool",
+        "install",
+        "poetry",
+        "--python",
+        "python3"
+      ],
+      "cwd": "/tmp",
+      "env_overrides": {
+        "UV_TOOL_DIR": "/tmp/rtk-poetry-audit-20261101/uv-tools",
+        "UV_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/uv-cache",
+        "UV_NO_CONFIG": "1"
+      },
+      "returncode": 2,
+      "stdout_base64": "",
+      "stderr_base64": "V0FSTiBSZXRyeSBhdHRlbXB0ICMwLiBTbGVlcGluZyAxLjI5NDY3NTQ2M3MgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKV0FSTiBSZXRyeSBhdHRlbXB0ICMxLiBTbGVlcGluZyAxLjMxNDQzMTI1NnMgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKV0FSTiBSZXRyeSBhdHRlbXB0ICMyLiBTbGVlcGluZyA2LjkwNDA0NzkwMXMgYmVmb3JlIHRoZSBuZXh0IGF0dGVtcHQKZXJyb3I6IFJlcXVlc3QgZmFpbGVkIGFmdGVyIDMgcmV0cmllcyBpbiA5LjdzCiAgY2F1c2U6IEZhaWxlZCB0byBmZXRjaDogaHR0cHM6Ly9weXBpLm9yZy9zaW1wbGUvcG9ldHJ5LwogIGNhdXNlOiBlcnJvciBzZW5kaW5nIHJlcXVlc3QgZm9yIHVybCAoaHR0cHM6Ly9weXBpLm9yZy9zaW1wbGUvcG9ldHJ5LykKICBjYXVzZTogY2xpZW50IGVycm9yIChDb25uZWN0KQogIGNhdXNlOiBkbnMgZXJyb3IKICBjYXVzZTogZmFpbGVkIHRvIGxvb2t1cCBhZGRyZXNzIGluZm9ybWF0aW9uOiBub2RlbmFtZSBub3Igc2Vydm5hbWUgcHJvdmlkZWQsIG9yIG5vdCBrbm93bgo=",
+      "stdout_text": "",
+      "stderr_text": "WARN Retry attempt #0. Sleeping 1.294675463s before the next attempt\nWARN Retry attempt #1. Sleeping 1.314431256s before the next attempt\nWARN Retry attempt #2. Sleeping 6.904047901s before the next attempt\nerror: Request failed after 3 retries in 9.7s\n  cause: Failed to fetch: https://pypi.org/simple/poetry/\n  cause: error sending request for url (https://pypi.org/simple/poetry/)\n  cause: client error (Connect)\n  cause: dns error\n  cause: failed to lookup address information: nodename nor servname provided, or not known\n",
+      "captured_at": "2026-11-01T10:21:03Z"
+    },
+    {
+      "name": "install-poetry-approved",
+      "argv": [
+        "/opt/homebrew/bin/uv",
+        "tool",
+        "install",
+        "poetry",
+        "--python",
+        "python3"
+      ],
+      "cwd": "/tmp",
+      "env_overrides": {
+        "UV_TOOL_DIR": "/tmp/rtk-poetry-audit-20261101/uv-tools",
+        "UV_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/uv-cache",
+        "UV_NO_CONFIG": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "",
+      "stderr_base64": "V0FSTiBGaXhpbmcgaW52YWxpZCB2ZXJzaW9uIHNwZWNpZmllciBieSByZW1vdmluZyBzdHJheSBxdW90ZXMgKGJlZm9yZTogYD49ICcyLjcnYDsgYWZ0ZXI6IGA+PSAyLjdgKQpXQVJOIEZpeGluZyBpbnZhbGlkIHZlcnNpb24gc3BlY2lmaWVyIGJ5IHJlbW92aW5nIHN0YXIgYWZ0ZXIgY29tcGFyaXNvbiBvcGVyYXRvciBvdGhlciB0aGFuIGVxdWFsIGFuZCBub3QgZXF1YWwgKGJlZm9yZTogYD49My42LipgOyBhZnRlcjogYD49My42YCkKUmVzb2x2ZWQgNDQgcGFja2FnZXMgaW4gMS4zMnMKRG93bmxvYWRpbmcgdmlydHVhbGVudiAoNS4zTWlCKQpEb3dubG9hZGluZyByYXBpZGZ1enogKDEuMk1pQikKRG93bmxvYWRpbmcgZHVsd2ljaCAoMS40TWlCKQogRG93bmxvYWRlZCByYXBpZGZ1enoKIERvd25sb2FkZWQgZHVsd2ljaAogRG93bmxvYWRlZCB2aXJ0dWFsZW52ClByZXBhcmVkIDQ0IHBhY2thZ2VzIGluIDQuNjZzCkluc3RhbGxlZCA0NCBwYWNrYWdlcyBpbiA0M21zCiArIGFueWlvPT00LjE1LjEKICsgYnVpbGQ9PTEuNi4xCiArIGNhY2hlY29udHJvbD09MC4xNC40CiArIGNlcnRpZmk9PTIwMjYuMTAuMjMKICsgY2ZmaT09Mi4xLjEKICsgY2hhcnNldC1ub3JtYWxpemVyPT0zLjUuMgogKyBjbGVvPT0yLjEuMAogKyBjcmFzaHRlc3Q9PTAuNC4xCiArIGRpc3RsaWI9PTAuNC40CiArIGR1bHdpY2g9PTEuMi4yMAogKyBmYXN0anNvbnNjaGVtYT09Mi4yMi4yCiArIGZpbGVsb2NrPT00LjIuNgogKyBmaW5kcHl0aG9uPT0wLjguMAogKyBoMTE9PTAuMTYuMAogKyBodHRwY29yZTI9PTIuMTYuMAogKyBodHRweDI9PTIuMTYuMAogKyBpZG5hPT0zLjIwCiArIGluc3RhbGxlcj09MS4xLjAKICsgamFyYWNvLWNsYXNzZXM9PTMuNC4wCiArIGphcmFjby1jb250ZXh0PT02LjEuMgogKyBqYXJhY28tZnVuY3Rvb2xzPT00LjYuMAogKyBrZXlyaW5nPT0yNS43LjAKICsgbW9yZS1pdGVydG9vbHM9PTExLjIuMQogKyBtc2dwYWNrPT0xLjIuNAogKyBwYWNrYWdpbmc9PTI2LjMKICsgcGJzLWluc3RhbGxlcj09MjAyNi4xMC4yNQogKyBwa2dpbmZvPT0xLjEzLjMKICsgcGxhdGZvcm1kaXJzPT00LjE0LjIKICsgcG9ldHJ5PT0yLjUuMQogKyBwb2V0cnktY29yZT09Mi41LjAKICsgcHljcGFyc2VyPT0zLjEyCiArIHB5cHJvamVjdC1ob29rcz09MS4zLjMKICsgcHl0aG9uLWRpc2NvdmVyeT09MS45LjAKICsgcmFwaWRmdXp6PT0zLjE0LjYKICsgcmVxdWVzdHM9PTIuMzQuMgogKyByZXF1ZXN0cy10b29sYmVsdD09MS4wLjAKICsgc2hlbGxpbmdoYW09PTEuNS40CiArIHRvbWxraXQ9PTAuMTUuMgogKyB0cm92ZS1jbGFzc2lmaWVycz09MjAyNi45LjIxLjEzCiArIHRydXN0c3RvcmU9PTAuMTAuNQogKyB0eXBpbmctZXh0ZW5zaW9ucz09NC4xNi4wCiArIHVybGxpYjM9PTIuOC4wCiArIHZpcnR1YWxlbnY9PTIxLjE1LjIKICsgeGF0dHI9PTEuMy4wCkluc3RhbGxlZCAxIGV4ZWN1dGFibGU6IHBvZXRyeQo=",
+      "stdout_text": "",
+      "stderr_text": "WARN Fixing invalid version specifier by removing stray quotes (before: `>= '2.7'`; after: `>= 2.7`)\nWARN Fixing invalid version specifier by removing star after comparison operator other than equal and not equal (before: `>=3.6.*`; after: `>=3.6`)\nResolved 44 packages in 1.32s\nDownloading virtualenv (5.3MiB)\nDownloading rapidfuzz (1.2MiB)\nDownloading dulwich (1.4MiB)\n Downloaded rapidfuzz\n Downloaded dulwich\n Downloaded virtualenv\nPrepared 44 packages in 4.66s\nInstalled 44 packages in 43ms\n + anyio==4.15.1\n + build==1.6.1\n + cachecontrol==0.14.4\n + certifi==2026.10.23\n + cffi==2.1.1\n + charset-normalizer==3.5.2\n + cleo==2.1.0\n + crashtest==0.4.1\n + distlib==0.4.4\n + dulwich==1.2.20\n + fastjsonschema==2.22.2\n + filelock==4.2.6\n + findpython==0.8.0\n + h11==0.16.0\n + httpcore2==2.16.0\n + httpx2==2.16.0\n + idna==3.20\n + installer==1.1.0\n + jaraco-classes==3.4.0\n + jaraco-context==6.1.2\n + jaraco-functools==4.6.0\n + keyring==25.7.0\n + more-itertools==11.2.1\n + msgpack==1.2.4\n + packaging==26.3\n + pbs-installer==2026.10.25\n + pkginfo==1.13.3\n + platformdirs==4.14.2\n + poetry==2.5.1\n + poetry-core==2.5.0\n + pycparser==3.12\n + pyproject-hooks==1.3.3\n + python-discovery==1.9.0\n + rapidfuzz==3.14.6\n + requests==2.34.2\n + requests-toolbelt==1.0.0\n + shellingham==1.5.4\n + tomlkit==0.15.2\n + trove-classifiers==2026.9.21.13\n + truststore==0.10.5\n + typing-extensions==4.16.0\n + urllib3==2.8.0\n + virtualenv==21.15.2\n + xattr==1.3.0\nInstalled 1 executable: poetry\n",
+      "captured_at": "2026-11-01T10:21:30Z"
+    },
+    {
+      "name": "poetry-version",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "--version"
+      ],
+      "cwd": "/tmp",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache"
+      },
+      "returncode": 0,
+      "stdout_base64": "UG9ldHJ5ICh2ZXJzaW9uIDIuNS4xKQo=",
+      "stderr_base64": "",
+      "stdout_text": "Poetry (version 2.5.1)\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:21:50Z"
+    },
+    {
+      "name": "poetry-install",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "install"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "VXBkYXRpbmcgZGVwZW5kZW5jaWVzClJlc29sdmluZyBkZXBlbmRlbmNpZXMuLi4KCldyaXRpbmcgbG9jayBmaWxlCgpJbnN0YWxsaW5nIHRoZSBjdXJyZW50IHByb2plY3Q6IHJ0ay1wb2V0cnktYXVkaXQgKDAuMS4wKQo=",
+      "stderr_base64": "Q3JlYXRpbmcgdmlydHVhbGVudiBydGstcG9ldHJ5LWF1ZGl0IGluIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYK",
+      "stdout_text": "Updating dependencies\nResolving dependencies...\n\nWriting lock file\n\nInstalling the current project: rtk-poetry-audit (0.1.0)\n",
+      "stderr_text": "Creating virtualenv rtk-poetry-audit in /private/tmp/rtk-poetry-audit-20261101/project/.venv\n",
+      "captured_at": "2026-11-01T10:22:01Z"
+    },
+    {
+      "name": "poetry-add-test-tools",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "add",
+        "--group",
+        "dev",
+        "pytest",
+        "ruff"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "VXNpbmcgdmVyc2lvbiBeOS4yLjAgZm9yIHB5dGVzdApVc2luZyB2ZXJzaW9uIF4wLjE3LjMgZm9yIHJ1ZmYKClVwZGF0aW5nIGRlcGVuZGVuY2llcwpSZXNvbHZpbmcgZGVwZW5kZW5jaWVzLi4uCgpQYWNrYWdlIG9wZXJhdGlvbnM6IDYgaW5zdGFsbHMsIDAgdXBkYXRlcywgMCByZW1vdmFscwoKICAtIEluc3RhbGxpbmcgaW5pY29uZmlnICgyLjMuMSkKICAtIEluc3RhbGxpbmcgcGFja2FnaW5nICgyNi4zKQogIC0gSW5zdGFsbGluZyBwbHVnZ3kgKDEuNy4wKQogIC0gSW5zdGFsbGluZyBweWdtZW50cyAoMi4yMS4wKQogIC0gSW5zdGFsbGluZyBweXRlc3QgKDkuMi4wKQogIC0gSW5zdGFsbGluZyBydWZmICgwLjE3LjMpCgpXcml0aW5nIGxvY2sgZmlsZQo=",
+      "stderr_base64": "",
+      "stdout_text": "Using version ^9.2.0 for pytest\nUsing version ^0.17.3 for ruff\n\nUpdating dependencies\nResolving dependencies...\n\nPackage operations: 6 installs, 0 updates, 0 removals\n\n  - Installing iniconfig (2.3.1)\n  - Installing packaging (26.3)\n  - Installing pluggy (1.7.0)\n  - Installing pygments (2.21.0)\n  - Installing pytest (9.2.0)\n  - Installing ruff (0.17.3)\n\nWriting lock file\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:22:24Z"
+    },
+    {
+      "name": "poetry-sync",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "sync"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "SW5zdGFsbGluZyBkZXBlbmRlbmNpZXMgZnJvbSBsb2NrIGZpbGUKCk5vIGRlcGVuZGVuY2llcyB0byBpbnN0YWxsIG9yIHVwZGF0ZQoKSW5zdGFsbGluZyB0aGUgY3VycmVudCBwcm9qZWN0OiBydGstcG9ldHJ5LWF1ZGl0ICgwLjEuMCkK",
+      "stderr_base64": "",
+      "stdout_text": "Installing dependencies from lock file\n\nNo dependencies to install or update\n\nInstalling the current project: rtk-poetry-audit (0.1.0)\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:22:31Z"
+    },
+    {
+      "name": "pytest-success",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "-v",
+        "-ra",
+        "-k",
+        "test_add"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA0IGl0ZW1zIC8gMyBkZXNlbGVjdGVkIC8gMSBzZWxlY3RlZAoKdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3RfYWRkIFBBU1NFRCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoKPT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQsIDMgZGVzZWxlY3RlZCBpbiAwLjAxcyA9PT09PT09PT09PT09PT09PT09PT09PT0K",
+      "stderr_base64": "",
+      "stdout_text": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/rtk-poetry-audit-20261101/project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /private/tmp/rtk-poetry-audit-20261101/project\nconfigfile: pyproject.toml\ncollecting ... collected 4 items / 3 deselected / 1 selected\n\ntests/test_sample.py::test_add PASSED                                    [100%]\n\n======================= 1 passed, 3 deselected in 0.01s ========================\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:22:35Z"
+    },
+    {
+      "name": "pytest-failure-warning-skip",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "-v",
+        "-ra",
+        "-W",
+        "default"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 1,
+      "stdout_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA0IGl0ZW1zCgp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF9hZGQgUEFTU0VEICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWyAyNSVdCnRlc3RzL3Rlc3Rfc2FtcGxlLnB5Ojp0ZXN0X3dhcm5pbmcgUEFTU0VEICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBbIDUwJV0KdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3Rfc2tpcCBTS0lQUEVEIChhdWRpdCBza2lwIHJlYXNvbiBtYXJrZXIpICAgICAgIFsgNzUlXQp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF9mYWlsdXJlIEZBSUxFRCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgWzEwMCVdCgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PSBGQUlMVVJFUyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18gdGVzdF9mYWlsdXJlIF9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwoKICAgIGRlZiB0ZXN0X2ZhaWx1cmUoKToKPiAgICAgICBhc3NlcnQgYWRkKDIsIDIpID09IDUKRSAgICAgICBhc3NlcnQgNCA9PSA1CkUgICAgICAgICsgIHdoZXJlIDQgPSBhZGQoMiwgMikKCnRlc3RzL3Rlc3Rfc2FtcGxlLnB5OjE1OiBBc3NlcnRpb25FcnJvcgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IHdhcm5pbmdzIHN1bW1hcnkgPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQp0ZXN0cy90ZXN0X3NhbXBsZS5weTo6dGVzdF93YXJuaW5nCiAgL3ByaXZhdGUvdG1wL3J0ay1wb2V0cnktYXVkaXQtMjAyNjExMDEvcHJvamVjdC90ZXN0cy90ZXN0X3NhbXBsZS5weTo5OiBVc2VyV2FybmluZzogYXVkaXQgd2FybmluZyBtYXJrZXIKICAgIHdhcm5pbmdzLndhcm4oImF1ZGl0IHdhcm5pbmcgbWFya2VyIikKCi0tIERvY3M6IGh0dHBzOi8vZG9jcy5weXRlc3Qub3JnL2VuL3N0YWJsZS9ob3ctdG8vY2FwdHVyZS13YXJuaW5ncy5odG1sCj09PT09PT09PT09PT09PT09PT09PT09PT09PSBzaG9ydCB0ZXN0IHN1bW1hcnkgaW5mbyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09ClNLSVBQRUQgWzFdIHRlc3RzL3Rlc3Rfc2FtcGxlLnB5OjEyOiBhdWRpdCBza2lwIHJlYXNvbiBtYXJrZXIKRkFJTEVEIHRlc3RzL3Rlc3Rfc2FtcGxlLnB5Ojp0ZXN0X2ZhaWx1cmUgLSBhc3NlcnQgNCA9PSA1Cj09PT09PT09PT09PT09IDEgZmFpbGVkLCAyIHBhc3NlZCwgMSBza2lwcGVkLCAxIHdhcm5pbmcgaW4gMC4wMnMgPT09PT09PT09PT09PT09Cg==",
+      "stderr_base64": "",
+      "stdout_text": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/rtk-poetry-audit-20261101/project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /private/tmp/rtk-poetry-audit-20261101/project\nconfigfile: pyproject.toml\ncollecting ... collected 4 items\n\ntests/test_sample.py::test_add PASSED                                    [ 25%]\ntests/test_sample.py::test_warning PASSED                                [ 50%]\ntests/test_sample.py::test_skip SKIPPED (audit skip reason marker)       [ 75%]\ntests/test_sample.py::test_failure FAILED                                [100%]\n\n=================================== FAILURES ===================================\n_________________________________ test_failure _________________________________\n\n    def test_failure():\n>       assert add(2, 2) == 5\nE       assert 4 == 5\nE        +  where 4 = add(2, 2)\n\ntests/test_sample.py:15: AssertionError\n=============================== warnings summary ===============================\ntests/test_sample.py::test_warning\n  /private/tmp/rtk-poetry-audit-20261101/project/tests/test_sample.py:9: UserWarning: audit warning marker\n    warnings.warn(\"audit warning marker\")\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nSKIPPED [1] tests/test_sample.py:12: audit skip reason marker\nFAILED tests/test_sample.py::test_failure - assert 4 == 5\n============== 1 failed, 2 passed, 1 skipped, 1 warning in 0.02s ===============\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:22:38Z"
+    },
+    {
+      "name": "ruff-success",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "demo",
+        "tests"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 1,
+      "stdout_base64": "dGVzdHMvdGVzdF9zYW1wbGUucHk6MToxOiBJMDAxIFsqXSBJbXBvcnQgYmxvY2sgaXMgdW4tc29ydGVkIG9yIHVuLWZvcm1hdHRlZApGb3VuZCAxIGVycm9yLgpbKl0gMSBmaXhhYmxlIHdpdGggYC0tZml4YC4K",
+      "stderr_base64": "",
+      "stdout_text": "tests/test_sample.py:1:1: I001 [*] Import block is un-sorted or un-formatted\nFound 1 error.\n[*] 1 fixable with `--fix`.\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:22:53Z"
+    },
+    {
+      "name": "ruff-success-demo",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "demo"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "QWxsIGNoZWNrcyBwYXNzZWQhCg==",
+      "stderr_base64": "",
+      "stdout_text": "All checks passed!\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:22:58Z"
+    },
+    {
+      "name": "ruff-error-concise",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "concise",
+        "ruff_bad.py"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 1,
+      "stdout_base64": "cnVmZl9iYWQucHk6MTo4OiBGNDAxIFsqXSBgb3NgIGltcG9ydGVkIGJ1dCB1bnVzZWQKRm91bmQgMSBlcnJvci4KWypdIDEgZml4YWJsZSB3aXRoIGAtLWZpeGAuCg==",
+      "stderr_base64": "",
+      "stdout_text": "ruff_bad.py:1:8: F401 [*] `os` imported but unused\nFound 1 error.\n[*] 1 fixable with `--fix`.\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:23:00Z"
+    },
+    {
+      "name": "ruff-json",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "ruff",
+        "check",
+        "--output-format",
+        "json",
+        "ruff_bad.py"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 1,
+      "stdout_base64": "WwogIHsKICAgICJjZWxsIjogbnVsbCwKICAgICJjb2RlIjogIkY0MDEiLAogICAgImVuZF9sb2NhdGlvbiI6IHsKICAgICAgImNvbHVtbiI6IDEwLAogICAgICAicm93IjogMQogICAgfSwKICAgICJmaWxlbmFtZSI6ICIvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0L3J1ZmZfYmFkLnB5IiwKICAgICJmaXgiOiB7CiAgICAgICJhcHBsaWNhYmlsaXR5IjogInNhZmUiLAogICAgICAiZWRpdHMiOiBbCiAgICAgICAgewogICAgICAgICAgImNvbnRlbnQiOiAiIiwKICAgICAgICAgICJlbmRfbG9jYXRpb24iOiB7CiAgICAgICAgICAgICJjb2x1bW4iOiAxLAogICAgICAgICAgICAicm93IjogMgogICAgICAgICAgfSwKICAgICAgICAgICJsb2NhdGlvbiI6IHsKICAgICAgICAgICAgImNvbHVtbiI6IDEsCiAgICAgICAgICAgICJyb3ciOiAxCiAgICAgICAgICB9CiAgICAgICAgfQogICAgICBdLAogICAgICAibWVzc2FnZSI6ICJSZW1vdmUgdW51c2VkIGltcG9ydDogYG9zYCIKICAgIH0sCiAgICAibG9jYXRpb24iOiB7CiAgICAgICJjb2x1bW4iOiA4LAogICAgICAicm93IjogMQogICAgfSwKICAgICJtZXNzYWdlIjogImBvc2AgaW1wb3J0ZWQgYnV0IHVudXNlZCIsCiAgICAibmFtZSI6ICJ1bnVzZWQtaW1wb3J0IiwKICAgICJub3FhX3JvdyI6IDEsCiAgICAic2V2ZXJpdHkiOiAiZXJyb3IiLAogICAgInVybCI6ICJodHRwczovL2RvY3MuYXN0cmFsLnNoL3J1ZmYvcnVsZXMvdW51c2VkLWltcG9ydCIKICB9Cl0=",
+      "stderr_base64": "",
+      "stdout_text": "[\n  {\n    \"cell\": null,\n    \"code\": \"F401\",\n    \"end_location\": {\n      \"column\": 10,\n      \"row\": 1\n    },\n    \"filename\": \"/private/tmp/rtk-poetry-audit-20261101/project/ruff_bad.py\",\n    \"fix\": {\n      \"applicability\": \"safe\",\n      \"edits\": [\n        {\n          \"content\": \"\",\n          \"end_location\": {\n            \"column\": 1,\n            \"row\": 2\n          },\n          \"location\": {\n            \"column\": 1,\n            \"row\": 1\n          }\n        }\n      ],\n      \"message\": \"Remove unused import: `os`\"\n    },\n    \"location\": {\n      \"column\": 8,\n      \"row\": 1\n    },\n    \"message\": \"`os` imported but unused\",\n    \"name\": \"unused-import\",\n    \"noqa_row\": 1,\n    \"severity\": \"error\",\n    \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"\n  }\n]",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:23:02Z"
+    },
+    {
+      "name": "pytest-env-forwarding",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "-v",
+        "-k",
+        "test_env_argument"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "RTK_POETRY_AUDIT_VALUE": "forwarded-value",
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gdGVzdCBzZXNzaW9uIHN0YXJ0cyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KcGxhdGZvcm0gZGFyd2luIC0tIFB5dGhvbiAzLjE0LjcsIHB5dGVzdC05LjIuMCwgcGx1Z2d5LTEuNy4wIC0tIC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvLnZlbnYvYmluL3B5dGhvbgpjYWNoZWRpcjogLnB5dGVzdF9jYWNoZQpyb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0CmNvbmZpZ2ZpbGU6IHB5cHJvamVjdC50b21sCmNvbGxlY3RpbmcgLi4uIGNvbGxlY3RlZCA1IGl0ZW1zIC8gNCBkZXNlbGVjdGVkIC8gMSBzZWxlY3RlZAoKdGVzdHMvdGVzdF9zYW1wbGUucHk6OnRlc3RfZW52X2FyZ3VtZW50IFBBU1NFRCAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoKPT09PT09PT09PT09PT09PT09PT09PT0gMSBwYXNzZWQsIDQgZGVzZWxlY3RlZCBpbiAwLjAxcyA9PT09PT09PT09PT09PT09PT09PT09PT0K",
+      "stderr_base64": "",
+      "stdout_text": "============================= test session starts ==============================\nplatform darwin -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- /private/tmp/rtk-poetry-audit-20261101/project/.venv/bin/python\ncachedir: .pytest_cache\nrootdir: /private/tmp/rtk-poetry-audit-20261101/project\nconfigfile: pyproject.toml\ncollecting ... collected 5 items / 4 deselected / 1 selected\n\ntests/test_sample.py::test_env_argument PASSED                           [100%]\n\n======================= 1 passed, 4 deselected in 0.01s ========================\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:23:05Z"
+    },
+    {
+      "name": "pytest-junitxml",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "--junitxml=/tmp/rtk-poetry-audit-20261101/junit.xml",
+        "-q",
+        "-k",
+        "test_add"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 0,
+      "stdout_base64": "LiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFsxMDAlXQoxIHBhc3NlZCwgNCBkZXNlbGVjdGVkIGluIDAuMDBzCg==",
+      "stderr_base64": "",
+      "stdout_text": ".                                                                        [100%]\n1 passed, 4 deselected in 0.00s\n",
+      "stderr_text": "",
+      "captured_at": "2026-11-01T10:23:08Z"
+    },
+    {
+      "name": "pytest-unknown-flag",
+      "argv": [
+        "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+        "run",
+        "pytest",
+        "--rtk-unknown-option"
+      ],
+      "cwd": "/tmp/rtk-poetry-audit-20261101/project",
+      "env_overrides": {
+        "POETRY_CONFIG_DIR": "/tmp/rtk-poetry-audit-20261101/config",
+        "POETRY_CACHE_DIR": "/tmp/rtk-poetry-audit-20261101/cache",
+        "PYTHONNOUSERSITE": "1"
+      },
+      "returncode": 4,
+      "stdout_base64": "",
+      "stderr_base64": "RVJST1I6IHVzYWdlOiBweXRlc3QgW29wdGlvbnNdIFtmaWxlX29yX2Rpcl0gW2ZpbGVfb3JfZGlyXSBbLi4uXQpweXRlc3Q6IGVycm9yOiB1bnJlY29nbml6ZWQgYXJndW1lbnRzOiAtLXJ0ay11bmtub3duLW9wdGlvbgogIGluaWZpbGU6IC9wcml2YXRlL3RtcC9ydGstcG9ldHJ5LWF1ZGl0LTIwMjYxMTAxL3Byb2plY3QvcHlwcm9qZWN0LnRvbWwKICByb290ZGlyOiAvcHJpdmF0ZS90bXAvcnRrLXBvZXRyeS1hdWRpdC0yMDI2MTEwMS9wcm9qZWN0Cgo=",
+      "stdout_text": "",
+      "stderr_text": "ERROR: usage: pytest [options] [file_or_dir] [file_or_dir] [...]\npytest: error: unrecognized arguments: --rtk-unknown-option\n  inifile: /private/tmp/rtk-poetry-audit-20261101/project/pyproject.toml\n  rootdir: /private/tmp/rtk-poetry-audit-20261101/project\n\n",
+      "captured_at": "2026-11-01T10:23:11Z"
+    }
+  ],
+  "baseline_hook_decisions": {
+    "install": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry install",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "sync": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry sync",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "pytest_success": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest -v -ra -k test_add",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "pytest_diagnostic": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest -v -ra -W default",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "pytest_junitxml": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest --junitxml=/tmp/rtk-poetry-audit-20261101/junit.xml -q -k test_add",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "pytest_unknown": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run pytest --rtk-unknown-option",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "ruff_success": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format concise demo",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "ruff_diagnostic": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format concise ruff_bad.py",
+      "hook_output": {},
+      "rewritten": null
+    },
+    "ruff_json": {
+      "command": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry run ruff check --output-format json ruff_bad.py",
+      "hook_output": {},
+      "rewritten": null
+    }
+  },
+  "frozen_codec_roundtrips": [
+    {
+      "case": "install-poetry",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 527,
+      "packed_bytes": 527,
+      "exact": true
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 527,
+      "packed_bytes": 527,
+      "exact": true
+    },
+    {
+      "case": "install-poetry",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 527,
+      "packed_bytes": 527,
+      "exact": true
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 1472,
+      "packed_bytes": 1472,
+      "exact": true
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 1472,
+      "packed_bytes": 1472,
+      "exact": true
+    },
+    {
+      "case": "install-poetry-approved",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 1472,
+      "packed_bytes": 1472,
+      "exact": true
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 23,
+      "packed_bytes": 23,
+      "exact": true
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 23,
+      "packed_bytes": 23,
+      "exact": true
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 23,
+      "packed_bytes": 23,
+      "exact": true
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-version",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 125,
+      "packed_bytes": 125,
+      "exact": true
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 125,
+      "packed_bytes": 125,
+      "exact": true
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 125,
+      "packed_bytes": 125,
+      "exact": true
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 93,
+      "packed_bytes": 93,
+      "exact": true
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 93,
+      "packed_bytes": 93,
+      "exact": true
+    },
+    {
+      "case": "poetry-install",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 93,
+      "packed_bytes": 93,
+      "exact": true
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 374,
+      "packed_bytes": 374,
+      "exact": true
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 374,
+      "packed_bytes": 374,
+      "exact": true
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 374,
+      "packed_bytes": 374,
+      "exact": true
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-add-test-tools",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 135,
+      "packed_bytes": 135,
+      "exact": true
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 135,
+      "packed_bytes": 135,
+      "exact": true
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 135,
+      "packed_bytes": 135,
+      "exact": true
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "poetry-sync",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 540,
+      "packed_bytes": 540,
+      "exact": true
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 540,
+      "packed_bytes": 540,
+      "exact": true
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 540,
+      "packed_bytes": 540,
+      "exact": true
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-success",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 1603,
+      "packed_bytes": 1603,
+      "exact": true
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 1603,
+      "packed_bytes": 1603,
+      "exact": true
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 1603,
+      "packed_bytes": 1603,
+      "exact": true
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-failure-warning-skip",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 120,
+      "packed_bytes": 120,
+      "exact": true
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 120,
+      "packed_bytes": 120,
+      "exact": true
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 120,
+      "packed_bytes": 120,
+      "exact": true
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-success",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 19,
+      "packed_bytes": 19,
+      "exact": true
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 19,
+      "packed_bytes": 19,
+      "exact": true
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 19,
+      "packed_bytes": 19,
+      "exact": true
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-success-demo",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 94,
+      "packed_bytes": 94,
+      "exact": true
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 94,
+      "packed_bytes": 94,
+      "exact": true
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 94,
+      "packed_bytes": 94,
+      "exact": true
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-error-concise",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 764,
+      "packed_bytes": 764,
+      "exact": true
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 764,
+      "packed_bytes": 764,
+      "exact": true
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 764,
+      "packed_bytes": 764,
+      "exact": true
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "ruff-json",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 540,
+      "packed_bytes": 540,
+      "exact": true
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 540,
+      "packed_bytes": 540,
+      "exact": true
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 540,
+      "packed_bytes": 540,
+      "exact": true
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-env-forwarding",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 112,
+      "packed_bytes": 112,
+      "exact": true
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 112,
+      "packed_bytes": 112,
+      "exact": true
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 112,
+      "packed_bytes": 112,
+      "exact": true
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-junitxml",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stdout",
+      "codec": "package_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stdout",
+      "codec": "python_routes",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stdout",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 0,
+      "packed_bytes": 0,
+      "exact": true
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stderr",
+      "codec": "package_routes",
+      "raw_bytes": 257,
+      "packed_bytes": 257,
+      "exact": true
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stderr",
+      "codec": "python_routes",
+      "raw_bytes": 257,
+      "packed_bytes": 257,
+      "exact": true
+    },
+    {
+      "case": "pytest-unknown-flag",
+      "stream": "stderr",
+      "codec": "pytest_exact_route",
+      "raw_bytes": 257,
+      "packed_bytes": 257,
+      "exact": true
+    }
+  ],
+  "notes": [
+    "Every real Poetry invocation was run once with subprocess capture_output; full stdout/stderr are included as text and base64 along with argv, cwd, status, and recorded environment overrides.",
+    "Initial uv Poetry installation failed due sandbox DNS and was captured; escalation permitted the retry. Poetry 2.5.1 files are under this evidence directory. Correction: uv also created a global CLI symlink because UV_TOOL_BIN_DIR was omitted. The earlier no-global claim is superseded; root removed that exact owned link with guarded escalation. Set both UV_TOOL_DIR and UV_TOOL_BIN_DIR on future isolated installs.",
+    "Poetry install, Poetry sync, pytest success/error/warning/skip/selector/environment/JUnit/unknown-option, and Ruff success/human error/JSON cases are captured.",
+    "Pre-Sol package/Ruff/pytest exact codec trials reconstructed each frozen stream byte-for-byte and showed no byte reduction. Recheck against the Sol candidate before accepting a route.",
+    "No post-Sol verification was performed in this handoff."
+  ]
+}

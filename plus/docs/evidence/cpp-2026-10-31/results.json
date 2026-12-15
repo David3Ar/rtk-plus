@@ -1,0 +1,147 @@
+{
+  "method": "Frozen real compiler output via hook-selected adapter; exact per-stream roundtrip",
+  "encoding": "o200k_base",
+  "scope": "Synthetic fixtures; output content only, not billed savings",
+  "adapter_sha256": {
+    "exact_routes.py": "4784e337cf6defe8bfd917fab5b8e2f27f0d681c2ad3a5bec1bac6151511f2da",
+    "cpp_routes.py": "dd8c583acc089cb20fa278d93fde74608eae8d635fb8259703ebadd6ac9eb351",
+    "hook.py": "a51a644582f03deb26fe69aeb94b48dfb74bf032ccb4d5190a2cccd27ddf2d16"
+  },
+  "cases": [
+    {
+      "compiler": "c++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "success",
+      "exit": 0,
+      "tokens": {
+        "native": 0,
+        "filtered": 0,
+        "percent": 0
+      }
+    },
+    {
+      "compiler": "c++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "warnings",
+      "exit": 0,
+      "tokens": {
+        "native": 2744,
+        "filtered": 1348,
+        "percent": 50.87
+      }
+    },
+    {
+      "compiler": "c++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "errors",
+      "exit": 1,
+      "tokens": {
+        "native": 732,
+        "filtered": 414,
+        "percent": 43.44
+      }
+    },
+    {
+      "compiler": "c++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "linker",
+      "exit": 1,
+      "tokens": {
+        "native": 62,
+        "filtered": 62,
+        "percent": 0.0
+      }
+    },
+    {
+      "compiler": "g++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "success",
+      "exit": 0,
+      "tokens": {
+        "native": 0,
+        "filtered": 0,
+        "percent": 0
+      }
+    },
+    {
+      "compiler": "g++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "warnings",
+      "exit": 0,
+      "tokens": {
+        "native": 2744,
+        "filtered": 1348,
+        "percent": 50.87
+      }
+    },
+    {
+      "compiler": "g++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "errors",
+      "exit": 1,
+      "tokens": {
+        "native": 732,
+        "filtered": 414,
+        "percent": 43.44
+      }
+    },
+    {
+      "compiler": "g++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "linker",
+      "exit": 1,
+      "tokens": {
+        "native": 64,
+        "filtered": 64,
+        "percent": 0.0
+      }
+    },
+    {
+      "compiler": "clang++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "success",
+      "exit": 0,
+      "tokens": {
+        "native": 0,
+        "filtered": 0,
+        "percent": 0
+      }
+    },
+    {
+      "compiler": "clang++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "warnings",
+      "exit": 0,
+      "tokens": {
+        "native": 2744,
+        "filtered": 1348,
+        "percent": 50.87
+      }
+    },
+    {
+      "compiler": "clang++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "errors",
+      "exit": 1,
+      "tokens": {
+        "native": 732,
+        "filtered": 414,
+        "percent": 43.44
+      }
+    },
+    {
+      "compiler": "clang++",
+      "version": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+      "case": "linker",
+      "exit": 1,
+      "tokens": {
+        "native": 64,
+        "filtered": 64,
+        "percent": 0.0
+      }
+    }
+  ],
+  "tokenizer_version": "0.14.0",
+  "retained_streams": "clang++ cases; c++ and g++ are Apple Clang aliases on this host",
+  "final_adapter_recheck": "Frozen Clang streams reproduced byte-identically; full stream reconstruction passed"
+}

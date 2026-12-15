@@ -1,0 +1,265 @@
+[
+  {
+    "name": "pytest-verbose-all-names",
+    "native": [
+      "pytest",
+      "-v",
+      "test_pass.py"
+    ],
+    "patched": [
+      "pytest",
+      "-v",
+      "test_pass.py"
+    ],
+    "exit": 0,
+    "raw_bytes": 2815,
+    "patched_bytes": 2680,
+    "saved_pct": 4.8,
+    "markers": [
+      "test_double[0]",
+      "test_double[29]",
+      "30 passed"
+    ],
+    "exact": false
+  },
+  {
+    "name": "pytest-warning-skip",
+    "native": [
+      "pytest",
+      "-q",
+      "-ra",
+      "test_mix.py"
+    ],
+    "patched": [
+      "pytest",
+      "-q",
+      "-ra",
+      "test_mix.py"
+    ],
+    "exit": 1,
+    "raw_bytes": 1215,
+    "patched_bytes": 1215,
+    "saved_pct": 0.0,
+    "markers": [
+      "warning marker",
+      "intentional skip marker",
+      "assertion marker distinctive"
+    ],
+    "exact": false
+  },
+  {
+    "name": "cargo-nocapture",
+    "native": [
+      "cargo",
+      "test",
+      "--offline",
+      "--",
+      "--nocapture"
+    ],
+    "patched": [
+      "cargo",
+      "test",
+      "--offline",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 101,
+    "raw_bytes": 646,
+    "patched_bytes": 644,
+    "saved_pct": 0.3,
+    "markers": [
+      "distinctive_failure",
+      "assertion marker rust"
+    ],
+    "exact": false
+  },
+  {
+    "name": "cargo-pass-all-names",
+    "native": [
+      "cargo",
+      "test",
+      "--offline"
+    ],
+    "patched": [
+      "cargo",
+      "test",
+      "--offline"
+    ],
+    "exit": 0,
+    "raw_bytes": 1119,
+    "patched_bytes": 948,
+    "saved_pct": 15.3,
+    "markers": [
+      "addition_0",
+      "addition_29",
+      "30 passed"
+    ],
+    "exact": false
+  },
+  {
+    "name": "node-tap",
+    "native": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "pass.test.mjs",
+      "fail.test.mjs"
+    ],
+    "patched": [
+      "test",
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "pass.test.mjs",
+      "fail.test.mjs"
+    ],
+    "exit": 1,
+    "raw_bytes": 3615,
+    "patched_bytes": 2927,
+    "saved_pct": 19.0,
+    "markers": [
+      "addition 0",
+      "addition 29",
+      "INVOICE_TOTAL_MISMATCH",
+      "expected: 42",
+      "actual: 41",
+      "# tests 31"
+    ],
+    "exact": false
+  },
+  {
+    "name": "eslint-structured",
+    "native": [
+      "eslint",
+      "bad.js",
+      "--format",
+      "json"
+    ],
+    "patched": [
+      "lint",
+      "bad.js",
+      "--format",
+      "json"
+    ],
+    "exit": 1,
+    "raw_bytes": 882,
+    "patched_bytes": 882,
+    "saved_pct": 0.0,
+    "markers": [
+      "filePath",
+      "ruleId",
+      "missingAmount"
+    ],
+    "exact": true
+  },
+  {
+    "name": "eslint-readable",
+    "native": [
+      "eslint",
+      "bad.js"
+    ],
+    "patched": [
+      "lint",
+      "bad.js"
+    ],
+    "exit": 1,
+    "raw_bytes": 299,
+    "patched_bytes": 264,
+    "saved_pct": 11.7,
+    "markers": [
+      "missingAmount",
+      "no-undef",
+      "no-unused-vars",
+      "2:13"
+    ],
+    "exact": false
+  },
+  {
+    "name": "wc-filenames",
+    "native": [
+      "wc",
+      "-l",
+      "normal.txt",
+      "untracked file.txt"
+    ],
+    "patched": [
+      "wc",
+      "-l",
+      "normal.txt",
+      "untracked file.txt"
+    ],
+    "exit": 0,
+    "raw_bytes": 63,
+    "patched_bytes": 39,
+    "saved_pct": 38.1,
+    "markers": [
+      "untracked file.txt"
+    ],
+    "exact": false
+  },
+  {
+    "name": "cpp-linker",
+    "native": [
+      "clang++",
+      "link.o",
+      "-o",
+      "x"
+    ],
+    "patched": [
+      "err",
+      "clang++",
+      "link.o",
+      "-o",
+      "x"
+    ],
+    "exit": 1,
+    "raw_bytes": 233,
+    "patched_bytes": 233,
+    "saved_pct": 0.0,
+    "markers": [
+      "CPP_LINK_MARKER"
+    ],
+    "exact": true
+  },
+  {
+    "name": "make-error",
+    "native": [
+      "make",
+      "bad"
+    ],
+    "patched": [
+      "err",
+      "make",
+      "bad"
+    ],
+    "exit": 2,
+    "raw_bytes": 41,
+    "patched_bytes": 41,
+    "saved_pct": 0.0,
+    "markers": [
+      "MAKE_FAIL_MARKER"
+    ],
+    "exact": true
+  },
+  {
+    "name": "unknown-test-reporter",
+    "native": [
+      "sh",
+      "diagnostic.sh"
+    ],
+    "patched": [
+      "test",
+      "sh",
+      "diagnostic.sh"
+    ],
+    "exit": 7,
+    "raw_bytes": 44,
+    "patched_bytes": 44,
+    "saved_pct": 0.0,
+    "markers": [
+      "UNKNOWN_STDOUT_MARKER",
+      "UNKNOWN_STDERR_MARKER"
+    ],
+    "exact": true
+  }
+]

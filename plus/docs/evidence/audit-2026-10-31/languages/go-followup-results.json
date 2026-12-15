@@ -1,0 +1,26 @@
+[
+  {
+    "label": "native-test",
+    "exit": 1,
+    "stdout": "=== RUN   TestFailure\n    main_test.go:3: assertion marker from go test\n--- FAIL: TestFailure (0.00s)\nFAIL\nFAIL\tfixture.local/audit\t0.300s\nFAIL\n",
+    "stderr": ""
+  },
+  {
+    "label": "rtk-test",
+    "exit": 1,
+    "stdout": "Go test: 0 passed, 1 failed in 1 packages\n\naudit (0 passed, 1 failed)\n  [FAIL] TestFailure\n     main_test.go:3: assertion marker from go test\n",
+    "stderr": ""
+  },
+  {
+    "label": "native-vet",
+    "exit": 1,
+    "stdout": "",
+    "stderr": "main.go:3:27: fmt.Printf format %d has arg \"string\" of wrong type string\n"
+  },
+  {
+    "label": "rtk-vet",
+    "exit": 1,
+    "stdout": "main.go:3:27: fmt.Printf format %d has arg \"string\" of wrong type string\n",
+    "stderr": ""
+  }
+]

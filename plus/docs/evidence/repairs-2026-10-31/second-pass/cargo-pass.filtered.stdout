@@ -1,0 +1,35 @@
+running 30 tests
+PASS identity_01
+PASS identity_00
+PASS identity_03
+PASS identity_04
+PASS identity_05
+PASS identity_07
+PASS identity_06
+PASS identity_08
+PASS identity_02
+PASS identity_09
+PASS identity_10
+PASS identity_11
+PASS identity_12
+PASS identity_13
+PASS identity_14
+PASS identity_15
+PASS identity_16
+PASS identity_17
+PASS identity_18
+PASS identity_19
+PASS identity_20
+PASS identity_21
+PASS identity_22
+PASS identity_23
+PASS identity_24
+PASS identity_25
+PASS identity_26
+PASS identity_28
+PASS identity_27
+PASS identity_29
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+cargo test: 30 passed, 1 filtered out (1 suite, 0.00s)

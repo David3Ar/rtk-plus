@@ -1,0 +1,570 @@
+[
+  {
+    "name": "pytest-pass",
+    "raw_command": [
+      "pytest",
+      "-v",
+      "test_pass.py"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "pytest",
+      "-v",
+      "test_pass.py"
+    ],
+    "raw_exit": 0,
+    "rtk_exit": 0,
+    "expected_exit": 0,
+    "raw_bytes": 2815,
+    "rtk_bytes": 27,
+    "reduction_pct": 99.0,
+    "raw_seconds": 0.186,
+    "rtk_seconds": 0.138,
+    "markers": {
+      "30 passed": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 2815,
+    "rtk_plain_bytes": 27,
+    "plain_reduction_pct": 99.0
+  },
+  {
+    "name": "pytest-fail",
+    "raw_command": [
+      "pytest",
+      "-v",
+      "test_pass.py",
+      "test_fail.py"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "pytest",
+      "-v",
+      "test_pass.py",
+      "test_fail.py"
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 3403,
+    "rtk_bytes": 254,
+    "reduction_pct": 92.5,
+    "raw_seconds": 0.143,
+    "rtk_seconds": 0.145,
+    "markers": {
+      "test_invoice_total": {
+        "raw": true,
+        "rtk": true
+      },
+      "INVOICE_TOTAL_MISMATCH": {
+        "raw": true,
+        "rtk": true
+      },
+      "41": {
+        "raw": true,
+        "rtk": true
+      },
+      "42": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 3403,
+    "rtk_plain_bytes": 254,
+    "plain_reduction_pct": 92.5
+  },
+  {
+    "name": "ruff-fail",
+    "raw_command": [
+      "ruff",
+      "check",
+      "--isolated",
+      "bad.py"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "ruff",
+      "check",
+      "--isolated",
+      "bad.py"
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 1831,
+    "rtk_bytes": 459,
+    "reduction_pct": 74.9,
+    "raw_seconds": 0.04,
+    "rtk_seconds": 0.015,
+    "markers": {
+      "F401": {
+        "raw": true,
+        "rtk": true
+      },
+      "F841": {
+        "raw": true,
+        "rtk": true
+      },
+      "F821": {
+        "raw": true,
+        "rtk": true
+      },
+      "missing_amount": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 838,
+    "rtk_plain_bytes": 459,
+    "plain_reduction_pct": 45.2
+  },
+  {
+    "name": "ruff-pass",
+    "raw_command": [
+      "ruff",
+      "check",
+      "--isolated",
+      "good.py"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "ruff",
+      "check",
+      "--isolated",
+      "good.py"
+    ],
+    "raw_exit": 0,
+    "rtk_exit": 0,
+    "expected_exit": 0,
+    "raw_bytes": 30,
+    "rtk_bytes": 22,
+    "reduction_pct": 26.7,
+    "raw_seconds": 0.009,
+    "rtk_seconds": 0.014,
+    "markers": {},
+    "raw_plain_bytes": 19,
+    "rtk_plain_bytes": 22,
+    "plain_reduction_pct": -15.8
+  },
+  {
+    "name": "node-test-pass",
+    "raw_command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "pass.test.mjs"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "test",
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "pass.test.mjs"
+    ],
+    "raw_exit": 0,
+    "rtk_exit": 0,
+    "expected_exit": 0,
+    "raw_bytes": 2902,
+    "rtk_bytes": 101,
+    "reduction_pct": 96.5,
+    "raw_seconds": 0.081,
+    "rtk_seconds": 0.085,
+    "markers": {
+      "# tests 30": {
+        "raw": true,
+        "rtk": false
+      }
+    },
+    "raw_plain_bytes": 2902,
+    "rtk_plain_bytes": 101,
+    "plain_reduction_pct": 96.5
+  },
+  {
+    "name": "node-test-fail",
+    "raw_command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "pass.test.mjs",
+      "fail.test.mjs"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "test",
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "pass.test.mjs",
+      "fail.test.mjs"
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 3610,
+    "rtk_bytes": 140,
+    "reduction_pct": 96.1,
+    "raw_seconds": 0.081,
+    "rtk_seconds": 0.088,
+    "markers": {
+      "INVOICE_TOTAL_MISMATCH": {
+        "raw": true,
+        "rtk": false
+      },
+      "41": {
+        "raw": true,
+        "rtk": false
+      },
+      "42": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 3610,
+    "rtk_plain_bytes": 140,
+    "plain_reduction_pct": 96.1
+  },
+  {
+    "name": "eslint-fail",
+    "raw_command": [
+      "eslint",
+      "bad.js"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "lint",
+      "bad.js"
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 299,
+    "rtk_bytes": 200,
+    "reduction_pct": 33.1,
+    "raw_seconds": 0.173,
+    "rtk_seconds": 0.109,
+    "markers": {
+      "no-unused-vars": {
+        "raw": true,
+        "rtk": true
+      },
+      "no-undef": {
+        "raw": true,
+        "rtk": true
+      },
+      "missingAmount": {
+        "raw": true,
+        "rtk": false
+      }
+    },
+    "raw_plain_bytes": 299,
+    "rtk_plain_bytes": 200,
+    "plain_reduction_pct": 33.1
+  },
+  {
+    "name": "tsc-fail",
+    "raw_command": [
+      "tsc",
+      "--noEmit",
+      "--pretty",
+      "false",
+      "--skipLibCheck",
+      "bad.ts"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "tsc",
+      "--noEmit",
+      "--pretty",
+      "false",
+      "--skipLibCheck",
+      "bad.ts"
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 154,
+    "rtk_bytes": 186,
+    "reduction_pct": -20.8,
+    "raw_seconds": 0.069,
+    "rtk_seconds": 0.066,
+    "markers": {
+      "TS2322": {
+        "raw": true,
+        "rtk": true
+      },
+      "bad.ts": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 154,
+    "rtk_plain_bytes": 186,
+    "plain_reduction_pct": -20.8
+  },
+  {
+    "name": "tsc-pass",
+    "raw_command": [
+      "tsc",
+      "--noEmit",
+      "--pretty",
+      "false",
+      "--skipLibCheck",
+      "good.ts"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "tsc",
+      "--noEmit",
+      "--pretty",
+      "false",
+      "--skipLibCheck",
+      "good.ts"
+    ],
+    "raw_exit": 0,
+    "rtk_exit": 0,
+    "expected_exit": 0,
+    "raw_bytes": 0,
+    "rtk_bytes": 28,
+    "reduction_pct": null,
+    "raw_seconds": 0.06,
+    "rtk_seconds": 0.064,
+    "markers": {},
+    "raw_plain_bytes": 0,
+    "rtk_plain_bytes": 28,
+    "plain_reduction_pct": null
+  },
+  {
+    "name": "cargo-test-pass",
+    "raw_command": [
+      "cargo",
+      "test",
+      "--offline"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "cargo",
+      "test",
+      "--offline"
+    ],
+    "raw_exit": 0,
+    "rtk_exit": 0,
+    "expected_exit": 0,
+    "raw_bytes": 1119,
+    "rtk_bytes": 40,
+    "reduction_pct": 96.4,
+    "raw_seconds": 0.043,
+    "rtk_seconds": 0.043,
+    "markers": {
+      "30 passed": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 1119,
+    "rtk_plain_bytes": 40,
+    "plain_reduction_pct": 96.4
+  },
+  {
+    "name": "cargo-test-fail",
+    "raw_command": [
+      "cargo",
+      "test",
+      "--offline"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "cargo",
+      "test",
+      "--offline"
+    ],
+    "raw_exit": 101,
+    "rtk_exit": 101,
+    "expected_exit": 101,
+    "raw_bytes": 1351,
+    "rtk_bytes": 392,
+    "reduction_pct": 71.0,
+    "raw_seconds": 0.032,
+    "rtk_seconds": 0.029,
+    "markers": {
+      "invoice_total": {
+        "raw": true,
+        "rtk": true
+      },
+      "INVOICE_TOTAL_MISMATCH": {
+        "raw": true,
+        "rtk": true
+      },
+      "41": {
+        "raw": true,
+        "rtk": true
+      },
+      "42": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 1351,
+    "rtk_plain_bytes": 392,
+    "plain_reduction_pct": 71.0
+  },
+  {
+    "name": "clippy-fail",
+    "raw_command": [
+      "cargo",
+      "clippy",
+      "--offline",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "cargo",
+      "clippy",
+      "--offline",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "raw_exit": 101,
+    "rtk_exit": 101,
+    "expected_exit": 101,
+    "raw_bytes": 742,
+    "rtk_bytes": 742,
+    "reduction_pct": 0.0,
+    "raw_seconds": 0.059,
+    "rtk_seconds": 0.062,
+    "markers": {
+      "needless_return": {
+        "raw": true,
+        "rtk": true
+      },
+      "src/lib.rs": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 742,
+    "rtk_plain_bytes": 742,
+    "plain_reduction_pct": 0.0
+  },
+  {
+    "name": "go-test-pass",
+    "raw_command": [
+      "go",
+      "test",
+      "-v",
+      "-count=1",
+      "./..."
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "go",
+      "test",
+      "-v",
+      "-count=1",
+      "./..."
+    ],
+    "raw_exit": 0,
+    "rtk_exit": 0,
+    "expected_exit": 0,
+    "raw_bytes": 1760,
+    "rtk_bytes": 33,
+    "reduction_pct": 98.1,
+    "raw_seconds": 0.337,
+    "rtk_seconds": 0.423,
+    "markers": {},
+    "raw_plain_bytes": 1760,
+    "rtk_plain_bytes": 33,
+    "plain_reduction_pct": 98.1
+  },
+  {
+    "name": "go-test-fail",
+    "raw_command": [
+      "go",
+      "test",
+      "-v",
+      "-count=1",
+      "./..."
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "go",
+      "test",
+      "-v",
+      "-count=1",
+      "./..."
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 1889,
+    "rtk_bytes": 205,
+    "reduction_pct": 89.1,
+    "raw_seconds": 0.322,
+    "rtk_seconds": 0.437,
+    "markers": {
+      "TestInvoiceTotal": {
+        "raw": true,
+        "rtk": true
+      },
+      "INVOICE_TOTAL_MISMATCH": {
+        "raw": true,
+        "rtk": true
+      },
+      "41": {
+        "raw": true,
+        "rtk": true
+      },
+      "42": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 1889,
+    "rtk_plain_bytes": 205,
+    "plain_reduction_pct": 89.1
+  },
+  {
+    "name": "go-vet-fail",
+    "raw_command": [
+      "go",
+      "vet",
+      "./..."
+    ],
+    "rtk_command": [
+      "/opt/homebrew/bin/rtk",
+      "go",
+      "vet",
+      "./..."
+    ],
+    "raw_exit": 1,
+    "rtk_exit": 1,
+    "expected_exit": 1,
+    "raw_bytes": 71,
+    "rtk_bytes": 71,
+    "reduction_pct": 0.0,
+    "raw_seconds": 0.06,
+    "rtk_seconds": 0.068,
+    "markers": {
+      "bad.go": {
+        "raw": true,
+        "rtk": true
+      },
+      "%d": {
+        "raw": true,
+        "rtk": true
+      },
+      "string": {
+        "raw": true,
+        "rtk": true
+      }
+    },
+    "raw_plain_bytes": 71,
+    "rtk_plain_bytes": 71,
+    "plain_reduction_pct": 0.0
+  }
+]

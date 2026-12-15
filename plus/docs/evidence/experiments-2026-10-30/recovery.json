@@ -1,0 +1,20 @@
+[
+  {
+    "case": "node-test-fail",
+    "recall_bytes": 3618,
+    "checks": {
+      "INVOICE_TOTAL_MISMATCH": true,
+      "41": true,
+      "42": true
+    }
+  },
+  {
+    "case": "eslint-fail",
+    "recall_bytes": 883,
+    "checks": {
+      "missingAmount": true,
+      "\"line\":2": true,
+      "\"column\":13": true
+    }
+  }
+]

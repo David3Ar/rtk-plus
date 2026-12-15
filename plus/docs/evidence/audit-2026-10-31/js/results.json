@@ -1,0 +1,261 @@
+{
+  "rtk_version": "rtk 1.0.1",
+  "case_count": 11,
+  "fixture_root": "/tmp/rtk-luna-js",
+  "cases": [
+    {
+      "case": "npm-build",
+      "expected_exit": 0,
+      "direct": {
+        "exit": 0,
+        "bytes": 551,
+        "sha256": "435a34706926ae4e8a8a13f8655d58d442de0c17f5d1ae8272588a8cdf08ca9c",
+        "first_line": "",
+        "markers": {
+          "asset module-1.js emitted": true,
+          "Build completed": true
+        }
+      },
+      "rtk": {
+        "exit": 0,
+        "bytes": 523,
+        "sha256": "b66264f866941551c46bbf3a02c63a0f92416eb9769cc5bc29db6a7a2391120e",
+        "first_line": "> node build.js",
+        "markers": {
+          "asset module-1.js emitted": true,
+          "Build completed": true
+        }
+      }
+    },
+    {
+      "case": "npm-script-failure",
+      "expected_exit": 7,
+      "direct": {
+        "exit": 7,
+        "bytes": 159,
+        "sha256": "71c889164d2ba45a06424ededf98774f87a54be947239b61f92985a37d455747",
+        "first_line": "",
+        "markers": {
+          "Build failed:": true,
+          "/synthetic/project/src/index.js:17:9": true
+        }
+      },
+      "rtk": {
+        "exit": 7,
+        "bytes": 132,
+        "sha256": "1a74fcee589f044a1953540f07d96f407ff803cdab341cacdad59127a4598530",
+        "first_line": "> node fail.js",
+        "markers": {
+          "Build failed:": true,
+          "/synthetic/project/src/index.js:17:9": true
+        }
+      }
+    },
+    {
+      "case": "tsc-multiple-diagnostics",
+      "expected_exit": 1,
+      "direct": {
+        "exit": 1,
+        "bytes": 146,
+        "sha256": "526d7b3cdc530a9d4562c5cf1d922022efd8a0bdd6b62c05e06743144c0160bd",
+        "first_line": "src/bad.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+        "markers": {
+          "TS2322": true,
+          "TS2304": true,
+          "missingName": true
+        }
+      },
+      "rtk": {
+        "exit": 1,
+        "bytes": 214,
+        "sha256": "dff69a9ee6389d362d51acf96c9de7748c2cad909f411d34b689d75608e6d97b",
+        "first_line": "src/bad.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.",
+        "markers": {
+          "TS2322": true,
+          "TS2304": true,
+          "missingName": true
+        }
+      }
+    },
+    {
+      "case": "tsc-clean",
+      "expected_exit": 0,
+      "direct": {
+        "exit": 0,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_line": "",
+        "markers": {}
+      },
+      "rtk": {
+        "exit": 0,
+        "bytes": 28,
+        "sha256": "9636e1d7b8c1607f4fe80b92c2822e2e87e7149faf88854c34379f8b69c2c26a",
+        "first_line": "TypeScript: No errors found",
+        "markers": {}
+      }
+    },
+    {
+      "case": "eslint-mixed",
+      "expected_exit": 1,
+      "direct": {
+        "exit": 1,
+        "bytes": 383,
+        "sha256": "9559dbec44caabb7b6f7bc1167a3515272a236890f40514731a7d90c0680f89f",
+        "first_line": "",
+        "markers": {
+          "no-undef": true,
+          "no-unused-vars": true,
+          "Missing semicolon": true
+        }
+      },
+      "rtk": {
+        "exit": 1,
+        "bytes": 230,
+        "sha256": "40c24cd0a8716a0bea82d729b5c26043e244c63c54980437034846fd93ab2554",
+        "first_line": "ESLint: 2 errors, 1 warnings in 2 files",
+        "markers": {
+          "no-undef": true,
+          "no-unused-vars": true,
+          "Missing semicolon": false
+        }
+      }
+    },
+    {
+      "case": "eslint-warning-only",
+      "expected_exit": 0,
+      "direct": {
+        "exit": 0,
+        "bytes": 160,
+        "sha256": "7a04368ca6f34bfe67e6c75da84bea6410a0845abc16cc0cd525a50c2ab9cdad",
+        "first_line": "",
+        "markers": {
+          "no-unused-vars": true,
+          "1 warning": true
+        }
+      },
+      "rtk": {
+        "exit": 0,
+        "bytes": 141,
+        "sha256": "ddc14071b735fcb810a298a4b7c1de218f69e811f7ca3f0af353498018321172",
+        "first_line": "ESLint: 0 errors, 1 warnings in 1 files",
+        "markers": {
+          "no-unused-vars": true,
+          "1 warning": true
+        }
+      }
+    },
+    {
+      "case": "eslint-json-machine-output",
+      "expected_exit": 1,
+      "direct": {
+        "exit": 1,
+        "bytes": 1099,
+        "sha256": "e6b345f934e323e72e57f0b1cb9dbe4fe9bde34c912019876ad7a5bcf4250dd6",
+        "first_line": "[{\"filePath\":\"/private/tmp/rtk-luna-js/src/lint-error.js\",\"messages\":[{\"ruleId\":\"no-undef\",\"severity\":2,\"message\":\"'unknownGlobal' is not defined.\",\"line\":1,\"column\":13,\"messageId\":\"undef\",\"endLine\":1,\"endColumn\":26},{\"ruleId\":\"semi\",\"severity\":2,\"message\":\"Missing semicolon.\",\"line\":1,\"column\":27,\"messageId\":\"missingSemi\",\"endLine\":2,\"endColumn\":1,\"fix\":{\"range\":[26,26],\"text\":\";\"}}],\"suppressedMessages\":[],\"errorCount\":2,\"fatalErrorCount\":0,\"warningCount\":0,\"fixableErrorCount\":1,\"fixableWarningCount\":0,\"source\":\"console.log(unknownGlobal)\\n\",\"usedDeprecatedRules\":[{\"ruleId\":\"semi\",\"replacedBy\":[\"@stylistic/semi\"],\"info\":{\"message\":\"Formatting rules are being moved out of ESLint core.\",\"url\":\"https://eslint.org/blog/2023/10/deprecating-formatting-rules/\",\"deprecatedSince\":\"8.53.0\",\"availableUntil\":\"11.0.0\",\"replacedBy\":[{\"message\":\"ESLint Stylistic now maintains deprecated stylistic core rules.\",\"url\":\"https://eslint.style/guide/migration\",\"plugin\":{\"name\":\"@stylistic/eslint-plugin\",\"url\":\"https://eslint.style\"},\"rule\":{\"name\":\"semi\",\"url\":\"https://eslint.style/rules/semi\"}}]}}]}]",
+        "markers": {
+          "filePath": true,
+          "ruleId": true,
+          "errorCount": true
+        }
+      },
+      "rtk": {
+        "exit": 1,
+        "bytes": 152,
+        "sha256": "b47797fcf4146833cf7aa6e265cfda66103b49c29636dfd2da6a8cdcc8aac11e",
+        "first_line": "ESLint: 2 errors, 0 warnings in 1 files",
+        "markers": {
+          "filePath": false,
+          "ruleId": false,
+          "errorCount": false
+        }
+      }
+    },
+    {
+      "case": "prettier-pass",
+      "expected_exit": 0,
+      "direct": {
+        "exit": 0,
+        "bytes": 66,
+        "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+        "first_line": "Checking formatting...",
+        "markers": {
+          "All matched files use Prettier code style": true
+        }
+      },
+      "rtk": {
+        "exit": 0,
+        "bytes": 40,
+        "sha256": "82220fdc07cdf1201d378eff94da9ac6c0860ed5cf30688115f8c79f57fd8063",
+        "first_line": "Prettier: All files formatted correctly",
+        "markers": {
+          "All matched files use Prettier code style": false
+        }
+      }
+    },
+    {
+      "case": "prettier-failure",
+      "expected_exit": 1,
+      "direct": {
+        "exit": 1,
+        "bytes": 133,
+        "sha256": "3e3bca16935a8cb7680ca01472bda01378c05c9f22ebaae9399acdefd997fc29",
+        "first_line": "Checking formatting...",
+        "markers": {
+          "Code style issues found": true,
+          "src/unformatted.js": true
+        }
+      },
+      "rtk": {
+        "exit": 1,
+        "bytes": 133,
+        "sha256": "3e3bca16935a8cb7680ca01472bda01378c05c9f22ebaae9399acdefd997fc29",
+        "first_line": "Checking formatting...",
+        "markers": {
+          "Code style issues found": true,
+          "src/unformatted.js": true
+        }
+      }
+    },
+    {
+      "case": "shell-pipeline-status",
+      "expected_exit": 7,
+      "direct": {
+        "exit": 7,
+        "bytes": 25,
+        "sha256": "1e333ed9d24489905022ebdbc0cae5dbe950f9128c7dc16376dc668e40ad0dc0",
+        "first_line": "       2",
+        "markers": {
+          "pipeline-exit=0": true
+        }
+      },
+      "rtk": {
+        "exit": 7,
+        "bytes": 25,
+        "sha256": "1e333ed9d24489905022ebdbc0cae5dbe950f9128c7dc16376dc668e40ad0dc0",
+        "first_line": "       2",
+        "markers": {
+          "pipeline-exit=0": true
+        }
+      }
+    },
+    {
+      "case": "shell-pipefail",
+      "expected_exit": 1,
+      "direct": {
+        "exit": 1,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_line": "",
+        "markers": {}
+      },
+      "rtk": {
+        "exit": 1,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_line": "",
+        "markers": {}
+      }
+    }
+  ]
+}

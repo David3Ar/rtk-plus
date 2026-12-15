@@ -1,0 +1,509 @@
+{
+  "workflow": "Luna audit -> Sol implementation -> cross-domain Luna verification",
+  "frozen_final_checks": [
+    {
+      "family": "native",
+      "case": "cargo-check-warnings",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cargo-build-warnings",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cargo-clippy-warnings",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cargo-check-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cargo-json-native",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cargo-fmt-patch-native",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "go-build-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "go-build-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "go-vet-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "go-test-pass-skip",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "go-test-fail-skip",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "go-test-json-native",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cc-warnings",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cc-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "cc-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "gcc-16-warnings",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "gcc-16-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "gcc-16-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "clang-warnings",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "clang-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "native",
+      "case": "clang-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "tsc-long-path-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "tsc-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "tsc-build",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "vitest-many-default-file-results",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "vitest-configured-verbose-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "vitest-explicit-json",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "deno-long-path-check-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "deno-long-path-test-failures",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-tsc-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-tsc-many-diagnostics",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-vitest-green",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-vitest-red",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-deno-check-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-deno-check-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "js",
+      "case": "luna-deno-test-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-install-lifecycle",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-ci-lifecycle",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-missing-local",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-build",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-test",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-lint",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-typecheck",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-shorthand-test",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-build-child-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "npm-typecheck-tsc-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-install-lifecycle",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-outdated-lockfile-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-install-no-dependencies",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-build",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-test",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-lint",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-typecheck",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-shorthand-build",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-shorthand-test",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-shorthand-lint",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-shorthand-typecheck",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-build-child-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-typecheck-tsc-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pnpm-exec-tsc-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "ruff-concise-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "ruff-json-native",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "ruff-check-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "ruff-format-check-success",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "ruff-format-syntax-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "uv-sync-offline",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "uv-run-ruff-concise-errors",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "uv-run-pytest-warning-skip",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "uv-run-pytest-failure",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pip-install-local-wheel",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "pip-missing-local",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    },
+    {
+      "family": "packages",
+      "case": "uv-pip-install-local-wheel",
+      "final_filtered_bytes_match": true,
+      "all_original_bytes_reconstructed": true
+    }
+  ],
+  "source_sha256": {
+    "cmake_routes.py": "6d8c361e5cc87ae85634e80e9eaab7857eeea666c7d16b569b9c9b996c6d9e81",
+    "test_prefix_output.py": "ffce17b56e2a914edaf83717264743905cd341edca965231adc311e7926f3e96",
+    "test_vite_routes.py": "2a2f8cb30e0afa3351b394eb218f56dc5e0eb72ddcaf1643c54ee942b409241e",
+    "check.py": "9926998f4e9e968ebb9289e15811f5c4d1bfc6c4ce062a9f3fb3b36badd60596",
+    "test_cpp_routes.py": "72d4959fd77f97dc9af4829145e001fc3ec3b6d314061553cb7117389d8cedc3",
+    "js_routes.py": "d7437b3733c411a4eb862c8916e490ea4adec24ca40d1136c68592ae44c7c436",
+    "exact_routes.py": "66d9f623714e53ed23f9db82f2d2d2b8d170c2318d567f1022269aaf94427c46",
+    "prefix_output.py": "a8fcd9fb191d0d46a244704ace230f2ae1cab3772a879fc4c751aeaf3c128971",
+    "cpp_checks.py": "e69e73d29cdcc8974aaad48f8ecf87dd58d0879e8812a229f33d324d4481502f",
+    "measure_tokens.py": "3a68ea86f028dc131326fd4ca325bbcbdb6668db7fb2843fb2b28cad80a118a9",
+    "test_hook.py": "516d709daa4c77c5bf7607890fa9fc583895fe3a461a059a96b38a632008a373",
+    "java_checks.py": "063c964d4cd069d7fa02d5572de19ef6d396c8cec0767127504a37105c54f347",
+    "package_args.py": "1300d62d563abddcb1460c5e616e8573493823247d0f57b11d38c0e8d6f3abbe",
+    "build_routes.py": "b308cb17f8f5359120e9d6b487dced85e23c53ae09135b2b864fae08d75f6979",
+    "hook.py": "16d430703e40a6ca0adfce605f9b974e12588e0eb9cbd8a7074c0e17b20367bc",
+    "package_routes.py": "abbc0c5537d1fd6f28394224de1f6194bd09b73e4611682eef51a7ac2b1eafc0",
+    "vite_routes.py": "ddd6afca1f65df22b221b21cbc2e044578dfdc3cebe19ff55323412d6307372d",
+    "native_checks.py": "23af3ce9a077ead43557772308af188ffcd831f2447de86fa5693f283d77906f",
+    "test_js_routes.py": "a65ac82d3a7ce0a2b91abf6790d7175fe3da5a3a439c1f1712b8903c2300e2be",
+    "js_checks.py": "1937456d9079eb7257f0ce191d42f196247f3dd8295d69aab95338eaa9ee4aa0",
+    "cmake_checks.py": "dab90bb6941fdcbdaf632b5e6ca9262dcc949ec783176dfca1cf0e8a798fa4cb",
+    "diagnostic_checks.py": "c368a9d26ed16e53e0a3b1700322c4eb35d0a35905aed33704c68d5a9ccc5b47",
+    "test_java_routes.py": "068865015bfa943bcd737325e04a3b06cbbc6ab039cb4a549fe7f7fd6b0a2191",
+    "test_package_routes.py": "58d7e7f8e29f88435d63c2b50657fb932e4511ca02e981aff049fc2526c17200",
+    "test_build_routes.py": "a244248ce2303a716585efaf0e17afd1a7a048efedcc59dbbc8c8dc31ffb34b7",
+    "vite_checks.py": "d03a759816a2a6c4723eced5da516c3d5cd2bceb2bb89638a478f67427652055",
+    "package_checks.py": "ffd22fa6e1b4d8a0477d453b26bbe19379208da9e4c1f419fa0430966d2337bc",
+    "test_python_routes.py": "d2ccf64536bf38bc0aff4e1f05fd49ae773d0e0d9ed9d56d53e13c6ab864ca55",
+    "build_checks.py": "557f6dcdea50f2726baf09310ad2a4606976e823e1524651b7c5e52f71de742f",
+    "test_cmake_routes.py": "34754201b667c5c50d289704039f4b3ed29265000b17551f6348d8816e473d8e",
+    "native_routes.py": "111423b780a6c5632b1c69c5ac68fc605f438b8b537ed3d50a7a4e87b367eb46",
+    "test_exact_routes.py": "cac3dc001d0635d9c3acc40bbb4f53784d3005838ce9d7ede16a687ab84c0fa3",
+    "test_native_routes.py": "3d7f0f8508530ba6be6a15ca9fdc02b2125e067724d33c6128c06e97e40e6f8f",
+    "cpp_routes.py": "cd965199bf4f3e683bf7c9eb903e5b2c3f6bcb0e6f4f8365d1f8cc91b62145a1",
+    "java_routes.py": "f64a4383a90626bc9e2b1a28e46e7324d267aa4e05b316b7988967a75d8e5bde",
+    "python_routes.py": "05e591e812b8f422e90ee09d1cc35ed192088066ef84c2c79506cde0f106fe5b"
+  },
+  "artifacts_sha256": {
+    "verify-packages-replay.json": "e963e64a2b6cb602689430a333d24bb85f88bcbf6f4b67f91d646a82e4327f26",
+    "verify-js.py": "ff504bcada9355003dbb01e537fd0899fcedd4c14b42a2094dfa25b83501ff2f",
+    "verify-packages-replay.py": "a33329051d2efe5c7fa0eac4ff674af0ba015fed7c1ae2ba3676a8c3afd41ab7",
+    "sol-js.json": "c3488bced0fcffb495364f31016c1c06e2b3b9ddd9129bedd02341c31e4833be",
+    "audit-packages.json": "826851f10805b6c056a1baf236ef223ac6cb59ee09cecdb356ce56549a60b053",
+    "audit-js.json": "edbcdeefb45f149336ac53c6732e19f60bf281cc2255a6ae0e88647e74e1e8b9",
+    "verify-native.json": "5f58c037389266e4d51fd5b01e2f5021fcde5d40e60907aea6f213ee1d9d1ab5",
+    "verify-ctest.json": "63d898cdebe78ec0c8905aa208a9547f4b5b92d1c52e34497aad0235376a1e93",
+    "verify-packages-safe.sh": "8df9dcd72a07c1c3fe6fb7dd5366e6e78d66992884d2030f913eaa082efac590",
+    "sol-native.json": "a3af701505833d570a71ee87814d4a6a0f37ae991c30bda38e9d244ea186a029",
+    "verify-packages.json": "3be3559030bbcd1a7b53710bdc9cdd15e4750f24f994eaa552de398b551b2708",
+    "verify-legacy.json": "3b9826d29b173b207415ed0aa4dd2ea0768c4305a2860baf80d3bb02062a8560",
+    "verify-native-runs.json": "ea8994b233f8769b5be471a6ade4ae9f7b3669e6b97345a497b06e61dd635907",
+    "verify-native.py": "d97783c479ffca792109d73f542784c4738ebb6910a77826f8ac6e5a4a839d32",
+    "sol-packages.json": "0553e637ecea64f965425cbb0162f4c53263fea415462ac10bffa4d4b24bd49b",
+    "verify-js.json": "34d126daaca4a364c240682739f1b8a5f9b98d566f7f6fdcae60b11c6f7e0575",
+    "verify-packages-supplemental.py": "caa56ee4b2751871737ee90e07c82d9c0f005d2034c2f979a8d3c4571e16db6b",
+    "verify-native-frozen.py": "e659f305c70084338faca6a27e5f53571fff96d2094a0b4be95b3a1439d7a4c1",
+    "audit-native.json": "91da3d5dcc38e0ab09aecb32ca1408e276741abe4e24fb8cc8219d6aa49ce543"
+  },
+  "limitations": [
+    "Unavailable Yarn/Bun/Poetry/Jest/mypy/Pyright/.NET not enabled.",
+    "Independent package audit initial recorder mishandled absolute pip/uv executables in temporary targets; initial streams unavailable and cases marked status-only. No user environment affected. Successful original Sol wheel outputs independently replayed with corrected absolute executable shim and invocation counter.",
+    "Frozen real outputs are synthetic examples, not universal or billed token savings."
+  ],
+  "unrelated_user_skill_edit_preserved": true,
+  "final_validation": {
+    "unit_regressions": 71,
+    "full_integration": "passed before decoder-only hardening; final targeted/frozen checks passed afterward",
+    "frozen_cases_rechecked": 72,
+    "luna_ctest_vectors": 37,
+    "luna_legacy_vectors": 31
+  }
+}

@@ -1,0 +1,32 @@
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_0()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:1:18: error: 'MISSING_0' was not declared in this scope
+    1 | void error_0() { MISSING_0(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_1()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:2:18: error: 'MISSING_1' was not declared in this scope
+    2 | void error_1() { MISSING_1(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_2()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:3:18: error: 'MISSING_2' was not declared in this scope
+    3 | void error_2() { MISSING_2(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_3()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:4:18: error: 'MISSING_3' was not declared in this scope
+    4 | void error_3() { MISSING_3(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_4()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:5:18: error: 'MISSING_4' was not declared in this scope
+    5 | void error_4() { MISSING_4(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_5()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:6:18: error: 'MISSING_5' was not declared in this scope
+    6 | void error_5() { MISSING_5(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_6()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:7:18: error: 'MISSING_6' was not declared in this scope
+    7 | void error_6() { MISSING_6(); }
+      |                  ^~~~~~~~~
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp: In function 'void error_7()':
+/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cpp-check-yna6egab/project with spaces/long_directory/compiler_diagnostics.cpp:8:18: error: 'MISSING_7' was not declared in this scope
+    8 | void error_7() { MISSING_7(); }
+      |                  ^~~~~~~~~

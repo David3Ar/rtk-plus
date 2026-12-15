@@ -1,0 +1,647 @@
+{
+  "scope": "synthetic finite fixture under /tmp; no network installs or user projects",
+  "fixture": "/tmp/rtk-luna-js-next/fixture",
+  "versions": {
+    "typescript": {
+      "argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/tsc",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "Version 7.0.2\n",
+      "stderr": ""
+    },
+    "vitest": {
+      "argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/vitest",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "vitest/5.0.1 darwin-arm64 node-v26.7.0\n",
+      "stderr": ""
+    },
+    "esbuild": {
+      "argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/esbuild",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "0.28.2\n",
+      "stderr": ""
+    },
+    "deno": {
+      "argv": [
+        "/opt/homebrew/bin/deno",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "deno 2.9.5 (stable, release, aarch64-apple-darwin)\nv8 15.0.245.2-rusty\ntypescript 6.0.3\n",
+      "stderr": ""
+    },
+    "rtk": {
+      "argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "--version"
+      ],
+      "status": 0,
+      "stdout": "rtk 1.0.1\n",
+      "stderr": ""
+    }
+  },
+  "availability": {
+    "tsc": "~/.agents/harness-skills/toolbox/node/node_modules/.bin/tsc",
+    "vitest": "~/.agents/harness-skills/toolbox/node/node_modules/.bin/vitest",
+    "jest": null,
+    "webpack": null,
+    "rollup": null,
+    "esbuild": "~/.agents/harness-skills/toolbox/node/node_modules/.bin/esbuild",
+    "next": null,
+    "bun": null,
+    "deno": "/opt/homebrew/bin/deno"
+  },
+  "cases": [
+    {
+      "case": "tsc-success",
+      "native_argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--pretty",
+        "false",
+        "--ignoreConfig",
+        "src/clean.ts"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--pretty",
+        "false",
+        "--ignoreConfig",
+        "src/clean.ts"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/tsc-success/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/tsc-success/native_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 0,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 0
+        },
+        "rtk": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/tsc-success/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/tsc-success/rtk_stderr.bin",
+          "stdout_b64": "VHlwZVNjcmlwdDogTm8gZXJyb3JzIGZvdW5kCg==",
+          "stderr_b64": "",
+          "stdout_sha256": "9636e1d7b8c1607f4fe80b92c2822e2e87e7149faf88854c34379f8b69c2c26a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 28,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 7
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": true
+    },
+    {
+      "case": "tsc-many-diagnostics",
+      "native_argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--pretty",
+        "false",
+        "--ignoreConfig",
+        "src/diagnostics.ts"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "tsc",
+        "--noEmit",
+        "--strict",
+        "--target",
+        "ES2022",
+        "--module",
+        "ESNext",
+        "--moduleResolution",
+        "Bundler",
+        "--pretty",
+        "false",
+        "--ignoreConfig",
+        "src/diagnostics.ts"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/tsc-many-diagnostics/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/tsc-many-diagnostics/native_stderr.bin",
+          "stdout_b64": "c3JjL2RpYWdub3N0aWNzLnRzKDIsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpzcmMvZGlhZ25vc3RpY3MudHMoMyw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cyg0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDUsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpzcmMvZGlhZ25vc3RpY3MudHMoNiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cyg3LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDgsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpzcmMvZGlhZ25vc3RpY3MudHMoOSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMyw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNyw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxOCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxOSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygyMCwzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF8wJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDIxLDMxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEnLgpzcmMvZGlhZ25vc3RpY3MudHMoMjIsMzEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25TeW1ib2xfMicuCnNyYy9kaWFnbm9zdGljcy50cygyMywzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF8zJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDI0LDMxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzQnLgpzcmMvZGlhZ25vc3RpY3MudHMoMjUsMzEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25TeW1ib2xfNScuCnNyYy9kaWFnbm9zdGljcy50cygyNiwzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF82Jy4Kc3JjL2RpYWdub3N0aWNzLnRzKDI3LDMxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzcnLgpzcmMvZGlhZ25vc3RpY3MudHMoMjgsMzEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25TeW1ib2xfOCcuCnNyYy9kaWFnbm9zdGljcy50cygyOSwzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF85Jy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMwLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEwJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMxLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzExJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMyLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEyJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMzLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEzJy4K",
+          "stderr_b64": "",
+          "stdout_sha256": "e0bbe701042eb3a9fe0d2ca50da2b6bfaec93f41eaf8522910e016a89c96bd7d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 2694,
+          "stderr_bytes": 0,
+          "diagnostic_lines": 32,
+          "retained_markers": [
+            "unknownSymbol_0",
+            "unknownSymbol_1",
+            "unknownSymbol_2",
+            "unknownSymbol_3",
+            "unknownSymbol_4",
+            "unknownSymbol_5",
+            "unknownSymbol_6",
+            "unknownSymbol_7",
+            "unknownSymbol_8",
+            "unknownSymbol_9",
+            "unknownSymbol_10",
+            "unknownSymbol_11",
+            "unknownSymbol_12",
+            "unknownSymbol_13"
+          ],
+          "o200k_base_tokens": 840,
+          "diagnostic_records": {
+            "total": 32,
+            "TS2322": 18,
+            "TS2304": 14,
+            "all_unknown_symbol_names": true
+          }
+        },
+        "rtk": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/tsc-many-diagnostics/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/tsc-many-diagnostics/rtk_stderr.bin",
+          "stdout_b64": "c3JjL2RpYWdub3N0aWNzLnRzKDIsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpzcmMvZGlhZ25vc3RpY3MudHMoMyw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cyg0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDUsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpzcmMvZGlhZ25vc3RpY3MudHMoNiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cyg3LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDgsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpzcmMvZGlhZ25vc3RpY3MudHMoOSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxMyw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxNyw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxOCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygxOSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCnNyYy9kaWFnbm9zdGljcy50cygyMCwzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF8wJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDIxLDMxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEnLgpzcmMvZGlhZ25vc3RpY3MudHMoMjIsMzEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25TeW1ib2xfMicuCnNyYy9kaWFnbm9zdGljcy50cygyMywzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF8zJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDI0LDMxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzQnLgpzcmMvZGlhZ25vc3RpY3MudHMoMjUsMzEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25TeW1ib2xfNScuCnNyYy9kaWFnbm9zdGljcy50cygyNiwzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF82Jy4Kc3JjL2RpYWdub3N0aWNzLnRzKDI3LDMxKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzcnLgpzcmMvZGlhZ25vc3RpY3MudHMoMjgsMzEpOiBlcnJvciBUUzIzMDQ6IENhbm5vdCBmaW5kIG5hbWUgJ3Vua25vd25TeW1ib2xfOCcuCnNyYy9kaWFnbm9zdGljcy50cygyOSwzMSk6IGVycm9yIFRTMjMwNDogQ2Fubm90IGZpbmQgbmFtZSAndW5rbm93blN5bWJvbF85Jy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMwLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEwJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMxLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzExJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMyLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEyJy4Kc3JjL2RpYWdub3N0aWNzLnRzKDMzLDMyKTogZXJyb3IgVFMyMzA0OiBDYW5ub3QgZmluZCBuYW1lICd1bmtub3duU3ltYm9sXzEzJy4KVHlwZVNjcmlwdDogMzIgZXJyb3JzIGluIDEgZmlsZXMKVG9wIGNvZGVzOiBUUzIzMjIgKDE4eCksIFRTMjMwNCAoMTR4KQo=",
+          "stderr_b64": "",
+          "stdout_sha256": "587fee05d860325a88c3fab151d0d211956b6012bd8621cd25b65e25b160af53",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 2765,
+          "stderr_bytes": 0,
+          "diagnostic_lines": 32,
+          "retained_markers": [
+            "unknownSymbol_0",
+            "unknownSymbol_1",
+            "unknownSymbol_2",
+            "unknownSymbol_3",
+            "unknownSymbol_4",
+            "unknownSymbol_5",
+            "unknownSymbol_6",
+            "unknownSymbol_7",
+            "unknownSymbol_8",
+            "unknownSymbol_9",
+            "unknownSymbol_10",
+            "unknownSymbol_11",
+            "unknownSymbol_12",
+            "unknownSymbol_13"
+          ],
+          "o200k_base_tokens": 868,
+          "diagnostic_records": {
+            "total": 32,
+            "TS2322": 18,
+            "TS2304": 14,
+            "all_unknown_symbol_names": true
+          }
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": true
+    },
+    {
+      "case": "vitest-green",
+      "native_argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/vitest",
+        "run",
+        "--reporter=verbose",
+        "test/green.test.js"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "vitest",
+        "run",
+        "--reporter=verbose",
+        "test/green.test.js"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/vitest-green/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/vitest-green/native_stderr.bin",
+          "stdout_b64": "CiBSVU4gIHY1LjAuMSAvcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlCgpzdGRvdXQgfCB0ZXN0L2dyZWVuLnRlc3QuanMgPiBzdGRvdXQgYW5kIHN0ZGVyciBtYXJrZXIKVU5LTk9XTl9TVERPVVRfTUFSS0VSCgog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDAgbWFya2VyIFFaUVpRWlFaIDFtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDEgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDIgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDMgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDQgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDUgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDYgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDcgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDggbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDkgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTAgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTEgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTIgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTMgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTQgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTUgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTYgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTcgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTggbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTkgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjAgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjEgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjIgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjMgbWFya2VyIFFaUVpRWlFaIDBtcwog4oaTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IHNraXAgcmF0aW9uYWxlIG1hcmtlcgog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IHN0ZG91dCBhbmQgc3RkZXJyIG1hcmtlciAxbXMKCiBUZXN0IEZpbGVzICAxIHBhc3NlZCAoMSkKICAgICAgVGVzdHMgIDI1IHBhc3NlZCB8IDEgc2tpcHBlZCAoMjYpCiAgIFN0YXJ0IGF0ICAyMjo1MDoxNAogICBEdXJhdGlvbiAgMTAzbXMgKHRyYW5zZm9ybSA0NyUsIGltcG9ydCAyOCUsIHRlc3RzIDE1JSwgd29ya2VyIDklKQoK",
+          "stderr_b64": "c3RkZXJyIHwgdGVzdC9ncmVlbi50ZXN0LmpzID4gc3Rkb3V0IGFuZCBzdGRlcnIgbWFya2VyClVOS05PV05fU1RERVJSX01BUktFUgoK",
+          "stdout_sha256": "f858d257126225a3be9c0124f7dae9a53bf843e7e8ffa218625866aafa16edbb",
+          "stderr_sha256": "2dea3bf782608d398bf060d397fe3d4941bdc435a5dd16505f60679e973a58f4",
+          "stdout_bytes": 1833,
+          "stderr_bytes": 78,
+          "o200k_base_tokens": 718
+        },
+        "rtk": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/vitest-green/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/vitest-green/rtk_stderr.bin",
+          "stdout_b64": "CiBSVU4gIHY1LjAuMSAvcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlCgpzdGRvdXQgfCB0ZXN0L2dyZWVuLnRlc3QuanMgPiBzdGRvdXQgYW5kIHN0ZGVyciBtYXJrZXIKVU5LTk9XTl9TVERPVVRfTUFSS0VSCgog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDAgbWFya2VyIFFaUVpRWlFaIDFtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDEgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDIgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDMgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDQgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDUgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDYgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDcgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDggbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMDkgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTAgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTEgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTIgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTMgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTQgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTUgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTYgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTcgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTggbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMTkgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjAgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjEgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjIgbWFya2VyIFFaUVpRWlFaIDBtcwog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IGdyZWVuIGNhc2UgMjMgbWFya2VyIFFaUVpRWlFaIDBtcwog4oaTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IHNraXAgcmF0aW9uYWxlIG1hcmtlcgog4pyTIHRlc3QvZ3JlZW4udGVzdC5qcyA+IHN0ZG91dCBhbmQgc3RkZXJyIG1hcmtlciAxbXMKCiBUZXN0IEZpbGVzICAxIHBhc3NlZCAoMSkKICAgICAgVGVzdHMgIDI1IHBhc3NlZCB8IDEgc2tpcHBlZCAoMjYpCiAgIFN0YXJ0IGF0ICAyMjo1MDoxNAogICBEdXJhdGlvbiAgMTE3bXMgKHRyYW5zZm9ybSA0MiUsIGltcG9ydCAyOCUsIHRlc3RzIDE2JSwgd29ya2VyIDEzJSkKCnN0ZGVyciB8IHRlc3QvZ3JlZW4udGVzdC5qcyA+IHN0ZG91dCBhbmQgc3RkZXJyIG1hcmtlcgpVTktOT1dOX1NUREVSUl9NQVJLRVIKCg==",
+          "stderr_b64": "",
+          "stdout_sha256": "0ebe45be691b574e663b1c17fc51e2ae946729ac77506f80bff95fa784b130e1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 1912,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 718
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": false
+    },
+    {
+      "case": "vitest-red",
+      "native_argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/vitest",
+        "run",
+        "--reporter=verbose",
+        "test/red.test.js"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "vitest",
+        "run",
+        "--reporter=verbose",
+        "test/red.test.js"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/vitest-red/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/vitest-red/native_stderr.bin",
+          "stdout_b64": "CiBSVU4gIHY1LjAuMSAvcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlCgpzdGRvdXQgfCB0ZXN0L3JlZC50ZXN0LmpzClVOS05PV05fRklMRV9TVERPVVRfTUFSS0VSCgog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAwIDFtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAxIDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAyIDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAzIDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA0IDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA1IDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA2IDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA3IDBtcwogw5cgdGVzdC9yZWQudGVzdC5qcyA+IGZhaWx1cmUgbWFya2VyIGFscGhhIDVtcwogICDihpIgZXhwZWN0ZWQgeyBhbnN3ZXI6IDQyIH0gdG8gZGVlcGx5IGVxdWFsIHsgYW5zd2VyOiA0MyB9CiDDlyB0ZXN0L3JlZC50ZXN0LmpzID4gZmFpbHVyZSBtYXJrZXIgYmV0YSAwbXMKICAg4oaSIFNUQUNLX01BUktFUl9CRVRBCiDihpMgdGVzdC9yZWQudGVzdC5qcyA+IHNraXAgcmVhc29uIGJldGEKCiBUZXN0IEZpbGVzICAxIGZhaWxlZCAoMSkKICAgICAgVGVzdHMgIDIgZmFpbGVkIHwgOCBwYXNzZWQgfCAxIHNraXBwZWQgKDExKQogICBTdGFydCBhdCAgMjI6NTA6MTQKICAgRHVyYXRpb24gIDExOW1zICh0cmFuc2Zvcm0gNDAlLCBpbXBvcnQgMjclLCB0ZXN0cyAyNSUsIHdvcmtlciA3JSkKCg==",
+          "stderr_b64": "c3RkZXJyIHwgdGVzdC9yZWQudGVzdC5qcwpVTktOT1dOX0ZJTEVfU1RERVJSX01BUktFUgoKCuKOr+KOr+KOr+KOr+KOr+KOr+KOryBGYWlsZWQgVGVzdHMgMiDijq/ijq/ijq/ijq/ijq/ijq/ijq8KCiBGQUlMICB0ZXN0L3JlZC50ZXN0LmpzID4gZmFpbHVyZSBtYXJrZXIgYWxwaGEKQXNzZXJ0aW9uRXJyb3I6IGV4cGVjdGVkIHsgYW5zd2VyOiA0MiB9IHRvIGRlZXBseSBlcXVhbCB7IGFuc3dlcjogNDMgfQoKLSBFeHBlY3RlZAorIFJlY2VpdmVkCgogIHsKLSAgICJhbnN3ZXIiOiA0MywKKyAgICJhbnN3ZXIiOiA0MiwKICB9Cgog4p2vIHRlc3QvcmVkLnRlc3QuanM6MTI6NTYKICAgICAxMHwgdGVzdCgicGFzcyAwNiIsICgpID0+IGV4cGVjdCg2KS50b0JlKDYpKTsKICAgICAxMXwgdGVzdCgicGFzcyAwNyIsICgpID0+IGV4cGVjdCg3KS50b0JlKDcpKTsKICAgICAxMnwgdGVzdCgiZmFpbHVyZSBtYXJrZXIgYWxwaGEiLCAoKSA9PiBleHBlY3Qoe2Fuc3dlcjo0Mn0pLnRvRXF1YWwoe2Fuc3dlcuKApgogICAgICAgfCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgogICAgIDEzfCB0ZXN0KCJmYWlsdXJlIG1hcmtlciBiZXRhIiwgKCkgPT4geyB0aHJvdyBuZXcgRXJyb3IoIlNUQUNLX01BUktFUl9CRVRB4oCmCiAgICAgMTR8IHRlc3Quc2tpcCgic2tpcCByZWFzb24gYmV0YSIsICgpID0+IGV4cGVjdCgxKS50b0JlKDIpKTsKCuKOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr+KOr1sxLzJd4o6vCgogRkFJTCAgdGVzdC9yZWQudGVzdC5qcyA+IGZhaWx1cmUgbWFya2VyIGJldGEKRXJyb3I6IFNUQUNLX01BUktFUl9CRVRBCiDina8gdGVzdC9yZWQudGVzdC5qczoxMzo0MwogICAgIDExfCB0ZXN0KCJwYXNzIDA3IiwgKCkgPT4gZXhwZWN0KDcpLnRvQmUoNykpOwogICAgIDEyfCB0ZXN0KCJmYWlsdXJlIG1hcmtlciBhbHBoYSIsICgpID0+IGV4cGVjdCh7YW5zd2VyOjQyfSkudG9FcXVhbCh7YW5zd2Vy4oCmCiAgICAgMTN8IHRlc3QoImZhaWx1cmUgbWFya2VyIGJldGEiLCAoKSA9PiB7IHRocm93IG5ldyBFcnJvcigiU1RBQ0tfTUFSS0VSX0JFVEHigKYKICAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgogICAgIDE0fCB0ZXN0LnNraXAoInNraXAgcmVhc29uIGJldGEiLCAoKSA9PiBleHBlY3QoMSkudG9CZSgyKSk7CiAgICAgMTV8Cgrijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq9bMi8yXeKOrwoK",
+          "stdout_sha256": "d50bfe7f8b74f74ffe139ab89bb5c41e6c60a707c18f4b56a87b7fb9b0095e8f",
+          "stderr_sha256": "eb535696ee2f6ff1638dd2e30c6069e9c91502c291c7a03d44e698c76623f5df",
+          "stdout_bytes": 787,
+          "stderr_bytes": 1338,
+          "o200k_base_tokens": 793
+        },
+        "rtk": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/vitest-red/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/vitest-red/rtk_stderr.bin",
+          "stdout_b64": "CiBSVU4gIHY1LjAuMSAvcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlCgpzdGRvdXQgfCB0ZXN0L3JlZC50ZXN0LmpzClVOS05PV05fRklMRV9TVERPVVRfTUFSS0VSCgog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAwIDFtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAxIDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAyIDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDAzIDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA0IDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA1IDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA2IDBtcwog4pyTIHRlc3QvcmVkLnRlc3QuanMgPiBwYXNzIDA3IDBtcwogw5cgdGVzdC9yZWQudGVzdC5qcyA+IGZhaWx1cmUgbWFya2VyIGFscGhhIDRtcwogICDihpIgZXhwZWN0ZWQgeyBhbnN3ZXI6IDQyIH0gdG8gZGVlcGx5IGVxdWFsIHsgYW5zd2VyOiA0MyB9CiDDlyB0ZXN0L3JlZC50ZXN0LmpzID4gZmFpbHVyZSBtYXJrZXIgYmV0YSAxbXMKICAg4oaSIFNUQUNLX01BUktFUl9CRVRBCiDihpMgdGVzdC9yZWQudGVzdC5qcyA+IHNraXAgcmVhc29uIGJldGEKCiBUZXN0IEZpbGVzICAxIGZhaWxlZCAoMSkKICAgICAgVGVzdHMgIDIgZmFpbGVkIHwgOCBwYXNzZWQgfCAxIHNraXBwZWQgKDExKQogICBTdGFydCBhdCAgMjI6NTA6MTUKICAgRHVyYXRpb24gIDEyMG1zICh0cmFuc2Zvcm0gNDclLCBpbXBvcnQgMjUlLCB0ZXN0cyAyMSUsIHdvcmtlciA4JSkKCnN0ZGVyciB8IHRlc3QvcmVkLnRlc3QuanMKVU5LTk9XTl9GSUxFX1NUREVSUl9NQVJLRVIKCgrijq/ijq/ijq/ijq/ijq/ijq/ijq8gRmFpbGVkIFRlc3RzIDIg4o6v4o6v4o6v4o6v4o6v4o6v4o6vCgogRkFJTCAgdGVzdC9yZWQudGVzdC5qcyA+IGZhaWx1cmUgbWFya2VyIGFscGhhCkFzc2VydGlvbkVycm9yOiBleHBlY3RlZCB7IGFuc3dlcjogNDIgfSB0byBkZWVwbHkgZXF1YWwgeyBhbnN3ZXI6IDQzIH0KCi0gRXhwZWN0ZWQKKyBSZWNlaXZlZAoKICB7Ci0gICAiYW5zd2VyIjogNDMsCisgICAiYW5zd2VyIjogNDIsCiAgfQoKIOKdryB0ZXN0L3JlZC50ZXN0LmpzOjEyOjU2CiAgICAgMTB8IHRlc3QoInBhc3MgMDYiLCAoKSA9PiBleHBlY3QoNikudG9CZSg2KSk7CiAgICAgMTF8IHRlc3QoInBhc3MgMDciLCAoKSA9PiBleHBlY3QoNykudG9CZSg3KSk7CiAgICAgMTJ8IHRlc3QoImZhaWx1cmUgbWFya2VyIGFscGhhIiwgKCkgPT4gZXhwZWN0KHthbnN3ZXI6NDJ9KS50b0VxdWFsKHthbnN3ZXLigKYKICAgICAgIHwgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF4KICAgICAxM3wgdGVzdCgiZmFpbHVyZSBtYXJrZXIgYmV0YSIsICgpID0+IHsgdGhyb3cgbmV3IEVycm9yKCJTVEFDS19NQVJLRVJfQkVUQeKApgogICAgIDE0fCB0ZXN0LnNraXAoInNraXAgcmVhc29uIGJldGEiLCAoKSA9PiBleHBlY3QoMSkudG9CZSgyKSk7Cgrijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq/ijq9bMS8yXeKOrwoKIEZBSUwgIHRlc3QvcmVkLnRlc3QuanMgPiBmYWlsdXJlIG1hcmtlciBiZXRhCkVycm9yOiBTVEFDS19NQVJLRVJfQkVUQQog4p2vIHRlc3QvcmVkLnRlc3QuanM6MTM6NDMKICAgICAxMXwgdGVzdCgicGFzcyAwNyIsICgpID0+IGV4cGVjdCg3KS50b0JlKDcpKTsKICAgICAxMnwgdGVzdCgiZmFpbHVyZSBtYXJrZXIgYWxwaGEiLCAoKSA9PiBleHBlY3Qoe2Fuc3dlcjo0Mn0pLnRvRXF1YWwoe2Fuc3dlcuKApgogICAgIDEzfCB0ZXN0KCJmYWlsdXJlIG1hcmtlciBiZXRhIiwgKCkgPT4geyB0aHJvdyBuZXcgRXJyb3IoIlNUQUNLX01BUktFUl9CRVRB4oCmCiAgICAgICB8ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIF4KICAgICAxNHwgdGVzdC5za2lwKCJza2lwIHJlYXNvbiBiZXRhIiwgKCkgPT4gZXhwZWN0KDEpLnRvQmUoMikpOwogICAgIDE1fAoK4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6v4o6vWzIvMl3ijq8KCg==",
+          "stderr_b64": "",
+          "stdout_sha256": "36d6c7cd1d733b8b46fb74af7f9c59dbb937f23cd317db0b4d98b6f4b01009d6",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 2125,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 793
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": false
+    },
+    {
+      "case": "esbuild-warning",
+      "native_argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/esbuild",
+        "src/bundle.js",
+        "--bundle",
+        "--outfile=out.js",
+        "--log-override:direct-eval=warning"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "err",
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/esbuild",
+        "src/bundle.js",
+        "--bundle",
+        "--outfile=out.js",
+        "--log-override:direct-eval=warning"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/esbuild-warning/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/esbuild-warning/native_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "4payIFtXQVJOSU5HXSBVc2luZyBkaXJlY3QgZXZhbCB3aXRoIGEgYnVuZGxlciBpcyBub3QgcmVjb21tZW5kZWQgYW5kIG1heSBjYXVzZSBwcm9ibGVtcyBbZGlyZWN0LWV2YWxdCgogICAgc3JjL2J1bmRsZS5qczoxOjEwOgogICAgICAxIOKUgiBjb25zdCBmID0gZXZhbCgiKHgpID0+IHggKyAxIik7IGNvbnNvbGUubG9nKGYoNCkpOwogICAgICAgIOKVtSAgICAgICAgICAgfn5+fgoKICBZb3UgY2FuIHJlYWQgbW9yZSBhYm91dCBkaXJlY3QgZXZhbCBhbmQgYnVuZGxpbmcgaGVyZTogaHR0cHM6Ly9lc2J1aWxkLmdpdGh1Yi5pby9saW5rL2RpcmVjdC1ldmFsCgoxIHdhcm5pbmcKCiAgb3V0LmpzICAxMDFiIAoK4pqhIERvbmUgaW4gMm1zCg==",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "f46fb192f89ccef7eb320bf268e3cdb79ade63815d1dac7130cb3b3c7d704d50",
+          "stdout_bytes": 0,
+          "stderr_bytes": 364,
+          "o200k_base_tokens": 106
+        },
+        "rtk": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/esbuild-warning/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/esbuild-warning/rtk_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "4payIFtXQVJOSU5HXSBVc2luZyBkaXJlY3QgZXZhbCB3aXRoIGEgYnVuZGxlciBpcyBub3QgcmVjb21tZW5kZWQgYW5kIG1heSBjYXVzZSBwcm9ibGVtcyBbZGlyZWN0LWV2YWxdCgogICAgc3JjL2J1bmRsZS5qczoxOjEwOgogICAgICAxIOKUgiBjb25zdCBmID0gZXZhbCgiKHgpID0+IHggKyAxIik7IGNvbnNvbGUubG9nKGYoNCkpOwogICAgICAgIOKVtSAgICAgICAgICAgfn5+fgoKICBZb3UgY2FuIHJlYWQgbW9yZSBhYm91dCBkaXJlY3QgZXZhbCBhbmQgYnVuZGxpbmcgaGVyZTogaHR0cHM6Ly9lc2J1aWxkLmdpdGh1Yi5pby9saW5rL2RpcmVjdC1ldmFsCgoxIHdhcm5pbmcKCiAgb3V0LmpzICAxMDFiIAoK4pqhIERvbmUgaW4gMW1zCg==",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "4a351ff4cc85ad133b7e73e025d4479d41192a007340b849844f20b0d736bda7",
+          "stdout_bytes": 0,
+          "stderr_bytes": 364,
+          "o200k_base_tokens": 106
+        }
+      },
+      "same_status": true,
+      "stdout_equal": true,
+      "stderr_equal": false
+    },
+    {
+      "case": "esbuild-failure",
+      "native_argv": [
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/esbuild",
+        "src/bundle-error.js",
+        "--bundle",
+        "--outfile=bad.js"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "err",
+        "~/.agents/harness-skills/toolbox/node/node_modules/.bin/esbuild",
+        "src/bundle-error.js",
+        "--bundle",
+        "--outfile=bad.js"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/esbuild-failure/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/esbuild-failure/native_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "4pyYIFtFUlJPUl0gQ291bGQgbm90IHJlc29sdmUgIi4vQUJTRU5UX01PRFVMRV9NQVJLRVIuanMiCgogICAgc3JjL2J1bmRsZS1lcnJvci5qczoxOjE4OgogICAgICAxIOKUgiBpbXBvcnQgdmFsdWUgZnJvbSAiLi9BQlNFTlRfTU9EVUxFX01BUktFUi5qcyI7IGNvbnNvbGUubG9nKHZhbHVlKTsKICAgICAgICDilbUgICAgICAgICAgICAgICAgICAgfn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+CgoxIGVycm9yCg==",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b12a4e7704fb6577e93c8597956cb7fb545868b831c7c05df87d51962d0de57e",
+          "stdout_bytes": 0,
+          "stderr_bytes": 235,
+          "o200k_base_tokens": 57
+        },
+        "rtk": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/esbuild-failure/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/esbuild-failure/rtk_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "4pyYIFtFUlJPUl0gQ291bGQgbm90IHJlc29sdmUgIi4vQUJTRU5UX01PRFVMRV9NQVJLRVIuanMiCgogICAgc3JjL2J1bmRsZS1lcnJvci5qczoxOjE4OgogICAgICAxIOKUgiBpbXBvcnQgdmFsdWUgZnJvbSAiLi9BQlNFTlRfTU9EVUxFX01BUktFUi5qcyI7IGNvbnNvbGUubG9nKHZhbHVlKTsKICAgICAgICDilbUgICAgICAgICAgICAgICAgICAgfn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+CgoxIGVycm9yCg==",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "b12a4e7704fb6577e93c8597956cb7fb545868b831c7c05df87d51962d0de57e",
+          "stdout_bytes": 0,
+          "stderr_bytes": 235,
+          "o200k_base_tokens": 57
+        }
+      },
+      "same_status": true,
+      "stdout_equal": true,
+      "stderr_equal": true
+    },
+    {
+      "case": "deno-check-success",
+      "native_argv": [
+        "/opt/homebrew/bin/deno",
+        "check",
+        "src/clean.ts"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "deno",
+        "check",
+        "src/clean.ts"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/deno-check-success/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/deno-check-success/native_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "G1swbRtbMzJtQ2hlY2sbWzBtIHNyYy9jbGVhbi50cwo=",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "0034e1d4025f92244abf0ae02a34a9db99e0f30ba2b8a1ec8d0c16e049ad6c45",
+          "stdout_bytes": 0,
+          "stderr_bytes": 32,
+          "o200k_base_tokens": 18
+        },
+        "rtk": {
+          "status": 0,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/deno-check-success/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/deno-check-success/rtk_stderr.bin",
+          "stdout_b64": "Q2hlY2sgc3JjL2NsZWFuLnRzCg==",
+          "stderr_b64": "",
+          "stdout_sha256": "e30ddba3271a8e7e721350d338ddfeb6ac792e73744e5577f214bdfcb2c30f7c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 19,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 6
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": false
+    },
+    {
+      "case": "deno-check-failure",
+      "native_argv": [
+        "/opt/homebrew/bin/deno",
+        "check",
+        "src/deno_bad.ts"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "deno",
+        "check",
+        "src/deno_bad.ts"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/deno-check-failure/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/deno-check-failure/native_stderr.bin",
+          "stdout_b64": "",
+          "stderr_b64": "G1swbRtbMzJtQ2hlY2sbWzBtIHNyYy9kZW5vX2JhZC50cwobWzBtG1sxbVRTMjMyMiAbWzBtW0VSUk9SXTogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpjb25zdCBmaXJzdDogbnVtYmVyID0gIkRFTk9fVFlQRV9FUlJPUl9BTFBIQSI7ChtbMG0bWzMxbSAgICAgIH5+fn5+G1swbQogICAgYXQgG1swbRtbMzZtZmlsZTovLy9wcml2YXRlL3RtcC9ydGstbHVuYS1qcy1uZXh0L2ZpeHR1cmUvc3JjL2Rlbm9fYmFkLnRzG1swbTobWzBtG1szM20xG1swbTobWzBtG1szM203G1swbQoKG1swbRtbMW1UUzIzMjIgG1swbVtFUlJPUl06IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KY29uc3Qgc2Vjb25kOiBudW1iZXIgPSAiREVOT19UWVBFX0VSUk9SX0JFVEEiOwobWzBtG1szMW0gICAgICB+fn5+fn4bWzBtCiAgICBhdCAbWzBtG1szNm1maWxlOi8vL3ByaXZhdGUvdG1wL3J0ay1sdW5hLWpzLW5leHQvZml4dHVyZS9zcmMvZGVub19iYWQudHMbWzBtOhtbMG0bWzMzbTIbWzBtOhtbMG0bWzMzbTcbWzBtCgpGb3VuZCAyIGVycm9ycy4KChtbMG0bWzFtG1szMW1lcnJvchtbMG06IFR5cGUgY2hlY2tpbmcgZmFpbGVkLgo=",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "256738e73e0286e721a57042dce075c81c2e1b21e5f2e04b87b77e9e7eca6d4e",
+          "stdout_bytes": 0,
+          "stderr_bytes": 623,
+          "o200k_base_tokens": 295
+        },
+        "rtk": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/deno-check-failure/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/deno-check-failure/rtk_stderr.bin",
+          "stdout_b64": "Q2hlY2sgc3JjL2Rlbm9fYmFkLnRzClRTMjMyMiBbRVJST1JdOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCmNvbnN0IGZpcnN0OiBudW1iZXIgPSAiREVOT19UWVBFX0VSUk9SX0FMUEhBIjsKICAgICAgfn5+fn4KICAgIGF0IGZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlL3NyYy9kZW5vX2JhZC50czoxOjcKVFMyMzIyIFtFUlJPUl06IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KY29uc3Qgc2Vjb25kOiBudW1iZXIgPSAiREVOT19UWVBFX0VSUk9SX0JFVEEiOwogICAgICB+fn5+fn4KICAgIGF0IGZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlL3NyYy9kZW5vX2JhZC50czoyOjcKRm91bmQgMiBlcnJvcnMuCmVycm9yOiBUeXBlIGNoZWNraW5nIGZhaWxlZC4K",
+          "stderr_b64": "",
+          "stdout_sha256": "866f07360e8bfcf31f8e202561ad06ef80ad9b9be265b79c411c9d2689b4e109",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 462,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 142
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": false
+    },
+    {
+      "case": "deno-test-failure",
+      "native_argv": [
+        "/opt/homebrew/bin/deno",
+        "test",
+        "--no-check",
+        "src/deno_test.ts"
+      ],
+      "rtk_argv": [
+        "~/.local/share/rtk-codex/rtk",
+        "deno",
+        "test",
+        "--no-check",
+        "src/deno_test.ts"
+      ],
+      "cwd": "/tmp/rtk-luna-js-next/fixture",
+      "native_version": null,
+      "runs": {
+        "native": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/deno-test-failure/native_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/deno-test-failure/native_stderr.bin",
+          "stdout_b64": "G1swbRtbMzg7NTsyNDVtcnVubmluZyAzIHRlc3RzIGZyb20gLi9zcmMvZGVub190ZXN0LnRzG1swbQpERU5PX1BBU1NfTUFSS0VSIC4uLgobWzBtG1szODs1OzI0NW0tLS0tLS0tIG91dHB1dCAtLS0tLS0tG1swbQpERU5PX1VOS05PV05fU1RET1VUChtbMG0bWzM4OzU7MjQ1bS0tLS0tIG91dHB1dCBlbmQgLS0tLS0bWzBtCkRFTk9fUEFTU19NQVJLRVIgLi4uIBtbMG0bWzMybW9rG1swbSAbWzBtG1szODs1OzI0NW0oNDAxwrVzKRtbMG0KREVOT19GQUlMX01BUktFUiAuLi4KG1swbRtbMzg7NTsyNDVtLS0tLS0tLSBvdXRwdXQgLS0tLS0tLRtbMG0KREVOT19VTktOT1dOX1NUREVSUgobWzBtG1szODs1OzI0NW0tLS0tLSBvdXRwdXQgZW5kIC0tLS0tG1swbQpERU5PX0ZBSUxfTUFSS0VSIC4uLiAbWzBtG1szMW1GQUlMRUQbWzBtIBtbMG0bWzM4OzU7MjQ1bSgzNDbCtXMpG1swbQpERU5PX1NLSVBfTUFSS0VSIC4uLiAbWzBtG1szM21pZ25vcmVkG1swbSAbWzBtG1szODs1OzI0NW0oMG1zKRtbMG0KChtbMG0bWzFtG1szN20bWzQxbSBFUlJPUlMgG1swbQoKREVOT19GQUlMX01BUktFUiAbWzBtG1szODs1OzI0NW09PiAuL3NyYy9kZW5vX3Rlc3QudHM6Mjo2G1swbQobWzBtG1sxbRtbMzFtZXJyb3IbWzBtOiBFcnJvcjogREVOT19TVEFDS19NQVJLRVIKRGVuby50ZXN0KCJERU5PX0ZBSUxfTUFSS0VSIiwgKCkgPT4geyBjb25zb2xlLmVycm9yKCJERU5PX1VOS05PV05fU1RERVJSIik7IHRocm93IG5ldyBFcnJvcigiREVOT19TVEFDS19NQVJLRVIiKTsgfSk7ChtbMG0bWzMxbSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBeG1swbQogICAgYXQgG1swbRtbMm0bWzM4OzU7MjQ1bWZpbGU6Ly8vcHJpdmF0ZS90bXAvcnRrLWx1bmEtanMtbmV4dC9maXh0dXJlLxtbMG0bWzBtG1szNm1zcmMvZGVub190ZXN0LnRzG1swbTobWzBtG1szM20yG1swbTobWzBtG1szM204MxtbMG0KChtbMG0bWzFtG1szN20bWzQxbSBGQUlMVVJFUyAbWzBtCgpERU5PX0ZBSUxfTUFSS0VSIBtbMG0bWzM4OzU7MjQ1bT0+IC4vc3JjL2Rlbm9fdGVzdC50czoyOjYbWzBtCgobWzBtG1szMW1GQUlMRUQbWzBtIHwgMSBwYXNzZWQgfCAxIGZhaWxlZCB8IDEgaWdub3JlZCAbWzBtG1szODs1OzI0NW0oM21zKRtbMG0KCg==",
+          "stderr_b64": "G1swbRtbMW0bWzMxbWVycm9yG1swbTogVGVzdCBmYWlsZWQK",
+          "stdout_sha256": "77a5034d375ee374268d475c8cedf1db03752a06042cfce166577f835047f09e",
+          "stderr_sha256": "383651964038ece462bfa53bce66fb5295d7d9f224731848004ba15593f0a319",
+          "stdout_bytes": 1183,
+          "stderr_bytes": 36,
+          "o200k_base_tokens": 607,
+          "record_markers": {
+            "DENO_PASS_MARKER": true,
+            "DENO_FAIL_MARKER": true,
+            "DENO_SKIP_MARKER": true,
+            "DENO_STACK_MARKER": true,
+            "DENO_UNKNOWN_STDOUT": true,
+            "DENO_UNKNOWN_STDERR": true
+          }
+        },
+        "rtk": {
+          "status": 1,
+          "stdout_file": "/tmp/rtk-luna-js-next/frozen/deno-test-failure/rtk_stdout.bin",
+          "stderr_file": "/tmp/rtk-luna-js-next/frozen/deno-test-failure/rtk_stderr.bin",
+          "stdout_b64": "W0ZBSUxdIEZBSUxVUkVTOgogIERFTk9fRkFJTF9NQVJLRVIgPT4gLi9zcmMvZGVub190ZXN0LnRzOjI6NgogIGVycm9yOiBFcnJvcjogREVOT19TVEFDS19NQVJLRVIKICBEZW5vLnRlc3QoIkRFTk9fRkFJTF9NQVJLRVIiLCAoKSA9PiB7IGNvbnNvbGUuZXJyb3IoIkRFTk9fVU5LTk9XTl9TVERFUlIiKTsgdGhyb3cgbmV3IEVycm9yKCJERU5PX1NUQUNLX01BUktFUiIpOyB9KTsKClNVTU1BUlk6CiAgRkFJTEVEIHwgMSBwYXNzZWQgfCAxIGZhaWxlZCB8IDEgaWdub3JlZCAoNG1zKQo=",
+          "stderr_b64": "",
+          "stdout_sha256": "753237f007480121a1edf030e2b355479a190f1a4d11f1077f9f2750ce866e94",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdout_bytes": 275,
+          "stderr_bytes": 0,
+          "o200k_base_tokens": 90,
+          "record_markers": {
+            "DENO_PASS_MARKER": false,
+            "DENO_FAIL_MARKER": true,
+            "DENO_SKIP_MARKER": false,
+            "DENO_STACK_MARKER": true,
+            "DENO_UNKNOWN_STDOUT": false,
+            "DENO_UNKNOWN_STDERR": true
+          }
+        }
+      },
+      "same_status": true,
+      "stdout_equal": false,
+      "stderr_equal": false
+    }
+  ],
+  "tokenizer_unavailable": "ModuleNotFoundError(\"No module named 'tiktoken'\")",
+  "tokenizer": "tiktoken o200k_base, local /tmp/rtk-token-measure-venv Python",
+  "environment": {
+    "os": "macOS arm64",
+    "cwd": "/tmp/rtk-luna-js-next/fixture",
+    "env_overrides": {
+      "CI": "1",
+      "NO_COLOR": "1",
+      "FORCE_COLOR": "0",
+      "RTK_DISABLED": "1"
+    },
+    "network_installs": false,
+    "scope": "temporary fixture only; finite check/build/test commands; outputs frozen byte-for-byte in base64 and .bin files"
+  },
+  "fixture_files": {
+    "out.js": "6dcec23ea71786d55229519a4a6dfd034aef0fe01d27709c0db796c634fb02b4",
+    "package.json": "135e079059a17c2575fdd2c00073bc7565c5c83b7c29138530b0d5a20397b8b9",
+    "src/bundle-error.js": "d5b49a51730b41a77d1e89430d09b9b2686e6963892851a18fd59696080fdcf3",
+    "src/bundle.js": "4c5b7433be18dac292a3caba3c70ddb3db0121f234a2609fd1c846f1432f24f7",
+    "src/clean.ts": "5bebe5892144e93811698b7ea8f0b449227c33d057fd3c08294e32e94fe2524a",
+    "src/deno_bad.ts": "5eecd36a8778aca1d357727efff0e6fe687513903c3d0ea0a93c7ed7c86a244d",
+    "src/deno_test.ts": "2069192ce17ea9b155a63617bd14437f64eea35d11c90505028b12ef51d0c240",
+    "src/diagnostics.ts": "0a1922c7b8db59e41314f0bd8e1e4dfcedebeaa20b80ba384cbf07caf28ac9f7",
+    "test/green.test.js": "6b8e10483de28468217801e6ae333f88cb7d6b791bd65a1d1dc2d7480a60a4a9",
+    "test/red.test.js": "18bc2d57491ebebb85e55620131a4033655e403360527747200101adcdc15687",
+    "tsconfig.json": "cbfeea2849019312688f09e498b59cfa5f08c277b3ced6a3c1ab9eeb2d818f62"
+  },
+  "route_probe": {
+    "commands": [
+      "tsc --noEmit -p tsconfig.json",
+      "vitest run --reporter=verbose",
+      "vitest run --reporter=json",
+      "deno check src/a.ts",
+      "deno test",
+      "esbuild src/a.js --bundle"
+    ],
+    "rewrites": [
+      "rtk tsc --noEmit -p tsconfig.json",
+      "rtk vitest --reporter=verbose",
+      "rtk vitest --reporter=json",
+      "rtk deno check src/a.ts",
+      "rtk deno test",
+      ""
+    ],
+    "observed": "RTK CLI rewrite routes tsc/Vitest/Deno forms; Vitest JSON reporter is routed by the generic rewrite probe. The workspace hook.py eligibility list does not currently admit direct tsc/Vitest/Deno invocations; distinguish CLI wrappers from automatic routing."
+  },
+  "availability_notes": {
+    "installed_and_probed": [
+      "tsc",
+      "vitest",
+      "esbuild",
+      "deno"
+    ],
+    "not_installed_or_not_on_path": [
+      "jest",
+      "webpack",
+      "rollup",
+      "next",
+      "bun"
+    ],
+    "installations": "none"
+  }
+}

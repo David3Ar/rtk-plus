@@ -1,0 +1,46 @@
+{
+  "session_id": "01a17373-5a96-7c02-b7bb-ab96aa5bb0dd",
+  "method": "Actual tools.exec_command calls without RTK prefix; returned outputs show repaired formatter signatures.",
+  "probes": {
+    "wc": {
+      "cmd": "wc -l normal.txt 'untracked file.txt'",
+      "chunk_id": "281b70",
+      "wall_time_seconds": 0.00000675,
+      "exit_code": 0,
+      "original_token_count": 10,
+      "output": "4 normal.txt\n2 untracked file.txt\nΣ 6\n"
+    },
+    "eslint": {
+      "cmd": "eslint bad.js",
+      "chunk_id": "41930b",
+      "wall_time_seconds": 0.000007375,
+      "exit_code": 1,
+      "original_token_count": 55,
+      "output": "ESLint: 2 errors, 0 warnings in 1 files\n/private/tmp/rtk-live-token-measure/fixture/bad.js\n  1:7 error [no-unused-vars] 'unused' is assigned a value but never used.\n  2:1 error [no-undef] 'missingAmount' is not defined.\n"
+    },
+    "cargo": {
+      "cmd": "cargo test --offline identity_",
+      "chunk_id": "598449",
+      "wall_time_seconds": 0.000007792,
+      "exit_code": 0,
+      "original_token_count": 211,
+      "output": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.00s\n     Running unittests src/lib.rs (target/debug/deps/rtk_token_fixture-cfc7e72a1f804b5d)\nrunning 30 tests\nPASS identity_00\nPASS identity_01\nPASS identity_02\nPASS identity_03\nPASS identity_04\nPASS identity_05\nPASS identity_06\nPASS identity_07\nPASS identity_08\nPASS identity_09\nPASS identity_10\nPASS identity_11\nPASS identity_12\nPASS identity_13\nPASS identity_14\nPASS identity_15\nPASS identity_16\nPASS identity_17\nPASS identity_18\nPASS identity_19\nPASS identity_20\nPASS identity_21\nPASS identity_22\nPASS identity_23\nPASS identity_24\nPASS identity_25\nPASS identity_26\nPASS identity_27\nPASS identity_28\nPASS identity_29\n\ntest result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\ncargo test: 30 passed, 1 filtered out (1 suite, 0.00s)\n"
+    },
+    "pytest": {
+      "cmd": "pytest -v test_pass.py",
+      "chunk_id": "98eab2",
+      "wall_time_seconds": 0.116934916,
+      "exit_code": 0,
+      "original_token_count": 679,
+      "output": "platform darwin -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0 -- ~/.agents/harness-skills/toolbox/python/.venv/bin/python3.14\ncachedir: .pytest_cache\nrootdir: /private/tmp/rtk-live-token-measure/fixture\nplugins: platformdirs-4.13.0\ncollecting ... collected 30 items\n\ntest_pass.py::test_identity_00 PASSED                                    [  3%]\ntest_pass.py::test_identity_01 PASSED                                    [  6%]\ntest_pass.py::test_identity_02 PASSED                                    [ 10%]\ntest_pass.py::test_identity_03 PASSED                                    [ 13%]\ntest_pass.py::test_identity_04 PASSED                                    [ 16%]\ntest_pass.py::test_identity_05 PASSED                                    [ 20%]\ntest_pass.py::test_identity_06 PASSED                                    [ 23%]\ntest_pass.py::test_identity_07 PASSED                                    [ 26%]\ntest_pass.py::test_identity_08 PASSED                                    [ 30%]\ntest_pass.py::test_identity_09 PASSED                                    [ 33%]\ntest_pass.py::test_identity_10 PASSED                                    [ 36%]\ntest_pass.py::test_identity_11 PASSED                                    [ 40%]\ntest_pass.py::test_identity_12 PASSED                                    [ 43%]\ntest_pass.py::test_identity_13 PASSED                                    [ 46%]\ntest_pass.py::test_identity_14 PASSED                                    [ 50%]\ntest_pass.py::test_identity_15 PASSED                                    [ 53%]\ntest_pass.py::test_identity_16 PASSED                                    [ 56%]\ntest_pass.py::test_identity_17 PASSED                                    [ 60%]\ntest_pass.py::test_identity_18 PASSED                                    [ 63%]\ntest_pass.py::test_identity_19 PASSED                                    [ 66%]\ntest_pass.py::test_identity_20 PASSED                                    [ 70%]\ntest_pass.py::test_identity_21 PASSED                                    [ 73%]\ntest_pass.py::test_identity_22 PASSED                                    [ 76%]\ntest_pass.py::test_identity_23 PASSED                                    [ 80%]\ntest_pass.py::test_identity_24 PASSED                                    [ 83%]\ntest_pass.py::test_identity_25 PASSED                                    [ 86%]\ntest_pass.py::test_identity_26 PASSED                                    [ 90%]\ntest_pass.py::test_identity_27 PASSED                                    [ 93%]\ntest_pass.py::test_identity_28 PASSED                                    [ 96%]\ntest_pass.py::test_identity_29 PASSED                                    [100%]\n\nPytest: 30 passed in 0.02s\n"
+    },
+    "node": {
+      "cmd": "node --test --test-reporter=tap fixture.test.mjs",
+      "chunk_id": "91c46a",
+      "wall_time_seconds": 0.000008792,
+      "exit_code": 1,
+      "original_token_count": 774,
+      "output": "TAP version 13\nok 1 - identity_00\n  ---\n  duration_ms: 0.566583\n  type: 'test'\n  ...\nok 2 - identity_01\n  ---\n  duration_ms: 0.060833\n  type: 'test'\n  ...\nok 3 - identity_02\n  ---\n  duration_ms: 0.046625\n  type: 'test'\n  ...\nok 4 - identity_03\n  ---\n  duration_ms: 0.049458\n  type: 'test'\n  ...\nok 5 - identity_04\n  ---\n  duration_ms: 0.044333\n  type: 'test'\n  ...\nok 6 - identity_05\n  ---\n  duration_ms: 0.039667\n  type: 'test'\n  ...\nok 7 - identity_06\n  ---\n  duration_ms: 0.041541\n  type: 'test'\n  ...\nok 8 - identity_07\n  ---\n  duration_ms: 0.050667\n  type: 'test'\n  ...\nok 9 - identity_08\n  ---\n  duration_ms: 0.054834\n  type: 'test'\n  ...\nok 10 - identity_09\n  ---\n  duration_ms: 0.08775\n  type: 'test'\n  ...\nok 11 - identity_10\n  ---\n  duration_ms: 0.064667\n  type: 'test'\n  ...\nok 12 - identity_11\n  ---\n  duration_ms: 0.040791\n  type: 'test'\n  ...\nok 13 - identity_12\n  ---\n  duration_ms: 0.037708\n  type: 'test'\n  ...\nok 14 - identity_13\n  ---\n  duration_ms: 0.024875\n  type: 'test'\n  ...\nok 15 - identity_14\n  ---\n  duration_ms: 0.023084\n  type: 'test'\n  ...\nok 16 - identity_15\n  ---\n  duration_ms: 0.03025\n  type: 'test'\n  ...\nok 17 - identity_16\n  ---\n  duration_ms: 0.403708\n  type: 'test'\n  ...\nok 18 - identity_17\n  ---\n  duration_ms: 0.052334\n  type: 'test'\n  ...\nok 19 - identity_18\n  ---\n  duration_ms: 0.042042\n  type: 'test'\n  ...\nok 20 - identity_19\n  ---\n  duration_ms: 0.02575\n  type: 'test'\n  ...\nok 21 - identity_20\n  ---\n  duration_ms: 0.021083\n  type: 'test'\n  ...\nok 22 - identity_21\n  ---\n  duration_ms: 0.020916\n  type: 'test'\n  ...\nok 23 - identity_22\n  ---\n  duration_ms: 0.019\n  type: 'test'\n  ...\nok 24 - identity_23\n  ---\n  duration_ms: 0.018416\n  type: 'test'\n  ...\nok 25 - identity_24\n  ---\n  duration_ms: 0.018625\n  type: 'test'\n  ...\nok 26 - identity_25\n  ---\n  duration_ms: 0.018291\n  type: 'test'\n  ...\nok 27 - identity_26\n  ---\n  duration_ms: 0.017916\n  type: 'test'\n  ...\nok 28 - identity_27\n  ---\n  duration_ms: 0.017959\n  type: 'test'\n  ...\nok 29 - identity_28\n  ---\n  duration_ms: 0.017708\n  type: 'test'\n  ...\nok 30 - identity_29\n  ---\n  duration_ms: 0.017792\n  type: 'test'\n  ...\n# Subtest: failing_identity\nnot ok 31 - failing_identity\n  ---\n  duration_ms: 0.498125\n  type: 'test'\n  location: '/private/tmp/rtk-live-token-measure/fixture/fixture.test.mjs:32:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    ASSERT_PRESERVE\n    \n    4 !== 9\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: 9\n  actual: 4\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///private/tmp/rtk-live-token-measure/fixture/fixture.test.mjs:32:39)\n    Test.runInAsyncScope (node:async_hooks:226:14)\n    Test.run (node:internal/test_runner/test:1397:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:969:18)\n    Test.postRun (node:internal/test_runner/test:1537:19)\n    Test.run (node:internal/test_runner/test:1462:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:969:7)\n  ...\n1..31\n# tests 31\n# suites 0\n# pass 30\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 53.91225\n"
+    }
+  }
+}

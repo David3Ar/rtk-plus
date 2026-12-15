@@ -1,0 +1,858 @@
+{
+  "backtraceGraph" : 
+  {
+    "commands" : 
+    [
+      "add_test"
+    ],
+    "files" : 
+    [
+      "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/project with spaces/long_directory/compiler_diagnostic_examples/CMakeLists.txt"
+    ],
+    "nodes" : 
+    [
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 7,
+        "parent" : 0
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 8,
+        "parent" : 2
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 9,
+        "parent" : 4
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 10,
+        "parent" : 6
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 11,
+        "parent" : 8
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 12,
+        "parent" : 10
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 13,
+        "parent" : 12
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 14,
+        "parent" : 14
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 15,
+        "parent" : 16
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 16,
+        "parent" : 18
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 17,
+        "parent" : 20
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 18,
+        "parent" : 22
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 19,
+        "parent" : 24
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 20,
+        "parent" : 26
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 21,
+        "parent" : 28
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 22,
+        "parent" : 30
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 23,
+        "parent" : 32
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 24,
+        "parent" : 34
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 25,
+        "parent" : 36
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 26,
+        "parent" : 38
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 27,
+        "parent" : 40
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 28,
+        "parent" : 42
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 29,
+        "parent" : 44
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 30,
+        "parent" : 46
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 31,
+        "parent" : 48
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 32,
+        "parent" : 50
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 33,
+        "parent" : 52
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 34,
+        "parent" : 54
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 35,
+        "parent" : 56
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 36,
+        "parent" : 58
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 37,
+        "parent" : 60
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 38,
+        "parent" : 62
+      },
+      {
+        "file" : 0
+      },
+      {
+        "command" : 0,
+        "file" : 0,
+        "line" : 40,
+        "parent" : 64
+      }
+    ]
+  },
+  "kind" : "ctestInfo",
+  "tests" : 
+  [
+    {
+      "backtrace" : 1,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_00",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 3,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_01",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 5,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_02",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 7,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_03",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 9,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_04",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 11,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_05",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 13,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_06",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 15,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_07",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 17,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_08",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 19,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_09",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 21,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_10",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 23,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_11",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 25,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_12",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 27,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_13",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 29,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_14",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 31,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_15",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 33,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_16",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 35,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_17",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 37,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_18",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 39,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_19",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 41,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_20",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 43,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_21",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 45,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_22",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 47,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_23",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 49,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_24",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 51,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_25",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 53,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_26",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 55,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_27",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 57,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_28",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 59,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "descriptive_successful_test_identity_number_29",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 61,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "fail"
+      ],
+      "name" : "failure_identity",
+      "properties" : 
+      [
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 63,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "skip"
+      ],
+      "name" : "skipped_identity",
+      "properties" : 
+      [
+        {
+          "name" : "SKIP_RETURN_CODE",
+          "value" : 77
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    },
+    {
+      "backtrace" : 65,
+      "command" : 
+      [
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build/fixture",
+        "pass"
+      ],
+      "name" : "disabled_identity",
+      "properties" : 
+      [
+        {
+          "name" : "DISABLED",
+          "value" : true
+        },
+        {
+          "name" : "WORKING_DIRECTORY",
+          "value" : "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-cmake-check-mvziszwo/build"
+        }
+      ]
+    }
+  ],
+  "version" : 
+  {
+    "major" : 1,
+    "minor" : 0
+  }
+}

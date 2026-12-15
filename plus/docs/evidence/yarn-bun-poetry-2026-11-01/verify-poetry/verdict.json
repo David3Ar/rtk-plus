@@ -1,0 +1,113 @@
+{
+  "scope": "Independent read-only Poetry verification; no tracked edits; no install/test mutation rerun",
+  "source_sha256": {
+    "/tmp/rtk-sol-managers-20261101/continued/results.json": "5d1beef09e5d77acc9bf9763307cf7c5588e14952391f32602ff4fb5f5871fbc",
+    "/tmp/rtk-poetry-audit-20261101/audit.json": "45deed4454b7e4ba008b32ee7c55d441c2cab05b1259c8d6c0edce21040bec90",
+    "~/.codex/skills/rtk/scripts/package_routes.py": "05bf519b9baba7b8e3671083655ffa50f8b6b247a852cded97af3e77750e0b4f",
+    "~/.codex/skills/rtk/scripts/package_args.py": "2f7f03514d47414ebf079444396efaaa829548fd48600a66dbfbabeb18a1e8b2",
+    "~/.codex/skills/rtk/scripts/manager_evidence.py": "5efc563effed11a5f62896f9e1713261a98a57e33f0d50efdd616a4a3f24760b",
+    "~/.codex/skills/rtk/scripts/hook.py": "16d430703e40a6ca0adfce605f9b974e12588e0eb9cbd8a7074c0e17b20367bc",
+    "~/.codex/skills/rtk/scripts/exact_routes.py": "66d9f623714e53ed23f9db82f2d2d2b8d170c2318d567f1022269aaf94427c46",
+    "~/.codex/skills/rtk/scripts/prefix_output.py": "a8fcd9fb191d0d46a244704ace230f2ae1cab3772a879fc4c751aeaf3c128971"
+  },
+  "sol_adapter_hashes_match_current": true,
+  "sol_poetry_replay": {
+    "cases": 7,
+    "all_exact": true,
+    "details_file": "/tmp/rtk-poetry-verify-20261101/sol-replay-and-boundaries.json",
+    "sha256": "b6ea5075eab3e2b85c1cb015ed27a702db90c5dc40cb11ab6ebb8054d7ae1fdb",
+    "case_results": [
+      {
+        "case": "poetry-version",
+        "native_route": true,
+        "status": 0,
+        "counter": 1,
+        "stdout_sha256": "6053e60da2870e4e6ec4cd2f7bbadb88613963a45c22e31f7b7eb1ba30e8a969",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "both_decoders_exact": true
+      },
+      {
+        "case": "poetry-install-local",
+        "native_route": false,
+        "status": 0,
+        "counter": 1,
+        "stdout_sha256": "981a475c5d3b7e19010045bdb50e68737938f91f52d79246fff8bcf42ed6e097",
+        "stderr_sha256": "b44d6538fb573989b3a0eeed65fb15fc3f91aedba2bc48d9e81da1c243d78992",
+        "both_decoders_exact": true
+      },
+      {
+        "case": "poetry-sync-local",
+        "native_route": false,
+        "status": 0,
+        "counter": 1,
+        "stdout_sha256": "cbaa0a41438f0f2474316e7c1c2c4f5a11e49b5fc1f05a1761d0f944144f65b9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "both_decoders_exact": true
+      },
+      {
+        "case": "poetry-ruff-20-errors",
+        "native_route": false,
+        "status": 1,
+        "counter": 1,
+        "stdout_sha256": "f4b25a8af6e6ae3f2c86392a37db285d80abf5665bcc290b45bc22af1e4ad69b",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "both_decoders_exact": true
+      },
+      {
+        "case": "poetry-ruff-json-native",
+        "native_route": true,
+        "status": 1,
+        "counter": 1,
+        "stdout_sha256": "d65033681e6043e9640baf9efc9ca774d46540e156776bdd9f39de404e372e79",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "both_decoders_exact": true
+      },
+      {
+        "case": "poetry-pytest-pass",
+        "native_route": false,
+        "status": 0,
+        "counter": 1,
+        "stdout_sha256": "644ac1f0527fcfd675736f09d6c96b5515c306fcdf2b3e79380b748253f4a09f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "both_decoders_exact": true
+      },
+      {
+        "case": "poetry-pytest-failure",
+        "native_route": false,
+        "status": 1,
+        "counter": 1,
+        "stdout_sha256": "4003b1fd1d71096c257d62541ebc44bb0c1c37c6e661790b73bf285bc2823bc9",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "both_decoders_exact": true
+      }
+    ]
+  },
+  "original_luna_audit": {
+    "native_invocations": 15,
+    "all_stream_text_and_base64_hashes_verified": true,
+    "frozen_roundtrip_records_recomputed": 90,
+    "all_current_package_and_exact_expansions_exact": true,
+    "candidate_package_saving_streams": 0,
+    "initial_poetry_install_download_failure_preserved": true,
+    "successful_isolated_poetry_setup_recorded": true,
+    "details_file": "/tmp/rtk-poetry-verify-20261101/original-audit-check.json",
+    "sha256": "4ad2851fb96212d921d7ca32da6df4ccaa18e19ae7a6453f4eea015777ea7dba"
+  },
+  "boundary_review": {
+    "routing_probes": 12,
+    "all_expected_classifications_match": true,
+    "roundtrip_probes": 9,
+    "all_package_and_exact_roundtrips_match": true,
+    "unprefixed_live_routing": "not performed by this verifier; root handles live call"
+  },
+  "module_tests": {
+    "command": "PYTHONPATH=~/.codex/skills/rtk/scripts python3 -m unittest -v test_manager_routes test_package_routes",
+    "result": "10 passed"
+  },
+  "limitations": [
+    "Only Poetry 2.5.1 is represented in the real frozen records.",
+    "No new Poetry native project jobs were run; existing Luna and Sol captures were independently validated.",
+    "Current package compaction adds no savings to the original small Poetry audit streams; Sol repeated Ruff concise diagnostics record 3344→1448 bytes (679→440 tokens in its tokenizer record).",
+    "No user project or global Poetry configuration was invoked."
+  ]
+}

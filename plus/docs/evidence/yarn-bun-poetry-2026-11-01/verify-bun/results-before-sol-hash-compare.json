@@ -1,0 +1,2869 @@
+{
+  "audit": "Independent Luna cross-domain verification of Bun routes",
+  "date": "2026-11-01T10:35:32Z",
+  "project": "~/.codex/skills",
+  "sources": {
+    "original_luna": "/tmp/rtk-bun-audit-20261101/audit.json",
+    "sol_capture": "/tmp/rtk-sol-managers-20261101/continued/results.json"
+  },
+  "source_tool_versions": {
+    "yarn-berry": {
+      "executable": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/aliases/yarn-berry/yarn",
+      "target": "/private/tmp/rtk-yarn-audit-20261101/yarn-berry/node_modules/@yarnpkg/cli-dist/bin/yarn.js",
+      "output": "4.18.1\n"
+    },
+    "bun": {
+      "executable": "/tmp/rtk-bun-audit-20261101/bin/bun",
+      "target": "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+      "output": "1.4.4\n"
+    },
+    "poetry": {
+      "executable": "/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+      "target": "/private/tmp/rtk-poetry-audit-20261101/uv-tools/poetry/bin/poetry",
+      "output": "Poetry (version 2.5.1)\n"
+    }
+  },
+  "original_bun_version": {
+    "version": {
+      "status": 0,
+      "stdout_b64": "MS40LjQK",
+      "stderr_b64": ""
+    },
+    "revision": {
+      "status": 0,
+      "stdout_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+      "stderr_b64": ""
+    }
+  },
+  "method": "Frozen raw streams only. Every replay uses exact hook argv with its executable slot replaced by an absolute one-shot shim named exactly bun; Bun itself is never invoked.",
+  "superseded_replay_incident": {
+    "superseded_verdict": {
+      "summary": {
+        "source_case_count": 29,
+        "replayed_cases": 29,
+        "all_hook_argv_exact": true,
+        "all_one_shot_counters_once": true,
+        "all_statuses_exact": true,
+        "all_streams_expand_exact_via_package_routes": true,
+        "all_streams_expand_exact_via_exact_routes": true,
+        "filtered_case_count": 19,
+        "native_case_count": 10,
+        "native_offset_counts": {
+          "0": 10,
+          "2": 19
+        },
+        "native_bytes_total": 10259,
+        "filtered_bytes_total": 10259,
+        "byte_savings_total": 0,
+        "all_route_probes_match_current_package_eligibility": true,
+        "all_codec_edges_exact": true
+      },
+      "results_file": "/private/tmp/rtk-bun-verify-20261101/results.json"
+    },
+    "valid": false,
+    "cause": "The first replay used a shim named bun-once-shim. exact_routes.main reclassified that basename as an unsupported tool and passed raw output through, so byte-perfect expansion checks were vacuous.",
+    "fix": "The corrected replay names the absolute shim exactly bun, asserts the shim command remains route-eligible, and compares each filtered stream byte-for-byte with package_routes.compact(raw)."
+  },
+  "cases": [
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-version",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--version"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--version"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/000-sol-manager-capture-bun-version/bun",
+        "--version"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/000-sol-manager-capture-bun-version/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "filtered_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "package_compact_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "native_bytes": 6,
+          "filtered_bytes": 6,
+          "package_compact_bytes": 6,
+          "filtered_matches_package_compact": true,
+          "native_b64": "MS40LjQK",
+          "filtered_b64": "MS40LjQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "expanded_exact_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35"
+        },
+        "stderr": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-install-lifecycle",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun-cache"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun-cache",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun-cache"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/001-sol-manager-capture-bun-install-lifecycle/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun-cache"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/001-sol-manager-capture-bun-install-lifecycle/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "3772ce1e10c9b05550030fe8e10ea2be9da23d548dc82f18bd848d0155b7213c",
+          "filtered_sha256": "3772ce1e10c9b05550030fe8e10ea2be9da23d548dc82f18bd848d0155b7213c",
+          "package_compact_sha256": "3772ce1e10c9b05550030fe8e10ea2be9da23d548dc82f18bd848d0155b7213c",
+          "native_bytes": 101,
+          "filtered_bytes": 101,
+          "package_compact_bytes": 101,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1sb2NhbC1tYW5hZ2VyQC4uL2J1bi1kZXBlbmRlbmN5CgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs3NC4wMG1zXQo=",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1sb2NhbC1tYW5hZ2VyQC4uL2J1bi1kZXBlbmRlbmN5CgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs3NC4wMG1zXQo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "3772ce1e10c9b05550030fe8e10ea2be9da23d548dc82f18bd848d0155b7213c",
+          "expanded_exact_sha256": "3772ce1e10c9b05550030fe8e10ea2be9da23d548dc82f18bd848d0155b7213c"
+        },
+        "stderr": {
+          "native_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "filtered_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "package_compact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "native_bytes": 15,
+          "filtered_bytes": 15,
+          "package_compact_bytes": 15,
+          "filtered_matches_package_compact": true,
+          "native_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "filtered_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "expanded_exact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-install-untrusted-default",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun-untrusted",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun install",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/002-sol-manager-capture-bun-install-untrusted-default/bun",
+        "install"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/002-sol-manager-capture-bun-install-untrusted-default/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "87ccce2aac7ef664280f360ab1ebd1188aa4f227c040e6b77db543a372f62aa9",
+          "filtered_sha256": "87ccce2aac7ef664280f360ab1ebd1188aa4f227c040e6b77db543a372f62aa9",
+          "package_compact_sha256": "87ccce2aac7ef664280f360ab1ebd1188aa4f227c040e6b77db543a372f62aa9",
+          "native_bytes": 160,
+          "filtered_bytes": 160,
+          "package_compact_bytes": 160,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1sb2NhbC1tYW5hZ2VyQC4uL2J1bi1kZXBlbmRlbmN5CgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs0LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1sb2NhbC1tYW5hZ2VyQC4uL2J1bi1kZXBlbmRlbmN5CgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs0LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "87ccce2aac7ef664280f360ab1ebd1188aa4f227c040e6b77db543a372f62aa9",
+          "expanded_exact_sha256": "87ccce2aac7ef664280f360ab1ebd1188aa4f227c040e6b77db543a372f62aa9"
+        },
+        "stderr": {
+          "native_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "filtered_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "package_compact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "native_bytes": 15,
+          "filtered_bytes": 15,
+          "package_compact_bytes": 15,
+          "filtered_matches_package_compact": true,
+          "native_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "filtered_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "expanded_exact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-run-build",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run build ARG_ONE ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/003-sol-manager-capture-bun-run-build/bun",
+        "run",
+        "build",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/003-sol-manager-capture-bun-run-build/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "filtered_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "package_compact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "native_bytes": 66,
+          "filtered_bytes": 66,
+          "package_compact_bytes": 66,
+          "filtered_matches_package_compact": true,
+          "native_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "filtered_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "expanded_exact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb"
+        },
+        "stderr": {
+          "native_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "filtered_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "package_compact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "native_bytes": 65,
+          "filtered_bytes": 65,
+          "package_compact_bytes": 65,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "filtered_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "expanded_exact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-run-test",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run test ARG_ONE ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/004-sol-manager-capture-bun-run-test/bun",
+        "run",
+        "test",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/004-sol-manager-capture-bun-run-test/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "filtered_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "package_compact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "native_bytes": 66,
+          "filtered_bytes": 66,
+          "package_compact_bytes": 66,
+          "filtered_matches_package_compact": true,
+          "native_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "filtered_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "expanded_exact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb"
+        },
+        "stderr": {
+          "native_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "filtered_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "package_compact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "native_bytes": 65,
+          "filtered_bytes": 65,
+          "package_compact_bytes": 65,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "filtered_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "expanded_exact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-run-lint",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run lint ARG_ONE ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/005-sol-manager-capture-bun-run-lint/bun",
+        "run",
+        "lint",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/005-sol-manager-capture-bun-run-lint/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "filtered_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "package_compact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "native_bytes": 66,
+          "filtered_bytes": 66,
+          "package_compact_bytes": 66,
+          "filtered_matches_package_compact": true,
+          "native_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "filtered_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "expanded_exact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb"
+        },
+        "stderr": {
+          "native_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "filtered_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "package_compact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "native_bytes": 65,
+          "filtered_bytes": 65,
+          "package_compact_bytes": 65,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "filtered_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "expanded_exact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-run-typecheck",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run typecheck ARG_ONE ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/006-sol-manager-capture-bun-run-typecheck/bun",
+        "run",
+        "typecheck",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/006-sol-manager-capture-bun-run-typecheck/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "filtered_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "package_compact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "native_bytes": 66,
+          "filtered_bytes": 66,
+          "package_compact_bytes": 66,
+          "filtered_matches_package_compact": true,
+          "native_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "filtered_b64": "Q0hJTERfQVJHVj1bIkFSR19PTkUiLCJBUkdfVFdPIl0KQ0hJTERfRU5WPUZPUldBUkRFRApDSElMRF9TVERPVVQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb",
+          "expanded_exact_sha256": "f58d43fcc8b197a9934c4fe1062374e282996358359f91dfa37fd51ac81553cb"
+        },
+        "stderr": {
+          "native_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "filtered_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "package_compact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "native_bytes": 65,
+          "filtered_bytes": 65,
+          "package_compact_bytes": 65,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "filtered_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX09ORSBBUkdfVFdPCkNISUxEX1NUREVSUgo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e",
+          "expanded_exact_sha256": "e23e68d89339c1e3e1f5bd3a181686a2b1b0965eda9d3a3b30db8e5cd4207d7e"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-run-build-other-separator",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "--",
+        "ARG_AFTER_SEPARATOR"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run build -- ARG_AFTER_SEPARATOR",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "--",
+        "ARG_AFTER_SEPARATOR"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/007-sol-manager-capture-bun-run-build-other-separator/bun",
+        "run",
+        "build",
+        "--",
+        "ARG_AFTER_SEPARATOR"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/007-sol-manager-capture-bun-run-build-other-separator/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "3f5fa61e98be8c50111935fe9733abd34980ffd60531e1a377b9e67efd03c12d",
+          "filtered_sha256": "3f5fa61e98be8c50111935fe9733abd34980ffd60531e1a377b9e67efd03c12d",
+          "package_compact_sha256": "3f5fa61e98be8c50111935fe9733abd34980ffd60531e1a377b9e67efd03c12d",
+          "native_bytes": 68,
+          "filtered_bytes": 68,
+          "package_compact_bytes": 68,
+          "filtered_matches_package_compact": true,
+          "native_b64": "Q0hJTERfQVJHVj1bIkFSR19BRlRFUl9TRVBBUkFUT1IiXQpDSElMRF9FTlY9Rk9SV0FSREVECkNISUxEX1NURE9VVAo=",
+          "filtered_b64": "Q0hJTERfQVJHVj1bIkFSR19BRlRFUl9TRVBBUkFUT1IiXQpDSElMRF9FTlY9Rk9SV0FSREVECkNISUxEX1NURE9VVAo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "3f5fa61e98be8c50111935fe9733abd34980ffd60531e1a377b9e67efd03c12d",
+          "expanded_exact_sha256": "3f5fa61e98be8c50111935fe9733abd34980ffd60531e1a377b9e67efd03c12d"
+        },
+        "stderr": {
+          "native_sha256": "f0290351243c266645ab03220d32bc544dd53999c5065bddfd06df2bcb12577e",
+          "filtered_sha256": "f0290351243c266645ab03220d32bc544dd53999c5065bddfd06df2bcb12577e",
+          "package_compact_sha256": "f0290351243c266645ab03220d32bc544dd53999c5065bddfd06df2bcb12577e",
+          "native_bytes": 69,
+          "filtered_bytes": 69,
+          "package_compact_bytes": 69,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX0FGVEVSX1NFUEFSQVRPUgpDSElMRF9TVERFUlIK",
+          "filtered_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMgQVJHX0FGVEVSX1NFUEFSQVRPUgpDSElMRF9TVERFUlIK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "f0290351243c266645ab03220d32bc544dd53999c5065bddfd06df2bcb12577e",
+          "expanded_exact_sha256": "f0290351243c266645ab03220d32bc544dd53999c5065bddfd06df2bcb12577e"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-child-failure",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 23,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run build",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/008-sol-manager-capture-bun-child-failure/bun",
+        "run",
+        "build"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/008-sol-manager-capture-bun-child-failure/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 23,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "7ea8265f56f8473bfb413620fa9387bcfac3c1c333bf6f378e0429f29d53b77b",
+          "filtered_sha256": "7ea8265f56f8473bfb413620fa9387bcfac3c1c333bf6f378e0429f29d53b77b",
+          "package_compact_sha256": "7ea8265f56f8473bfb413620fa9387bcfac3c1c333bf6f378e0429f29d53b77b",
+          "native_bytes": 47,
+          "filtered_bytes": 47,
+          "package_compact_bytes": 47,
+          "filtered_matches_package_compact": true,
+          "native_b64": "Q0hJTERfQVJHVj1bXQpDSElMRF9FTlY9Rk9SV0FSREVECkNISUxEX1NURE9VVAo=",
+          "filtered_b64": "Q0hJTERfQVJHVj1bXQpDSElMRF9FTlY9Rk9SV0FSREVECkNISUxEX1NURE9VVAo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "7ea8265f56f8473bfb413620fa9387bcfac3c1c333bf6f378e0429f29d53b77b",
+          "expanded_exact_sha256": "7ea8265f56f8473bfb413620fa9387bcfac3c1c333bf6f378e0429f29d53b77b"
+        },
+        "stderr": {
+          "native_sha256": "aa882cfa7f65ce33e392859a8b7a48950d6aab5269cd2af34d8a224042002cd4",
+          "filtered_sha256": "aa882cfa7f65ce33e392859a8b7a48950d6aab5269cd2af34d8a224042002cd4",
+          "package_compact_sha256": "aa882cfa7f65ce33e392859a8b7a48950d6aab5269cd2af34d8a224042002cd4",
+          "native_bytes": 91,
+          "filtered_bytes": 91,
+          "package_compact_bytes": 91,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMKQ0hJTERfU1RERVJSCmVycm9yOiBzY3JpcHQgImJ1aWxkIiBleGl0ZWQgd2l0aCBjb2RlIDIzCg==",
+          "filtered_b64": "JCAvb3B0L2hvbWVicmV3L2Jpbi9ub2RlIHNjcmlwdC5janMKQ0hJTERfU1RERVJSCmVycm9yOiBzY3JpcHQgImJ1aWxkIiBleGl0ZWQgd2l0aCBjb2RlIDIzCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "aa882cfa7f65ce33e392859a8b7a48950d6aab5269cd2af34d8a224042002cd4",
+          "expanded_exact_sha256": "aa882cfa7f65ce33e392859a8b7a48950d6aab5269cd2af34d8a224042002cd4"
+        }
+      }
+    },
+    {
+      "source": "sol-manager-capture",
+      "case": "bun-typecheck-25-errors",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck"
+      ],
+      "native_cwd_recorded": "/var/folders/4c/gd1fkq4s74x_w3dx9s8r_6k40000gn/T/rtk-manager-fixtures-daadr4mo/bun",
+      "replay_cwd": "/private/tmp/rtk-bun-verify-20261101/replay-cwd",
+      "cwd_substituted": true,
+      "status_expected": 1,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun run typecheck",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/009-sol-manager-capture-bun-typecheck-25-errors/bun",
+        "run",
+        "typecheck"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/009-sol-manager-capture-bun-typecheck-25-errors/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 1,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "cb7185825693f147f011a34593d237ea1102bffa0e8baf2990434b025c9277b3",
+          "filtered_sha256": "babd6057cd0222e3a1153fc5062729afc79eea9678855dbe200c226f33f3637e",
+          "package_compact_sha256": "babd6057cd0222e3a1153fc5062729afc79eea9678855dbe200c226f33f3637e",
+          "native_bytes": 3816,
+          "filtered_bytes": 2028,
+          "package_compact_bytes": 2028,
+          "filtered_matches_package_compact": true,
+          "native_b64": "bG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDEsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpsb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L3JlcGVhdGVkX2RpYWdub3N0aWNfZmlsZW5hbWVfZm9yX21hbmFnZXJfZXZpZGVuY2UudHMoMiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCmxvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvcmVwZWF0ZWRfZGlhZ25vc3RpY19maWxlbmFtZV9mb3JfbWFuYWdlcl9ldmlkZW5jZS50cygzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDQsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpsb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L3JlcGVhdGVkX2RpYWdub3N0aWNfZmlsZW5hbWVfZm9yX21hbmFnZXJfZXZpZGVuY2UudHMoNSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCmxvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvcmVwZWF0ZWRfZGlhZ25vc3RpY19maWxlbmFtZV9mb3JfbWFuYWdlcl9ldmlkZW5jZS50cyg2LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDcsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpsb25nX3NoYXJlZF9zb3VyY2VfZGlyZWN0b3J5L3JlcGVhdGVkX2RpYWdub3N0aWNfZmlsZW5hbWVfZm9yX21hbmFnZXJfZXZpZGVuY2UudHMoOCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCmxvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvcmVwZWF0ZWRfZGlhZ25vc3RpY19maWxlbmFtZV9mb3JfbWFuYWdlcl9ldmlkZW5jZS50cyg5LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDEwLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDExLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDEyLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDEzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDE0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDE1LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDE2LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDE3LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDE4LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDE5LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDIwLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDIxLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDIyLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDIzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDI0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzKDI1LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4K",
+          "filtered_b64": "UlRLLVBSRUZJWC12MSB0eXBlc2NyaXB0IChleHBhbmQgQE46IGF0IGxpbmUgc3RhcnQ7IG90aGVyIGxpbmVzIHVuY2hhbmdlZCkKQDA9Imxvbmdfc2hhcmVkX3NvdXJjZV9kaXJlY3RvcnkvcmVwZWF0ZWRfZGlhZ25vc3RpY19maWxlbmFtZV9mb3JfbWFuYWdlcl9ldmlkZW5jZS50cyIKQDA6KDEsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpAMDooMiw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCkAwOigzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDQsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpAMDooNSw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCkAwOig2LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDcsNyk6IGVycm9yIFRTMjMyMjogVHlwZSAnc3RyaW5nJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdudW1iZXInLgpAMDooOCw3KTogZXJyb3IgVFMyMzIyOiBUeXBlICdzdHJpbmcnIGlzIG5vdCBhc3NpZ25hYmxlIHRvIHR5cGUgJ251bWJlcicuCkAwOig5LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDEwLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDExLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDEyLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDEzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE1LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE2LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE3LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE4LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDE5LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIwLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIxLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIyLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDIzLDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDI0LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4KQDA6KDI1LDcpOiBlcnJvciBUUzIzMjI6IFR5cGUgJ3N0cmluZycgaXMgbm90IGFzc2lnbmFibGUgdG8gdHlwZSAnbnVtYmVyJy4K",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "cb7185825693f147f011a34593d237ea1102bffa0e8baf2990434b025c9277b3",
+          "expanded_exact_sha256": "cb7185825693f147f011a34593d237ea1102bffa0e8baf2990434b025c9277b3"
+        },
+        "stderr": {
+          "native_sha256": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e",
+          "filtered_sha256": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e",
+          "package_compact_sha256": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e",
+          "native_bytes": 247,
+          "filtered_bytes": 247,
+          "package_compact_bytes": 247,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCAvVXNlcnMvZGF2aWRlX2FpLWxhYi8uYWdlbnRzL2hhcm5lc3Mtc2tpbGxzL3Rvb2xib3gvbm9kZS9ub2RlX21vZHVsZXMvLmJpbi90c2MgLS1ub0VtaXQgLS1wcmV0dHkgZmFsc2UgLS1pZ25vcmVDb25maWcgbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzCmVycm9yOiBzY3JpcHQgInR5cGVjaGVjayIgZXhpdGVkIHdpdGggY29kZSAxCg==",
+          "filtered_b64": "JCAvVXNlcnMvZGF2aWRlX2FpLWxhYi8uYWdlbnRzL2hhcm5lc3Mtc2tpbGxzL3Rvb2xib3gvbm9kZS9ub2RlX21vZHVsZXMvLmJpbi90c2MgLS1ub0VtaXQgLS1wcmV0dHkgZmFsc2UgLS1pZ25vcmVDb25maWcgbG9uZ19zaGFyZWRfc291cmNlX2RpcmVjdG9yeS9yZXBlYXRlZF9kaWFnbm9zdGljX2ZpbGVuYW1lX2Zvcl9tYW5hZ2VyX2V2aWRlbmNlLnRzCmVycm9yOiBzY3JpcHQgInR5cGVjaGVjayIgZXhpdGVkIHdpdGggY29kZSAxCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e",
+          "expanded_exact_sha256": "15dc4d0538297827dad8280fd1fb3ec4bceb7a62278ac3ac3c4552d17a09a19e"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_version",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--version"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--version"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/010-original-luna-native-capture-bun_version/bun",
+        "--version"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/010-original-luna-native-capture-bun_version/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "filtered_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "package_compact_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "native_bytes": 6,
+          "filtered_bytes": 6,
+          "package_compact_bytes": 6,
+          "filtered_matches_package_compact": true,
+          "native_b64": "MS40LjQK",
+          "filtered_b64": "MS40LjQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35",
+          "expanded_exact_sha256": "d03d8b268b4171328ac2458ce8ca82d69a1fde38469d4e4faae4f8fa8d8a5e35"
+        },
+        "stderr": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_revision",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--revision"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--revision"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/011-original-luna-native-capture-bun_revision/bun",
+        "--revision"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/011-original-luna-native-capture-bun_revision/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "2cfd7e67a3065493fa89b8145236aa7766b93fe6cdcab653845cc241708ee865",
+          "filtered_sha256": "2cfd7e67a3065493fa89b8145236aa7766b93fe6cdcab653845cc241708ee865",
+          "package_compact_sha256": "2cfd7e67a3065493fa89b8145236aa7766b93fe6cdcab653845cc241708ee865",
+          "native_bytes": 16,
+          "filtered_bytes": 16,
+          "package_compact_bytes": 16,
+          "filtered_matches_package_compact": true,
+          "native_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+          "filtered_b64": "MS40LjQrMzhhZmVlNmM4Cg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "2cfd7e67a3065493fa89b8145236aa7766b93fe6cdcab653845cc241708ee865",
+          "expanded_exact_sha256": "2cfd7e67a3065493fa89b8145236aa7766b93fe6cdcab653845cc241708ee865"
+        },
+        "stderr": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "install_untrusted_lifecycle",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/install-untrusted",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/install-untrusted",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /private/tmp/rtk-bun-audit-20261101/bun-cache",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/012-original-luna-native-capture-install_untrusted_lifecycle/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/012-original-luna-native-capture-install_untrusted_lifecycle/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "6b486aef0d8ca6efdf33a3c38cda0582b5bc013b6fbb1f55f79ca95aec9c81cc",
+          "filtered_sha256": "6b486aef0d8ca6efdf33a3c38cda0582b5bc013b6fbb1f55f79ca95aec9c81cc",
+          "package_compact_sha256": "6b486aef0d8ca6efdf33a3c38cda0582b5bc013b6fbb1f55f79ca95aec9c81cc",
+          "native_bytes": 175,
+          "filtered_bytes": 175,
+          "package_compact_bytes": 175,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFszLjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFszLjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "6b486aef0d8ca6efdf33a3c38cda0582b5bc013b6fbb1f55f79ca95aec9c81cc",
+          "expanded_exact_sha256": "6b486aef0d8ca6efdf33a3c38cda0582b5bc013b6fbb1f55f79ca95aec9c81cc"
+        },
+        "stderr": {
+          "native_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "filtered_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "package_compact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "native_bytes": 15,
+          "filtered_bytes": 15,
+          "package_compact_bytes": 15,
+          "filtered_matches_package_compact": true,
+          "native_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "filtered_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "expanded_exact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "install_trusted_lifecycle",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/install-trusted",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/install-trusted",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /private/tmp/rtk-bun-audit-20261101/bun-cache",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/013-original-luna-native-capture-install_trusted_lifecycle/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/013-original-luna-native-capture-install_trusted_lifecycle/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "1873a921697c2a39e92adf94383c9a1dbc2e62a8a2202b8fb58883145befb897",
+          "filtered_sha256": "1873a921697c2a39e92adf94383c9a1dbc2e62a8a2202b8fb58883145befb897",
+          "package_compact_sha256": "1873a921697c2a39e92adf94383c9a1dbc2e62a8a2202b8fb58883145befb897",
+          "native_bytes": 116,
+          "filtered_bytes": 116,
+          "package_compact_bytes": 116,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFsxNi4wMG1zXQo=",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFsxNi4wMG1zXQo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "1873a921697c2a39e92adf94383c9a1dbc2e62a8a2202b8fb58883145befb897",
+          "expanded_exact_sha256": "1873a921697c2a39e92adf94383c9a1dbc2e62a8a2202b8fb58883145befb897"
+        },
+        "stderr": {
+          "native_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "filtered_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "package_compact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "native_bytes": 15,
+          "filtered_bytes": 15,
+          "package_compact_bytes": 15,
+          "filtered_matches_package_compact": true,
+          "native_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "filtered_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "expanded_exact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "install_missing_local_package",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/install-missing",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/install-missing",
+      "cwd_substituted": false,
+      "status_expected": 1,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /private/tmp/rtk-bun-audit-20261101/bun-cache",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/014-original-luna-native-capture-install_missing_local_package/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/private/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/014-original-luna-native-capture-install_missing_local_package/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 1,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "filtered_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "package_compact_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "native_bytes": 31,
+          "filtered_bytes": 31,
+          "package_compact_bytes": 31,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "expanded_exact_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e"
+        },
+        "stderr": {
+          "native_sha256": "23dee6c36241944b47a618a96940cb14931c39c704bd264523c25920bb585353",
+          "filtered_sha256": "23dee6c36241944b47a618a96940cb14931c39c704bd264523c25920bb585353",
+          "package_compact_sha256": "23dee6c36241944b47a618a96940cb14931c39c704bd264523c25920bb585353",
+          "native_bytes": 166,
+          "filtered_bytes": 166,
+          "package_compact_bytes": 166,
+          "filtered_matches_package_compact": true,
+          "native_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL21pc3NpbmctbG9jYWwtcGFja2FnZSIgZGVwZW5kZW5jeSAicnRrLWJ1bi1taXNzaW5nIgplcnJvcjogcnRrLWJ1bi1taXNzaW5nQGZpbGU6Li4vbWlzc2luZy1sb2NhbC1wYWNrYWdlIGZhaWxlZCB0byByZXNvbHZlCg==",
+          "filtered_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL21pc3NpbmctbG9jYWwtcGFja2FnZSIgZGVwZW5kZW5jeSAicnRrLWJ1bi1taXNzaW5nIgplcnJvcjogcnRrLWJ1bi1taXNzaW5nQGZpbGU6Li4vbWlzc2luZy1sb2NhbC1wYWNrYWdlIGZhaWxlZCB0byByZXNvbHZlCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "23dee6c36241944b47a618a96940cb14931c39c704bd264523c25920bb585353",
+          "expanded_exact_sha256": "23dee6c36241944b47a618a96940cb14931c39c704bd264523c25920bb585353"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "run_build_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run build OUTER_ARG_ONE OUTER_ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/015-original-luna-native-capture-run_build_success/bun",
+        "run",
+        "build",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/015-original-luna-native-capture-run_build_success/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "66a5b1b6ceec5d00fe40d03a96456edec0d8ba7588a1e9588d7c14e2e841aebf",
+          "filtered_sha256": "66a5b1b6ceec5d00fe40d03a96456edec0d8ba7588a1e9588d7c14e2e841aebf",
+          "package_compact_sha256": "66a5b1b6ceec5d00fe40d03a96456edec0d8ba7588a1e9588d7c14e2e841aebf",
+          "native_bytes": 164,
+          "filtered_bytes": 164,
+          "package_compact_bytes": 164,
+          "filtered_matches_package_compact": true,
+          "native_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX09ORSIsIk9VVEVSX0FSR19UV08iXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQo=",
+          "filtered_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX09ORSIsIk9VVEVSX0FSR19UV08iXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "66a5b1b6ceec5d00fe40d03a96456edec0d8ba7588a1e9588d7c14e2e841aebf",
+          "expanded_exact_sha256": "66a5b1b6ceec5d00fe40d03a96456edec0d8ba7588a1e9588d7c14e2e841aebf"
+        },
+        "stderr": {
+          "native_sha256": "32f4ae04f2ec2a40e6dabb77c339e42ee5551b615571eedbe53428402970b5f5",
+          "filtered_sha256": "32f4ae04f2ec2a40e6dabb77c339e42ee5551b615571eedbe53428402970b5f5",
+          "package_compact_sha256": "32f4ae04f2ec2a40e6dabb77c339e42ee5551b615571eedbe53428402970b5f5",
+          "native_bytes": 108,
+          "filtered_bytes": 108,
+          "package_compact_bytes": 108,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfT05FIE9VVEVSX0FSR19UV08KQlVOX0JVSUxEX1dBUk5JTkdfTUFSS0VSIHByZXNlcnZlIHRoaXMgc3RkZXJyIGRpYWdub3N0aWMK",
+          "filtered_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfT05FIE9VVEVSX0FSR19UV08KQlVOX0JVSUxEX1dBUk5JTkdfTUFSS0VSIHByZXNlcnZlIHRoaXMgc3RkZXJyIGRpYWdub3N0aWMK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "32f4ae04f2ec2a40e6dabb77c339e42ee5551b615571eedbe53428402970b5f5",
+          "expanded_exact_sha256": "32f4ae04f2ec2a40e6dabb77c339e42ee5551b615571eedbe53428402970b5f5"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "run_test_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run test OUTER_ARG_ONE OUTER_ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/016-original-luna-native-capture-run_test_success/bun",
+        "run",
+        "test",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/016-original-luna-native-capture-run_test_success/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "8661370663b618913943b482cbe74901312c72a773b8da06026edb7a69232ee4",
+          "filtered_sha256": "8661370663b618913943b482cbe74901312c72a773b8da06026edb7a69232ee4",
+          "package_compact_sha256": "8661370663b618913943b482cbe74901312c72a773b8da06026edb7a69232ee4",
+          "native_bytes": 163,
+          "filtered_bytes": 163,
+          "package_compact_bytes": 163,
+          "filtered_matches_package_compact": true,
+          "native_b64": "QlVOX1RFU1RfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+          "filtered_b64": "QlVOX1RFU1RfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "8661370663b618913943b482cbe74901312c72a773b8da06026edb7a69232ee4",
+          "expanded_exact_sha256": "8661370663b618913943b482cbe74901312c72a773b8da06026edb7a69232ee4"
+        },
+        "stderr": {
+          "native_sha256": "a5b668c748787394c73b92e94da57344535fa1177db1789eb4dc6e2f4ae8724a",
+          "filtered_sha256": "a5b668c748787394c73b92e94da57344535fa1177db1789eb4dc6e2f4ae8724a",
+          "package_compact_sha256": "a5b668c748787394c73b92e94da57344535fa1177db1789eb4dc6e2f4ae8724a",
+          "native_bytes": 106,
+          "filtered_bytes": 106,
+          "package_compact_bytes": 106,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCBidW4gc2NyaXB0cy90ZXN0LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fVEVTVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+          "filtered_b64": "JCBidW4gc2NyaXB0cy90ZXN0LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fVEVTVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "a5b668c748787394c73b92e94da57344535fa1177db1789eb4dc6e2f4ae8724a",
+          "expanded_exact_sha256": "a5b668c748787394c73b92e94da57344535fa1177db1789eb4dc6e2f4ae8724a"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "run_lint_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run lint OUTER_ARG_ONE OUTER_ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/017-original-luna-native-capture-run_lint_success/bun",
+        "run",
+        "lint",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/017-original-luna-native-capture-run_lint_success/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "f74d42285d9921fe9e3dcbbaf3ea9f83ff33821d18ed5bacbed1e78faa1e5cc4",
+          "filtered_sha256": "f74d42285d9921fe9e3dcbbaf3ea9f83ff33821d18ed5bacbed1e78faa1e5cc4",
+          "package_compact_sha256": "f74d42285d9921fe9e3dcbbaf3ea9f83ff33821d18ed5bacbed1e78faa1e5cc4",
+          "native_bytes": 163,
+          "filtered_bytes": 163,
+          "package_compact_bytes": 163,
+          "filtered_matches_package_compact": true,
+          "native_b64": "QlVOX0xJTlRfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+          "filtered_b64": "QlVOX0xJTlRfU1VDQ0VTU19NQVJLRVIgeyJjd2QiOiIvcHJpdmF0ZS90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlIiwiYXJncyI6WyJPVVRFUl9BUkdfT05FIiwiT1VURVJfQVJHX1RXTyJdLCJlbnYiOiJCVU5fRU5WX01BUktFUl8yMDI2MTEwMSIsImNvdW50ZXIiOjF9Cg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "f74d42285d9921fe9e3dcbbaf3ea9f83ff33821d18ed5bacbed1e78faa1e5cc4",
+          "expanded_exact_sha256": "f74d42285d9921fe9e3dcbbaf3ea9f83ff33821d18ed5bacbed1e78faa1e5cc4"
+        },
+        "stderr": {
+          "native_sha256": "2046c409d0708fd5a967d0b6243b163265c4e1e1432cbdaf4d6d6bf8eda1e219",
+          "filtered_sha256": "2046c409d0708fd5a967d0b6243b163265c4e1e1432cbdaf4d6d6bf8eda1e219",
+          "package_compact_sha256": "2046c409d0708fd5a967d0b6243b163265c4e1e1432cbdaf4d6d6bf8eda1e219",
+          "native_bytes": 106,
+          "filtered_bytes": 106,
+          "package_compact_bytes": 106,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCBidW4gc2NyaXB0cy9saW50LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fTElOVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+          "filtered_b64": "JCBidW4gc2NyaXB0cy9saW50LmpzIE9VVEVSX0FSR19PTkUgT1VURVJfQVJHX1RXTwpCVU5fTElOVF9XQVJOSU5HX01BUktFUiBwcmVzZXJ2ZSB0aGlzIHN0ZGVyciBkaWFnbm9zdGljCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "2046c409d0708fd5a967d0b6243b163265c4e1e1432cbdaf4d6d6bf8eda1e219",
+          "expanded_exact_sha256": "2046c409d0708fd5a967d0b6243b163265c4e1e1432cbdaf4d6d6bf8eda1e219"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "run_typecheck_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run typecheck OUTER_ARG_ONE OUTER_ARG_TWO",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/018-original-luna-native-capture-run_typecheck_success/bun",
+        "run",
+        "typecheck",
+        "OUTER_ARG_ONE",
+        "OUTER_ARG_TWO"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/018-original-luna-native-capture-run_typecheck_success/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "bb1bff822a79975d297d41d62faadc106b4aa587e6d7e9bc4db26fc41d1c5b28",
+          "filtered_sha256": "bb1bff822a79975d297d41d62faadc106b4aa587e6d7e9bc4db26fc41d1c5b28",
+          "package_compact_sha256": "bb1bff822a79975d297d41d62faadc106b4aa587e6d7e9bc4db26fc41d1c5b28",
+          "native_bytes": 168,
+          "filtered_bytes": 168,
+          "package_compact_bytes": 168,
+          "filtered_matches_package_compact": true,
+          "native_b64": "QlVOX1RZUEVDSEVDS19TVUNDRVNTX01BUktFUiB7ImN3ZCI6Ii9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUiLCJhcmdzIjpbIk9VVEVSX0FSR19PTkUiLCJPVVRFUl9BUkdfVFdPIl0sImVudiI6IkJVTl9FTlZfTUFSS0VSXzIwMjYxMTAxIiwiY291bnRlciI6MX0K",
+          "filtered_b64": "QlVOX1RZUEVDSEVDS19TVUNDRVNTX01BUktFUiB7ImN3ZCI6Ii9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUiLCJhcmdzIjpbIk9VVEVSX0FSR19PTkUiLCJPVVRFUl9BUkdfVFdPIl0sImVudiI6IkJVTl9FTlZfTUFSS0VSXzIwMjYxMTAxIiwiY291bnRlciI6MX0K",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "bb1bff822a79975d297d41d62faadc106b4aa587e6d7e9bc4db26fc41d1c5b28",
+          "expanded_exact_sha256": "bb1bff822a79975d297d41d62faadc106b4aa587e6d7e9bc4db26fc41d1c5b28"
+        },
+        "stderr": {
+          "native_sha256": "95d18c66fd638488048be158b9307a92a8f54407ce40b0b5e369726b3939f958",
+          "filtered_sha256": "95d18c66fd638488048be158b9307a92a8f54407ce40b0b5e369726b3939f958",
+          "package_compact_sha256": "95d18c66fd638488048be158b9307a92a8f54407ce40b0b5e369726b3939f958",
+          "native_bytes": 116,
+          "filtered_bytes": 116,
+          "package_compact_bytes": 116,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCBidW4gc2NyaXB0cy90eXBlY2hlY2suanMgT1VURVJfQVJHX09ORSBPVVRFUl9BUkdfVFdPCkJVTl9UWVBFQ0hFQ0tfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwo=",
+          "filtered_b64": "JCBidW4gc2NyaXB0cy90eXBlY2hlY2suanMgT1VURVJfQVJHX09ORSBPVVRFUl9BUkdfVFdPCkJVTl9UWVBFQ0hFQ0tfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "95d18c66fd638488048be158b9307a92a8f54407ce40b0b5e369726b3939f958",
+          "expanded_exact_sha256": "95d18c66fd638488048be158b9307a92a8f54407ce40b0b5e369726b3939f958"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "run_build_child_failure",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_FAIL"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 23,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run build OUTER_ARG_FAIL",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "OUTER_ARG_FAIL"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/019-original-luna-native-capture-run_build_child_failure/bun",
+        "run",
+        "build",
+        "OUTER_ARG_FAIL"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/019-original-luna-native-capture-run_build_child_failure/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 23,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "2708dbb687aa457e6c8bf9ce8f0a5cf5c778d8a83c60d23f4ee8ea5bfdd94c4d",
+          "filtered_sha256": "2708dbb687aa457e6c8bf9ce8f0a5cf5c778d8a83c60d23f4ee8ea5bfdd94c4d",
+          "package_compact_sha256": "2708dbb687aa457e6c8bf9ce8f0a5cf5c778d8a83c60d23f4ee8ea5bfdd94c4d",
+          "native_bytes": 180,
+          "filtered_bytes": 180,
+          "package_compact_bytes": 180,
+          "filtered_matches_package_compact": true,
+          "native_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX0ZBSUwiXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERPVVQK",
+          "filtered_b64": "QlVOX0JVSUxEX1NVQ0NFU1NfTUFSS0VSIHsiY3dkIjoiL3ByaXZhdGUvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZSIsImFyZ3MiOlsiT1VURVJfQVJHX0ZBSUwiXSwiZW52IjoiQlVOX0VOVl9NQVJLRVJfMjAyNjExMDEiLCJjb3VudGVyIjoxfQpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERPVVQK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "2708dbb687aa457e6c8bf9ce8f0a5cf5c778d8a83c60d23f4ee8ea5bfdd94c4d",
+          "expanded_exact_sha256": "2708dbb687aa457e6c8bf9ce8f0a5cf5c778d8a83c60d23f4ee8ea5bfdd94c4d"
+        },
+        "stderr": {
+          "native_sha256": "02eaffe18a0135eaf1a136aaf685625ec2ea2b49dc3c8dd0436bc55abebb0231",
+          "filtered_sha256": "02eaffe18a0135eaf1a136aaf685625ec2ea2b49dc3c8dd0436bc55abebb0231",
+          "package_compact_sha256": "02eaffe18a0135eaf1a136aaf685625ec2ea2b49dc3c8dd0436bc55abebb0231",
+          "native_bytes": 168,
+          "filtered_bytes": 168,
+          "package_compact_bytes": 168,
+          "filtered_matches_package_compact": true,
+          "native_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfRkFJTApCVU5fQlVJTERfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERFUlIKZXJyb3I6IHNjcmlwdCAiYnVpbGQiIGV4aXRlZCB3aXRoIGNvZGUgMjMK",
+          "filtered_b64": "JCBidW4gc2NyaXB0cy9idWlsZC5qcyBPVVRFUl9BUkdfRkFJTApCVU5fQlVJTERfV0FSTklOR19NQVJLRVIgcHJlc2VydmUgdGhpcyBzdGRlcnIgZGlhZ25vc3RpYwpCVU5fQlVJTERfQ0hJTERfRkFJTFVSRV9TVERFUlIKZXJyb3I6IHNjcmlwdCAiYnVpbGQiIGV4aXRlZCB3aXRoIGNvZGUgMjMK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "02eaffe18a0135eaf1a136aaf685625ec2ea2b49dc3c8dd0436bc55abebb0231",
+          "expanded_exact_sha256": "02eaffe18a0135eaf1a136aaf685625ec2ea2b49dc3c8dd0436bc55abebb0231"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_test_pass_skip_custom_io",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/020-original-luna-native-capture-bun_test_pass_skip_custom_io/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/020-original-luna-native-capture-bun_test_pass_skip_custom_io/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "filtered_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "package_compact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "native_bytes": 111,
+          "filtered_bytes": 111,
+          "package_compact_bytes": 111,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "filtered_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "expanded_exact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae"
+        },
+        "stderr": {
+          "native_sha256": "048f6dc6d8b12fe475d55b2d627d1d871aaf4c78e27851af6af7faf13edbd671",
+          "filtered_sha256": "048f6dc6d8b12fe475d55b2d627d1d871aaf4c78e27851af6af7faf13edbd671",
+          "package_compact_sha256": "048f6dc6d8b12fe475d55b2d627d1d871aaf4c78e27851af6af7faf13edbd671",
+          "native_bytes": 291,
+          "filtered_bytes": 291,
+          "package_compact_bytes": 291,
+          "filtered_matches_package_compact": true,
+          "native_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wNG1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+          "filtered_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wNG1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "048f6dc6d8b12fe475d55b2d627d1d871aaf4c78e27851af6af7faf13edbd671",
+          "expanded_exact_sha256": "048f6dc6d8b12fe475d55b2d627d1d871aaf4c78e27851af6af7faf13edbd671"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_test_child_failure",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 1,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/021-original-luna-native-capture-bun_test_child_failure/bun",
+        "test",
+        "--timeout=5000",
+        "./test/bun.test.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/021-original-luna-native-capture-bun_test_child_failure/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 1,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "filtered_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "package_compact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "native_bytes": 111,
+          "filtered_bytes": 111,
+          "package_compact_bytes": 111,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "filtered_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "expanded_exact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae"
+        },
+        "stderr": {
+          "native_sha256": "edf93cd7a6ac6f143bbe8c3f70c5b520e936b74aa463668976a474e3a4369d1c",
+          "filtered_sha256": "edf93cd7a6ac6f143bbe8c3f70c5b520e936b74aa463668976a474e3a4369d1c",
+          "package_compact_sha256": "edf93cd7a6ac6f143bbe8c3f70c5b520e936b74aa463668976a474e3a4369d1c",
+          "native_bytes": 1265,
+          "filtered_bytes": 1265,
+          "package_compact_bytes": 1265,
+          "filtered_matches_package_compact": true,
+          "native_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wM21zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKMiB8IGltcG9ydCBmcyBmcm9tICJub2RlOmZzIjsKMyB8IGNvbnN0IGNvdW50ZXI9cHJvY2Vzcy5lbnYuQlVOX0FVRElUX0NPVU5URVI7CjQgfCBpZiAoY291bnRlcikgZnMuYXBwZW5kRmlsZVN5bmMoY291bnRlciwiYnVuLXRlc3QtZmlsZS1sb2FkZWRcbiIpOwo1IHwgdGVzdCgiYnVuX3Bhc3NfaWRlbnRpdHlfMDAxIiwoKT0+e2NvbnNvbGUubG9nKCJCVU5fVEVTVF9DVVNUT01fU1RET1VUX01BUktFUiAvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZS90ZXN0L2J1bi50ZXN0LnRzIik7IGNvbnNvbGUuZXJyb3IoIkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMiKTsgZXhwZWN0KDErMSkudG9CZSgyKTt9KTsKNiB8IHRlc3Quc2tpcCgiYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUiLCgpPT57dGhyb3cgbmV3IEVycm9yKCJza2lwcGVkIHRlc3QgbXVzdCBub3QgcnVuIik7fSk7CjcgfCB0ZXN0KCJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiLCgpPT57aWYocHJvY2Vzcy5lbnYuQlVOX0FVRElUX0ZBSUw9PT0iMSIpIGV4cGVjdCgiYWN0dWFsIikudG9CZSgiQlVOX0VYUEVDVEVEX0ZBSUxVUkVfTUFSS0VSIik7IGVsc2UgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7fSk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgplcnJvcjogZXhwZWN0KHJlY2VpdmVkKS50b0JlKGV4cGVjdGVkKQoKRXhwZWN0ZWQ6ICJCVU5fRVhQRUNURURfRkFJTFVSRV9NQVJLRVIiClJlY2VpdmVkOiAiYWN0dWFsIgoKICAgICAgYXQgPGFub255bW91cz4gKC9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUvdGVzdC9idW4udGVzdC50czo3OjkyKQooZmFpbCkgYnVuX2ZhaWx1cmVfaWRlbnRpdHlfMDAyIFswLjU4bXNdCgogMSBwYXNzCiAxIHNraXAKIDEgZmFpbAogMiBleHBlY3QoKSBjYWxscwpSYW4gMyB0ZXN0cyBhY3Jvc3MgMSBmaWxlLiBbMy4wMG1zXQo=",
+          "filtered_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wM21zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKMiB8IGltcG9ydCBmcyBmcm9tICJub2RlOmZzIjsKMyB8IGNvbnN0IGNvdW50ZXI9cHJvY2Vzcy5lbnYuQlVOX0FVRElUX0NPVU5URVI7CjQgfCBpZiAoY291bnRlcikgZnMuYXBwZW5kRmlsZVN5bmMoY291bnRlciwiYnVuLXRlc3QtZmlsZS1sb2FkZWRcbiIpOwo1IHwgdGVzdCgiYnVuX3Bhc3NfaWRlbnRpdHlfMDAxIiwoKT0+e2NvbnNvbGUubG9nKCJCVU5fVEVTVF9DVVNUT01fU1RET1VUX01BUktFUiAvdG1wL3J0ay1idW4tYXVkaXQtMjAyNjExMDEvZml4dHVyZS90ZXN0L2J1bi50ZXN0LnRzIik7IGNvbnNvbGUuZXJyb3IoIkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMiKTsgZXhwZWN0KDErMSkudG9CZSgyKTt9KTsKNiB8IHRlc3Quc2tpcCgiYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUiLCgpPT57dGhyb3cgbmV3IEVycm9yKCJza2lwcGVkIHRlc3QgbXVzdCBub3QgcnVuIik7fSk7CjcgfCB0ZXN0KCJidW5fZmFpbHVyZV9pZGVudGl0eV8wMDIiLCgpPT57aWYocHJvY2Vzcy5lbnYuQlVOX0FVRElUX0ZBSUw9PT0iMSIpIGV4cGVjdCgiYWN0dWFsIikudG9CZSgiQlVOX0VYUEVDVEVEX0ZBSUxVUkVfTUFSS0VSIik7IGVsc2UgZXhwZWN0KHRydWUpLnRvQmUodHJ1ZSk7fSk7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXgplcnJvcjogZXhwZWN0KHJlY2VpdmVkKS50b0JlKGV4cGVjdGVkKQoKRXhwZWN0ZWQ6ICJCVU5fRVhQRUNURURfRkFJTFVSRV9NQVJLRVIiClJlY2VpdmVkOiAiYWN0dWFsIgoKICAgICAgYXQgPGFub255bW91cz4gKC9wcml2YXRlL3RtcC9ydGstYnVuLWF1ZGl0LTIwMjYxMTAxL2ZpeHR1cmUvdGVzdC9idW4udGVzdC50czo3OjkyKQooZmFpbCkgYnVuX2ZhaWx1cmVfaWRlbnRpdHlfMDAyIFswLjU4bXNdCgogMSBwYXNzCiAxIHNraXAKIDEgZmFpbAogMiBleHBlY3QoKSBjYWxscwpSYW4gMyB0ZXN0cyBhY3Jvc3MgMSBmaWxlLiBbMy4wMG1zXQo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "edf93cd7a6ac6f143bbe8c3f70c5b520e936b74aa463668976a474e3a4369d1c",
+          "expanded_exact_sha256": "edf93cd7a6ac6f143bbe8c3f70c5b520e936b74aa463668976a474e3a4369d1c"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_test_junit_structured",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml",
+        "./test/bun.test.ts"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml",
+        "./test/bun.test.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/022-original-luna-native-capture-bun_test_junit_structured/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=/private/tmp/rtk-bun-audit-20261101/fixture/bun-report.xml",
+        "./test/bun.test.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/022-original-luna-native-capture-bun_test_junit_structured/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "filtered_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "package_compact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "native_bytes": 111,
+          "filtered_bytes": 111,
+          "package_compact_bytes": 111,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "filtered_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "expanded_exact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae"
+        },
+        "stderr": {
+          "native_sha256": "8cc2e9de9931a3ec6e57e1c92f1d772ef069adff6ef0bf18c488e0c2c174c935",
+          "filtered_sha256": "8cc2e9de9931a3ec6e57e1c92f1d772ef069adff6ef0bf18c488e0c2c174c935",
+          "package_compact_sha256": "8cc2e9de9931a3ec6e57e1c92f1d772ef069adff6ef0bf18c488e0c2c174c935",
+          "native_bytes": 291,
+          "filtered_bytes": 291,
+          "package_compact_bytes": 291,
+          "filtered_matches_package_compact": true,
+          "native_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wMm1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+          "filtered_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKKHBhc3MpIGJ1bl9wYXNzX2lkZW50aXR5XzAwMSBbMC4wMm1zXQooc2tpcCkgYnVuX3NraXBfaWRlbnRpdHlfcmVhc29uX2ZpeHR1cmUKKHBhc3MpIGJ1bl9mYWlsdXJlX2lkZW50aXR5XzAwMgoKIDIgcGFzcwogMSBza2lwCiAwIGZhaWwKIDIgZXhwZWN0KCkgY2FsbHMKUmFuIDMgdGVzdHMgYWNyb3NzIDEgZmlsZS4gWzMuMDBtc10K",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "8cc2e9de9931a3ec6e57e1c92f1d772ef069adff6ef0bf18c488e0c2c174c935",
+          "expanded_exact_sha256": "8cc2e9de9931a3ec6e57e1c92f1d772ef069adff6ef0bf18c488e0c2c174c935"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_test_dots_reporter",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=dots",
+        "./test/bun.test.ts"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=dots",
+        "./test/bun.test.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/023-original-luna-native-capture-bun_test_dots_reporter/bun",
+        "test",
+        "--reporter=dots",
+        "./test/bun.test.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/023-original-luna-native-capture-bun_test_dots_reporter/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "filtered_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "package_compact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "native_bytes": 111,
+          "filtered_bytes": 111,
+          "package_compact_bytes": 111,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "filtered_b64": "YnVuIHRlc3QgdjEuNC40ICgzOGFmZWU2YzgpCkJVTl9URVNUX0NVU1RPTV9TVERPVVRfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae",
+          "expanded_exact_sha256": "dd5f9feaddb4b79ffc649a551015bc482e010ca2a9eecd96be51f778928fafae"
+        },
+        "stderr": {
+          "native_sha256": "e46ea8bdd6fb43311b118706342ed5cd3c1e0ffcb8432278d5f454e583fef36e",
+          "filtered_sha256": "e46ea8bdd6fb43311b118706342ed5cd3c1e0ffcb8432278d5f454e583fef36e",
+          "package_compact_sha256": "e46ea8bdd6fb43311b118706342ed5cd3c1e0ffcb8432278d5f454e583fef36e",
+          "native_bytes": 181,
+          "filtered_bytes": 181,
+          "package_compact_bytes": 181,
+          "filtered_matches_package_compact": true,
+          "native_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKLi4uCgoyIHBhc3MKMSBza2lwCjAgZmFpbAoyIGV4cGVjdCgpIGNhbGxzClJhbiAzIHRlc3RzIGFjcm9zcyAxIGZpbGUuIFszLjAwbXNdCg==",
+          "filtered_b64": "CnRlc3QvYnVuLnRlc3QudHM6CkJVTl9URVNUX0NVU1RPTV9TVERFUlJfTUFSS0VSIC90bXAvcnRrLWJ1bi1hdWRpdC0yMDI2MTEwMS9maXh0dXJlL3Rlc3QvYnVuLnRlc3QudHMKLi4uCgoyIHBhc3MKMSBza2lwCjAgZmFpbAoyIGV4cGVjdCgpIGNhbGxzClJhbiAzIHRlc3RzIGFjcm9zcyAxIGZpbGUuIFszLjAwbXNdCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e46ea8bdd6fb43311b118706342ed5cd3c1e0ffcb8432278d5f454e583fef36e",
+          "expanded_exact_sha256": "e46ea8bdd6fb43311b118706342ed5cd3c1e0ffcb8432278d5f454e583fef36e"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_check_success",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/clean.ts"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/clean.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/024-original-luna-native-capture-bun_check_success/bun",
+        "--check",
+        "src/clean.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/024-original-luna-native-capture-bun_check_success/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_check_type_error",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/type_error.ts"
+      ],
+      "native_cwd_recorded": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/private/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 1,
+      "hook_command": null,
+      "hook_argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src/type_error.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/025-original-luna-native-capture-bun_check_type_error/bun",
+        "--check",
+        "src/type_error.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/025-original-luna-native-capture-bun_check_type_error/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 1,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "native_sha256": "29ccc21fb67d7ca12d2c878e35d95e044beee348be2f3d9f420ee7f67a2cbc17",
+          "filtered_sha256": "29ccc21fb67d7ca12d2c878e35d95e044beee348be2f3d9f420ee7f67a2cbc17",
+          "package_compact_sha256": "29ccc21fb67d7ca12d2c878e35d95e044beee348be2f3d9f420ee7f67a2cbc17",
+          "native_bytes": 138,
+          "filtered_bytes": 138,
+          "package_compact_bytes": 138,
+          "filtered_matches_package_compact": true,
+          "native_b64": "c3JjL3R5cGVfZXJyb3IudHMoMSwxNCk6IGVycm9yIFRTMjMyMjogVHlwZSAnbnVtYmVyJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdzdHJpbmcnLgpGb3VuZCAxIGVycm9yIGluIDEgZmlsZSwgY2hlY2tlZCAxIGZpbGUgWzQuNThtc10K",
+          "filtered_b64": "c3JjL3R5cGVfZXJyb3IudHMoMSwxNCk6IGVycm9yIFRTMjMyMjogVHlwZSAnbnVtYmVyJyBpcyBub3QgYXNzaWduYWJsZSB0byB0eXBlICdzdHJpbmcnLgpGb3VuZCAxIGVycm9yIGluIDEgZmlsZSwgY2hlY2tlZCAxIGZpbGUgWzQuNThtc10K",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "29ccc21fb67d7ca12d2c878e35d95e044beee348be2f3d9f420ee7f67a2cbc17",
+          "expanded_exact_sha256": "29ccc21fb67d7ca12d2c878e35d95e044beee348be2f3d9f420ee7f67a2cbc17"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "bun_test_json_reporter_probe",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json",
+        "./test/bun.test.ts"
+      ],
+      "native_cwd_recorded": "/tmp/rtk-bun-audit-20261101/fixture",
+      "replay_cwd": "/tmp/rtk-bun-audit-20261101/fixture",
+      "cwd_substituted": false,
+      "status_expected": 1,
+      "hook_command": null,
+      "hook_argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json",
+        "./test/bun.test.ts"
+      ],
+      "native_offset": 0,
+      "replay_argv": [
+        "/private/tmp/rtk-bun-verify-20261101/replay/026-original-luna-native-capture-bun_test_json_reporter_probe/bun",
+        "test",
+        "--reporter=json",
+        "./test/bun.test.ts"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": false,
+      "expected_filtered": false,
+      "filtered": false,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/026-original-luna-native-capture-bun_test_json_reporter_probe/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 1,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "filtered_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "package_compact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "native_bytes": 0,
+          "filtered_bytes": 0,
+          "package_compact_bytes": 0,
+          "filtered_matches_package_compact": true,
+          "native_b64": "",
+          "filtered_b64": "",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "expanded_exact_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "native_sha256": "57c7f1609bdc7b06a3cc5afd288eb7432e33c27388a90f62a673843c7c2d7809",
+          "filtered_sha256": "57c7f1609bdc7b06a3cc5afd288eb7432e33c27388a90f62a673843c7c2d7809",
+          "package_compact_sha256": "57c7f1609bdc7b06a3cc5afd288eb7432e33c27388a90f62a673843c7c2d7809",
+          "native_bytes": 101,
+          "filtered_bytes": 101,
+          "package_compact_bytes": 101,
+          "filtered_matches_package_compact": true,
+          "native_b64": "ZXJyb3I6IHVuc3VwcG9ydGVkIHJlcG9ydGVyIGZvcm1hdCAnanNvbicuIEF2YWlsYWJsZSBvcHRpb25zOiAnanVuaXQnIChmb3IgWE1MIHRlc3QgcmVzdWx0cyksICdkb3RzJwo=",
+          "filtered_b64": "ZXJyb3I6IHVuc3VwcG9ydGVkIHJlcG9ydGVyIGZvcm1hdCAnanNvbicuIEF2YWlsYWJsZSBvcHRpb25zOiAnanVuaXQnIChmb3IgWE1MIHRlc3QgcmVzdWx0cyksICdkb3RzJwo=",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "57c7f1609bdc7b06a3cc5afd288eb7432e33c27388a90f62a673843c7c2d7809",
+          "expanded_exact_sha256": "57c7f1609bdc7b06a3cc5afd288eb7432e33c27388a90f62a673843c7c2d7809"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "install_untrusted_lifecycle_with_counter",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_cwd_recorded": "/tmp/rtk-bun-audit-20261101/fixture/install-untrusted-counter",
+      "replay_cwd": "/tmp/rtk-bun-audit-20261101/fixture/install-untrusted-counter",
+      "cwd_substituted": false,
+      "status_expected": 1,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /tmp/rtk-bun-audit-20261101/bun-cache",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/027-original-luna-native-capture-install_untrusted_lifecycle_with_counter/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/027-original-luna-native-capture-install_untrusted_lifecycle_with_counter/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 1,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "filtered_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "package_compact_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "native_bytes": 31,
+          "filtered_bytes": 31,
+          "package_compact_bytes": 31,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e",
+          "expanded_exact_sha256": "08be9153a6836b6cd0295f8560b478a1b32eb92bd6aefe4c8ea2d8904148566e"
+        },
+        "stderr": {
+          "native_sha256": "94a9140febf349d7e5210630e3afa9bbe6fcd0f4a9eec06ed1cd3226d80b0476",
+          "filtered_sha256": "94a9140febf349d7e5210630e3afa9bbe6fcd0f4a9eec06ed1cd3226d80b0476",
+          "package_compact_sha256": "94a9140febf349d7e5210630e3afa9bbe6fcd0f4a9eec06ed1cd3226d80b0476",
+          "native_bytes": 186,
+          "filtered_bytes": 186,
+          "package_compact_bytes": 186,
+          "filtered_matches_package_compact": true,
+          "native_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlIiBkZXBlbmRlbmN5ICJydGstYnVuLWxvY2FsLWxpZmVjeWNsZSIKZXJyb3I6IHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQGZpbGU6Li4vbG9jYWwtbGlmZWN5Y2xlLXBhY2thZ2UgZmFpbGVkIHRvIHJlc29sdmUK",
+          "filtered_b64": "ZXJyb3I6IHBhY2thZ2UuanNvbiBub3QgZm91bmQgZm9yICJmaWxlOi4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlIiBkZXBlbmRlbmN5ICJydGstYnVuLWxvY2FsLWxpZmVjeWNsZSIKZXJyb3I6IHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQGZpbGU6Li4vbG9jYWwtbGlmZWN5Y2xlLXBhY2thZ2UgZmFpbGVkIHRvIHJlc29sdmUK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "94a9140febf349d7e5210630e3afa9bbe6fcd0f4a9eec06ed1cd3226d80b0476",
+          "expanded_exact_sha256": "94a9140febf349d7e5210630e3afa9bbe6fcd0f4a9eec06ed1cd3226d80b0476"
+        }
+      }
+    },
+    {
+      "source": "original-luna-native-capture",
+      "case": "install_untrusted_lifecycle_with_counter_fixed_path",
+      "argv": [
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_cwd_recorded": "/tmp/rtk-bun-audit-20261101/install-untrusted-counter-fixed",
+      "replay_cwd": "/tmp/rtk-bun-audit-20261101/install-untrusted-counter-fixed",
+      "cwd_substituted": false,
+      "status_expected": 0,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /tmp/rtk-bun-audit-20261101/bun-cache",
+      "hook_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "native_offset": 2,
+      "replay_argv": [
+        "/usr/bin/python3",
+        "~/.codex/skills/rtk/scripts/exact_routes.py",
+        "/private/tmp/rtk-bun-verify-20261101/replay/028-original-luna-native-capture-install_untrusted_lifecycle_with_counter_fixed_path/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/rtk-bun-audit-20261101/bun-cache"
+      ],
+      "replay_argv_is_exact_hook_argv_with_only_exec_replaced": true,
+      "outer_argv_exact": true,
+      "package_route_eligible": true,
+      "expected_filtered": true,
+      "filtered": true,
+      "shim_path": "/private/tmp/rtk-bun-verify-20261101/replay/028-original-luna-native-capture-install_untrusted_lifecycle_with_counter_fixed_path/bun",
+      "shim_absolute": true,
+      "counter_contents": "x",
+      "counter_once": true,
+      "filtered_status": 0,
+      "status_exact": true,
+      "run_error": null,
+      "streams": {
+        "stdout": {
+          "native_sha256": "e05987d85f85ec68c97530c408cc3c5d3623307f84eb967d5fa3e632f6f84e4a",
+          "filtered_sha256": "e05987d85f85ec68c97530c408cc3c5d3623307f84eb967d5fa3e632f6f84e4a",
+          "package_compact_sha256": "e05987d85f85ec68c97530c408cc3c5d3623307f84eb967d5fa3e632f6f84e4a",
+          "native_bytes": 175,
+          "filtered_bytes": 175,
+          "package_compact_bytes": 175,
+          "filtered_matches_package_compact": true,
+          "native_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs2LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+          "filtered_b64": "YnVuIGluc3RhbGwgdjEuNC40ICgzOGFmZWU2YzgpCgorIHJ0ay1idW4tbG9jYWwtbGlmZWN5Y2xlQC4uL2xvY2FsLWxpZmVjeWNsZS1wYWNrYWdlCgoxIHBhY2thZ2UgaW5zdGFsbGVkIFs2LjAwbXNdCgpCbG9ja2VkIDEgcG9zdGluc3RhbGwuIFJ1biBgYnVuIHBtIHVudHJ1c3RlZGAgZm9yIGRldGFpbHMuCg==",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "e05987d85f85ec68c97530c408cc3c5d3623307f84eb967d5fa3e632f6f84e4a",
+          "expanded_exact_sha256": "e05987d85f85ec68c97530c408cc3c5d3623307f84eb967d5fa3e632f6f84e4a"
+        },
+        "stderr": {
+          "native_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "filtered_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "package_compact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "native_bytes": 15,
+          "filtered_bytes": 15,
+          "package_compact_bytes": 15,
+          "filtered_matches_package_compact": true,
+          "native_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "filtered_b64": "U2F2ZWQgbG9ja2ZpbGUK",
+          "package_routes_expand_exact": true,
+          "exact_routes_expand_exact": true,
+          "expanded_package_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c",
+          "expanded_exact_sha256": "47f54b390e29cf9d23c0e13e15bbff6224c42e067872d642b63deb38a8c5152c"
+        }
+      }
+    }
+  ],
+  "route_boundary_probes": [
+    {
+      "name": "bun install",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install",
+      "native_exact": false,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun run build",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run build",
+      "native_exact": false,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun run test",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run test",
+      "native_exact": false,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun run lint",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run lint",
+      "native_exact": false,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun run typecheck",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run typecheck",
+      "native_exact": false,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun test",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun test junit",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit",
+        "--reporter-outfile=out.xml"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun test dots",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=dots"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun test json",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun test watch",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--watch"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun run watch",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--watch",
+        "run",
+        "build"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun run watch suffix",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "--watch"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "bun serve",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "server.ts"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true,
+      "prior_route_value_is_historical": true
+    },
+    {
+      "name": "install-reviewed",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install"
+      ],
+      "previous_audit_route_eligible": true,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install",
+      "native_exact": false
+    },
+    {
+      "name": "install-reviewed-options",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--offline",
+        "--no-progress",
+        "--cache-dir",
+        "/tmp/bun-cache"
+      ],
+      "previous_audit_route_eligible": true,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun install --offline --no-progress --cache-dir /tmp/bun-cache",
+      "native_exact": false
+    },
+    {
+      "name": "run-build-reviewed",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "ARG_ONE",
+        "ARG_TWO"
+      ],
+      "previous_audit_route_eligible": true,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run build ARG_ONE ARG_TWO",
+      "native_exact": false
+    },
+    {
+      "name": "run-test-reviewed",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "ARG_ONE"
+      ],
+      "previous_audit_route_eligible": true,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run test ARG_ONE",
+      "native_exact": false
+    },
+    {
+      "name": "run-lint-reviewed",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "lint"
+      ],
+      "previous_audit_route_eligible": true,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run lint",
+      "native_exact": false
+    },
+    {
+      "name": "run-typecheck-reviewed",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "typecheck",
+        "--",
+        "ARG"
+      ],
+      "previous_audit_route_eligible": true,
+      "current_package_route_eligible": true,
+      "current_hook_filtered": true,
+      "hook_command": "/usr/bin/python3 ~/.codex/skills/rtk/scripts/exact_routes.py /private/tmp/rtk-bun-audit-20261101/bin/bun run typecheck -- ARG",
+      "native_exact": false
+    },
+    {
+      "name": "direct-test-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-test-junit-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=junit"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-test-json-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=json"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-test-dots-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--reporter=dots"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-test-watch-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--watch"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-test-unknown-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--future-flag"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-test-incomplete-option-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "test",
+        "--timeout"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-check-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "--check",
+        "src.ts"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "direct-build-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "build",
+        "entry.ts"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "run-watch-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "build",
+        "--watch"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "run-reporter-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "test",
+        "--",
+        "--reporter=json"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "unknown-script-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "run",
+        "dev"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "install-dry-run-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "install",
+        "--dry-run"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "registry-add-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "add",
+        "pkg"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    },
+    {
+      "name": "publish-native",
+      "argv": [
+        "/private/tmp/rtk-bun-audit-20261101/bin/bun",
+        "publish"
+      ],
+      "previous_audit_route_eligible": false,
+      "current_package_route_eligible": false,
+      "current_hook_filtered": false,
+      "hook_command": null,
+      "native_exact": true
+    }
+  ],
+  "codec_edge_probes": [
+    {
+      "case": "short",
+      "native_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "packed_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "native_b64": "QWxsIGNoZWNrcyBwYXNzZWQhCg==",
+      "packed_b64": "QWxsIGNoZWNrcyBwYXNzZWQhCg==",
+      "native_bytes": 19,
+      "packed_bytes": 19,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": true
+    },
+    {
+      "case": "ansi",
+      "native_sha256": "4c6e05a299cd3391fab25d105fb20c003ccd39b8d12c2634e2e5b36a98ca3a48",
+      "packed_sha256": "4c6e05a299cd3391fab25d105fb20c003ccd39b8d12c2634e2e5b36a98ca3a48",
+      "native_b64": "G1szMW1maWxlLnB5OjE6MTogRjQwMSBtYXJrZXIbWzBtCg==",
+      "packed_b64": "G1szMW1maWxlLnB5OjE6MTogRjQwMSBtYXJrZXIbWzBtCg==",
+      "native_bytes": 34,
+      "packed_bytes": 34,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": true
+    },
+    {
+      "case": "invalid_utf8",
+      "native_sha256": "a1b3e8fb7e4a78b4a82470b55d800a3b2e422fd0083f8dbb70258744c3513943",
+      "packed_sha256": "a1b3e8fb7e4a78b4a82470b55d800a3b2e422fd0083f8dbb70258744c3513943",
+      "native_b64": "ZmlsZS5weTr//iBkaWFnbm9zdGljCg==",
+      "packed_b64": "ZmlsZS5weTr//iBkaWFnbm9zdGljCg==",
+      "native_bytes": 22,
+      "packed_bytes": 22,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": true
+    },
+    {
+      "case": "incomplete_final_line",
+      "native_sha256": "25b8d9a51670608c4ea7eb55397e8049bce845248ca7b4f276235a9db4b4a0af",
+      "packed_sha256": "25b8d9a51670608c4ea7eb55397e8049bce845248ca7b4f276235a9db4b4a0af",
+      "native_b64": "bG9uZ19zaGFyZWQucHk6MToxOiBGNDAxIHJlcGVhdGVkIGRpYWdub3N0aWMgd2l0aG91dCBmaW5hbCBuZXdsaW5l",
+      "packed_b64": "bG9uZ19zaGFyZWQucHk6MToxOiBGNDAxIHJlcGVhdGVkIGRpYWdub3N0aWMgd2l0aG91dCBmaW5hbCBuZXdsaW5l",
+      "native_bytes": 66,
+      "packed_bytes": 66,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": true
+    },
+    {
+      "case": "cr_nul",
+      "native_sha256": "c63f99c54d55e8df8889340fd45d28a1b4ead60e5b270db9f412748c9c0cdd91",
+      "packed_sha256": "c63f99c54d55e8df8889340fd45d28a1b4ead60e5b270db9f412748c9c0cdd91",
+      "native_b64": "ZmlsZS5weToxOjE6IEY0MDENAGRpYWdub3N0aWMK",
+      "packed_b64": "ZmlsZS5weToxOjE6IEY0MDENAGRpYWdub3N0aWMK",
+      "native_bytes": 30,
+      "packed_bytes": 30,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": true
+    },
+    {
+      "case": "literal_prefix_magic",
+      "native_sha256": "0c8e146c88abad0f68d84038964a10a2c0d0593537091781aaa2a8fd2bf93b89",
+      "packed_sha256": "d5a93b5a1634dfe293fa1228809e1ff788ada1b80e0ae6f78e0b8e484f11db96",
+      "native_b64": "UlRLLVBSRUZJWC12MSBydWZmCkAwPSJsaXRlcmFsLnB5OiIKQDA6MToxOiBGNDAxIGxpdGVyYWwK",
+      "packed_b64": "UlRLLVBSRUZJWC12MSBwYWNrYWdlcyAoZXhwYW5kIEBOOiBhdCBsaW5lIHN0YXJ0OyBvdGhlciBsaW5lcyB1bmNoYW5nZWQpCkByYXc6IGxpdGVyYWwgYnl0ZXMgZm9sbG93ClJUSy1QUkVGSVgtdjEgcnVmZgpAMD0ibGl0ZXJhbC5weToiCkAwOjE6MTogRjQwMSBsaXRlcmFsCg==",
+      "native_bytes": 57,
+      "packed_bytes": 157,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": false
+    },
+    {
+      "case": "literal_ctest_magic",
+      "native_sha256": "2e1df7acd1c658d5bbb77251a5498a830ead14634041ed1935c29b02950fec4f",
+      "packed_sha256": "0fbb1ae299fb86c82e518c581692e7a98f5a93ea14c30c8e3f0c946a77296b4b",
+      "native_b64": "UlRLLUNURVNULXYxIChTdGFydCBAbmV4dCA9IGxpdGVyYWwgZGF0YSkKICAgICAgU3RhcnQgMTogQG5leHQK",
+      "packed_b64": "UlRLLVBSRUZJWC12MSBwYWNrYWdlcyAoZXhwYW5kIEBOOiBhdCBsaW5lIHN0YXJ0OyBvdGhlciBsaW5lcyB1bmNoYW5nZWQpCkByYXc6IGxpdGVyYWwgYnl0ZXMgZm9sbG93ClJUSy1DVEVTVC12MSAoU3RhcnQgQG5leHQgPSBsaXRlcmFsIGRhdGEpCiAgICAgIFN0YXJ0IDE6IEBuZXh0Cg==",
+      "native_bytes": 63,
+      "packed_bytes": 163,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": false
+    },
+    {
+      "case": "unknown_magic",
+      "native_sha256": "9598958a977ecb2ab183a02330d13c0329bd4194ea63793f5bc1de9830b37bbf",
+      "packed_sha256": "f22ee6f240e0057a73d7cc42935638833226f1866cf17b22d9df2606ea2ea5a7",
+      "native_b64": "UlRLLVBSRUZJWC12MSB1bmtub3duCnJhdyBtYXJrZXIK",
+      "packed_b64": "UlRLLVBSRUZJWC12MSBwYWNrYWdlcyAoZXhwYW5kIEBOOiBhdCBsaW5lIHN0YXJ0OyBvdGhlciBsaW5lcyB1bmNoYW5nZWQpCkByYXc6IGxpdGVyYWwgYnl0ZXMgZm9sbG93ClJUSy1QUkVGSVgtdjEgdW5rbm93bgpyYXcgbWFya2VyCg==",
+      "native_bytes": 33,
+      "packed_bytes": 133,
+      "package_routes_expand_exact": true,
+      "exact_routes_expand_exact": true,
+      "raw_fallback": false
+    }
+  ],
+  "summary": {
+    "source_case_count": 29,
+    "replayed_cases": 29,
+    "all_hook_argv_exact": true,
+    "all_one_shot_counters_once": true,
+    "all_statuses_exact": true,
+    "all_streams_expand_exact_via_package_routes": true,
+    "all_streams_expand_exact_via_exact_routes": true,
+    "filtered_case_count": 19,
+    "native_case_count": 10,
+    "native_offset_counts": {
+      "0": 10,
+      "2": 19
+    },
+    "native_bytes_total": 10259,
+    "filtered_bytes_total": 8471,
+    "byte_savings_total": 1788,
+    "all_filtered_streams_match_package_compact": true,
+    "positive_savings_cases": [
+      {
+        "source": "sol-manager-capture",
+        "case": "bun-typecheck-25-errors",
+        "stdout_saved": 1788,
+        "stderr_saved": 0
+      }
+    ],
+    "all_route_probes_match_current_package_eligibility": true,
+    "all_codec_edges_exact": true
+  },
+  "source_sha256": {
+    "rtk/scripts/hook.py": "16d430703e40a6ca0adfce605f9b974e12588e0eb9cbd8a7074c0e17b20367bc",
+    "rtk/scripts/exact_routes.py": "66d9f623714e53ed23f9db82f2d2d2b8d170c2318d567f1022269aaf94427c46",
+    "rtk/scripts/package_routes.py": "05bf519b9baba7b8e3671083655ffa50f8b6b247a852cded97af3e77750e0b4f",
+    "rtk/scripts/package_args.py": "2f7f03514d47414ebf079444396efaaa829548fd48600a66dbfbabeb18a1e8b2",
+    "rtk/scripts/manager_evidence.py": "5efc563effed11a5f62896f9e1713261a98a57e33f0d50efdd616a4a3f24760b",
+    "rtk/scripts/test_manager_routes.py": "7f36d93f56f2a485b0769727d1f1b5206e5225cea86121fabc9fe2f61e2c42b7"
+  },
+  "input_sha256": {
+    "/tmp/rtk-bun-audit-20261101/audit.json": "7817f8b574e1e478f22b0f3240d53e5327b707f2fcf791a9543c067bead1797c",
+    "/tmp/rtk-sol-managers-20261101/continued/results.json": "5d1beef09e5d77acc9bf9763307cf7c5588e14952391f32602ff4fb5f5871fbc"
+  },
+  "verifier_sha256": "b8633557cd98f9f4e8be90a91e3935c6fb71f8c40316f914e9c3ad8b8d64aeab"
+}
