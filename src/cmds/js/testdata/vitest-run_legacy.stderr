@@ -1,0 +1,20 @@
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/workspace/packages/core-engine/src/modules/diagnostics/broken.test.js > VITEST_FAIL_MARKER
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/unit/workspace/packages/core-engine/src/modules/diagnostics/broken.test.js:2:44
+      1| import { test, expect } from 'vitest';
+      2| test('VITEST_FAIL_MARKER', () => expect(1).toBe(2));
+       |                                            ^
+      3|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

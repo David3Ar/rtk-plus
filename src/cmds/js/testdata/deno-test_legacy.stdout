@@ -1,0 +1,39 @@
+running 9 tests from ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts
+case 0 ... FAILED (384µs)
+case 1 ... ok (38µs)
+case 2 ... ok (41µs)
+case 3 ... FAILED (96µs)
+case 4 ... ok (59µs)
+case 5 ... ok (35µs)
+case 6 ... FAILED (103µs)
+case 7 ... ok (21µs)
+case 8 ... ok (25µs)
+
+ ERRORS 
+
+case 0 => ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:1:6
+error: Error: DENO_FAIL_0
+Deno.test('case 0', () => { if (0 % 3 === 0) throw new Error('DENO_FAIL_0'); });
+                                                   ^
+    at file:///private/tmp/rtk-plus-routes/deno-test/workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:1:52
+
+case 3 => ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:4:6
+error: Error: DENO_FAIL_3
+Deno.test('case 3', () => { if (3 % 3 === 0) throw new Error('DENO_FAIL_3'); });
+                                                   ^
+    at file:///private/tmp/rtk-plus-routes/deno-test/workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:4:52
+
+case 6 => ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:7:6
+error: Error: DENO_FAIL_6
+Deno.test('case 6', () => { if (6 % 3 === 0) throw new Error('DENO_FAIL_6'); });
+                                                   ^
+    at file:///private/tmp/rtk-plus-routes/deno-test/workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:7:52
+
+ FAILURES 
+
+case 0 => ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:1:6
+case 3 => ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:4:6
+case 6 => ./workspace/packages/core-engine/src/modules/diagnostics/deno/suite_test.ts:7:6
+
+FAILED | 6 passed | 3 failed (1ms)
+

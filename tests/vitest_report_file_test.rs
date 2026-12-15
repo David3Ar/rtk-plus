@@ -68,6 +68,9 @@ impl Project {
         );
         common::rtk_command()
             .arg("vitest")
+            // rtk-plus: a bare `vitest run` takes the default-reporter route; an
+            // unreviewed flag (`--bail`) keeps the JSON-report route these tests are about.
+            .args(["--bail", "1"])
             .args(args)
             .current_dir(self.work())
             .env("PATH", path)

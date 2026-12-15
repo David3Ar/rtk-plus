@@ -1,0 +1,11 @@
+
+ RUN  v5.0.1 /private/tmp/rtk-plus-routes/vitest-run
+
+ ❯ tests/unit/workspace/packages/core-engine/src/modules/diagnostics/broken.test.js (1 test | 1 failed) 4ms
+   × VITEST_FAIL_MARKER 3ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 20 passed (21)
+   Start at  17:30:47
+   Duration  109ms (transform 48%, import 28%, tests 12%, worker 11%)
+

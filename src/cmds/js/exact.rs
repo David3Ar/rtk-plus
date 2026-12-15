@@ -15,6 +15,7 @@ use std::process::{Command, Stdio};
 use std::sync::LazyLock;
 
 pub const TYPESCRIPT: &str = "typescript";
+pub const VITEST: &str = "vitest";
 
 static TYPESCRIPT_RECORD: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^(.+?\.[cm]?[jt]sx?)(\(\d+,\d+\): (?:error|warning) TS\d+:.*)$").unwrap()
@@ -23,6 +24,16 @@ static TYPESCRIPT_RECORD: LazyLock<Regex> = LazyLock::new(|| {
 /// End of the shareable prefix of a TypeScript diagnostic: `file.ts` of `file.ts(1,7): error TS...`.
 pub fn typescript_split(line: &str) -> Option<usize> {
     TYPESCRIPT_RECORD.captures(line)?.get(1).map(|m| m.end())
+}
+
+static VITEST_RECORD: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^((?: [✓×↓] | (?:FAIL|PASS)  |(?:stdout|stderr) \| )(?:[^\n]+/)+)([^/\n]+)$")
+        .unwrap()
+});
+
+/// End of the shared directory prefix of a vitest file or test record.
+pub fn vitest_split(line: &str) -> Option<usize> {
+    VITEST_RECORD.captures(line)?.get(1).map(|m| m.end())
 }
 
 /// Parse `rest` the way the legacy router did. `booleans` take an optional
@@ -129,6 +140,27 @@ pub fn tsc_eligible(args: &[String]) -> bool {
         VALUES,
         BOOLEANS,
         if build { None } else { Some(is_script) },
+    )
+}
+
+/// Whether `rtk vitest ARGS` is a finite `vitest run` with reporter-free options.
+/// `args` are those after `run`, which the rewrite strips.
+pub fn vitest_eligible(args: &[String]) -> bool {
+    let rest = args.strip_prefix(&["run".to_string()]).unwrap_or(args);
+    options(
+        rest,
+        &["--passWithNoTests", "--no-file-parallelism", "--no-color"],
+        &[
+            "-c",
+            "--config",
+            "--root",
+            "--dir",
+            "--project",
+            "-t",
+            "--testNamePattern",
+        ],
+        &["--color"],
+        None,
     )
 }
 
@@ -246,6 +278,73 @@ mod tests {
                 raw
             );
         }
+    }
+
+    fn vitest(args: &[&str]) -> bool {
+        vitest_eligible(&argv(args))
+    }
+
+    #[test]
+    fn vitest_finite_forms_are_eligible() {
+        assert!(vitest(&[]));
+        assert!(vitest(&["run"]));
+        assert!(vitest(&["--config=vitest.config.js", "src/a.test.ts"]));
+        assert!(vitest(&[
+            "run",
+            "--config=vitest.config.js",
+            "src/a.test.ts"
+        ]));
+        assert!(vitest(&["--color", "false", "--no-color"]));
+    }
+
+    #[test]
+    fn vitest_other_forms_stay_upstream() {
+        for args in [
+            &["--watch"][..],
+            &["run", "--watch"],
+            &["--reporter=verbose"],
+            &["--reporter", "json"],
+            &["--outputFile=results.json"],
+            &["--config"],
+            &["--config", "--watch"],
+            &["--color=maybe"],
+        ] {
+            assert!(!vitest(args), "{args:?}");
+        }
+    }
+
+    #[test]
+    fn vitest_every_file_record_keeps_its_line() {
+        let mut raw = String::new();
+        for i in 0..40 {
+            raw.push_str(&format!(
+                " ✓ tests/long_component_directory/shared_suite_directory/case{i}.test.js (1 test) {i}ms\n"
+            ));
+        }
+        raw.push_str("UNKNOWN console and skipped reason\nTests 40 passed\n");
+        let packed = prefix_codec::compact(raw.as_bytes(), VITEST, vitest_split);
+        assert!(packed.len() < raw.len());
+        assert_eq!(prefix_codec::expand(&packed, VITEST), raw.as_bytes());
+        assert!(
+            String::from_utf8(packed)
+                .unwrap()
+                .contains("UNKNOWN console")
+        );
+    }
+
+    #[test]
+    fn vitest_run_matches_legacy_bytes() {
+        golden(
+            "vitest-run",
+            VITEST,
+            vitest_split,
+            [
+                include_bytes!("testdata/vitest-run_native.stdout"),
+                include_bytes!("testdata/vitest-run_legacy.stdout"),
+                include_bytes!("testdata/vitest-run_native.stderr"),
+                include_bytes!("testdata/vitest-run_legacy.stderr"),
+            ],
+        );
     }
 
     fn golden(name: &str, kind: &str, split: fn(&str) -> Option<usize>, files: [&[u8]; 4]) {
