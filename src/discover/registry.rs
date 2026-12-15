@@ -1824,6 +1824,74 @@ fn search_uses_pattern_file(cmd: &str) -> bool {
         })
 }
 
+/// rtk-plus: the words of a command line without shell syntax (expansion,
+/// pipes, redirects, lists), or `None` when it carries some.
+fn plain_words(cmd: &str) -> Option<Vec<String>> {
+    const SHELL_SYNTAX: [char; 9] = [';', '&', '|', '<', '>', '\n', '\r', '`', '$'];
+    (!cmd.contains(SHELL_SYNTAX)).then(|| crate::discover::lexer::shell_split(cmd))
+}
+
+/// rtk-plus: whether `cmd` can reach one of the lossless routes at run time.
+///
+/// Those routes re-encode the tool's output (`RTK-PREFIX-v1` dictionaries), so
+/// the encoded text must be what the agent reads. Output that a pipe or a
+/// redirect hands on to anything else stays native. Shell expansion is decided
+/// by the shell after the rewrite, so a command line that carries it is read
+/// word by word as typed.
+fn lossless_form(rtk_cmd: &str, cmd: &str) -> bool {
+    use crate::cmds::git::exact_cmd as git_exact;
+    let tool = match rtk_cmd {
+        "rtk git" | "rtk rg" | "rtk make" | "rtk ctest" | "rtk cc" | "rtk ninja" | "rtk cmake" => {
+            rtk_cmd
+        }
+        _ => return false,
+    };
+    let words =
+        plain_words(cmd).unwrap_or_else(|| cmd.split_whitespace().map(str::to_string).collect());
+    match (tool, words.as_slice()) {
+        ("rtk git", [git, status, args @ ..]) => {
+            git == "git" && status == "status" && git_exact::status_eligible(args)
+        }
+        ("rtk rg", [rg, args @ ..]) => rg == "rg" && git_exact::rg_eligible(args),
+        (_, argv) => crate::cmds::cpp::route(argv).is_some(),
+    }
+}
+
+/// rtk-plus: the rewrite of a C/C++ build command, or `None` when this rule
+/// has no say. `Some(None)` is "do not rewrite".
+///
+/// A plain, eligible form goes to the lossless route (`cmds::cpp::route`),
+/// whatever spelling of the program it uses. Anything else keeps the upstream
+/// behaviour: `make` and `ctest` rewrite as before, compilers fall back to
+/// their TOML filter when one matches, and `ninja`/`cmake`, which upstream never
+/// rewrote, stay native.
+fn lossless_rewrite(rtk_cmd: &str, cmd_part: &str) -> Option<Option<String>> {
+    if !matches!(
+        rtk_cmd,
+        "rtk make" | "rtk ctest" | "rtk cc" | "rtk ninja" | "rtk cmake"
+    ) {
+        return None;
+    }
+    if plain_words(cmd_part).is_some_and(|argv| crate::cmds::cpp::route(&argv).is_some()) {
+        return Some(Some(format!("rtk {cmd_part}")));
+    }
+    match rtk_cmd {
+        "rtk cc" => {
+            let normalized = strip_absolute_path(cmd_part.trim());
+            let base = normalized.split_whitespace().next().unwrap_or("");
+            let filtered = !crate::core::toml_filter::toml_disabled()
+                && !crate::core::toml_filter::is_rtk_reserved_command(base)
+                && crate::core::toml_filter::command_matches_filter(&normalized);
+            Some(filtered.then(|| format!("rtk {cmd_part}")))
+        }
+        "rtk ninja" | "rtk cmake" => Some(None),
+        "rtk make" if command_basename(cmd_part.split_whitespace().next()?) == "gmake" => {
+            Some(None)
+        }
+        _ => None,
+    }
+}
+
 fn pipeline_command_is_safe(rtk_cmd: &str, cmd: &str) -> bool {
     !matches!(rtk_cmd, "rtk grep" | "rtk rg") || !search_uses_pattern_file(cmd)
 }
@@ -1833,6 +1901,10 @@ fn pipeline_command_is_safe(rtk_cmd: &str, cmd: &str) -> bool {
 /// A folded `git ls-tree` path list puts many paths on one line, so `head -5` or `cat` would
 /// no longer see git's lines either.
 fn producer_output_is_line_faithful(rtk_cmd: &str, cmd: &str) -> bool {
+    // A dictionary header is not a line of the tool's output.
+    if lossless_form(rtk_cmd, cmd) {
+        return false;
+    }
     let engine = match rtk_cmd {
         "rtk grep" => Engine::Grep,
         "rtk rg" => Engine::Rg,
@@ -2299,6 +2371,11 @@ fn rewrite_segment_inner(
         return None;
     }
 
+    // A redirect would capture the encoded form of a lossless route.
+    if !redirect_suffix.is_empty() && lossless_form(rule.rtk_cmd, cmd_part) {
+        return None;
+    }
+
     // The trailing redirect is the shell's, not the tool's: every rewrite of a
     // supported command re-attaches it here, once, exactly as typed.
     rewrite_command_part(rule, cmd_part)
@@ -2308,6 +2385,9 @@ fn rewrite_segment_inner(
 /// Rewrite the command part of a segment (trailing redirects already split
 /// off) with `rule`, or `None` when this rule does not rewrite it.
 fn rewrite_command_part(rule: &RtkRule, cmd_part: &str) -> Option<String> {
+    if let Some(decision) = lossless_rewrite(rule.rtk_cmd, cmd_part) {
+        return decision;
+    }
     if rule.rtk_cmd == "rtk cargo"
         && cmd_part
             .strip_prefix("cargo")
@@ -9962,5 +10042,42 @@ mod tests {
             rewrite_command_no_prefixes("bash -c 'git status && bash -c \"cargo test\"'", &[]),
             Some("bash -c 'rtk git status && bash -c \"cargo test\"'".into())
         );
+    }
+
+    /// rtk-plus: a lossless route is only reachable when its encoded output is
+    /// what the agent reads.
+    #[test]
+    fn test_lossless_forms_are_not_piped_or_redirected() {
+        for (input, expected) in [
+            ("git status --short", Some("rtk git status --short")),
+            ("git status -sb", Some("rtk git status -sb")),
+            ("rg -n TODO src", Some("rtk rg -n TODO src")),
+            ("git status --short 2>&1", None),
+            ("git status --short > out.txt", None),
+            ("git status --short | head -5", None),
+            ("rg -n TODO src > hits.txt", None),
+            ("rg -n TODO src | head", None),
+            // Ineligible forms keep the upstream behaviour.
+            ("git status 2>&1", Some("rtk git status 2>&1")),
+            ("git status | head", Some("rtk git status | head")),
+            // C/C++ builds: plain forms reach the lossless route, the rest
+            // keeps upstream (TOML filter or native).
+            ("clang++ -Wall -c a.cpp", Some("rtk clang++ -Wall -c a.cpp")),
+            ("g++-16 -c a.cpp", Some("rtk g++-16 -c a.cpp")),
+            ("gmake all", Some("rtk gmake all")),
+            ("ninja -C build", Some("rtk ninja -C build")),
+            ("ninja -t compdb", None),
+            ("cmake --build build", Some("rtk cmake --build build")),
+            ("cmake --version", None),
+            ("make -n", Some("rtk make -n")),
+            ("make | tail", None),
+            ("ctest > out.txt", None),
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(input, &[]).as_deref(),
+                expected,
+                "{input}"
+            );
+        }
     }
 }

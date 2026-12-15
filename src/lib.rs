@@ -1915,6 +1915,12 @@ fn run_fallback(parse_error: clap::Error) -> Result<i32> {
     // whose native arguments clap rejects. Keep meta diagnostics above the gate.
     hooks::integrity::runtime_check()?;
 
+    // rtk-plus: plain compiler, make, ninja and cmake runs keep every byte of
+    // their output. Other forms continue below, TOML filters included.
+    if let Some(result) = cmds::cpp::try_run(&args) {
+        return result;
+    }
+
     // Dynamic task subcommands: `rtk bulk-read ...` resolves from
     // the active pipeline before anything falls back to raw execution.
     #[cfg(feature = "engine")]
@@ -3455,7 +3461,15 @@ fn run_cli() -> Result<i32> {
         Commands::Vitest { ref args } => vitest_cmd::run_vitest(args, cli.verbose)?,
         Commands::Jest { ref args } => vitest_cmd::run_jest(args, cli.verbose)?,
 
-        Commands::Ctest { args } => ctest_cmd::run(&args, cli.verbose)?,
+        Commands::Ctest { args } => {
+            let argv: Vec<String> = std::iter::once("ctest".to_string())
+                .chain(args.iter().cloned())
+                .collect();
+            match cmds::cpp::try_run(&argv) {
+                Some(result) => result?,
+                None => ctest_cmd::run(&args, cli.verbose)?,
+            }
+        }
 
         Commands::Prisma { command } => match command {
             PrismaCommands::Generate { args } => {

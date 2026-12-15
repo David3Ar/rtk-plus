@@ -1,0 +1,94 @@
+RTK-PREFIX-v1 cpp (expand @N: at line start; other lines unchanged)
+@0="workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp:"
+[1/1] c++ -Wall -fsyntax-only workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp && touch stamp
+@0:1:24: warning: unused variable 'unused_0' [-Wunused-variable]
+    1 | void warning_0() { int unused_0; }
+      |                        ^~~~~~~~
+@0:2:24: warning: unused variable 'unused_1' [-Wunused-variable]
+    2 | void warning_1() { int unused_1; }
+      |                        ^~~~~~~~
+@0:3:24: warning: unused variable 'unused_2' [-Wunused-variable]
+    3 | void warning_2() { int unused_2; }
+      |                        ^~~~~~~~
+@0:4:24: warning: unused variable 'unused_3' [-Wunused-variable]
+    4 | void warning_3() { int unused_3; }
+      |                        ^~~~~~~~
+@0:5:24: warning: unused variable 'unused_4' [-Wunused-variable]
+    5 | void warning_4() { int unused_4; }
+      |                        ^~~~~~~~
+@0:6:24: warning: unused variable 'unused_5' [-Wunused-variable]
+    6 | void warning_5() { int unused_5; }
+      |                        ^~~~~~~~
+@0:7:24: warning: unused variable 'unused_6' [-Wunused-variable]
+    7 | void warning_6() { int unused_6; }
+      |                        ^~~~~~~~
+@0:8:24: warning: unused variable 'unused_7' [-Wunused-variable]
+    8 | void warning_7() { int unused_7; }
+      |                        ^~~~~~~~
+@0:9:24: warning: unused variable 'unused_8' [-Wunused-variable]
+    9 | void warning_8() { int unused_8; }
+      |                        ^~~~~~~~
+@0:10:24: warning: unused variable 'unused_9' [-Wunused-variable]
+   10 | void warning_9() { int unused_9; }
+      |                        ^~~~~~~~
+@0:11:25: warning: unused variable 'unused_10' [-Wunused-variable]
+   11 | void warning_10() { int unused_10; }
+      |                         ^~~~~~~~~
+@0:12:25: warning: unused variable 'unused_11' [-Wunused-variable]
+   12 | void warning_11() { int unused_11; }
+      |                         ^~~~~~~~~
+@0:13:25: warning: unused variable 'unused_12' [-Wunused-variable]
+   13 | void warning_12() { int unused_12; }
+      |                         ^~~~~~~~~
+@0:14:25: warning: unused variable 'unused_13' [-Wunused-variable]
+   14 | void warning_13() { int unused_13; }
+      |                         ^~~~~~~~~
+@0:15:25: warning: unused variable 'unused_14' [-Wunused-variable]
+   15 | void warning_14() { int unused_14; }
+      |                         ^~~~~~~~~
+@0:16:25: warning: unused variable 'unused_15' [-Wunused-variable]
+   16 | void warning_15() { int unused_15; }
+      |                         ^~~~~~~~~
+@0:17:25: warning: unused variable 'unused_16' [-Wunused-variable]
+   17 | void warning_16() { int unused_16; }
+      |                         ^~~~~~~~~
+@0:18:25: warning: unused variable 'unused_17' [-Wunused-variable]
+   18 | void warning_17() { int unused_17; }
+      |                         ^~~~~~~~~
+@0:19:25: warning: unused variable 'unused_18' [-Wunused-variable]
+   19 | void warning_18() { int unused_18; }
+      |                         ^~~~~~~~~
+@0:20:25: warning: unused variable 'unused_19' [-Wunused-variable]
+   20 | void warning_19() { int unused_19; }
+      |                         ^~~~~~~~~
+@0:21:25: warning: unused variable 'unused_20' [-Wunused-variable]
+   21 | void warning_20() { int unused_20; }
+      |                         ^~~~~~~~~
+@0:22:25: warning: unused variable 'unused_21' [-Wunused-variable]
+   22 | void warning_21() { int unused_21; }
+      |                         ^~~~~~~~~
+@0:23:25: warning: unused variable 'unused_22' [-Wunused-variable]
+   23 | void warning_22() { int unused_22; }
+      |                         ^~~~~~~~~
+@0:24:25: warning: unused variable 'unused_23' [-Wunused-variable]
+   24 | void warning_23() { int unused_23; }
+      |                         ^~~~~~~~~
+@0:25:25: warning: unused variable 'unused_24' [-Wunused-variable]
+   25 | void warning_24() { int unused_24; }
+      |                         ^~~~~~~~~
+@0:26:25: warning: unused variable 'unused_25' [-Wunused-variable]
+   26 | void warning_25() { int unused_25; }
+      |                         ^~~~~~~~~
+@0:27:25: warning: unused variable 'unused_26' [-Wunused-variable]
+   27 | void warning_26() { int unused_26; }
+      |                         ^~~~~~~~~
+@0:28:25: warning: unused variable 'unused_27' [-Wunused-variable]
+   28 | void warning_27() { int unused_27; }
+      |                         ^~~~~~~~~
+@0:29:25: warning: unused variable 'unused_28' [-Wunused-variable]
+   29 | void warning_28() { int unused_28; }
+      |                         ^~~~~~~~~
+@0:30:25: warning: unused variable 'unused_29' [-Wunused-variable]
+   30 | void warning_29() { int unused_29; }
+      |                         ^~~~~~~~~
+30 warnings generated.

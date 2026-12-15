@@ -1,0 +1,1 @@
+c++ -Wall -fsyntax-only workspace/packages/core-engine/src/modules/diagnostics/native/compiler_warnings.cpp
