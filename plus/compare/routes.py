@@ -40,7 +40,7 @@ TIMING = [
     (re.compile(rb"\b\d\d:\d\d:\d\d\b"), b"<CLOCK>"),
     (re.compile(rb"/(?:private/)?var/folders/[^\s'\"]+"), b"<TMPFILE>"),
     (re.compile(rb"\b(\w+)-[0-9a-f]{6}\.o\b"), rb"\1-<HASH>.o"),
-    (re.compile(rb"\b\d+(?:\.\d+)?\s?(?:ms|s|sec|secs|seconds|m)\b"), b"<T>"),
+    (re.compile(r"\b\d+(?:\.\d+)?\s?(?:ms|µs|us|ns|s|sec|secs|seconds|m)\b".encode()), b"<T>"),
     (re.compile(rb"\b\d+%"), b"<PCT>"),
 ]
 RANK = {"exact": 2, "kept": 1, "LOST": 0}
