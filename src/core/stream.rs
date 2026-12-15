@@ -743,6 +743,23 @@ pub fn exec_capture_stdin_with_relay(cmd: &mut Command) -> Result<CaptureResult>
     })
 }
 
+/// Raw-byte capture with the cancellation relay, for callers that decode or
+/// re-encode the bytes themselves. stdin is left as the caller configured it.
+/// The caller must emit the result, flush, then call [`die_by_relayed_signal`].
+pub fn exec_capture_bytes_with_relay(cmd: &mut Command) -> Result<CaptureBytes> {
+    cmd.stdout(Stdio::piped()).stderr(Stdio::piped());
+    let child = cmd.spawn()?;
+    let _relay = signal_relay::Relay::install(child.id());
+    let output = child
+        .wait_with_output()
+        .context("Failed to capture process output")?;
+    Ok(CaptureBytes {
+        stdout: output.stdout,
+        stderr: output.stderr,
+        exit_code: status_to_exit_code(output.status),
+    })
+}
+
 /// Like [`exec_capture`] without the usage guard, for an argv whose `--help`, `--version` or
 /// `-h` is not the caller asking the tool for its usage: a probe RTK runs for itself, or a
 /// command whose flags RTK does not read. A caller that has already answered the usage
