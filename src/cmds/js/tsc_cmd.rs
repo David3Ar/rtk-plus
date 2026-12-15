@@ -95,7 +95,7 @@ pub fn run(runner: Option<&str>, args: &[String], verbose: u8) -> Result<i32> {
     if runner.is_none() && exact::tsc_eligible(args) {
         return exact::run_exact(
             cmd,
-            &format!("tsc {}", display_args(args)).trim_end().to_string(),
+            format!("tsc {}", display_args(args)).trim_end(),
             exact::TYPESCRIPT,
             exact::typescript_split,
         );
