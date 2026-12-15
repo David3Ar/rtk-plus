@@ -311,6 +311,9 @@ pub fn run(args: &[String], verbose: u8) -> Result<i32> {
 
     let mut cmd = resolved_command("ls");
     cmd.env("LC_ALL", "C");
+    // rtk-plus: BSD and GNU ls both support -b. It escapes embedded newlines and
+    // backslashes before line-based compaction, so every name stays one complete line.
+    cmd.arg("-b");
     cmd.child_args(&child_args);
 
     let label = if args.is_empty() {
@@ -483,7 +486,8 @@ fn parse_ls_line(line: &str) -> Option<(char, String, u64, String)> {
 /// always appear in `ls -la` output and are skipped during parsing since they
 /// carry no meaningful content for token reduction.
 fn is_dotdir(line: &str) -> bool {
-    line.trim().ends_with('.') || line.trim().ends_with("..")
+    // rtk-plus: the last field must be `.` or `..`; a name like `file.` is an entry.
+    matches!(line.split_whitespace().last(), Some("." | ".."))
 }
 
 /// Convert an `ls`-style permission string (e.g. `-rw-r--r--`, `drwxr-xr-x`,
@@ -589,6 +593,13 @@ fn compact_ls(
             // Regular files, symlinks, character/block devices, pipes, sockets
             files.push((name, human_size(size), octal));
         }
+    }
+
+    // rtk-plus: an unparsed line can continue a newline-containing name. Returning
+    // the whole listing keeps that name and its association; hiding it as an
+    // independent entry would corrupt the file name.
+    if parsed_count > 0 && lines_seen > parsed_count + dotdirs {
+        return (raw.to_string(), parsed_count, Vec::new(), Vec::new());
     }
 
     if dirs.is_empty() && files.is_empty() {
@@ -777,15 +788,30 @@ mod tests {
     }
 
     #[test]
-    fn test_compact_hidden_unparsable_line() {
-        // A non-dotdir line the date regex can't parse is silently dropped —
-        // it must be collected as hidden so the caller emits a recovery hint.
+    fn test_compact_unparsable_line_preserves_entire_listing() {
+        // rtk-plus: an unparsed line may continue a file name; keep it in place
+        // by returning the whole listing instead of hiding it behind a hint.
         let input = "total 8\n\
                      -rw-r--r--  1 user  staff  100 Jan  1 12:00 main.rs\n\
                      garbage line without date anchor\n";
         let (entries, _parsed, _truncated, hidden) = compact_ls(input, false, false);
-        assert!(entries.contains("main.rs"));
-        assert_eq!(hidden, vec!["garbage line without date anchor"]);
+        assert_eq!(entries, input);
+        assert!(hidden.is_empty());
+    }
+
+    #[test]
+    fn test_newline_name_falls_back_without_losing_continuation() {
+        let raw = "total 8\n-rw-r--r-- 1 user staff 1 Jan  1 12:00 line\nbreak.txt\n";
+        let (out, _, truncated, filtered) = compact_ls(raw, true, false);
+        assert_eq!(out, raw);
+        assert!(truncated.is_empty() && filtered.is_empty());
+    }
+
+    #[test]
+    fn test_dotdir_requires_dot_as_whole_name() {
+        assert!(is_dotdir("drwxr-xr-x 2 user staff 64 Jan  1 12:00 ."));
+        assert!(is_dotdir("drwxr-xr-x 2 user staff 64 Jan  1 12:00 .."));
+        assert!(!is_dotdir("-rw-r--r-- 1 user staff 1 Jan  1 12:00 file."));
     }
 
     #[test]
