@@ -262,9 +262,7 @@ pub fn run_vitest(args: &[String], verbose: u8) -> Result<i32> {
         cmd.args(args.strip_prefix(&["run".to_string()]).unwrap_or(args));
         return exact::run_exact(
             cmd,
-            &format!("vitest run {}", display_args(args))
-                .trim_end()
-                .to_string(),
+            format!("vitest run {}", display_args(args)).trim_end(),
             exact::VITEST,
             exact::vitest_split,
         );
