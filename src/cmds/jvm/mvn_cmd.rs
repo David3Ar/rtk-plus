@@ -1917,6 +1917,16 @@ fn run_tool(args: &[String], daemon: bool, verbose: u8) -> Result<i32> {
     let tool = mvn_binary(daemon);
     let args_display = display_args(args);
 
+    // rtk-plus: reviewed finite builds keep every byte (prefix codec).
+    if !daemon && super::exact::maven_eligible(args) {
+        return crate::core::prefix_codec::run::run_exact(
+            new_mvn_command(args, daemon),
+            &crate::core::shell::with_args(tool, &args_display),
+            super::exact::MAVEN,
+            super::exact::maven_split,
+        );
+    }
+
     match route(args) {
         MvnRoute::Raw | MvnRoute::Filtered(MvnPhase::Passthrough) => {
             let osargs: Vec<OsString> = args.iter().map(OsString::from).collect();
