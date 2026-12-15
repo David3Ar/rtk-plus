@@ -1,0 +1,56 @@
+RTK-PREFIX-v1 deno (expand @N: at line start; other lines unchanged)
+@0="    at file:///private/tmp/rtk-plus-routes/deno-check/workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts"
+Check workspace/packages/core-engine/src/modules/diagnostics/deno/main.ts
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_0: number = 'text_0';
+      ~~~~~~~
+@0::1:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_1: number = 'text_1';
+      ~~~~~~~
+@0::2:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_2: number = 'text_2';
+      ~~~~~~~
+@0::3:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_3: number = 'text_3';
+      ~~~~~~~
+@0::4:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_4: number = 'text_4';
+      ~~~~~~~
+@0::5:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_5: number = 'text_5';
+      ~~~~~~~
+@0::6:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_6: number = 'text_6';
+      ~~~~~~~
+@0::7:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_7: number = 'text_7';
+      ~~~~~~~
+@0::8:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_8: number = 'text_8';
+      ~~~~~~~
+@0::9:7
+
+TS2322 [ERROR]: Type 'string' is not assignable to type 'number'.
+const value_9: number = 'text_9';
+      ~~~~~~~
+@0::10:7
+
+Found 10 errors.
+
+error: Type checking failed.

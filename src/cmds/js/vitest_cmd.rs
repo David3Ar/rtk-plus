@@ -5,6 +5,8 @@ use regex::Regex;
 use serde::Deserialize;
 use std::sync::LazyLock;
 
+use super::exact;
+use crate::core::shell::display_args;
 use crate::core::stream::exec_capture;
 use crate::core::tracking;
 use crate::core::utils::{package_manager_exec, strip_ansi};
@@ -199,6 +201,20 @@ fn extract_failures_regex(output: &str) -> Vec<TestFailure> {
 }
 
 pub fn run_vitest(args: &[String], verbose: u8) -> Result<i32> {
+    // rtk-plus: a finite `vitest run` keeps every reporter byte (see `exact`).
+    if exact::vitest_eligible(args) {
+        let mut cmd = package_manager_exec("vitest");
+        cmd.arg("run");
+        cmd.args(args.strip_prefix(&["run".to_string()]).unwrap_or(args));
+        return exact::run_exact(
+            cmd,
+            &format!("vitest run {}", display_args(args))
+                .trim_end()
+                .to_string(),
+            exact::VITEST,
+            exact::vitest_split,
+        );
+    }
     run_framework_test(vitest_invocation(args), verbose)
 }
 
