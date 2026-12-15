@@ -16,6 +16,7 @@ use std::sync::LazyLock;
 
 pub const TYPESCRIPT: &str = "typescript";
 pub const VITEST: &str = "vitest";
+pub const DENO: &str = "deno";
 
 static TYPESCRIPT_RECORD: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r"^(.+?\.[cm]?[jt]sx?)(\(\d+,\d+\): (?:error|warning) TS\d+:.*)$").unwrap()
@@ -34,6 +35,15 @@ static VITEST_RECORD: LazyLock<Regex> = LazyLock::new(|| {
 /// End of the shared directory prefix of a vitest file or test record.
 pub fn vitest_split(line: &str) -> Option<usize> {
     VITEST_RECORD.captures(line)?.get(1).map(|m| m.end())
+}
+
+static DENO_RECORD: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^(    at (?:[^\n]+ \()?file://[^\n]+?)(:\d+:\d+\)?.*)$").unwrap()
+});
+
+/// End of the shared module path of a deno stack frame.
+pub fn deno_split(line: &str) -> Option<usize> {
+    DENO_RECORD.captures(line)?.get(1).map(|m| m.end())
 }
 
 /// Parse `rest` the way the legacy router did. `booleans` take an optional
@@ -162,6 +172,53 @@ pub fn vitest_eligible(args: &[String]) -> bool {
         &["--color"],
         None,
     )
+}
+
+/// Whether `deno <subcommand> ARGS` is a finite check or test run. Explicit
+/// reporters and every unknown option stay with the upstream filters.
+pub fn deno_eligible(subcommand: &str, args: &[String]) -> bool {
+    let test = match subcommand {
+        "check" => false,
+        "test" => true,
+        _ => return false,
+    };
+    let mut flags = vec![
+        "--cached-only",
+        "--no-remote",
+        "--no-npm",
+        "--no-config",
+        "--no-lock",
+        "--quiet",
+        "-q",
+    ];
+    let mut values = vec!["-c", "--config", "--import-map", "--lock"];
+    if test {
+        flags.extend([
+            "--no-check",
+            "--fail-fast",
+            "--allow-read",
+            "--allow-write",
+            "--allow-env",
+            "--allow-net",
+            "--allow-run",
+            "--allow-sys",
+            "--allow-ffi",
+            "--allow-all",
+            "-A",
+        ]);
+        values.extend([
+            "--filter",
+            "--jobs",
+            "--allow-read",
+            "--allow-write",
+            "--allow-env",
+            "--allow-net",
+            "--allow-run",
+            "--allow-sys",
+            "--allow-ffi",
+        ]);
+    }
+    options(args, &flags, &values, &[], None)
 }
 
 /// Run `cmd` once, encode stdout and stderr independently, keep the exit code.
@@ -343,6 +400,73 @@ mod tests {
                 include_bytes!("testdata/vitest-run_legacy.stdout"),
                 include_bytes!("testdata/vitest-run_native.stderr"),
                 include_bytes!("testdata/vitest-run_legacy.stderr"),
+            ],
+        );
+    }
+
+    fn deno(subcommand: &str, args: &[&str]) -> bool {
+        deno_eligible(subcommand, &argv(args))
+    }
+
+    #[test]
+    fn deno_finite_forms_are_eligible() {
+        assert!(deno("check", &["src/a.ts"]));
+        assert!(deno("test", &["--no-check", "src/a_test.ts"]));
+        assert!(deno(
+            "test",
+            &["--allow-read=/tmp", "--filter", "chosen test"]
+        ));
+    }
+
+    #[test]
+    fn deno_other_forms_stay_upstream() {
+        assert!(!deno("run", &["a.ts"]));
+        assert!(!deno("lint", &[]));
+        assert!(!deno("test", &["--watch"]));
+        assert!(!deno("test", &["--reporter=dot"]));
+        assert!(!deno("test", &["--junit-path=out.xml"]));
+        assert!(!deno("check", &["--json"]));
+        assert!(!deno("test", &["--", "--watch"]));
+        assert!(!deno("check", &["--fail-fast"]));
+    }
+
+    #[test]
+    fn deno_every_stack_frame_keeps_its_line() {
+        let mut raw = String::new();
+        for i in 0..40 {
+            raw.push_str(&format!(
+                "    at file:///long_component_directory/shared_suite_directory/source.ts:{i}:7\n"
+            ));
+        }
+        raw.push_str("pass identity ... ok\nskip reason ... ignored\nUNKNOWN\n");
+        let packed = prefix_codec::compact(raw.as_bytes(), DENO, deno_split);
+        assert!(packed.len() < raw.len());
+        assert_eq!(prefix_codec::expand(&packed, DENO), raw.as_bytes());
+        assert!(String::from_utf8(packed).unwrap().contains("UNKNOWN"));
+    }
+
+    #[test]
+    fn deno_test_and_check_match_legacy_bytes() {
+        golden(
+            "deno-test",
+            DENO,
+            deno_split,
+            [
+                include_bytes!("testdata/deno-test_native.stdout"),
+                include_bytes!("testdata/deno-test_legacy.stdout"),
+                include_bytes!("testdata/deno-test_native.stderr"),
+                include_bytes!("testdata/deno-test_legacy.stderr"),
+            ],
+        );
+        golden(
+            "deno-check",
+            DENO,
+            deno_split,
+            [
+                include_bytes!("testdata/deno-check_native.stdout"),
+                include_bytes!("testdata/deno-check_legacy.stdout"),
+                include_bytes!("testdata/deno-check_native.stderr"),
+                include_bytes!("testdata/deno-check_legacy.stderr"),
             ],
         );
     }
