@@ -51,12 +51,11 @@ Gründe:
    - `node --test` ist erledigt, aber nur mit `--test-reporter=tap`. Gemessen mit Node 26: Der Standard-Reporter (spec) läuft durch `rtk test` unverändert durch (3997 gegen 4004 Bytes, nur Laufzeiten unterscheiden sich), deshalb bleibt er nativ. Bei TAP faltet `compact_tap` jetzt auch eingerückte Subtest-Überschriften (`node-tap-nested`: 5290 gegen 4587 Bytes). Watch-Modus, ein zweiter Reporter und `--test-reporter-destination` bleiben nativ.
 
    Als Nächstes die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
-   - `git log`, außer mit `--oneline`, `-p`, `--stat`, `--format=` oder `--pretty=`: Subject wird gekürzt, Body und Trailer fehlen, Hash nur noch 7 Zeichen, keine E-Mail
-   - `git diff`, außer mit `--stat`, `--name-only` oder `--name-status`: Patch-Header fehlen, der Patch ist nicht mehr anwendbar
-   - `git show`, außer mit `--stat`, `--format=` oder `--pretty=`: Body und Patch-Header fehlen
-   - `find`: absolute Pfade werden relativ
+   - `find`: absolute Pfade werden relativ, Zeilen landen hinter `rtk recall`
    - `docker ps`: Spalten COMMAND und CREATED fehlen, Host-Bindung der Ports fehlt
    - `tree`: vorsorglich gesperrt, weil ungetestet (tree ist nicht installiert)
+
+   `git log`, `git diff` und `git show` bleiben bei upstream (Entscheidung vom 2026-12-16). Upstream kürzt dort zwar (Subject und Body, Patch-Header, `--no-merges` ohne `-n`), bremst aber die Größe: 10 Commits mit Hinweis, Diffs auf 500 Zeilen mit `--no-compact`. Gemessen an den letzten 12 Commits: nativ bis 248 KB, upstream höchstens 22 KB. Eine Sperre wäre verlustfrei, aber ungebremst.
 2. **Phase 4**: `rtk custom` für Python-Filter, nach dem Design aus der Tabelle oben.
 3. **Phase 5**: neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen, und beides nur nach Rücksprache:
    - `~/.local/share/rtk-codex`
