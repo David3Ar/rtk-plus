@@ -52,7 +52,7 @@ RANK = {"exact": 2, "kept": 1, "LOST": 0}
 
 def run(argv, cwd, env):
     try:
-        p = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, timeout=600)
+        p = subprocess.run(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
         return p.returncode, p.stdout, p.stderr
     except (OSError, subprocess.TimeoutExpired) as e:
         return None, b"", str(e).encode()

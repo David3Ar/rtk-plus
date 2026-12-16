@@ -130,7 +130,7 @@ def cases(root, env):
 
 def run(argv, cwd, env):
     try:
-        p = subprocess.run(argv, cwd=cwd, env=env, capture_output=True, timeout=180)
+        p = subprocess.run(argv, cwd=cwd, env=env, stdin=subprocess.DEVNULL, capture_output=True, timeout=180)
         return p.returncode, p.stdout, p.stderr
     except (OSError, subprocess.TimeoutExpired) as e:
         return None, b"", str(e).encode()
