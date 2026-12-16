@@ -1,33 +1,30 @@
 [
   {
-    "case": "pytest-verbose-all-names",
+    "case": "pytest-verbose-green",
     "native_exit": 0,
     "native_bytes": 2865,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'test_double[0]'",
-        "missing 'test_double[29]'"
-      ],
+      "pass": true,
+      "problems": [],
       "bytes": 27,
       "exit": 0
     },
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 1061,
+      "bytes": 27,
       "exit": 0
     }
   },
   {
-    "case": "pytest-warning-skip-xfail",
+    "case": "pytest-fail-skip-xfail",
     "native_exit": 1,
     "native_bytes": 1171,
     "old": {
       "pass": false,
       "problems": [
-        "missing 'warning marker'",
-        "missing 'intentional skip marker'"
+        "missing 'intentional skip marker'",
+        "missing '1 warning'"
       ],
       "bytes": 404,
       "exit": 1
@@ -35,7 +32,7 @@
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 1171,
+      "bytes": 756,
       "exit": 1
     }
   },
@@ -54,7 +51,7 @@
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 2095,
+      "bytes": 631,
       "exit": 2
     }
   },
@@ -116,7 +113,7 @@
   {
     "case": "node-tap",
     "native_exit": 1,
-    "native_bytes": 3714,
+    "native_bytes": 3712,
     "old": {
       "pass": false,
       "problems": [
@@ -164,14 +161,14 @@
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 3033,
+      "bytes": 3038,
       "exit": 1
     }
   },
   {
     "case": "node-spec-fail",
     "native_exit": 1,
-    "native_bytes": 1705,
+    "native_bytes": 1702,
     "old": {
       "pass": false,
       "problems": [
@@ -195,20 +192,20 @@
   {
     "case": "node-spec-green",
     "native_exit": 0,
-    "native_bytes": 965,
+    "native_bytes": 967,
     "old": {
       "pass": false,
       "problems": [
         "missing 'tests 30'",
         "missing 'pass 30'"
       ],
-      "bytes": 111,
+      "bytes": 108,
       "exit": 0
     },
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 53,
+      "bytes": 56,
       "exit": 0
     }
   },

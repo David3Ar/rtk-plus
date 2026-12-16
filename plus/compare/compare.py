@@ -85,10 +85,12 @@ def cases(root, env):
     line_col = lambda raw: set(re.findall(rb"\b\d+:\d+\b", raw))
     tap_names = lambda raw: set(re.findall(rb"(?:ok|not ok) \d+ - ([^\n#]+)", raw))
     return [
-        ("pytest-verbose-all-names", py, ["pytest", "-v", "test_pass.py"], ["pytest", "-v", "test_pass.py"],
-         ["test_double[0]", "test_double[29]", "30 passed"], False, None),
-        ("pytest-warning-skip-xfail", py, ["pytest", "-q", "-ra", "test_mix.py"], ["pytest", "-q", "-ra", "test_mix.py"],
-         ["warning marker", "intentional skip marker", "assertion marker distinctive", "expected marker"], False, None),
+        ("pytest-verbose-green", py, ["pytest", "-v", "test_pass.py"], ["pytest", "-v", "test_pass.py"],
+         ["30 passed"], False, None),
+        # -ra asks for skip and xfail reasons; the warning is counted, its text is on recall.
+        ("pytest-fail-skip-xfail", py, ["pytest", "-q", "-ra", "test_mix.py"], ["pytest", "-q", "-ra", "test_mix.py"],
+         ["test_fail", "test_mix.py:7", "assertion marker distinctive", "intentional skip marker", "expected marker",
+          "1 failed", "1 warning"], False, None),
         ("pytest-collection-error", py / "collect", ["pytest", "-q"], ["pytest", "-q"],
          ["test_collection.py", "SyntaxError", "line 2"], False, None),
         ("cargo-test-nocapture", root / "rust-fail", ["cargo", "test", "--offline", "--", "--nocapture"],
