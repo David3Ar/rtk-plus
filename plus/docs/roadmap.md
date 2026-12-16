@@ -32,6 +32,7 @@ Gründe:
     - git status `--short`/`-sb` und `rg -n` in `cmds/git/exact_cmd.rs`
     - C/C++, make, ninja, `cmake --build` und ctest in `cmds/cpp/` (Fallback vor clap)
     - Gradle, tsc, `deno check`, `go build`/`go vet` und `ruff check --output-format concise` in ihren Upstream-Handlern
+    - `vitest run` (Testlauf-Regel, 2026-12-16) ist ein eigener Filter über vitests Standard-Reporter in `cmds/js/vitest_cmd.rs` (`filter_vitest_default`), weil upstreams `--reporter=json` seit vitest 5 in eine Datei schreibt und rtk dann nur „All parsing tiers failed“ zeigt. Grün eine Zeile (`Vitest: 20 passed (20), 4 files, 100ms`, 221 → 39 Bytes), rot die Abschnitte `Failed Tests`/`Failed Suites`/`Unhandled Errors` wie vitest sie druckt (971 → 573 Bytes). In `route_cases.py` haben Testläufe `summary=True`: dort reicht „kept“.
     - Paket-Wrapper (`run build`/`run lint` bei npm/pnpm/yarn/bun, `pnpm build`/`pnpm lint`, `pnpm exec tsc`, `poetry run`/`uv run` mit ruff) über `plus_verbatim_route` in `lib.rs`, also vor clap
   - Bei upstream gelassen, weil upstream gemessen gleich gut oder besser ist (Bytes upstream gegen verlustfrei):
     - cargo check, clippy und build: 3435/1067/1624 gegen 3662/3667/1753
@@ -39,7 +40,6 @@ Gründe:
     - `deno test`: 716 gegen 1807
     - `ruff check` ohne `concise`: 2271 gegen 9413
     - `go test` ohne `-v`: 506 gegen 589
-    - `vitest run` (Testlauf-Regel, 2026-12-16) ist ein eigener Filter über vitests Standard-Reporter in `cmds/js/vitest_cmd.rs` (`filter_vitest_default`), weil upstreams `--reporter=json` seit vitest 5 in eine Datei schreibt und rtk dann nur „All parsing tiers failed“ zeigt. Grün eine Zeile (`Vitest: 20 passed (20), 4 files, 100ms`, 221 → 39 Bytes), rot die Abschnitte `Failed Tests`/`Failed Suites`/`Unhandled Errors` wie vitest sie druckt (971 → 573 Bytes). In `route_cases.py` haben Testläufe `summary=True`: dort reicht „kept“.
     - `go test -v` (Testlauf-Regel, 2026-12-16): grün 33 gegen 880 (`Go test: 11 passed in 1 packages`), rot 506 gegen 1203 mit Name, `file:line` und Meldung jedes Fehlschlags
     - `ruff format --check`, `vite build` und `npm test`: gleiche Bytes, also kein Grund für eine eigene Route
     - Installs (`install`, `ci`, `sync`, `pip install`): Ihre Ausgabe ist Progress und Banner, die alte Route gab alles aus (`pnpm install`: 410 Bytes nativ gegen 41)
