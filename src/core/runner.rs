@@ -737,6 +737,8 @@ fn report_unrunnable(
 pub enum TestEcosystem {
     Bun,
     Deno,
+    /// rtk-plus: `node --test` with the spec reporter (see `node_spec_test`).
+    Node,
     Unknown,
 }
 
@@ -767,6 +769,10 @@ pub fn run_test_cmd(
     // the lossless generic representation needs no recovery hint.
     let opts = if eco == TestEcosystem::Unknown {
         RunOptions::stdout_only().no_trailing_newline()
+    } else if eco == TestEcosystem::Node {
+        // node's own warnings go to stderr and are forwarded whole; the raw
+        // report is kept for recall.
+        RunOptions::stdout_only().tee(tee_label)
     } else {
         RunOptions::with_tee(tee_label)
     };
@@ -1010,6 +1016,96 @@ fn compact_tap(output: &str) -> String {
     result
 }
 
+/// rtk-plus: `node --test` run with node's default reporter, spec. Another
+/// reporter, a reporter destination or watch mode changes what reaches stdout
+/// (or never ends), so those run unfiltered.
+pub fn node_spec_test(argv: &[String]) -> bool {
+    let [node, args @ ..] = argv else {
+        return false;
+    };
+    std::path::Path::new(node).file_name() == Some(std::ffi::OsStr::new("node"))
+        && args.iter().any(|arg| arg == "--test")
+        && !is_watch_mode(args)
+        && args
+            .iter()
+            .all(|arg| !arg.starts_with("--test-reporter") || arg == "--test-reporter=spec")
+}
+
+/// A spec result line: "✔ name (0.3ms)", "✖ name (1.2ms)", "﹣ name (0.1ms) # SKIP".
+static NODE_RESULT: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\s*[✔✖﹣] .* \([\d.]+ms\)(?: # .*)?$").unwrap());
+
+/// The run's counters, "ℹ tests 51" up to "ℹ duration_ms 212.6".
+static NODE_COUNTER: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^ℹ (tests|suites|pass|fail|cancelled|skipped|todo|duration_ms) ([\d.]+)$").unwrap()
+});
+
+/// A stack frame inside node itself ("at Test.run (node:internal/...)",
+/// "at node:internal/main/run_main_module:33:47").
+static NODE_INTERNAL_FRAME: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"^\s*at (?:.* \(node:[^)]*\)|node:\S+)$").unwrap());
+
+/// rtk-plus: a green run is its counters; a red one adds node's own
+/// "failing tests" section, each failure with its location, error and stack
+/// frames outside node itself. Passing results and suite headings are dropped;
+/// whatever else the run printed (console output, warnings, coverage) stays.
+/// `None` when the output is not a spec report this reads with certainty.
+fn node_spec_summary(output: &str) -> Option<String> {
+    let mut counters: Vec<(&str, &str)> = Vec::new();
+    let mut kept: Vec<&str> = Vec::new();
+    let mut failing: Vec<&str> = Vec::new();
+    let mut in_failing = false;
+    for line in output.lines() {
+        if in_failing {
+            if !NODE_INTERNAL_FRAME.is_match(line) {
+                failing.push(line);
+            }
+        } else if line == "✖ failing tests:" {
+            in_failing = true;
+        } else if let Some(caps) = NODE_COUNTER.captures(line) {
+            let (key, value) = (caps.get(1)?.as_str(), caps.get(2)?.as_str());
+            counters.push((key, value));
+        } else if !(line.trim().is_empty()
+            || NODE_RESULT.is_match(line)
+            || line.trim_start().starts_with("▶ "))
+        {
+            kept.push(line);
+        }
+    }
+    let count = |key: &str| counters.iter().find(|(k, _)| *k == key).map(|(_, v)| *v);
+    let failed = count("fail")?.parse::<u64>().ok()?;
+    count("tests")?;
+    count("pass")?;
+    // Failures are shown from node's section; a run that failed without one
+    // (an older node, a crash) keeps its own report.
+    if failed > 0 && failing.iter().all(|line| line.trim().is_empty()) {
+        return None;
+    }
+    let mut summary = String::from("ℹ");
+    for (key, value) in &counters {
+        let always = matches!(*key, "tests" | "pass" | "fail" | "duration_ms");
+        if always || value.parse::<f64>().is_ok_and(|v| v != 0.0) {
+            if summary.len() > "ℹ".len() {
+                summary.push_str(" |");
+            }
+            summary.push_str(&format!(" {key} {value}"));
+        }
+    }
+    while failing.last().is_some_and(|line| line.trim().is_empty()) {
+        failing.pop();
+    }
+    let mut result: Vec<&str> = kept;
+    result.push(&summary);
+    // Cancelled tests are listed there too, so the section shows whenever
+    // node printed one.
+    if !failing.is_empty() {
+        result.push("");
+        result.push("✖ failing tests:");
+        result.extend(failing);
+    }
+    Some(result.join("\n"))
+}
+
 fn extract_test_summary(output: &str, eco: TestEcosystem) -> String {
     // rtk-plus: TAP is folded losslessly; an unrecognized reporter is not
     // truncated by a generic summarizer.
@@ -1021,6 +1117,9 @@ fn extract_test_summary(output: &str, eco: TestEcosystem) -> String {
     }
     // Test runners colorize even when piped (deno does), so anchor on clean text.
     let cleaned = crate::core::utils::strip_ansi(output);
+    if eco == TestEcosystem::Node {
+        return node_spec_summary(&cleaned).unwrap_or_else(|| output.to_string());
+    }
     let lines: Vec<&str> = cleaned.lines().collect();
 
     let mut result = Vec::new();
@@ -1122,7 +1221,7 @@ fn extract_test_summary(output: &str, eco: TestEcosystem) -> String {
                 }
             }
 
-            TestEcosystem::Unknown => {}
+            TestEcosystem::Node | TestEcosystem::Unknown => {}
         }
     }
 
@@ -1550,6 +1649,82 @@ mod requests_help_tests {
 #[cfg(test)]
 mod err_test_runner_tests {
     use super::*;
+
+    const NODE_COUNTERS: &str = "ℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 61.5\n";
+
+    #[test]
+    fn test_node_spec_green_run_is_its_counters() {
+        let raw = format!(
+            "▶ group\n  ✔ inner a (0.06ms)\n  ✔ inner b (0.04ms)\n✔ group (0.29ms)\n✔ adds (0.3ms)\n{NODE_COUNTERS}"
+        );
+        assert_eq!(
+            extract_test_summary(&raw, TestEcosystem::Node),
+            "ℹ tests 3 | pass 3 | fail 0 | duration_ms 61.5"
+        );
+    }
+
+    #[test]
+    fn test_node_spec_failure_keeps_section_and_test_output() {
+        let raw = concat!(
+            "✖ breaks (0.64ms)\n",
+            "CONSOLE_MARKER\n",
+            "✔ adds (0.3ms)\n",
+            "﹣ later (0.1ms) # SKIP\n",
+            "ℹ tests 3\nℹ pass 1\nℹ fail 1\nℹ skipped 1\nℹ duration_ms 61.5\n",
+            "\n✖ failing tests:\n\n",
+            "test at fail.test.mjs:3:1\n",
+            "✖ breaks (0.64ms)\n",
+            "  AssertionError [ERR_ASSERTION]: ASSERT_MARKER\n",
+            "      at TestContext.<anonymous> (file:///w/fail.test.mjs:3:29)\n",
+            "      at Test.runInAsyncScope (node:async_hooks:226:14)\n",
+            "      at Test.run (node:internal/test_runner/test:1402:25)\n",
+            "      at node:internal/main/run_main_module:33:47\n",
+            "  }\n\n",
+        );
+        assert_eq!(
+            extract_test_summary(raw, TestEcosystem::Node),
+            concat!(
+                "CONSOLE_MARKER\n",
+                "ℹ tests 3 | pass 1 | fail 1 | skipped 1 | duration_ms 61.5\n",
+                "\n✖ failing tests:\n\n",
+                "test at fail.test.mjs:3:1\n",
+                "✖ breaks (0.64ms)\n",
+                "  AssertionError [ERR_ASSERTION]: ASSERT_MARKER\n",
+                "      at TestContext.<anonymous> (file:///w/fail.test.mjs:3:29)\n",
+                "  }",
+            )
+        );
+    }
+
+    /// A failure node reported without its section (an older node, a crash)
+    /// would lose its details, so the report is kept as printed.
+    #[test]
+    fn test_node_spec_failure_without_section_stays_whole() {
+        let raw = "✖ breaks (0.64ms)\n  Error: DETAIL_MARKER\nℹ tests 1\nℹ pass 0\nℹ fail 1\n";
+        assert_eq!(extract_test_summary(raw, TestEcosystem::Node), raw);
+    }
+
+    #[test]
+    fn test_node_spec_unknown_output_stays_whole() {
+        let raw = "something else entirely\n✔ looks like a pass (1ms)\n";
+        assert_eq!(extract_test_summary(raw, TestEcosystem::Node), raw);
+    }
+
+    #[test]
+    fn test_node_spec_test_eligibility() {
+        let argv = |s: &str| s.split(' ').map(String::from).collect::<Vec<_>>();
+        assert!(node_spec_test(&argv("node --test")));
+        assert!(node_spec_test(&argv("/usr/bin/node --test test/")));
+        assert!(node_spec_test(&argv("node --test --test-reporter=spec")));
+        assert!(!node_spec_test(&argv("node --test --test-reporter=tap")));
+        assert!(!node_spec_test(&argv("node --test --test-reporter spec")));
+        assert!(!node_spec_test(&argv(
+            "node --test --test-reporter-destination=x"
+        )));
+        assert!(!node_spec_test(&argv("node --test --watch")));
+        assert!(!node_spec_test(&argv("node app.js")));
+        assert!(!node_spec_test(&argv("nodemon --test")));
+    }
 
     #[test]
     fn test_extract_bun_test_failures() {
