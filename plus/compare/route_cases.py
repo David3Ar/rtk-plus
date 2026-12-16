@@ -34,7 +34,7 @@ def files(root, mapping):
 
 
 def sh(root, env, *argv):
-    subprocess.run(argv, cwd=root, env=env, check=True, capture_output=True, timeout=600)
+    subprocess.run(argv, cwd=root, env=env, check=True, stdin=subprocess.DEVNULL, capture_output=True, timeout=600)
 
 
 def node_modules(root, env):
