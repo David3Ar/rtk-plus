@@ -1,4 +1,7 @@
-//! rtk-plus: lossless routes for finite `tsc`, `vitest run` and `deno check`.
+//! rtk-plus: lossless routes for finite `tsc` and `deno check`, and the
+//! eligibility of a finite `vitest run`, which `vitest_cmd` summarizes under the
+//! test-run rule (counts when green, the failure sections when red) instead of
+//! passing it through the codec.
 //!
 //! An eligible call runs once, keeps its exit code, and passes stdout and
 //! stderr through the reversible prefix codec: repeated path prefixes are

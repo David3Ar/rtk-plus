@@ -21,6 +21,9 @@ class Case:
     tools: list = field(default_factory=list)
     cwd: str = "."
     unordered: bool = False
+    # Test runs follow the test-run rule (plus/docs/roadmap.md): a summary that keeps
+    # every marker is the goal, so "kept" is enough even against a lossless reference.
+    summary: bool = False
 
     def __post_init__(self):
         self.tools = self.tools or [self.argv[0]]
@@ -148,6 +151,11 @@ def vitest_project(root, env):
                  "test('VITEST_FAIL_MARKER', () => expect(1).toBe(2));\n"})
 
 
+def vitest_green_project(root, env):
+    vitest_project(root, env)
+    (root / f"tests/unit/{DEEP}/broken.test.js").unlink()
+
+
 def deno_project(root, env):
     tests = "".join(f"Deno.test('case {i}', () => {{ if ({i} % 3 === 0) throw new Error('DENO_FAIL_{i}'); }});\n"
                     for i in range(9))
@@ -248,7 +256,9 @@ CASES = [
          gradle_project, ["MissingType0", "MissingType5", "BUILD FAILED"]),
     Case("vite-build", "vite", ["vite", "build"], vite_project, ["page_0-", "page_19-"]),
     Case("tsc-errors", "js", ["tsc", *TS_ARGS], ts_project, ["alpha.ts(1,7)", "beta.ts(10,7)", "TS2322"]),
-    Case("vitest-run", "js", ["vitest", "run"], vitest_project, ["VITEST_FAIL_MARKER", "4 passed (5)"]),
+    Case("vitest-run", "js", ["vitest", "run"], vitest_project,
+         ["VITEST_FAIL_MARKER", "expected 1 to be 2", "broken.test.js:2:44", "20 passed (21)"], summary=True),
+    Case("vitest-green", "js", ["vitest", "run"], vitest_green_project, ["20 passed (20)"], summary=True),
     Case("deno-test", "js", ["deno", "test", "--no-remote"], deno_project, ["DENO_FAIL_0", "DENO_FAIL_6"]),
     Case("deno-check", "js", ["deno", "check", "--no-remote", f"{DEEP}/deno/main.ts"], deno_project,
          ["TS2322", "main.ts"]),

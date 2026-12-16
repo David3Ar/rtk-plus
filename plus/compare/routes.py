@@ -17,7 +17,8 @@ decision:  "upstream" when upstream keeps every marker and the exit code and is
            byte budget below), otherwise "port". Lossless alone is no reason
            to replace an upstream filter.
 plus PASS: at least as good as the decided reference (exact > kept > LOST) and
-           bytes <= reference * 1.03 + 32.
+           bytes <= reference * 1.03 + 32. Test-run cases (`summary=True`) need
+           only "kept": a summary with every marker is what the test-run rule asks.
 """
 import json
 import os
@@ -153,7 +154,8 @@ def evaluate(case, env, upstream, plus):
         up["status"] == "kept" and up["bytes"] <= budget)
     row["decision"] = "upstream" if take else "port"
     ref = up if take else row["legacy"]
-    row["plus_pass"] = (RANK[row["plus"]["status"]] >= RANK[ref["status"]]
+    need = min(RANK[ref["status"]], RANK["kept"]) if case.summary else RANK[ref["status"]]
+    row["plus_pass"] = (RANK[row["plus"]["status"]] >= need
                         and within(row["plus"], ref["bytes"]))
     return row, native, old
 
