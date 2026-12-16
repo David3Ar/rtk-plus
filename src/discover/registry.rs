@@ -1854,9 +1854,7 @@ fn verbatim_route(argv: &[String]) -> bool {
 fn lossless_form(rtk_cmd: &str, cmd: &str) -> bool {
     use crate::cmds::git::exact_cmd as git_exact;
     let tool = match rtk_cmd {
-        "rtk git" | "rtk rg" | "rtk make" | "rtk ctest" | "rtk cc" | "rtk ninja" | "rtk cmake" => {
-            rtk_cmd
-        }
+        "rtk git" | "rtk rg" | "rtk make" | "rtk cc" | "rtk ninja" | "rtk cmake" => rtk_cmd,
         _ => return false,
     };
     let words =
@@ -1875,14 +1873,11 @@ fn lossless_form(rtk_cmd: &str, cmd: &str) -> bool {
 ///
 /// A plain, eligible form goes to the lossless route (`cmds::cpp::route`),
 /// whatever spelling of the program it uses. Anything else keeps the upstream
-/// behaviour: `make` and `ctest` rewrite as before, compilers fall back to
+/// behaviour: `make` rewrites as before, compilers fall back to
 /// their TOML filter when one matches, and `ninja`/`cmake`, which upstream never
 /// rewrote, stay native.
 fn lossless_rewrite(rtk_cmd: &str, cmd_part: &str) -> Option<Option<String>> {
-    if !matches!(
-        rtk_cmd,
-        "rtk make" | "rtk ctest" | "rtk cc" | "rtk ninja" | "rtk cmake"
-    ) {
+    if !matches!(rtk_cmd, "rtk make" | "rtk cc" | "rtk ninja" | "rtk cmake") {
         return None;
     }
     if plain_words(cmd_part).is_some_and(|argv| crate::cmds::cpp::route(&argv).is_some()) {
@@ -10111,7 +10106,8 @@ mod tests {
             ("cmake --version", None),
             ("make -n", Some("rtk make -n")),
             ("make | tail", None),
-            ("ctest > out.txt", None),
+            // ctest is upstream's summary, not a lossless form (2026-12-16).
+            ("ctest > out.txt", Some("rtk ctest > out.txt")),
             // Package wrappers: measured forms run intact, the rest keeps
             // upstream (no rewrite, or its own script filter).
             ("npm run build", Some("rtk npm run build")),

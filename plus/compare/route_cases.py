@@ -102,6 +102,16 @@ def ctest_project(root, env):
     sh(root, env, "cmake", "-S", ".", "-B", "build", "-G", "Ninja")
 
 
+def ctest_failures(root, env):
+    tests = "".join(f"add_test(NAME integration_suite_component_case_{i:02} COMMAND true)\n"
+                    for i in range(38))
+    tests += ('add_test(NAME broken_alpha COMMAND sh -c "echo CTEST_FAIL_MARKER alpha expected 3 got 4; exit 1")\n'
+              'add_test(NAME broken_beta COMMAND sh -c "echo CTEST_FAIL_MARKER beta; exit 2")\n')
+    files(root, {"CMakeLists.txt": "cmake_minimum_required(VERSION 3.16)\nproject(fixture NONE)\n"
+                                   f"enable_testing()\n{tests}"})
+    sh(root, env, "cmake", "-S", ".", "-B", "build", "-G", "Ninja")
+
+
 # --- Java -------------------------------------------------------------------
 
 JAVA = "package com.example.deep.module;\npublic class App {\n" + "".join(
@@ -249,7 +259,10 @@ CASES = [
     Case("cmake-build", "cmake", ["cmake", "--build", "build"], cmake_build, ["unused_0", "unused_29"],
          tools=["cmake", "ninja"]),
     Case("ctest-pass", "cmake", ["ctest", "--test-dir", "build"], ctest_project,
-         ["case_00", "case_39", "100% tests passed"], tools=["ctest", "cmake", "ninja"]),
+         ["40/40 passed"], tools=["ctest", "cmake", "ninja"], summary=True),
+    Case("ctest-fail", "cmake", ["ctest", "--test-dir", "build", "--output-on-failure"], ctest_failures,
+         ["broken_alpha", "CTEST_FAIL_MARKER alpha expected 3 got 4", "broken_beta", "38/40 passed"],
+         tools=["ctest", "cmake", "ninja"], summary=True),
     Case("maven-compile-error", "java", ["mvn", "-B", "-ntp", M2, "compile"], maven_project,
          ["MissingType0", "MissingType5", "BUILD FAILURE"]),
     Case("gradle-compile-error", "java", ["gradle", "--no-daemon", "--offline", "--console=plain", "compileJava"],
