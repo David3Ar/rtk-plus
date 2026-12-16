@@ -237,30 +237,60 @@
     "native_exit": 0,
     "native_bytes": 5285,
     "legacy": {
-      "status": "exact",
-      "missing": [],
+      "status": "LOST",
+      "missing": [
+        "40/40 passed"
+      ],
       "exit": 0,
       "bytes": 4156
     },
     "legacy_routed": true,
     "upstream": {
-      "status": "LOST",
-      "missing": [
-        "case_39",
-        "100% tests passed"
-      ],
+      "status": "kept",
+      "missing": [],
       "exit": 0,
       "bytes": 181,
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 0,
-      "bytes": 4156,
+      "bytes": 181,
       "routed": true
     },
-    "decision": "port",
+    "decision": "upstream",
+    "plus_pass": true
+  },
+  {
+    "case": "ctest-fail",
+    "family": "cmake",
+    "native_exit": 8,
+    "native_bytes": 5432,
+    "legacy": {
+      "status": "LOST",
+      "missing": [
+        "38/40 passed"
+      ],
+      "exit": 8,
+      "bytes": 4350
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 8,
+      "bytes": 267,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 8,
+      "bytes": 267,
+      "routed": true
+    },
+    "decision": "upstream",
     "plus_pass": true
   },
   {
@@ -316,6 +346,80 @@
       "missing": [],
       "exit": 1,
       "bytes": 2917,
+      "routed": true
+    },
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "gradle-test-fail",
+    "family": "java",
+    "native_exit": 1,
+    "native_bytes": 1062,
+    "legacy": {
+      "status": "LOST",
+      "missing": [
+        "GRADLE_FAIL_MARKER totals",
+        "expected: <42>",
+        "GRADLE_FAIL_MARKER names",
+        "25 passed"
+      ],
+      "exit": 1,
+      "bytes": 1062
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "GRADLE_FAIL_MARKER totals",
+        "expected: <42>",
+        "BrokenTest.java:5",
+        "GRADLE_FAIL_MARKER names",
+        "BrokenTest.java:6",
+        "25 passed"
+      ],
+      "exit": 1,
+      "bytes": 315,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 417,
+      "routed": true
+    },
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "gradle-test-green",
+    "family": "java",
+    "native_exit": 0,
+    "native_bytes": 660,
+    "legacy": {
+      "status": "LOST",
+      "missing": [
+        "24 passed"
+      ],
+      "exit": 0,
+      "bytes": 660
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "24 passed"
+      ],
+      "exit": 0,
+      "bytes": 54,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 48,
       "routed": true
     },
     "decision": "port",
@@ -395,17 +499,50 @@
       "status": "LOST",
       "missing": [
         "VITEST_FAIL_MARKER",
-        "4 passed (5)"
+        "expected 1 to be 2",
+        "broken.test.js:2:44",
+        "20 passed (21)"
       ],
       "exit": 1,
       "bytes": 146,
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 1,
-      "bytes": 971,
+      "bytes": 573,
+      "routed": true
+    },
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "vitest-green",
+    "family": "js",
+    "native_exit": 0,
+    "native_bytes": 204,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 204
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "20 passed (20)"
+      ],
+      "exit": 0,
+      "bytes": 148,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 39,
       "routed": true
     },
     "decision": "port",
@@ -415,12 +552,12 @@
     "case": "deno-test",
     "family": "js",
     "native_exit": 1,
-    "native_bytes": 1805,
+    "native_bytes": 1803,
     "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1805
+      "bytes": 1803
     },
     "legacy_routed": true,
     "upstream": {
@@ -591,31 +728,60 @@
     "native_exit": 0,
     "native_bytes": 880,
     "legacy": {
-      "status": "exact",
-      "missing": [],
+      "status": "LOST",
+      "missing": [
+        "11 passed"
+      ],
       "exit": 0,
       "bytes": 623
     },
     "legacy_routed": true,
     "upstream": {
-      "status": "LOST",
-      "missing": [
-        "sub_case_0",
-        "sub_case_9",
-        "PASS"
-      ],
+      "status": "kept",
+      "missing": [],
       "exit": 0,
       "bytes": 33,
       "routed": true
     },
     "plus": {
-      "status": "exact",
+      "status": "kept",
       "missing": [],
       "exit": 0,
-      "bytes": 623,
+      "bytes": 33,
       "routed": true
     },
-    "decision": "port",
+    "decision": "upstream",
+    "plus_pass": true
+  },
+  {
+    "case": "go-test-v-fail",
+    "family": "rust-go",
+    "native_exit": 1,
+    "native_bytes": 1203,
+    "legacy": {
+      "status": "LOST",
+      "missing": [
+        "6 passed"
+      ],
+      "exit": 1,
+      "bytes": 839
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 506,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 506,
+      "routed": true
+    },
+    "decision": "upstream",
     "plus_pass": true
   },
   {
@@ -817,7 +983,7 @@
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1003,
+      "bytes": 1005,
       "routed": false
     },
     "decision": "upstream",
