@@ -1844,6 +1844,33 @@ fn verbatim_route(argv: &[String]) -> bool {
     !inner_rewrite && crate::cmds::packages::eligible(argv)
 }
 
+/// rtk-plus: `node --test` with the TAP reporter on stdout, the one node test
+/// form whose `rtk test` output measures smaller (passing subtest headings
+/// fold, see `compact_tap`). The default spec reporter passes through `rtk
+/// test` unchanged, so it stays native. Watch mode never exits, and a second
+/// reporter or a reporter destination changes what reaches stdout.
+fn node_tap_test(argv: &[String]) -> bool {
+    let [node, args @ ..] = argv else {
+        return false;
+    };
+    let mut reporters = Vec::new();
+    let mut words = args.iter();
+    while let Some(arg) = words.next() {
+        if arg == "--test-reporter" {
+            reporters.push(words.next().map(String::as_str));
+        } else if let Some(reporter) = arg.strip_prefix("--test-reporter=") {
+            reporters.push(Some(reporter));
+        } else if arg.starts_with("--test-reporter-destination")
+            || crate::core::runner::is_watch_mode(std::slice::from_ref(arg))
+        {
+            return false;
+        }
+    }
+    command_basename(node) == "node"
+        && args.iter().any(|arg| arg == "--test")
+        && reporters == [Some("tap")]
+}
+
 /// rtk-plus: whether `cmd` can reach one of the lossless routes at run time.
 ///
 /// Those routes re-encode the tool's output (`RTK-PREFIX-v1` dictionaries), so
@@ -2342,6 +2369,18 @@ fn rewrite_segment_inner(
             return None;
         }
         return Some(format!("rtk {cmd_part}"));
+    }
+
+    // rtk-plus: `node --test --test-reporter=tap` runs through `rtk test`,
+    // whose TAP folding drops lines a pipe or redirect may be looking for.
+    if plain_words(cmd_part).is_some_and(|argv| node_tap_test(&argv)) {
+        if context != RewriteContext::Normal
+            || !redirect_suffix.is_empty()
+            || is_excluded(cmd_part, excluded)
+        {
+            return None;
+        }
+        return Some(format!("rtk test {cmd_part}"));
     }
 
     // Use classify_command for correct ignore/prefix handling
@@ -10117,6 +10156,29 @@ mod tests {
             ("npm run build > log.txt", None),
             ("uv run ruff check", Some("uv run rtk ruff check")),
             ("npm run dev", Some("rtk npm run dev")),
+            // node --test: only the TAP reporter measures smaller.
+            (
+                "node --test --test-reporter=tap test/",
+                Some("rtk test node --test --test-reporter=tap test/"),
+            ),
+            (
+                "node --test-reporter tap --test",
+                Some("rtk test node --test-reporter tap --test"),
+            ),
+            ("node --test", None),
+            ("node --test --test-reporter=spec", None),
+            ("node --test --test-reporter=tap --test-reporter=spec", None),
+            (
+                "node --test --test-reporter=tap --test-reporter-destination=out.tap",
+                None,
+            ),
+            ("node --test --watch --test-reporter=tap", None),
+            ("node --test-reporter=tap app.js", None),
+            (
+                "node --test --test-reporter=tap | grep 'not ok'",
+                Some("node --test --test-reporter=tap | rtk grep 'not ok'"),
+            ),
+            ("node --test --test-reporter=tap > out.tap", None),
         ] {
             assert_eq!(
                 rewrite_command_no_prefixes(input, &[]).as_deref(),

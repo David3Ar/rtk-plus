@@ -23,7 +23,7 @@ Gründe:
 
 ## Stand
 
-- **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 14 von 14 Fällen.
+- **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 15 von 15 Fällen.
 - **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 31 von 31 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
   - Entscheidungsregel (`routes.py`): Behält upstream alle Marker und den Exit-Code und ist nicht größer als unsere verlustfreie Route, nimmt rtk-plus upstream. Verlustfrei allein ist kein Grund, einen Upstream-Filter zu ersetzen. Eigene Routen gibt es nur für gemessene Formen; ungemessene Flags und Skripte bleiben bei upstream.
   - Eigene Routen (Einstiege):
@@ -47,10 +47,10 @@ Gründe:
 
 ## Nächste Schritte
 
-1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, yarn- und poetry-Skripte sind mit Teil B gekommen. Es fehlt noch:
-   - `node --test` (soll auf `rtk test node --test` gehen)
+1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, yarn- und poetry-Skripte sind mit Teil B gekommen.
+   - `node --test` ist erledigt, aber nur mit `--test-reporter=tap`. Gemessen mit Node 26: Der Standard-Reporter (spec) läuft durch `rtk test` unverändert durch (3997 gegen 4004 Bytes, nur Laufzeiten unterscheiden sich), deshalb bleibt er nativ. Bei TAP faltet `compact_tap` jetzt auch eingerückte Subtest-Überschriften (`node-tap-nested`: 5290 gegen 4587 Bytes). Watch-Modus, ein zweiter Reporter und `--test-reporter-destination` bleiben nativ.
 
-   Danach die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
+   Als Nächstes die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
    - `git log`, außer mit `--oneline`, `-p`, `--stat`, `--format=` oder `--pretty=`: Subject wird gekürzt, Body und Trailer fehlen, Hash nur noch 7 Zeichen, keine E-Mail
    - `git diff`, außer mit `--stat`, `--name-only` oder `--name-status`: Patch-Header fehlen, der Patch ist nicht mehr anwendbar
    - `git show`, außer mit `--stat`, `--format=` oder `--pretty=`: Body und Patch-Header fehlen

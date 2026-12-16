@@ -59,6 +59,14 @@ def fixtures(root):
     write(node / "fail.test.mjs",
           "import test from 'node:test';\nimport assert from 'node:assert/strict';\n"
           "test('invoice total', () => assert.equal(41, 42, 'INVOICE_TOTAL_MISMATCH'));\n")
+    # node nests subtests four spaces deep; the headings of passing ones fold too.
+    write(node / "nested.test.mjs",
+          "import test from 'node:test';\nimport assert from 'node:assert/strict';\n"
+          + "".join(f"test('suite {g}', async (t) => {{\n"
+                    + "".join(f"  await t.test('case {g}.{i}', () => assert.equal({i}, "
+                              + ("-1, 'NESTED_FAILURE_MARKER'" if (g, i) == (2, 3) else f"{i}") + "));\n"
+                              for i in range(5))
+                    + "});\n" for g in range(6)))
     write(node / "eslint.config.mjs",
           "export default [{ files: ['**/*.js'], languageOptions: { sourceType: 'module', globals: {} },\n"
           "  rules: { 'no-undef': 'error', 'no-unused-vars': 'warn' } }];\n")
@@ -99,6 +107,9 @@ def cases(root, env):
         ("node-tap", node, ["node", "--test", "--test-reporter=tap", "pass.test.mjs", "fail.test.mjs"],
          ["test", "node", "--test", "--test-reporter=tap", "pass.test.mjs", "fail.test.mjs"],
          ["addition 0", "addition 29", "INVOICE_TOTAL_MISMATCH", "expected: 42", "actual: 41", "# tests 31"], False, tap_names),
+        ("node-tap-nested", node, ["node", "--test", "--test-reporter=tap", "nested.test.mjs"],
+         ["test", "node", "--test", "--test-reporter=tap", "nested.test.mjs"],
+         ["case 0.0", "case 5.4", "suite 5", "NESTED_FAILURE_MARKER", "# tests 36", "# fail 2"], False, tap_names),
         ("eslint-json-exact", node, ["eslint", "bad.js", "--format", "json"], ["lint", "bad.js", "--format", "json"],
          ["filePath", "ruleId", "missingAmount"], True, None),
         ("eslint-readable", node, ["eslint", "bad.js"], ["lint", "bad.js"],
