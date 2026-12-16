@@ -119,6 +119,24 @@ impl StreamFilter for BuildLineFilter {
 }
 
 pub fn run(args: &[String], verbose: u8) -> Result<i32> {
+    // rtk-plus: a test run follows the test-run rule (`test_report`): counts when
+    // green, each failure with message and location when red.
+    let verbose_flags = args.iter().any(|a| {
+        a == "--stacktrace" || a == "--info" || a == "--debug" || a == "--full-stacktrace"
+    });
+    if detect_task(args) == GradlewTask::Test && !verbose_flags {
+        let since = std::time::SystemTime::now();
+        return runner::run_filtered_with_exit(
+            new_gradle_command(args),
+            gradlew_binary(),
+            &display_args(args),
+            |raw, _| {
+                let reports = super::test_report::collect(std::path::Path::new("."), since);
+                super::test_report::filter(raw, &reports)
+            },
+            RunOptions::with_tee("gradlew_test"),
+        );
+    }
     // rtk-plus: reviewed finite builds keep every byte (prefix codec).
     if super::exact::gradle_eligible(args) {
         return crate::core::prefix_codec::run::run_exact(

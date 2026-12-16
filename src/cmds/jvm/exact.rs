@@ -4,7 +4,8 @@
 //! stderr through the reversible prefix codec: a `File.java:` location (or a
 //! test class) that repeats is printed once in a dictionary. Every other byte
 //! is kept, or the raw bytes come back. Calls outside the reviewed tasks and
-//! flags keep the upstream filters.
+//! flags keep the upstream filters. Test runs (`test`, `check`, `--tests`) do
+//! not get here: `gradlew_cmd::run` sends them to `test_report` first.
 //!
 //! Maven stays with upstream: its filter keeps every diagnostic in fewer bytes
 //! (`routes.py` maven-compile-error: 3062 bytes upstream vs 3451 lossless).
