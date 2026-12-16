@@ -1,4 +1,7 @@
-//! rtk-plus: lossless route for finite human `go build`, `go vet` and `go test -v` runs.
+//! rtk-plus: lossless route for finite human `go build` and `go vet` runs.
+//!
+//! `go test` (with or without `-v`) stays with upstream's summary: green runs are
+//! one counts line, failures keep name, location and message (decision 2026-12-16).
 //!
 //! Eligible forms run once and both streams go through the reversible prefix
 //! codec (shared `file.go:` locations and `Test/` parent names), so no
@@ -42,32 +45,15 @@ pub fn eligible(args: &[String]) -> bool {
     let Some(subcommand) = args.first().map(String::as_str) else {
         return false;
     };
-    if !matches!(subcommand, "build" | "test" | "vet") {
+    if !matches!(subcommand, "build" | "vet") {
         return false;
     }
-    let mut flags: Vec<&str> = vec!["-race", "-trimpath", "-a"];
+    let flags: Vec<&str> = vec!["-race", "-trimpath", "-a"];
     let mut values: Vec<&str> = vec!["-p", "-tags", "-mod"];
-    match subcommand {
-        "build" => values.push("-o"),
-        "test" => {
-            flags.extend(["-v", "-short", "-failfast"]);
-            values.extend([
-                "-run",
-                "-skip",
-                "-count",
-                "-timeout",
-                "-parallel",
-                "-shuffle",
-            ]);
-        }
-        _ => {}
+    if subcommand == "build" {
+        values.push("-o");
     }
     let rest = &args[1..];
-    // Without `-v`, upstream's JSON summary keeps every failure in fewer bytes
-    // (`routes.py` go-test-fail: 506 upstream vs 589 lossless).
-    if subcommand == "test" && !rest.iter().any(|arg| arg == "-v") {
-        return false;
-    }
     let mut index = 0;
     while index < rest.len() {
         let arg = rest[index].as_str();
@@ -125,13 +111,7 @@ mod tests {
 
     #[test]
     fn finite_human_forms_are_eligible() {
-        for list in [
-            &["build", "./..."][..],
-            &["test", "-v", "-count=1", "./..."],
-            &["vet", "./..."],
-            &["build"],
-            &["test", "-v", "-run", "TestX", "pkg/a"],
-        ] {
+        for list in [&["build", "./..."][..], &["vet", "./..."], &["build"]] {
             assert!(eligible(&args(list)), "{list:?}");
         }
     }
@@ -141,6 +121,8 @@ mod tests {
         for list in [
             &[][..],
             &["test", "./..."],
+            &["test", "-v", "-count=1", "./..."],
+            &["test", "-v", "-run", "TestX", "pkg/a"],
             &["test", "-run", "TestX", "pkg/a"],
             &["test", "-json", "./..."],
             &["test", "-args", "-json"],
