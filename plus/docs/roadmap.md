@@ -25,7 +25,7 @@ Gründe:
 
 ## Stand
 
-- **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 16 von 16 Fällen.
+- **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 17 von 17 Fällen.
 - **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 31 von 31 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
   - Entscheidungsregel (`routes.py`): Behält upstream alle Marker und den Exit-Code und ist nicht größer als unsere verlustfreie Route, nimmt rtk-plus upstream. Verlustfrei allein ist kein Grund, einen Upstream-Filter zu ersetzen. Eigene Routen gibt es nur für gemessene Formen; ungemessene Flags und Skripte bleiben bei upstream.
   - Eigene Routen (Einstiege):
@@ -51,6 +51,7 @@ Gründe:
 
 1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, yarn- und poetry-Skripte sind mit Teil B gekommen.
    - `node --test` geht an `rtk test`, aber nur mit dem spec-Reporter (seit Node 23 der Standard, geprüft mit Node 24, 25 und 26). Ein Testlauf zeigt die Zähler in einer Zeile, bei Fehlschlägen dazu node's Abschnitt „failing tests“ mit Titel, Ort, Meldung und Stack-Zeilen außerhalb von node. Grüne Einzeltests und Suite-Überschriften fallen weg, Konsolenausgabe der Tests bleibt. Gemessen (`compare.py`): grün 972 → 56 Bytes, rot 1697 → 624 Bytes. Andere Reporter, `--test-reporter-destination` und `--watch` bleiben nativ. Ein früherer Ansatz (nur TAP, verlustfrei gefaltet, c8faf087) ist zurückgenommen, weil TAP seit Node 23 niemand mehr ohne Flag bekommt.
+   - `cargo test` folgt der Testlauf-Regel: grün eine Zeile (`cargo test: 30 passed (2 suites, 0.00s)`, wie upstream), rot der Block jedes fehlgeschlagenen Tests und die Summe mit Fehlerzahl. Wiederholte Titel (`test x ... FAILED`, `failures:`, Namensliste) fallen weg, wenn der Block den Test schon nennt. Bei `--nocapture` gibt es keine Blöcke, dann bleiben sie. Cargo-Fortschritt auf stderr (`Compiling`, `Running`, `Doc-tests`) fällt weg, Warnungen, Panics und Testausgabe bleiben. Gemessen: grün 40 Bytes (upstream 40), rot 433 (upstream 442), `--nocapture` 472 (upstream verliert Name und Assertion).
 
    Als Nächstes die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
    - `find`: absolute Pfade werden relativ, Zeilen landen hinter `rtk recall`

@@ -67,8 +67,7 @@
       "problems": [
         "missing 'distinctive_failure'",
         "missing 'assertion marker rust'",
-        "missing 'nocapture output marker'",
-        "missing 'passing_neighbour'"
+        "missing 'nocapture output marker'"
       ],
       "bytes": 141,
       "exit": 101
@@ -76,34 +75,48 @@
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 733,
+      "bytes": 472,
       "exit": 101
     }
   },
   {
-    "case": "cargo-test-pass-all-names",
+    "case": "cargo-test-fail",
+    "native_exit": 101,
+    "native_bytes": 779,
+    "old": {
+      "pass": true,
+      "problems": [],
+      "bytes": 442,
+      "exit": 101
+    },
+    "new": {
+      "pass": true,
+      "problems": [],
+      "bytes": 433,
+      "exit": 101
+    }
+  },
+  {
+    "case": "cargo-test-green",
     "native_exit": 0,
     "native_bytes": 1482,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'addition_0'",
-        "missing 'addition_29'"
-      ],
+      "pass": true,
+      "problems": [],
       "bytes": 40,
       "exit": 0
     },
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 1186,
+      "bytes": 40,
       "exit": 0
     }
   },
   {
     "case": "node-tap",
     "native_exit": 1,
-    "native_bytes": 3715,
+    "native_bytes": 3714,
     "old": {
       "pass": false,
       "problems": [
@@ -145,20 +158,20 @@
         "missing 'addition 9'",
         "missing 'invoice total'"
       ],
-      "bytes": 143,
+      "bytes": 144,
       "exit": 1
     },
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 3038,
+      "bytes": 3033,
       "exit": 1
     }
   },
   {
     "case": "node-spec-fail",
     "native_exit": 1,
-    "native_bytes": 1697,
+    "native_bytes": 1705,
     "old": {
       "pass": false,
       "problems": [
@@ -182,7 +195,7 @@
   {
     "case": "node-spec-green",
     "native_exit": 0,
-    "native_bytes": 972,
+    "native_bytes": 965,
     "old": {
       "pass": false,
       "problems": [
@@ -195,7 +208,7 @@
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 56,
+      "bytes": 53,
       "exit": 0
     }
   },
