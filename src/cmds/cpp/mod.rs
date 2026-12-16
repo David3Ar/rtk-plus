@@ -1,9 +1,9 @@
-//! rtk-plus: lossless C/C++ build output (compilers, make, ninja, cmake, ctest).
+//! rtk-plus: lossless C/C++ build output (compilers, make, ninja, cmake).
 //!
 //! The command runs once and keeps its exit code. Diagnostics that repeat a
-//! file name share one dictionary entry ([`crate::core::prefix_codec`]);
-//! `ctest` shares the test name between a `Start` line and its result. Output
-//! that would not shrink enough comes back byte for byte.
+//! file name share one dictionary entry ([`crate::core::prefix_codec`]). Output
+//! that would not shrink enough comes back byte for byte. `ctest` is a test run
+//! and stays with upstream's summary (see `cmake_cmd`).
 //!
 //! Only plain, human-readable invocations are routed. Machine interfaces
 //! (preprocessor output, dependency files, JSON/SARIF diagnostics, response
@@ -23,8 +23,6 @@ pub mod make_cmd;
 pub enum Route {
     /// stdout and stderr both go through the diagnostics codec.
     Diagnostics,
-    /// stdout goes through the ctest codec, stderr is untouched.
-    Ctest,
 }
 
 /// Last path component, as `Path(command).name` reads it.
@@ -44,14 +42,7 @@ pub fn route(argv: &[String]) -> Option<Route> {
         return compiler_cmd::eligible(argv).then_some(Route::Diagnostics);
     }
     if cmake_cmd::TOOLS.contains(&name) {
-        if !cmake_cmd::eligible(argv) {
-            return None;
-        }
-        return Some(if name == "ctest" {
-            Route::Ctest
-        } else {
-            Route::Diagnostics
-        });
+        return cmake_cmd::eligible(argv).then_some(Route::Diagnostics);
     }
     if make_cmd::TOOLS.contains(&name) {
         return make_cmd::eligible(argv).then_some(Route::Diagnostics);
@@ -72,12 +63,6 @@ pub fn try_run(argv: &[String]) -> Option<Result<i32>> {
             &label,
             |raw, _| compiler_cmd::compact(raw),
             |raw, _| compiler_cmd::compact(raw),
-        ),
-        Route::Ctest => run_encoded(
-            cmd,
-            &label,
-            |raw, _| cmake_cmd::compact_ctest(raw),
-            |raw, _| raw.to_vec(),
         ),
     })
 }
