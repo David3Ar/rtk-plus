@@ -218,6 +218,9 @@ pub struct RunOptions<'a> {
     /// `[]`. See [`guard_stdout`]. Not consulted when `tee_label` is set.
     pub clean_outputs: &'a [&'a str],
     pub unguarded_help: bool,
+    /// rtk-plus: with `filter_stdout_only`, what of stderr is forwarded.
+    /// `None` forwards it whole.
+    pub stderr_filter: Option<fn(&str) -> String>,
 }
 
 impl<'a> RunOptions<'a> {
@@ -238,6 +241,11 @@ impl<'a> RunOptions<'a> {
             filter_stdout_only: true,
             ..Default::default()
         }
+    }
+
+    pub fn stderr_filter(mut self, filter: fn(&str) -> String) -> Self {
+        self.stderr_filter = Some(filter);
+        self
     }
 
     pub fn tee(mut self, label: &'a str) -> Self {
@@ -354,7 +362,11 @@ where
     // rtk-plus: forward it whole, even on success. A recovery hint does not replace
     // visible evidence, and a tail cap drops whatever came first.
     let forwarded = (opts.filter_stdout_only && !result.raw_stderr.is_empty())
-        .then_some(result.raw_stderr.as_str());
+        .then(|| match opts.stderr_filter {
+            Some(filter) => Cow::Owned(filter(&result.raw_stderr)),
+            None => Cow::Borrowed(result.raw_stderr.as_str()),
+        })
+        .filter(|text| !text.is_empty());
     if let Some(text) = &forwarded {
         eprint!("{}", text);
     }
