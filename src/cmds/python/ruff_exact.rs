@@ -104,7 +104,13 @@ mod tests {
     fn reviewed_human_checks_are_eligible() {
         for list in [
             &["check", "--output-format", "concise", "space name.py"][..],
-            &["check", "--no-fix", "--select=F401", "--output-format=concise", "."],
+            &[
+                "check",
+                "--no-fix",
+                "--select=F401",
+                "--output-format=concise",
+                ".",
+            ],
             &["check", "--no-cache", "--output-format", "concise", "."],
         ] {
             assert!(eligible(&args(list)), "{list:?}");
