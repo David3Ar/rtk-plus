@@ -34,8 +34,13 @@ pub fn run_err(command: &[String], shell: Option<&str>, verbose: u8) -> Result<i
 pub fn run_test(command: &[String], shell: Option<&str>, verbose: u8) -> Result<i32> {
     let display = display_command(command);
     let program = program_name(command, shell);
-    // rtk-plus: an arbitrary command may select any reporter, whatever its name.
-    let eco = TestEcosystem::Unknown;
+    // rtk-plus: an arbitrary command may select any reporter, whatever its
+    // name. Only `node --test` with its default spec reporter is read.
+    let eco = if shell.is_none() && crate::core::runner::node_spec_test(command) {
+        TestEcosystem::Node
+    } else {
+        TestEcosystem::Unknown
+    };
     match command_from_args(command, shell).context("Failed to prepare test command")? {
         Launch::Ready(cmd) => match run_test_cmd(cmd, "test", &display, "test", eco, verbose, true)
         {

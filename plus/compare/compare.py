@@ -99,6 +99,13 @@ def cases(root, env):
         ("node-tap", node, ["node", "--test", "--test-reporter=tap", "pass.test.mjs", "fail.test.mjs"],
          ["test", "node", "--test", "--test-reporter=tap", "pass.test.mjs", "fail.test.mjs"],
          ["addition 0", "addition 29", "INVOICE_TOTAL_MISMATCH", "expected: 42", "actual: 41", "# tests 31"], False, tap_names),
+        # spec, node's default reporter since node 23: a test run is its counters,
+        # plus title, location and error of every failing test.
+        ("node-spec-fail", node, ["node", "--test", "pass.test.mjs", "fail.test.mjs"],
+         ["test", "node", "--test", "pass.test.mjs", "fail.test.mjs"],
+         ["invoice total", "INVOICE_TOTAL_MISMATCH", "fail.test.mjs:3", "tests 31", "pass 30", "fail 1"], False, None),
+        ("node-spec-green", node, ["node", "--test", "pass.test.mjs"], ["test", "node", "--test", "pass.test.mjs"],
+         ["tests 30", "pass 30", "fail 0"], False, None),
         ("eslint-json-exact", node, ["eslint", "bad.js", "--format", "json"], ["lint", "bad.js", "--format", "json"],
          ["filePath", "ruleId", "missingAmount"], True, None),
         ("eslint-readable", node, ["eslint", "bad.js"], ["lint", "bad.js"],

@@ -2344,6 +2344,19 @@ fn rewrite_segment_inner(
         return Some(format!("rtk {cmd_part}"));
     }
 
+    // rtk-plus: `node --test` with its default spec reporter runs through
+    // `rtk test`, which keeps the counters and node's failing-tests section.
+    // A pipe or redirect may be reading the passing lines it drops.
+    if plain_words(cmd_part).is_some_and(|argv| crate::core::runner::node_spec_test(&argv)) {
+        if context != RewriteContext::Normal
+            || !redirect_suffix.is_empty()
+            || is_excluded(cmd_part, excluded)
+        {
+            return None;
+        }
+        return Some(format!("rtk test {cmd_part}"));
+    }
+
     // Use classify_command for correct ignore/prefix handling
     let rtk_equivalent = match classify_command(cmd_part) {
         Classification::Supported { rtk_equivalent, .. } => {
@@ -10128,6 +10141,21 @@ mod tests {
             ("npm run build > log.txt", None),
             ("uv run ruff check", Some("uv run rtk ruff check")),
             ("npm run dev", Some("rtk npm run dev")),
+            // node --test: the spec reporter (the default since node 23) is
+            // summarized; other reporters, a destination and watch stay native.
+            ("node --test", Some("rtk test node --test")),
+            ("node --test test/", Some("rtk test node --test test/")),
+            (
+                "node --test --test-reporter=spec",
+                Some("rtk test node --test --test-reporter=spec"),
+            ),
+            ("node --test --test-reporter=tap", None),
+            ("node --test --test-reporter dot", None),
+            ("node --test --test-reporter-destination=out.txt", None),
+            ("node --test --watch", None),
+            ("node app.js", None),
+            ("node --test > out.txt", None),
+            ("node --test | tail", None),
         ] {
             assert_eq!(
                 rewrite_command_no_prefixes(input, &[]).as_deref(),
