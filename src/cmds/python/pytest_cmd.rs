@@ -1,4 +1,4 @@
-//! Compresses recognized pytest progress while retaining full diagnostics.
+//! A pytest run as its counts, plus what pytest reports for each failure.
 
 use crate::core::runner;
 use crate::core::shell::display_args;
@@ -33,14 +33,51 @@ pub fn run(args: &[String], verbose: u8) -> Result<i32> {
 }
 
 const PYTEST_NO_TESTS: &str = "Pytest: No tests collected";
-/// Only remove recognized session/progress boilerplate before diagnostic sections.
-/// A custom reporter without a conventional summary is returned byte for byte.
+
+/// Where in pytest's report a line sits, by the last `=== name ===` heading.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Section {
+    /// Before any heading, or under "test session starts": header and progress.
+    Run,
+    /// FAILURES or ERRORS: the failures themselves.
+    Failures,
+    /// "warnings summary": counted in the summary line, shown on recall.
+    Warnings,
+    /// Anything else (short test summary, durations, coverage, plugins).
+    Other,
+}
+
+/// rtk-plus: a test run is its counts; a failure adds what pytest reports for
+/// it. Dropped: the session header, progress and `-v` records, the warnings
+/// summary (its count stays in the summary line) and traceback frames inside
+/// pytest, pluggy or the standard library. Kept: FAILURES and ERRORS, the
+/// short test summary (skip and xfail reasons asked for with `-r`), and
+/// anything unrecognized. No line is shortened. A report without a
+/// conventional summary is returned byte for byte.
 pub(crate) fn filter_pytest_output(output: &str) -> String {
     static SUMMARY: LazyLock<regex::Regex> = LazyLock::new(|| {
         regex::Regex::new(r"^(?:=+\s*)?(?:\d+ (?:passed|failed|skipped|xfailed|xpassed|warnings?|errors?|deselected)(?:, )?)+ in [0-9]+(?:\.[0-9]+)?s(?: \([0-9:]+\))?(?:\s*=+)?$").unwrap()
     });
+    static HEADING: LazyLock<regex::Regex> =
+        LazyLock::new(|| regex::Regex::new(r"^=+ (.+?) =+$").unwrap());
     static PROGRESS: LazyLock<regex::Regex> =
-        LazyLock::new(|| regex::Regex::new(r"^\.+(?:\s+\[\s*\d+%\])?$").unwrap());
+        LazyLock::new(|| regex::Regex::new(r"^(?:\S+\.py ?)?[.sxXFE]* *(?:\[ *\d+%\])?$").unwrap());
+    static RECORD: LazyLock<regex::Regex> = LazyLock::new(|| {
+        regex::Regex::new(
+            r"^(?:\[gw\d+\] \[ *\d+%\] (?:PASSED|FAILED|SKIPPED|XFAIL|XPASS|ERROR) \S+|\S+::.+ (?:PASSED|FAILED|SKIPPED|XFAIL|XPASS|ERROR)(?: .*)? +\[ *\d+%\])$",
+        )
+        .unwrap()
+    });
+    const HEADER: [&str; 8] = [
+        "platform ",
+        "cachedir: ",
+        "rootdir: ",
+        "configfile: ",
+        "testpaths: ",
+        "plugins: ",
+        "collecting ",
+        "collected ",
+    ];
     let cleaned = strip_ansi(output);
     let summary = cleaned.lines().find(|line| SUMMARY.is_match(line.trim()));
     let no_tests = cleaned.lines().any(|line| {
@@ -52,53 +89,16 @@ pub(crate) fn filter_pytest_output(output: &str) -> String {
     if summary.is_none() && !no_tests {
         return output.to_string();
     }
-    let mut kept = Vec::new();
-    let mut diagnostics = false;
+    let mut kept: Vec<String> = Vec::new();
+    let mut section = Section::Run;
+    let mut in_internal_frame = false;
     for line in cleaned.lines() {
         let trimmed = line.trim();
-        if trimmed.starts_with('=')
-            && !trimmed.contains("test session starts")
-            && summary != Some(line)
-        {
-            diagnostics = true;
-        }
         if summary == Some(line) {
-            let counts = parse_summary_line(trimmed);
-            // Unknown/additional outcome counts remain in the original summary.
-            if !["warning", "error", "deselected"]
-                .iter()
-                .any(|word| trimmed.contains(word))
-            {
-                let mut summary = format!("Pytest: {} passed", counts.passed);
-                if counts.failed > 0
-                    || counts.skipped > 0
-                    || counts.xfailed > 0
-                    || counts.xpassed > 0
-                {
-                    summary.push_str(&format!(", {} failed", counts.failed));
-                }
-                for (n, name) in [
-                    (counts.skipped, "skipped"),
-                    (counts.xfailed, "xfailed"),
-                    (counts.xpassed, "xpassed"),
-                ] {
-                    if n > 0 {
-                        summary.push_str(&format!(", {n} {name}"));
-                    }
-                }
-                if let Some(duration) = counts.duration {
-                    summary.push_str(&format!(" in {duration}"));
-                }
-                kept.push(summary);
-            } else {
-                kept.push(line.to_string());
-            }
-        } else if !diagnostics
-            && (trimmed.contains("test session starts") && trimmed.starts_with('=')
-                || PROGRESS.is_match(trimmed))
-        {
+            kept.push(render_summary(trimmed, line));
             continue;
-        } else if no_tests
+        }
+        if no_tests
             && trimmed
                 .trim_matches('=')
                 .trim()
@@ -108,53 +108,101 @@ pub(crate) fn filter_pytest_output(output: &str) -> String {
                 "{PYTEST_NO_TESTS}: {}",
                 trimmed.trim_matches('=').trim()
             ));
-        } else {
-            kept.push(line.to_string());
+            continue;
+        }
+        if let Some(heading) = HEADING.captures(trimmed) {
+            in_internal_frame = false;
+            section = match &heading[1] {
+                "test session starts" => Section::Run,
+                "warnings summary" => Section::Warnings,
+                "FAILURES" | "ERRORS" => Section::Failures,
+                _ => Section::Other,
+            };
+            if matches!(section, Section::Failures | Section::Other) {
+                kept.push(line.to_string());
+            }
+            continue;
+        }
+        match section {
+            Section::Warnings => {}
+            Section::Run => {
+                let noise = trimmed.is_empty()
+                    || HEADER.iter().any(|prefix| line.starts_with(prefix))
+                    || PROGRESS.is_match(trimmed)
+                    || RECORD.is_match(trimmed);
+                if !noise {
+                    kept.push(line.to_string());
+                }
+            }
+            Section::Failures => {
+                if is_internal_frame(line) {
+                    in_internal_frame = true;
+                    continue;
+                }
+                if in_internal_frame
+                    && (line.starts_with(' ') || line.starts_with('\t') || trimmed == "???")
+                {
+                    continue;
+                }
+                in_internal_frame = false;
+                kept.push(line.to_string());
+            }
+            Section::Other => kept.push(line.to_string()),
         }
     }
-    compact_verbose_records(&kept).join("\n").trim().to_string()
+    kept.join("\n").trim().to_string()
 }
 
-/// Share only consecutive, strictly recognized file/outcome prefixes.
-/// Each suffix is still a complete test identity relative to the explicit header.
-fn compact_verbose_records(lines: &[String]) -> Vec<String> {
-    static RECORD: LazyLock<regex::Regex> = LazyLock::new(|| {
-        regex::Regex::new(
-            r"^([^\r\n]+?\.py)::(.+?) (PASSED|FAILED|SKIPPED|XFAIL|XPASS)\s+\[\s*(\d+)%\]$",
-        )
-        .unwrap()
-    });
-    let mut output = Vec::new();
-    let mut index = 0;
-    while index < lines.len() {
-        if lines[index].trim_start().starts_with('=') {
-            output.extend_from_slice(&lines[index..]);
-            break;
-        }
-        let Some(first) = RECORD.captures(&lines[index]) else {
-            output.push(lines[index].clone());
-            index += 1;
-            continue;
-        };
-        let mut end = index + 1;
-        while end < lines.len() {
-            match RECORD.captures(&lines[end]) {
-                Some(next) if next[1] == first[1] && next[3] == first[3] => end += 1,
-                _ => break,
-            }
-        }
-        if end - index < 2 {
-            output.push(lines[index].clone());
-        } else {
-            output.push(format!("{}:: {}", &first[1], &first[3]));
-            for line in &lines[index..end] {
-                let record = RECORD.captures(line).unwrap();
-                output.push(format!("  {} [{}%]", &record[2], &record[4]));
-            }
-        }
-        index = end;
+/// A long-traceback frame heading ("path:line: in func") inside pytest, pluggy
+/// or the standard library. Frames of installed packages under test stay.
+fn is_internal_frame(line: &str) -> bool {
+    let Some((location, _)) = line.split_once(": in ") else {
+        return false;
+    };
+    if location.starts_with(' ') || !location.contains(':') {
+        return false;
     }
-    output
+    if location.starts_with("<frozen ") {
+        return true;
+    }
+    if let Some((_, package)) = location.split_once("/site-packages/") {
+        return package.starts_with("_pytest/") || package.starts_with("pluggy/");
+    }
+    location.contains("/lib/python3.")
+}
+
+/// The summary line, condensed to "Pytest: ..." when every count is one this
+/// renders; unknown or additional counts keep pytest's own line, unpadded.
+fn render_summary(trimmed: &str, line: &str) -> String {
+    if ["warning", "error", "deselected"]
+        .iter()
+        .any(|word| trimmed.contains(word))
+    {
+        let unpadded = trimmed.trim_matches('=').trim();
+        return if unpadded.is_empty() {
+            line.to_string()
+        } else {
+            unpadded.to_string()
+        };
+    }
+    let counts = parse_summary_line(trimmed);
+    let mut summary = format!("Pytest: {} passed", counts.passed);
+    if counts.failed > 0 || counts.skipped > 0 || counts.xfailed > 0 || counts.xpassed > 0 {
+        summary.push_str(&format!(", {} failed", counts.failed));
+    }
+    for (n, name) in [
+        (counts.skipped, "skipped"),
+        (counts.xfailed, "xfailed"),
+        (counts.xpassed, "xpassed"),
+    ] {
+        if n > 0 {
+            summary.push_str(&format!(", {n} {name}"));
+        }
+    }
+    if let Some(duration) = counts.duration {
+        summary.push_str(&format!(" in {duration}"));
+    }
+    summary
 }
 
 #[derive(Default)]
@@ -214,23 +262,25 @@ fn parse_duration(summary: &str) -> Option<String> {
 mod tests {
     use super::*;
 
+    /// rtk-plus: `-v` records are progress; a plugin's own line stays.
     #[test]
-    fn regression_verbose_records_group_reversibly() {
-        let input = "tests/a.py::test_one PASSED [ 50%]\ntests/a.py::test_two[param with space] PASSED [100%]\n2 passed in 0.01s\n";
-        let result = filter_pytest_output(input);
-        assert!(result.contains("tests/a.py:: PASSED"), "{result}");
-        assert!(result.contains("test_one [50%]"));
-        assert!(result.contains("test_two[param with space] [100%]"));
-        let unknown = "tests/a.py::test_one PASSED [ 50%]\nplugin marker\ntests/a.py::test_two PASSED [100%]\n2 passed in 0.01s\n";
-        assert!(filter_pytest_output(unknown).contains("plugin marker"));
-        let diagnostics = "=== FAILURES ===\ntests/a.py::test_one PASSED [50%]\ntests/a.py::test_two PASSED [100%]\n1 failed in 0.01s\n";
-        assert!(filter_pytest_output(diagnostics).contains("tests/a.py::test_one PASSED [50%]"));
+    fn regression_verbose_records_are_progress() {
+        let input = "tests/a.py::test_one PASSED [ 50%]\nplugin marker\ntests/a.py::test_two[param with space] PASSED [100%]\n2 passed in 0.01s\n";
+        assert_eq!(
+            filter_pytest_output(input),
+            "plugin marker\nPytest: 2 passed in 0.01s"
+        );
+        let xdist = "[gw0] [ 50%] PASSED tests/a.py::test_one \n[gw1] [100%] PASSED tests/a.py::test_two \n2 passed in 0.01s\n";
+        assert_eq!(filter_pytest_output(xdist), "Pytest: 2 passed in 0.01s");
     }
 
     #[test]
-    fn regression_preserves_pytest_diagnostic_blocks_and_unknown_output() {
+    fn regression_pytest_keeps_failures_short_summary_and_counts() {
         let input = concat!(
-            ".sx.F [100%]\n",
+            "=== test session starts ===\n",
+            "platform darwin -- Python 3.14\nrootdir: /w\nplugins: randomly-3.0\n",
+            "Using --randomly-seed=42\ncollected 5 items\n\n",
+            "test.py .sx.F [100%]\n",
             "=== FAILURES ===\n___ test_bad ___\n",
             "    complete traceback context\n> assert left == right\nE AssertionError: marker\n",
             "=== warnings summary ===\ntest.py::test_warn\n",
@@ -239,28 +289,65 @@ mod tests {
             "SKIPPED [1] test.py:3: intentional skip marker\n",
             "XFAIL test.py::test_expected - expected marker\n",
             "plugin: unknown diagnostic marker\n",
-            "1 failed, 2 passed, 1 skipped, 1 xfailed, 1 warning in 0.02s\n",
+            "=== 1 failed, 2 passed, 1 skipped, 1 xfailed, 1 warning in 0.02s ===\n",
         );
-        let result = filter_pytest_output(input);
-        for marker in [
-            "complete traceback context",
-            "warning marker",
-            "warnings.warn",
-            "intentional skip marker",
-            "expected marker",
-            "unknown diagnostic marker",
-            "1 warning",
-        ] {
-            assert!(result.contains(marker), "missing {marker}: {result}");
-        }
+        assert_eq!(
+            filter_pytest_output(input),
+            concat!(
+                "Using --randomly-seed=42\n",
+                "=== FAILURES ===\n___ test_bad ___\n",
+                "    complete traceback context\n> assert left == right\nE AssertionError: marker\n",
+                "=== short test summary info ===\n",
+                "SKIPPED [1] test.py:3: intentional skip marker\n",
+                "XFAIL test.py::test_expected - expected marker\n",
+                "plugin: unknown diagnostic marker\n",
+                "1 failed, 2 passed, 1 skipped, 1 xfailed, 1 warning in 0.02s",
+            )
+        );
+    }
+
+    /// Frames inside pytest, importlib and the standard library say nothing
+    /// about the test; the error and its location do.
+    #[test]
+    fn regression_pytest_collection_error_drops_internal_frames() {
+        let input = concat!(
+            "=== ERRORS ===\n",
+            "___ ERROR collecting test_c.py ___\n",
+            "/v/lib/python3.14/site-packages/_pytest/python.py:508: in importtestmodule\n",
+            "    mod = import_path(\n",
+            "<frozen importlib._bootstrap>:1406: in _gcd_import\n",
+            "    ???\n",
+            "/v/lib/python3.14/site-packages/mylib/core.py:9: in load\n",
+            "    raise_it()\n",
+            "/opt/python/lib/python3.14/ast.py:46: in parse\n",
+            "    return compile(source, filename, mode, flags,\n",
+            "           ^^^^^^^\n",
+            "E     File \"/w/test_c.py\", line 2\n",
+            "E   SyntaxError: invalid syntax\n",
+            "=== short test summary info ===\nERROR test_c.py\n",
+            "!!! Interrupted: 1 error during collection !!!\n",
+            "1 error in 0.08s\n",
+        );
+        assert_eq!(
+            filter_pytest_output(input),
+            concat!(
+                "=== ERRORS ===\n",
+                "___ ERROR collecting test_c.py ___\n",
+                "/v/lib/python3.14/site-packages/mylib/core.py:9: in load\n",
+                "    raise_it()\n",
+                "E     File \"/w/test_c.py\", line 2\n",
+                "E   SyntaxError: invalid syntax\n",
+                "=== short test summary info ===\nERROR test_c.py\n",
+                "!!! Interrupted: 1 error during collection !!!\n",
+                "1 error in 0.08s",
+            )
+        );
     }
 
     #[test]
-    fn regression_pytest_keeps_file_identity_collection_and_unknown_summary_tail() {
+    fn regression_pytest_green_run_is_its_counts() {
         let input = "collected 3 items\ntests/test_a.py ... [100%]\n3 passed in 0.01s\n";
-        let result = filter_pytest_output(input);
-        assert!(result.contains("collected 3 items"));
-        assert!(result.contains("tests/test_a.py ... [100%]"));
+        assert_eq!(filter_pytest_output(input), "Pytest: 3 passed in 0.01s");
         let custom = "3 passed in 0.01s plugin-marker\n";
         assert_eq!(filter_pytest_output(custom), custom);
         assert!(filter_pytest_output("=== no tests ran in 1.25s ===").contains("1.25s"));
@@ -294,8 +381,8 @@ tests/test_foo.py .....                                            [100%]
         let result = filter_pytest_output(output);
         assert!(result.contains("Pytest"));
         assert!(result.contains("5 passed"));
-        assert!(result.contains("platform darwin -- Python 3.11.0"));
-        assert!(result.len() < output.len());
+        // rtk-plus: the session header is not part of a green run.
+        assert_eq!(result, "Pytest: 5 passed in 0.50s");
     }
 
     #[test]
@@ -414,8 +501,12 @@ collected 0 items
     #[test]
     fn test_filter_pytest_duration_on_every_summary_shape() {
         // Wrapped long-run form with a warnings part before the duration.
+        // rtk-plus: pytest's own line, without the padding.
         let output = "=== 5 passed, 2 warnings in 65.12s (0:01:05) ===";
-        assert_eq!(filter_pytest_output(output), output);
+        assert_eq!(
+            filter_pytest_output(output),
+            "5 passed, 2 warnings in 65.12s (0:01:05)"
+        );
 
         // Only-skipped run takes the multi-line emit path.
         let output = "=== 3 skipped in 0.10s ===";
