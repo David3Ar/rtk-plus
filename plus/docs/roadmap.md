@@ -11,6 +11,7 @@ Hier steht, **warum** es so gebaut ist und **was noch fehlt**.
 | Layout | Repo-Root ist der Upstream-Quellbaum. Alles Eigene liegt in `plus/`: `install.sh`, `skill/`, `compare/`, `docs/`, `legacy/`. |
 | Filterwahl | Pro Filter gilt: unserer bleibt nur, wenn er mehr Information erhält oder mehr abdeckt als Upstream. Sonst übernehmen wir Upstream. Nachweis über `plus/compare/`. |
 | Ort der Filter | Alle Filter mit Messnachweis kommen nach Rust, einsortiert nach Tool-Familie (`src/cmds/<familie>/`). Python bleibt nur als Erweiterung für eigene Filter. |
+| Nutzen vor Bau | Ein Filter oder Rewrite wird nur gebaut, wenn die Form im Alltag eines Agenten vorkommt (Standardaufruf, aktuelle Tool-Version). Gemessene Ersparnis an einer Form, die niemand aufruft, ist kein Grund. |
 | Commits | Ein Commit pro Filter oder Familie, mit Präfix `plus(<name>)`. |
 | Hook-Policy | Upstream-Rewrites bleiben aktiv. Unsere Filter ersetzen die gemessenen Formen. Eine Sperrliste schaltet Upstream-Rewrites ab, die nachweislich Information verlieren. Die Sperrliste wird gegen 1.3.0 neu validiert (`plus/compare/blocklist/`). |
 | Skill | Nur auf Aufruf durch den User (`disable-model-invocation: true`). Er erklärt zwei Dinge: wie man prüft, ob RTK aktiv ist, und wie man eigene Filter einbindet. |
@@ -23,7 +24,7 @@ Gründe:
 
 ## Stand
 
-- **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 15 von 15 Fällen.
+- **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 14 von 14 Fällen.
 - **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 31 von 31 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
   - Entscheidungsregel (`routes.py`): Behält upstream alle Marker und den Exit-Code und ist nicht größer als unsere verlustfreie Route, nimmt rtk-plus upstream. Verlustfrei allein ist kein Grund, einen Upstream-Filter zu ersetzen. Eigene Routen gibt es nur für gemessene Formen; ungemessene Flags und Skripte bleiben bei upstream.
   - Eigene Routen (Einstiege):
@@ -48,7 +49,7 @@ Gründe:
 ## Nächste Schritte
 
 1. **Phase 3, Routing**: Die Rewrites für C/C++, ninja, cmake, yarn- und poetry-Skripte sind mit Teil B gekommen.
-   - `node --test` ist erledigt, aber nur mit `--test-reporter=tap`. Gemessen mit Node 26: Der Standard-Reporter (spec) läuft durch `rtk test` unverändert durch (3997 gegen 4004 Bytes, nur Laufzeiten unterscheiden sich), deshalb bleibt er nativ. Bei TAP faltet `compact_tap` jetzt auch eingerückte Subtest-Überschriften (`node-tap-nested`: 5290 gegen 4587 Bytes). Watch-Modus, ein zweiter Reporter und `--test-reporter-destination` bleiben nativ.
+   - `node --test` bekommt kein Rewrite. Seit Node 23 ist spec auch ohne Terminal der Standard-Reporter (geprüft mit Node 24, 25 und 26), und den gibt `rtk test` unverändert aus. TAP kommt nur noch mit `--test-reporter=tap`, und das ruft im Alltag niemand auf. Ein Rewrite und eine bessere TAP-Faltung waren gebaut (c8faf087) und sind wieder zurückgenommen.
 
    Als Nächstes die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
    - `find`: absolute Pfade werden relativ, Zeilen landen hinter `rtk recall`

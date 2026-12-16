@@ -981,26 +981,20 @@ const DENO_POLICY: BlockPolicy = BlockPolicy {
 };
 
 /// rtk-plus: fold only a redundant TAP subtest heading immediately followed by
-/// the matching plain passing result at the same indentation (node nests
-/// subtests by four spaces). The result keeps its number and full name, so
-/// the heading is the indent plus "# Subtest: " plus that name; failing
-/// records, YAML diagnostics, directives, timings and unknown lines are copied
-/// byte for byte.
+/// the matching plain passing result. The result keeps its number and full
+/// name; failing records, YAML diagnostics, directives, timings and unknown
+/// lines are copied byte for byte.
 fn compact_tap(output: &str) -> String {
     let lines: Vec<&str> = output.split_inclusive('\n').collect();
     let mut result = String::with_capacity(output.len());
     for (index, line) in lines.iter().enumerate() {
         let heading = line.strip_suffix('\n').unwrap_or(line);
-        let indent = &heading[..heading.len() - heading.trim_start_matches(' ').len()];
-        let duplicate_pass = heading[indent.len()..]
+        let duplicate_pass = heading
             .strip_prefix("# Subtest: ")
             .and_then(|name| {
                 let next = lines.get(index + 1)?;
                 let next = next.strip_suffix('\n').unwrap_or(next);
-                let (number, result_name) = next
-                    .strip_prefix(indent)?
-                    .strip_prefix("ok ")?
-                    .split_once(" - ")?;
+                let (number, result_name) = next.strip_prefix("ok ")?.split_once(" - ")?;
                 Some(
                     !number.is_empty()
                         && number.bytes().all(|b| b.is_ascii_digit())
@@ -1556,35 +1550,6 @@ mod requests_help_tests {
 #[cfg(test)]
 mod err_test_runner_tests {
     use super::*;
-
-    /// rtk-plus: node nests subtests four spaces deep and gives every result a
-    /// YAML block. Only a heading whose very next line is the same-indent
-    /// passing result of the same name folds.
-    #[test]
-    fn test_compact_tap_folds_nested_passing_headings_only() {
-        let raw = concat!(
-            "TAP version 13\n",
-            "# Subtest: suite\n",
-            "    # Subtest: inner a\n",
-            "    ok 1 - inner a\n",
-            "      ---\n      duration_ms: 0.04\n      type: 'test'\n      ...\n",
-            "    # Subtest: inner b\n",
-            "    not ok 2 - inner b\n",
-            "    # Subtest: shifted\n",
-            "  ok 3 - shifted\n",
-            "    # Subtest: skipped one #\n",
-            "    ok 4 - skipped one # SKIP\n",
-            "    1..4\n",
-            "ok 1 - suite\n",
-            "# Subtest: leaf\n",
-            "ok 2 - leaf\n",
-            "1..2\n",
-        );
-        let expected = raw
-            .replace("    # Subtest: inner a\n", "")
-            .replace("# Subtest: leaf\n", "");
-        assert_eq!(compact_tap(raw), expected);
-    }
 
     #[test]
     fn test_extract_bun_test_failures() {
