@@ -345,7 +345,10 @@ mod tests {
     #[test]
     fn deno_finite_forms_are_eligible() {
         assert!(deno("check", &["src/a.ts"]));
-        assert!(deno("check", &["--no-remote", "--config", "deno.json", "main.ts"]));
+        assert!(deno(
+            "check",
+            &["--no-remote", "--config", "deno.json", "main.ts"]
+        ));
     }
 
     #[test]
