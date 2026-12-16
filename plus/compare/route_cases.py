@@ -4,6 +4,7 @@ Paths are deliberately deep: the legacy routes share repeated prefixes, so
 short paths would never be worth encoding. Families match the port units.
 """
 import os
+import shutil
 import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -131,6 +132,45 @@ def maven_project(root, env):
 def gradle_project(root, env):
     files(root, {"settings.gradle": "rootProject.name='fixture'\n",
                  "build.gradle": "plugins { id 'java' }\n", JAVA_PATH: JAVA})
+
+
+JUNIT_JARS = ["opentest4j-1.3.0", "apiguardian-api-1.1.2", "junit-jupiter-api-5.12.2",
+              "junit-jupiter-engine-5.12.2", "junit-platform-engine-1.12.2",
+              "junit-platform-commons-1.12.2", "junit-platform-launcher-1.12.2"]
+JUNIT_TEST = "src/test/java/com/example/deep/module"
+
+
+def gradle_test_project(root, env, failing=True):
+    """JUnit 5 suites. The jars come from ~/.gradle as files, so `--offline` builds
+    against the harness's empty GRADLE_USER_HOME."""
+    cache = Path.home() / ".gradle/caches/modules-2/files-2.1"
+    (root / "libs").mkdir(parents=True)
+    for jar in JUNIT_JARS:
+        found = sorted(cache.glob(f"*/*/*/*/{jar}.jar"))
+        if not found:
+            raise SystemExit(f"gradle test fixture: {jar}.jar not in {cache}")
+        shutil.copy(found[0], root / "libs" / f"{jar}.jar")
+    tests = {f"{JUNIT_TEST}/Suite{k}Test.java":
+             "package com.example.deep.module;\nimport org.junit.jupiter.api.Test;\n"
+             "import static org.junit.jupiter.api.Assertions.*;\n"
+             f"class Suite{k}Test {{\n" + "".join(
+                 f"  @Test void case{i}() {{ assertEquals({i}, {i}); }}\n" for i in range(8)) + "}\n"
+             for k in range(3)}
+    if failing:
+        tests[f"{JUNIT_TEST}/BrokenTest.java"] = (
+            "package com.example.deep.module;\nimport org.junit.jupiter.api.Test;\n"
+            "import static org.junit.jupiter.api.Assertions.*;\nclass BrokenTest {\n"
+            '  @Test void totals() { assertEquals(42, 41, "GRADLE_FAIL_MARKER totals"); }\n'
+            '  @Test void names() { assertTrue(false, "GRADLE_FAIL_MARKER names"); }\n'
+            "  @Test void fine() { }\n}\n")
+    files(root, {"settings.gradle": "rootProject.name='fixture'\n",
+                 "build.gradle": "plugins { id 'java' }\n"
+                                 "dependencies { testImplementation fileTree('libs') { include '*.jar' } }\n"
+                                 "test { useJUnitPlatform() }\n", **tests})
+
+
+def gradle_test_green(root, env):
+    gradle_test_project(root, env, failing=False)
 
 
 # --- JavaScript / TypeScript ------------------------------------------------
@@ -267,6 +307,12 @@ CASES = [
          ["MissingType0", "MissingType5", "BUILD FAILURE"]),
     Case("gradle-compile-error", "java", ["gradle", "--no-daemon", "--offline", "--console=plain", "compileJava"],
          gradle_project, ["MissingType0", "MissingType5", "BUILD FAILED"]),
+    Case("gradle-test-fail", "java", ["gradle", "--no-daemon", "--offline", "--console=plain", "test"],
+         gradle_test_project, ["BrokenTest > totals() FAILED", "GRADLE_FAIL_MARKER totals", "expected: <42>",
+                               "BrokenTest.java:5", "GRADLE_FAIL_MARKER names", "BrokenTest.java:6", "25 passed",
+                               "2 failed"], summary=True),
+    Case("gradle-test-green", "java", ["gradle", "--no-daemon", "--offline", "--console=plain", "test"],
+         gradle_test_green, ["24 passed", "BUILD SUCCESSFUL"], summary=True),
     Case("vite-build", "vite", ["vite", "build"], vite_project, ["page_0-", "page_19-"]),
     Case("tsc-errors", "js", ["tsc", *TS_ARGS], ts_project, ["alpha.ts(1,7)", "beta.ts(10,7)", "TS2322"]),
     Case("vitest-run", "js", ["vitest", "run"], vitest_project,
