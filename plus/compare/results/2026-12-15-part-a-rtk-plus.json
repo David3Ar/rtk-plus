@@ -4,12 +4,9 @@
     "native_exit": 0,
     "native_bytes": 2865,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'test_double[0]'",
-        "missing 'test_double[29]'"
-      ],
-      "bytes": 27,
+      "pass": true,
+      "problems": [],
+      "bytes": 1061,
       "exit": 0
     },
     "new": {
@@ -24,12 +21,9 @@
     "native_exit": 1,
     "native_bytes": 1171,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'warning marker'",
-        "missing 'intentional skip marker'"
-      ],
-      "bytes": 404,
+      "pass": true,
+      "problems": [],
+      "bytes": 1171,
       "exit": 1
     },
     "new": {
@@ -44,11 +38,9 @@
     "native_exit": 2,
     "native_bytes": 2095,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'line 2'"
-      ],
-      "bytes": 451,
+      "pass": true,
+      "problems": [],
+      "bytes": 2095,
       "exit": 2
     },
     "new": {
@@ -63,14 +55,9 @@
     "native_exit": 101,
     "native_bytes": 858,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'distinctive_failure'",
-        "missing 'assertion marker rust'",
-        "missing 'nocapture output marker'",
-        "missing 'passing_neighbour'"
-      ],
-      "bytes": 141,
+      "pass": true,
+      "problems": [],
+      "bytes": 733,
       "exit": 101
     },
     "new": {
@@ -85,12 +72,9 @@
     "native_exit": 0,
     "native_bytes": 1482,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'addition_0'",
-        "missing 'addition_29'"
-      ],
-      "bytes": 40,
+      "pass": true,
+      "problems": [],
+      "bytes": 1186,
       "exit": 0
     },
     "new": {
@@ -103,114 +87,17 @@
   {
     "case": "node-tap",
     "native_exit": 1,
-    "native_bytes": 3713,
+    "native_bytes": 3716,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'addition 0'",
-        "missing 'addition 29'",
-        "missing 'INVOICE_TOTAL_MISMATCH'",
-        "missing 'expected: 42'",
-        "missing 'actual: 41'",
-        "missing '# tests 31'",
-        "missing 'addition 0'",
-        "missing 'addition 1'",
-        "missing 'addition 10'",
-        "missing 'addition 11'",
-        "missing 'addition 12'",
-        "missing 'addition 13'",
-        "missing 'addition 14'",
-        "missing 'addition 15'",
-        "missing 'addition 16'",
-        "missing 'addition 17'",
-        "missing 'addition 18'",
-        "missing 'addition 19'",
-        "missing 'addition 2'",
-        "missing 'addition 20'",
-        "missing 'addition 21'",
-        "missing 'addition 22'",
-        "missing 'addition 23'",
-        "missing 'addition 24'",
-        "missing 'addition 25'",
-        "missing 'addition 26'",
-        "missing 'addition 27'",
-        "missing 'addition 28'",
-        "missing 'addition 29'",
-        "missing 'addition 3'",
-        "missing 'addition 4'",
-        "missing 'addition 5'",
-        "missing 'addition 6'",
-        "missing 'addition 7'",
-        "missing 'addition 8'",
-        "missing 'addition 9'",
-        "missing 'invoice total'"
-      ],
-      "bytes": 144,
+      "pass": true,
+      "problems": [],
+      "bytes": 3033,
       "exit": 1
     },
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 3037,
-      "exit": 1
-    }
-  },
-  {
-    "case": "node-tap-nested",
-    "native_exit": 1,
-    "native_bytes": 5290,
-    "old": {
-      "pass": false,
-      "problems": [
-        "missing 'case 0.0'",
-        "missing 'case 5.4'",
-        "missing 'suite 5'",
-        "missing 'NESTED_FAILURE_MARKER'",
-        "missing '# tests 36'",
-        "missing 'case 0.0'",
-        "missing 'case 0.1'",
-        "missing 'case 0.2'",
-        "missing 'case 0.3'",
-        "missing 'case 0.4'",
-        "missing 'case 1.0'",
-        "missing 'case 1.1'",
-        "missing 'case 1.2'",
-        "missing 'case 1.3'",
-        "missing 'case 1.4'",
-        "missing 'case 2.0'",
-        "missing 'case 2.1'",
-        "missing 'case 2.2'",
-        "missing 'case 2.3'",
-        "missing 'case 2.4'",
-        "missing 'case 3.0'",
-        "missing 'case 3.1'",
-        "missing 'case 3.2'",
-        "missing 'case 3.3'",
-        "missing 'case 3.4'",
-        "missing 'case 4.0'",
-        "missing 'case 4.1'",
-        "missing 'case 4.2'",
-        "missing 'case 4.3'",
-        "missing 'case 4.4'",
-        "missing 'case 5.0'",
-        "missing 'case 5.1'",
-        "missing 'case 5.2'",
-        "missing 'case 5.3'",
-        "missing 'case 5.4'",
-        "missing 'suite 0'",
-        "missing 'suite 1'",
-        "missing 'suite 2'",
-        "missing 'suite 3'",
-        "missing 'suite 4'",
-        "missing 'suite 5'"
-      ],
-      "bytes": 144,
-      "exit": 1
-    },
-    "new": {
-      "pass": true,
-      "problems": [],
-      "bytes": 4587,
+      "bytes": 3030,
       "exit": 1
     }
   },
@@ -219,14 +106,9 @@
     "native_exit": 1,
     "native_bytes": 1068,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'filePath'",
-        "missing 'ruleId'",
-        "missing 'missingAmount'",
-        "not byte-exact"
-      ],
-      "bytes": 204,
+      "pass": true,
+      "problems": [],
+      "bytes": 1068,
       "exit": 1
     },
     "new": {
@@ -241,15 +123,9 @@
     "native_exit": 1,
     "native_bytes": 369,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'missingAmount'",
-        "missing 'unusedValue'",
-        "missing '2:9'",
-        "missing '3:25'",
-        "missing '6:10'"
-      ],
-      "bytes": 204,
+      "pass": true,
+      "problems": [],
+      "bytes": 307,
       "exit": 1
     },
     "new": {
@@ -264,11 +140,9 @@
     "native_exit": 0,
     "native_bytes": 63,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'untracked file.txt'"
-      ],
-      "bytes": 29,
+      "pass": true,
+      "problems": [],
+      "bytes": 39,
       "exit": 0
     },
     "new": {
@@ -285,7 +159,7 @@
     "old": {
       "pass": true,
       "problems": [],
-      "bytes": 84,
+      "bytes": 120,
       "exit": 0
     },
     "new": {
@@ -300,11 +174,9 @@
     "native_exit": 0,
     "native_bytes": 464,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'break.txt'"
-      ],
-      "bytes": 202,
+      "pass": true,
+      "problems": [],
+      "bytes": 155,
       "exit": 0
     },
     "new": {
@@ -319,12 +191,9 @@
     "native_exit": 1,
     "native_bytes": 233,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'CPP_LINK_MARKER'",
-        "not byte-exact"
-      ],
-      "bytes": 82,
+      "pass": true,
+      "problems": [],
+      "bytes": 233,
       "exit": 1
     },
     "new": {
@@ -339,12 +208,9 @@
     "native_exit": 2,
     "native_bytes": 41,
     "old": {
-      "pass": false,
-      "problems": [
-        "missing 'MAKE_FAIL_MARKER'",
-        "not byte-exact"
-      ],
-      "bytes": 24,
+      "pass": true,
+      "problems": [],
+      "bytes": 41,
       "exit": 2
     },
     "new": {
@@ -359,10 +225,8 @@
     "native_exit": 7,
     "native_bytes": 44,
     "old": {
-      "pass": false,
-      "problems": [
-        "not byte-exact"
-      ],
+      "pass": true,
+      "problems": [],
       "bytes": 44,
       "exit": 7
     },

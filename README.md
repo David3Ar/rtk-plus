@@ -35,7 +35,7 @@ Basis ist Upstream **v1.3.0**, gebaut als Apache-2.0-Edition (ohne BUSL-Engine).
 |---|---|
 | Fork, Build, Installation, Skill | ✅ fertig |
 | Vergleichs-Harness gegen Upstream (`plus/compare/`) | ✅ fertig |
-| Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | ✅ auf 1.3.0 portiert (`compare.py`: 15/15) |
+| Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | ✅ auf 1.3.0 portiert (`compare.py`: 14/14) |
 | Verlustfreie Routen aus der Codex-Phase, wo sie upstream schlagen (git status, rg, C/C++, make/ninja, cmake/ctest, Gradle, tsc/vitest/`deno check`, go, `ruff check --output-format concise`, `build`/`lint`-Skripte von npm/pnpm/yarn/bun) | ✅ in Rust portiert (`routes.py`: 31/31, yarn/poetry lokal nicht messbar). cargo, Maven, `deno test`, vite und Installs bleiben bei upstream, weil upstream dort gemessen gleich gut oder besser ist |
 | Sperrliste und fehlende Rewrites (Phase 3) | ⏳ als Nächstes |
 | Eigene Python-Filter (`rtk custom`) | ⏳ geplant |
