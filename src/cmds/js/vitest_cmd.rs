@@ -201,17 +201,19 @@ fn extract_failures_regex(output: &str) -> Vec<TestFailure> {
 }
 
 pub fn run_vitest(args: &[String], verbose: u8) -> Result<i32> {
-    // rtk-plus: a finite `vitest run` keeps every reporter byte (see `exact`).
+    // rtk-plus: a finite `vitest run` keeps vitest's own reporter and is summarized
+    // by `filter_vitest_default` (the JSON reporter writes to a file since vitest 5).
     if exact::vitest_eligible(args) {
         let rest = args.strip_prefix(&["run".to_string()]).unwrap_or(args);
         let mut cmd = package_manager_exec("vitest");
         cmd.arg("run");
         cmd.args(rest);
-        return exact::run_exact(
+        return crate::core::runner::run_filtered_with_exit(
             cmd,
-            &crate::core::shell::with_args("vitest run", &display_args(rest)),
-            exact::VITEST,
-            exact::vitest_split,
+            "vitest",
+            &crate::core::shell::with_args("run", &display_args(rest)),
+            |raw, _| filter_vitest_default(raw).unwrap_or_else(|| raw.to_string()),
+            crate::core::runner::RunOptions::with_tee("vitest"),
         );
     }
     run_framework_test(vitest_invocation(args), verbose)
@@ -450,6 +452,88 @@ where
     };
 
     crate::core::runner::with_hint(&filtered.text, hint.as_deref()).into_owned()
+}
+
+/// rtk-plus: a run of vitest's default reporter as the test-run rule wants it:
+/// one counts line, then every failure section (`Failed Tests`, `Failed Suites`,
+/// `Unhandled Errors`) as vitest prints it. File and test records, console
+/// blocks, the run header and timing breakdown are dropped. `None` when the
+/// counts line is missing, so an unknown shape stays whole.
+pub(crate) fn filter_vitest_default(output: &str) -> Option<String> {
+    static TESTS: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^\s*Tests\s{2,}(.+\(\d+\))\s*$").unwrap());
+    static FILES: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^\s*Test Files\s{2,}.*\((\d+)\)\s*$").unwrap());
+    static ERRORS: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^\s*Errors\s{2,}(.+?)\s*$").unwrap());
+    static DURATION: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^\s*Duration\s{2,}(\S+)").unwrap());
+    static NOISE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^\s*(?:RUN\s+v\d|Start at\s|[✓❯×↓]\s|$)").unwrap());
+    static SECTION: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^⎯+ (.+?) ⎯+$").unwrap());
+    static SEPARATOR: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^⎯+(?:\[\d+/\d+\])?⎯*$").unwrap());
+
+    let cleaned = strip_ansi(output);
+    let (mut tests, mut files, mut errors, mut duration) = (None, None, None, None);
+    let mut other: Vec<&str> = Vec::new();
+    let mut sections: Vec<&str> = Vec::new();
+    let mut in_section = false;
+    let mut in_console = false;
+    for line in cleaned.lines() {
+        let trimmed = line.trim_end();
+        if let Some(caps) = TESTS.captures(trimmed) {
+            tests = caps.get(1).map(|m| m.as_str().to_string());
+            in_section = false;
+        } else if let Some(caps) = FILES.captures(trimmed) {
+            files = caps.get(1).map(|m| m.as_str().to_string());
+            in_section = false;
+        } else if let Some(caps) = DURATION.captures(trimmed) {
+            duration = caps.get(1).map(|m| m.as_str().to_string());
+        } else if let Some(caps) = ERRORS.captures(trimmed).filter(|_| !in_section) {
+            errors = caps.get(1).map(|m| m.as_str().to_string());
+        } else if let Some(caps) = SECTION.captures(trimmed) {
+            in_section = true;
+            in_console = false;
+            if sections.last().is_some_and(|last| !last.is_empty()) {
+                sections.push("");
+            }
+            sections.push(caps.get(1).map_or(trimmed, |m| m.as_str()));
+        } else if SEPARATOR.is_match(trimmed) {
+        } else if in_section {
+            if !(trimmed.is_empty() && sections.last().is_some_and(|last| last.is_empty())) {
+                sections.push(trimmed);
+            }
+        } else if trimmed.starts_with("stdout | ") || trimmed.starts_with("stderr | ") {
+            in_console = true;
+        } else if in_console {
+            in_console = !trimmed.is_empty();
+        } else if !NOISE.is_match(trimmed) {
+            other.push(trimmed);
+        }
+    }
+
+    let tests = tests?;
+    let mut summary = format!("Vitest: {tests}");
+    if let Some(files) = files {
+        let noun = if files == "1" { "file" } else { "files" };
+        summary.push_str(&format!(", {files} {noun}"));
+    }
+    if let Some(errors) = errors {
+        summary.push_str(&format!(", {errors}"));
+    }
+    if let Some(duration) = duration {
+        summary.push_str(&format!(", {duration}"));
+    }
+    let mut parts = vec![summary];
+    if !other.is_empty() {
+        parts.push(other.join("\n"));
+    }
+    let body = sections.join("\n");
+    if !body.trim().is_empty() {
+        parts.push(body.trim().to_string());
+    }
+    Some(parts.join("\n\n"))
 }
 
 #[cfg(test)]
@@ -776,5 +860,48 @@ Scope: all 6 workspace projects
             "Tests: 1 failed\n[full output: vitest_run.log]"
         );
         assert_eq!(render(""), "[full output: vitest_run.log]");
+    }
+    #[test]
+    fn plus_vitest_green_run_is_its_counts() {
+        let raw = "\n RUN  v5.0.1 /tmp/p\n\n ✓ tests/a.test.js (5 tests) 2ms\n\n Test Files  4 passed (4)\n      Tests  20 passed (20)\n   Start at  16:59:41\n   Duration  100ms (transform 49%, import 28%)\n\n";
+        assert_eq!(
+            filter_vitest_default(raw).as_deref(),
+            Some("Vitest: 20 passed (20), 4 files, 100ms")
+        );
+    }
+
+    #[test]
+    fn plus_vitest_failure_keeps_failed_tests_section() {
+        let raw = concat!(
+            "\n RUN  v5.0.1 /tmp/p\n\n",
+            " ❯ tests/broken.test.js (1 test | 1 failed) 4ms\n   × VITEST_FAIL_MARKER 3ms\n\n",
+            "stdout | tests/a.test.js > logs\nconsole noise\n\n",
+            " Test Files  1 failed | 4 passed (5)\n      Tests  1 failed | 20 passed (21)\n",
+            "   Start at  16:59:41\n   Duration  108ms (transform 49%)\n\n",
+            "\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n",
+            " FAIL  tests/broken.test.js > VITEST_FAIL_MARKER\n",
+            "AssertionError: expected 1 to be 2 // Object.is equality\n\n\n",
+            " ❯ tests/broken.test.js:2:44\n      2| test('VITEST_FAIL_MARKER', () => expect(1).toBe(2));\n",
+            "\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n",
+        );
+        let out = filter_vitest_default(raw).unwrap();
+        assert!(
+            out.starts_with(
+                "Vitest: 1 failed | 20 passed (21), 5 files, 108ms\n\nFailed Tests 1\n"
+            ),
+            "{out}"
+        );
+        assert!(out.contains(" FAIL  tests/broken.test.js > VITEST_FAIL_MARKER"));
+        assert!(out.contains("AssertionError: expected 1 to be 2"));
+        assert!(out.contains(" ❯ tests/broken.test.js:2:44"));
+        assert!(!out.contains("console noise"), "{out}");
+        assert!(!out.contains("× VITEST_FAIL_MARKER"), "{out}");
+        assert!(!out.contains("\n\n\n"), "{out}");
+        assert!(!out.contains('⎯'), "{out}");
+    }
+
+    #[test]
+    fn plus_vitest_unknown_output_stays_whole() {
+        assert_eq!(filter_vitest_default("Error: config not found\n"), None);
     }
 }
