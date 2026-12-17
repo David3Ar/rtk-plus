@@ -87,12 +87,6 @@ fn every_documented_command_is_rewritten_by_hook() {
                     let open_idx = start + open + 1;
                     if let Some(close) = cmd_cell[open_idx..].find('`') {
                         let backticked = &cmd_cell[open_idx..open_idx + close];
-                        // rtk-plus blocklist (src/core/config.rs PLUS_BLOCKLIST): documented, not rewritten.
-                        if cmd_cell.contains("rtk-plus: not rewritten")
-                            || cells[2].contains("rtk-plus: not rewritten")
-                        {
-                            break;
-                        }
                         if let Some(sample) = sample_invocation(backticked) {
                             table_command_count += 1;
                             let res = rewrite(&sample);
