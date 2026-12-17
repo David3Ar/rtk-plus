@@ -4,11 +4,7 @@ Nur offene Arbeit. Alles Dauerhafte steht in [`regeln.md`](regeln.md), [`filter.
 und [`entwicklung.md`](entwicklung.md). Wenn alle Punkte erledigt sind, wird diese Datei gelöscht;
 vorher prüfen, dass nichts Dauerhaftes nur hier steht, und den Verweis im README entfernen.
 
-## 1. Bereitstellung
-
-- Public Fork `David3Ar/rtk-plus` von `rtk-ai/rtk`, Default-Branch `plus`.
-
-## 2. Nachprüfung nach der Filterregel
+## 1. Nachprüfung nach der Filterregel
 
 Alles, was vor dem 2026-12-17 gebaut oder übernommen wurde, ist noch nach der alten
 Entscheidungsregel bewertet: Upstream blieb, wenn es alle Marker und den Exit-Code behielt und
@@ -28,7 +24,7 @@ Upstream-Entscheidungen in `filter.md`.
 5. `filter-contracts.md` und `filter-examples.md` stammen aus der Codex-Phase (alte Pfade,
    Python-Hook). Was davon noch gilt, nach `filter.md` übernehmen, den Rest nach `history/`.
 
-## 3. Installation und Aufräumen
+## 2. Installation und Aufräumen
 
 Neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen,
 jeweils nur nach Rücksprache:
