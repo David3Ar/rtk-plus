@@ -10,13 +10,13 @@ Hier steht, **warum** es so gebaut ist und **was noch fehlt**.
 | Basis | Upstream `v1.3.0` (Remote `upstream`, Branch `plus`). Build `--no-default-features`, also nur Apache-2.0-Teile. |
 | Layout | Repo-Root ist der Upstream-Quellbaum. Alles Eigene liegt in `plus/`: `install.sh`, `skill/`, `compare/`, `docs/`, `legacy/`. |
 | Filterwahl | Siehe Abschnitt „Filterregel“ (2026-12-17). Sie ersetzt die frühere Regel „unserer bleibt, wenn er mehr Information erhält“. |
-| Ort der Filter | Alle Filter mit Messnachweis kommen nach Rust, einsortiert nach Tool-Familie (`src/cmds/<familie>/`). Python bleibt nur als Erweiterung für eigene Filter. |
+| Ort der Filter | Alle Filter mit Messnachweis kommen nach Rust, einsortiert nach Tool-Familie (`src/cmds/<familie>/`). Eigene Filter von Usern sind TOML-Filter (upstream). |
 | Testläufe | Ein Testaufruf soll zeigen, wie viele Tests liefen und ob alle grün sind. Grün heißt: eine Zeile mit den Zählern. Bei Fehlschlägen kommen Titel, Ort und Meldung jedes fehlgeschlagenen Tests dazu. Die Namen grüner Tests gehören nicht in die Ausgabe, außer der Aufruf fragt ausdrücklich danach (z. B. `pytest -v`). Die Rohausgabe bleibt über `rtk recall` erreichbar. |
 | Nutzen vor Bau | Ein Filter oder Rewrite wird nur gebaut, wenn die Form im Alltag eines Agenten vorkommt (Standardaufruf, aktuelle Tool-Version). Gemessene Ersparnis an einer Form, die niemand aufruft, ist kein Grund. |
 | Commits | Ein Commit pro Filter oder Familie, mit Präfix `plus(<name>)`. |
 | Hook-Policy | Upstream-Rewrites bleiben aktiv. Unsere Filter ersetzen die gemessenen Formen. Die Sperrliste schaltet Upstream-Rewrites nur für Formen ab, die kein Agent im Alltag aufruft und bei denen upstream Prüfmarker verliert (Filterregel, Punkt 3). |
 | Skill | Nur auf Aufruf durch den User (`disable-model-invocation: true`). Er erklärt zwei Dinge: wie man prüft, ob RTK aktiv ist, und wie man eigene Filter einbindet. |
-| Python-Filter | Ein Manifest, global oder pro Projekt. Der Rust-Hook gleicht das argv-Präfix ab, rtk führt den Befehl aus und gibt die Ausgabe an ein `python3 -I`-Skript weiter. Freigabe per SHA-256 (`rtk trust`). Schlägt der Filter fehl, kommt die Rohausgabe durch (fail-open). |
+| Eigene Filter | Upstreams TOML-Filter (`.rtk/filters.toml` oder global, Freigabe per `rtk trust`, SHA-256 pro Datei). Python ist gestrichen (2026-12-17): Alle Filter, die Zustand brauchen, sind in Rust, und TOML deckt Filter auf Zeilenebene ab. Ein `script`-Schlüssel (Ausgabe per stdin an `python3 -I`, Skript-Hash im Trust, fail-open) kommt erst, wenn ein echter Befehl mehrzeilige Blöcke, Zählen oder Parsen braucht. |
 
 Gründe:
 - Die Filter waren auf den Rust-Patch und den Python-Hook verteilt.
@@ -88,7 +88,7 @@ Entschieden am 2026-12-17. Gilt für jeden Filter, eigene wie übernommene.
       - ein Sonnet-Subagent misst alle Familien neu (Marker, Stil, Bytes) und liefert die Abweichungen von der Sollausgabe
       - die Abweichungen beheben. Bekannt ist `go test`: upstream ersetzt `--- FAIL:` durch `[FAIL]`. Ziel sind `--- FAIL:`-Zeilen mit Ortszeilen und die Summe `FAIL pkg`/`ok pkg`.
    - `git log`, `git diff` und `git show` blieben am 2026-12-16 bei upstream, weil upstream die Größe bremst (10 Commits mit Hinweis, Diffs auf 500 Zeilen; nativ bis 248 KB an den letzten 12 Commits, upstream höchstens 22 KB).
-2. **Phase 4**: `rtk custom` für Python-Filter, nach dem Design aus der Tabelle oben.
+2. **Phase 4** (erledigt 2026-12-17): eigene Filter über upstreams TOML-Filter. Der Skill erklärt Prüfmarker, Filter, Inline-Tests, `rtk trust` und den Routing-Check; das Skill-Beispiel ist in einem leeren HOME durchgespielt (ohne Trust übersprungen, nach `rtk trust` angewendet, `rtk verify` 1/1, Rewrite auf `rtk mytool`, Exit-Code erhalten). Kandidaten für einen `script`-Schlüssel: noch keine.
 3. **Phase 5**: neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen, und beides nur nach Rücksprache:
    - `~/.local/share/rtk-codex`
    - `~/.codex/skills/rtk`
