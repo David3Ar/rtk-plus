@@ -6,7 +6,7 @@ Established: 2026-10-31. Applies to this skill's local filters and routing.
 > the forms where they beat upstream 1.3.0 in `plus/compare/routes.py`; cargo,
 > Maven, `deno test`, `vite build`, `ruff format --check`, default `ruff check`,
 > `go test` without `-v`, installs, `test`/`typecheck` scripts and pytest
-> wrappers stay with upstream. The current scope is in [roadmap.md](roadmap.md).
+> wrappers stay with upstream. The current scope is in [filter.md](filter.md).
 
 See [before/after examples](filter-examples.md) from the recorded experiments.
 
