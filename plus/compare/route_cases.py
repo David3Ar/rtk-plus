@@ -319,9 +319,16 @@ FIND_ABS = ROOT_DIR / "find-abs" / "workspace"
 
 
 def docker_markers(all_states):
+    """Prüfmarker für docker ps, je Container (Entscheidung User 2026-12-17):
+    - ID: damit adressiert der Agent den Container (`docker logs <id>`)
+    - Name: ebenso, und so erkennt er, welcher Dienst es ist
+    - erstes Wort des Status (`Up`, `Exited`): läuft er oder nicht
+    - jeder veröffentlichte Port als `host:container`: was ist nach außen erreichbar
+    Nicht verlangt: Image-Registry (beim ps nicht nötig), Bind-Adresse, COMMAND, CREATED.
+    """
     if not shutil.which("docker"):
         return []
-    argv = ["docker", "ps", "--format", "{{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"]
+    argv = ["docker", "ps", "--format", "{{.ID}}\t{{.Names}}\t{{.Status}}\t{{.Ports}}"]
     if all_states:
         argv.insert(2, "-a")
     try:
@@ -330,10 +337,13 @@ def docker_markers(all_states):
         return []
     markers = []
     for line in out.splitlines():
-        cid, name, image, status, ports = (line.split("\t") + [""] * 5)[:5]
-        markers += [cid, name, image, " ".join(status.split()[:1])]
-        markers += [p.strip() for p in ports.split(",") if p.strip()]
-    return [m for m in markers if m]
+        cid, name, status, ports = (line.split("\t") + [""] * 4)[:4]
+        markers += [cid, name, " ".join(status.split()[:1])]
+        for entry in (p.strip() for p in ports.split(",")):
+            if "->" in entry:
+                host, container = entry.split("->", 1)
+                markers.append(f"{host.rsplit(':', 1)[-1]}:{container.removesuffix('/tcp')}")
+    return list(dict.fromkeys(m for m in markers if m))
 
 CASES = [
     Case("git-status-short", "git", ["git", "status", "--short"], git_repo, ["widget_0.py", "handler_9.py"]),
