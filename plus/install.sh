@@ -1,7 +1,8 @@
 #!/bin/sh
 # Build and install rtk-plus (Apache-2.0 edition, no BUSL engine).
 #
-#   plus/install.sh [--prefix DIR] [--skill claude|codex|all] [--uninstall]
+#   plus/install.sh [--prefix DIR] [--skill claude|codex|all]
+#   plus/install.sh --uninstall   (same as plus/uninstall.sh)
 #
 # Installs DIR/bin/rtk (default DIR: ~/.local) and writes
 # ~/.local/share/rtk-plus/build.json. An existing DIR/bin/rtk is kept as
@@ -17,7 +18,7 @@ while [ $# -gt 0 ]; do
     --prefix) prefix=$2; shift 2 ;;
     --skill) skill=$2; shift 2 ;;
     --uninstall) uninstall=1; shift ;;
-    -h|--help) sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
@@ -37,16 +38,7 @@ skill_targets() {
 }
 
 if [ "$uninstall" = 1 ]; then
-  if [ -f "$meta_dir/build.json" ] && [ -f "$bin" ]; then
-    rm -f "$bin"; echo "removed $bin"
-    if [ -f "$bin.previous" ]; then mv "$bin.previous" "$bin"; echo "restored previous $bin"; fi
-  else
-    echo "no rtk-plus install found at $bin; binary left alone"
-  fi
-  rm -rf "$meta_dir"
-  for target in $(skill_targets); do rm -rf "$target" && echo "removed $target"; done
-  echo "Agent hooks are unchanged; remove them with: rtk init -g --uninstall [--codex]"
-  exit 0
+  exec "$repo/plus/uninstall.sh" --prefix "$prefix"
 fi
 
 command -v cargo >/dev/null || { echo "cargo not found: install Rust from https://rustup.rs" >&2; exit 1; }
@@ -84,7 +76,7 @@ echo "installed $bin ($("$bin" --version)), commit $commit"
 
 for target in $(skill_targets); do
   rm -rf "$target"; mkdir -p "$target"
-  cp "$repo/plus/skill/rtk-plus/SKILL.md" "$target/SKILL.md"
+  cp -R "$repo/plus/skill/rtk-plus/." "$target/"
   echo "installed skill $target"
 done
 
