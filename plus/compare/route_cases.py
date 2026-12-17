@@ -23,7 +23,7 @@ class Case:
     tools: list = field(default_factory=list)
     cwd: str = "."
     unordered: bool = False
-    # Test runs follow the test-run rule (plus/docs/roadmap.md): a summary that keeps
+    # Test runs follow the test-run rule (plus/docs/regeln.md): a summary that keeps
     # every marker is the goal, so "kept" is enough even against a lossless reference.
     summary: bool = False
 
