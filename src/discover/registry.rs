@@ -10128,9 +10128,11 @@ mod tests {
                 "poetry run ruff check --output-format concise",
                 Some("rtk poetry run ruff check --output-format concise"),
             ),
-            ("npm test", None),
-            ("pnpm test", None),
+            // Test scripts are summarised like their runner (2026-12-16).
+            ("npm test", Some("rtk npm test")),
+            ("pnpm test", Some("rtk pnpm test")),
             ("npm run test", Some("rtk npm run test")),
+            ("npm test | tail", None),
             ("poetry run ruff check", None),
             ("vite build", None),
             ("npm run build | tail", None),

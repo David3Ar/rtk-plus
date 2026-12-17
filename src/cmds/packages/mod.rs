@@ -9,9 +9,12 @@
 //! (`install`, `ci`, `sync`, `pip install`) are left to the upstream filters
 //! on purpose: their output is progress and banners, and the legacy route
 //! printed it all (pnpm install: 410 bytes native vs 41 upstream). Only the
-//! measured scripts `build` and `lint` are taken over: `npm test` gained
-//! nothing (1005 bytes either way), `test` and `typecheck` scripts were not
-//! measured and keep upstream's script filters, and so does `pytest`.
+//! measured scripts `build` and `lint` are taken over, plus `test` scripts:
+//! those are not kept intact but summarised like the runner they call
+//! (Vitest or `node --test`: the count when green, the failing tests with
+//! their assertion and location when red; 1005 -> 573 bytes on the red Vitest
+//! fixture). Another runner's output stays as printed. `typecheck` was not
+//! measured and keeps upstream's script filters, and so does `pytest`.
 
 use anyhow::Result;
 use std::path::Path;
@@ -26,6 +29,19 @@ pub const KIND: &str = "packages";
 type Candidate = (&'static str, fn(&str) -> Option<usize>);
 
 const SCRIPTS: [&str; 2] = ["build", "lint"];
+
+/// A test script run (`npm test`, `pnpm run test`, `yarn test`, ...): runs
+/// once and is summarised by what its runner printed, like the runner itself.
+fn test_script(argv: &[String]) -> bool {
+    let name = basename(&argv[0]);
+    let (script_at, direct) = match (name, argv.get(1).map(String::as_str)) {
+        ("npm" | "pnpm" | "yarn", Some("test")) => (1, true),
+        ("npm" | "pnpm" | "yarn" | "bun", Some("run")) => (2, false),
+        _ => return false,
+    };
+    (direct || argv.get(script_at).is_some_and(|script| script == "test"))
+        && script_selectors(&argv[script_at + 1..])
+}
 
 fn basename(program: &str) -> &str {
     Path::new(program)
@@ -71,6 +87,9 @@ pub fn eligible(argv: &[String]) -> bool {
     let name = basename(&argv[0]);
     let command = argv[1].as_str();
     let len = argv.len();
+    if test_script(argv) {
+        return true;
+    }
     match name {
         "yarn" | "bun" => {
             command == "run"
@@ -137,6 +156,52 @@ pub fn compact(raw: &[u8]) -> Vec<u8> {
     best
 }
 
+/// A line the package manager itself prints around a script, wherever its
+/// stream put it: yarn's and bun's `$ vitest run` echo, yarn's run banner and
+/// the lifecycle-failure trailers that repeat the exit code. npm's and pnpm's
+/// `> pkg@1.0.0 test` / `> vitest run` header is taken by `test_summary`.
+fn wrapper_line(line: &str) -> bool {
+    let trimmed = line.trim();
+    line.starts_with("$ ")
+        || line.starts_with("yarn run v")
+        || line.starts_with("npm error ")
+        || line.starts_with("npm ERR! ")
+        || trimmed.starts_with("ELIFECYCLE ")
+        || trimmed.starts_with("[ELIFECYCLE] ")
+        || line.starts_with("error Command failed with exit code ")
+        || (line.starts_with("error: script \"") && line.contains("\" exited with code "))
+        || line.starts_with("info Visit https://yarnpkg.com/")
+        || (line.starts_with("Done in ") && line.ends_with('s'))
+}
+
+/// The test runner's summary without the wrapper's own lines: Vitest's or
+/// `node --test`'s spec report. `None` for any other runner, whose output
+/// then stays as printed.
+fn test_summary(raw: &str) -> Option<String> {
+    let clean = crate::core::utils::strip_ansi(raw);
+    let mut body: Vec<&str> = Vec::new();
+    let mut header = false;
+    for line in clean.lines() {
+        // npm and pnpm: "> pkg@1.0.0 test [path]" and the script's command under it.
+        let script_header = line.starts_with("> ")
+            && line[2..]
+                .split_whitespace()
+                .next()
+                .is_some_and(|id| id.contains('@'));
+        if script_header || (header && line.starts_with("> ")) {
+            header = true;
+            continue;
+        }
+        header = false;
+        if !wrapper_line(line) {
+            body.push(line);
+        }
+    }
+    let body = body.join("\n");
+    js::vitest_cmd::filter_vitest_default(&body)
+        .or_else(|| crate::core::runner::node_spec_summary(&body))
+}
+
 /// Run `argv` intact when it is a reviewed wrapper call; `None` otherwise.
 pub fn try_run(argv: &[String]) -> Option<Result<i32>> {
     if !eligible(argv) {
@@ -145,6 +210,15 @@ pub fn try_run(argv: &[String]) -> Option<Result<i32>> {
     let mut cmd = resolved_command(&argv[0]);
     cmd.args(&argv[1..]);
     let label = crate::core::shell::display_command(argv);
+    if test_script(argv) {
+        return Some(crate::core::runner::run_filtered_with_exit(
+            cmd,
+            &argv[0],
+            &label,
+            |raw, _| test_summary(raw).unwrap_or_else(|| raw.to_string()),
+            crate::core::runner::RunOptions::with_tee("test_script"),
+        ));
+    }
     Some(run_encoded(
         cmd,
         &label,
@@ -173,6 +247,15 @@ mod tests {
             "bun run build",
             "yarn run build -- src",
             "poetry run ruff check --output-format concise",
+            // Test scripts are summarised like their runner.
+            "npm test",
+            "npm test -- unit",
+            "npm run test -- unit",
+            "pnpm test",
+            "pnpm run test",
+            "yarn test",
+            "yarn run test",
+            "bun run test",
             "uv run --offline ruff check --output-format=concise",
         ] {
             assert!(eligible(&argv(line)), "{line}");
@@ -184,13 +267,10 @@ mod tests {
         for line in [
             "npm",
             // Unmeasured scripts and tools keep upstream.
-            "npm test",
-            "npm run test -- unit",
             "npm run typecheck",
-            "pnpm test",
             "pnpm typecheck",
-            "bun run test",
-            "yarn test",
+            "npm run test -- --watch",
+            "npm test --coverage",
             "poetry run ruff check",
             "poetry run pytest -q tests",
             "uv run --python 3.12 pytest -k smoke",
@@ -251,5 +331,49 @@ mod tests {
         let packed = compact(raw);
         assert!(packed.starts_with(b"RTK-PREFIX-v1 packages "));
         assert!(packed.ends_with(raw));
+    }
+
+    const VITEST_RED: &str = "\n> fixture@1.0.0 test\n> vitest run\n\n\n RUN  v5.0.1 /tmp/fx\n\n \u{276f} tests/broken.test.js (1 test | 1 failed) 4ms\n   \u{d7} MARKER 3ms\n \u{2713} tests/ok.test.js (4 tests) 2ms\n\n\u{23af}\u{23af}\u{23af} Failed Tests 1 \u{23af}\u{23af}\u{23af}\n\n FAIL  tests/broken.test.js > MARKER\nAssertionError: expected 1 to be 2\n \u{276f} tests/broken.test.js:2:44\n\n\u{23af}\u{23af}\u{23af}[1/1]\u{23af}\n\n Test Files  1 failed | 1 passed (2)\n      Tests  1 failed | 4 passed (5)\n   Start at  20:42:16\n   Duration  108ms (transform 48%)\n\n";
+
+    #[test]
+    fn plus_test_script_vitest_is_summarised_without_the_npm_header() {
+        let out = test_summary(VITEST_RED).expect("vitest report");
+        assert!(
+            out.starts_with("Vitest: 1 failed | 4 passed (5), 2 files, 108ms"),
+            "{out}"
+        );
+        assert!(out.contains("FAIL  tests/broken.test.js > MARKER"), "{out}");
+        assert!(out.contains("expected 1 to be 2"), "{out}");
+        assert!(out.contains("tests/broken.test.js:2:44"), "{out}");
+        assert!(
+            !out.contains("> fixture@1.0.0") && !out.contains("> vitest run"),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn plus_test_script_drops_bun_and_pnpm_wrapper_lines() {
+        let raw = VITEST_RED.replace("\n> fixture@1.0.0 test\n> vitest run\n", "$ vitest run\n")
+            + "error: script \"test\" exited with code 1\n [ELIFECYCLE] Test failed. See above for more details.\n";
+        let out = test_summary(&raw).expect("vitest report");
+        assert!(!out.contains("$ vitest run"), "{out}");
+        assert!(!out.contains("exited with code"), "{out}");
+        assert!(!out.contains("ELIFECYCLE"), "{out}");
+    }
+
+    #[test]
+    fn plus_test_script_node_spec_is_summarised() {
+        let raw = "\n> fx@1.0.0 test\n> node --test\n\n\u{2714} ok (0.4ms)\n\u{2716} MARKER (0.5ms)\n  AssertionError: 1 !== 2\n\u{2139} tests 2\n\u{2139} suites 0\n\u{2139} pass 1\n\u{2139} fail 1\n\u{2139} cancelled 0\n\u{2139} skipped 0\n\u{2139} todo 0\n\u{2139} duration_ms 64.4\n\n\u{2716} failing tests:\n\ntest at test/a.test.js:3:1\n\u{2716} MARKER (0.5ms)\n  AssertionError: 1 !== 2\n";
+        let out = test_summary(raw).expect("node spec report");
+        assert!(out.contains("tests 2"), "{out}");
+        assert!(out.contains("test/a.test.js:3:1"), "{out}");
+        assert!(!out.contains("\u{2714} ok"), "{out}");
+    }
+
+    #[test]
+    fn plus_test_script_other_runner_stays_as_printed() {
+        let raw =
+            "\n> fx@1.0.0 test\n> jest\n\nPASS src/a.test.js\nTests:       1 passed, 1 total\n";
+        assert_eq!(test_summary(raw), None);
     }
 }

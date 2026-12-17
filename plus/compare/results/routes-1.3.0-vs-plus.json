@@ -521,12 +521,12 @@
     "case": "vitest-green",
     "family": "js",
     "native_exit": 0,
-    "native_bytes": 204,
+    "native_bytes": 205,
     "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 0,
-      "bytes": 204
+      "bytes": 205
     },
     "legacy_routed": true,
     "upstream": {
@@ -552,12 +552,12 @@
     "case": "deno-test",
     "family": "js",
     "native_exit": 1,
-    "native_bytes": 1803,
+    "native_bytes": 1808,
     "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1803
+      "bytes": 1808
     },
     "legacy_routed": true,
     "upstream": {
@@ -980,11 +980,98 @@
       "routed": false
     },
     "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 573,
+      "routed": true
+    },
+    "decision": "upstream",
+    "plus_pass": true
+  },
+  {
+    "case": "npm-test-green",
+    "family": "packages",
+    "native_exit": 0,
+    "native_bytes": 243,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 243
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 0,
+      "bytes": 243,
+      "routed": false
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 39,
+      "routed": true
+    },
+    "decision": "upstream",
+    "plus_pass": true
+  },
+  {
+    "case": "pnpm-test",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 1088,
+    "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1005,
+      "bytes": 1088
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1088,
       "routed": false
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 625,
+      "routed": true
+    },
+    "decision": "upstream",
+    "plus_pass": true
+  },
+  {
+    "case": "npm-test-node",
+    "family": "packages",
+    "native_exit": 1,
+    "native_bytes": 1181,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1181
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 1181,
+      "routed": false
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 590,
+      "routed": true
     },
     "decision": "upstream",
     "plus_pass": true
