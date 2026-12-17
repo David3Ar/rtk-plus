@@ -2,95 +2,88 @@
 
 **RTK, das nur kürzt, was man nicht braucht.**
 
-rtk-plus ist ein Fork von [RTK](https://github.com/rtk-ai/rtk). RTK hängt sich als Hook
-in Coding-Agents wie Claude Code und Codex, schreibt Shell-Befehle um
-(`git status` → `rtk git status`) und kürzt ihre Ausgabe, damit der Agent weniger
-Tokens liest. rtk-plus folgt einer Regel:
+rtk-plus ist ein Fork von [RTK](https://github.com/rtk-ai/rtk) auf Basis von **v1.3.0**.
+RTK hängt sich als Hook in Coding-Agents wie Claude Code und Codex, schreibt Shell-Befehle um
+(`git status` → `rtk git status`) und kürzt ihre Ausgabe, damit der Agent weniger Tokens liest.
+rtk-plus folgt dabei einer Regel:
 
 > **Erst die Information, dann die Ersparnis.** Fehlermeldungen, `Datei:Zeile`, Testnamen,
 > Zähler und Exitcodes bleiben erhalten. Lieber 0 % sparen als eine Diagnose verlieren.
 
-## Warum ein Fork
+## Was anders ist als upstream RTK v1.3.0
 
-Upstream RTK fasst sehr aggressiv zusammen und verweist für den Rest auf `rtk recall`.
-Gemessen auf identischen Testprojekten (`plus/compare/`, Stand 2026-12-15):
+Upstream fasst sehr aggressiv zusammen und verweist für den Rest auf `rtk recall`.
+rtk-plus ersetzt die Filter, bei denen upstream gemessen Information verliert, und
+übernimmt upstream überall dort, wo es gleich gut oder besser ist.
 
-| Fall | Upstream 1.3.0 verliert | rtk-plus |
+**Eigene oder erweiterte Filter** (gemessen auf identischen Testprojekten, `plus/compare/`):
+
+| Befehl | Upstream 1.3.0 verliert | rtk-plus |
 |---|---|---|
-| `cargo test` mit Fehlschlag | Testname, Assertion, `--nocapture`-Ausgabe | alles erhalten |
-| `node --test` (TAP) | Fehlermeldung, expected/actual, Zähler | alles erhalten |
-| `eslint` | Fundstellen (Zeile:Spalte); `--format json` wird zur Zusammenfassung | alles erhalten, JSON byte-gleich |
-| `pytest -v`, Warnung/Skip, Collection-Fehler | Testnamen, Warn- und Skip-Gründe, Zeilennummer | alles erhalten |
+| `cargo test` mit Fehlschlag | Testname, Assertion, `--nocapture`-Ausgabe | erhalten |
+| `pytest` (`-v`, Warnung/Skip, Collection-Fehler) | Testnamen, Warn- und Skip-Gründe, Zeilennummer | erhalten |
+| `node --test` (TAP) | Fehlermeldung, expected/actual, Zähler | erhalten |
+| vitest, auch hinter `npm test` und den test-Skripten von pnpm/yarn/bun | Fehlschläge (upstreams JSON-Reporter schreibt seit vitest 5 in eine Datei) | jeder Fehlschlag mit Titel, Ort, Meldung |
+| Gradle `test`/`check`/`build` mit Testlauf | Fehlschläge | jeder Fehlschlag aus den JUnit-Reports |
+| `eslint` | Fundstellen (Zeile:Spalte); `--format json` wird zur Zusammenfassung | erhalten, JSON byte-gleich |
+| `npm/pnpm run lint` | startet eslint statt des Skripts | führt das Skript aus |
+| `docker ps` | Port-Bindungen (`[9000]` statt `9000:9000`) | `host:container` |
+| `wc`, `ls -l` mit Sonderzeichen im Namen | Dateinamen | erhalten |
 | `rtk err make` / `clang++` | die eigentliche Fehlermeldung | byte-gleich |
-| `wc`, `ls -l` mit Sonderzeichen im Namen | Dateinamen | alles erhalten |
 
-Pro Filter gilt: **Ist Upstream gleich gut oder besser, nimmt rtk-plus die Upstream-Version.**
-Eigene Filter bleiben nur mit Messbeleg.
+**Verlustfrei durchgereicht**, weil upstream dort gemessen Inhalte verliert:
+`git status --short`/`-sb`, `rg -n`, C/C++-Compiler, make/ninja, `cmake --build`, Gradle,
+`tsc`/`deno check`, `go build`/`go vet`, `ruff check --output-format concise` und die
+build/lint-Skripte von npm/pnpm/yarn/bun.
 
-## Status
+**Bei upstream geblieben**, weil gleich gut oder besser: `cargo build`/`check`/`clippy`, Maven,
+`deno test`, `go test`, ctest, vite, `find`, Paket-Installs und alles, was oben nicht steht.
 
-Basis ist Upstream **v1.3.0**, gebaut als Apache-2.0-Edition (ohne BUSL-Engine).
+Wie ein Filter gewählt wird (Prüfmarker vor der Messung, kürzeste Ausgabe mit allen Markern,
+Stil des Tools), steht als Filterregel in [`plus/docs/regeln.md`](plus/docs/regeln.md), die Entscheidung
+pro Befehl mit Messwerten in [`plus/docs/filter.md`](plus/docs/filter.md).
+Eine Nachprüfung aller bisherigen Filter nach dieser Regel läuft noch.
 
-| Baustein | Stand |
-|---|---|
-| Fork, Build, Installation, Skill | ✅ fertig |
-| Vergleichs-Harness gegen Upstream (`plus/compare/`) | ✅ fertig |
-| Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | ✅ auf 1.3.0 portiert (`compare.py`: 17/17) |
-| Verlustfreie Routen aus der Codex-Phase, wo sie upstream schlagen (git status, rg, C/C++, make/ninja, `cmake --build`, Gradle, tsc/`deno check`, `go build`/`go vet`, `ruff check --output-format concise`, `build`/`lint`-Skripte von npm/pnpm/yarn/bun) | ✅ in Rust portiert (`routes.py`: 42/42, yarn/poetry lokal nicht messbar). Testläufe folgen der Testlauf-Regel (grün eine Zeile, rot jeder Fehlschlag mit Titel, Ort und Meldung): pytest, cargo test, `node --test` und vitest mit eigenen Filtern, auch hinter `npm test` und den test-Skripten von pnpm/yarn/bun, Gradle `test`/`check` und `build` mit Testlauf über die JUnit-Reports, `go test` und ctest bei upstream. cargo, Maven, `deno test`, vite und Installs bleiben bei upstream, weil upstream dort gemessen gleich gut oder besser ist |
-| Sperrliste nach der Filterregel (Phase 3) | ✅ Sperrliste leer: `docker ps` mit vollen Port-Bindungen (`host:container`), `find` bei upstream (`routes.py`: docker 2/2, find 3/3). `tree` ungemessen, bleibt bei upstream |
-| Nachprüfung der bisherigen Filter nach der Filterregel (Prüfmarker, Stil des Tools) | ⏳ offen, nach der Sperrliste |
-| Eigene Filter | ✅ über upstreams TOML-Filter (`.rtk/filters.toml`, `rtk trust`), im Skill beschrieben. Python gestrichen; ein `script`-Schlüssel erst bei echtem Bedarf |
+**Sonst anders:**
+- gebaut als reine Apache-2.0-Edition, ohne die BUSL-1.1-Engine (`--no-default-features`),
+- eigenes Installationsskript nach `~/.local/bin`, verträgt sich mit einem Homebrew-RTK.
 
-Entscheidungen, offene Schritte und Fallstricke: [`plus/docs/roadmap.md`](plus/docs/roadmap.md).
-
-## Installation
+## Einrichtung
 
 Voraussetzungen: macOS oder Linux, `git`, Rust (`cargo`, z. B. über [rustup](https://rustup.rs)).
 
 ```sh
-git clone <dieses-repo> ~/Projects/repos/rtk-plus
-cd ~/Projects/repos/rtk-plus
-plus/install.sh --skill claude        # baut (~2 min) und installiert ~/.local/bin/rtk
-rtk init -g --auto-patch              # Hook für Claude Code
-rtk init -g --codex                   # Hook für Codex (optional)
-rtk init --show                       # prüfen
+git clone https://github.com/David3Ar/rtk-plus.git && cd rtk-plus
+plus/install.sh                # baut (~2 min) und installiert ~/.local/bin/rtk
+rtk init -g --auto-patch       # globaler Hook für Claude Code
+rtk init -g --codex            # globaler Hook für Codex (optional)
 ```
 
-`plus/install.sh` …
-- baut mit `cargo build --locked --release --no-default-features`,
-- installiert nach `~/.local/bin/rtk`. Eine vorhandene Datei dort wird zu `rtk.previous`.
-- schreibt `~/.local/share/rtk-plus/build.json` mit Version, Commit und SHA-256,
-- warnt, wenn `rtk` im `PATH` auf eine andere Installation zeigt (z. B. Homebrew),
-- ändert **keine** Agent-Konfiguration. Hooks richtet nur `rtk init` ein.
+Der Hook sitzt global in der Agent-Konfiguration und greift bei **jedem** Shell-Befehl des
+Agenten, in jedem Projekt. Der Agent muss davon nichts wissen und nichts aufrufen; ein Skill
+ist dafür nicht nötig.
 
-| Option | Wirkung |
-|---|---|
-| `--prefix DIR` | installiert nach `DIR/bin/rtk` statt `~/.local/bin/rtk` |
-| `--skill claude\|codex\|all` | kopiert den Skill nach `$CLAUDE_CONFIG_DIR/skills` bzw. `$CODEX_HOME/skills` (Standard `~/.claude`, `~/.codex`) |
-| `--uninstall` | entfernt Binary, `build.json` und mit `--skill` den Skill, stellt `rtk.previous` wieder her |
+`~/.local/bin` muss im `PATH` vor einem anderen `rtk` stehen (z. B. `/opt/homebrew/bin`),
+weil der Hook `rtk` über den `PATH` aufruft.
 
-**Neben Homebrew-RTK:** `~/.local/bin` muss im `PATH` vor `/opt/homebrew/bin` stehen.
-Die Hooks rufen `rtk` über den `PATH` auf. Alternativ: `brew uninstall rtk`.
+**Prüfen:**
+
+```sh
+rtk init --show      # [ok] bei Hook und settings.json
+printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git status"}}' | rtk hook claude
+                     # erwartet: "command":"rtk git status"
+```
 
 **Update:** `git pull && plus/install.sh`. Die Hooks bleiben bestehen.
+**Deinstallation:** `rtk init -g --uninstall` (und `--codex`), dann `plus/install.sh --uninstall`.
 
-**Deinstallation:** `rtk init -g --uninstall` (und `--codex`), dann `plus/install.sh --uninstall --skill all`.
-
-## Prüfen, ob es läuft
-
-| Frage | Befehl | Erwartung |
-|---|---|---|
-| Welche Binary? | `command -v rtk; cat ~/.local/share/rtk-plus/build.json` | `~/.local/bin/rtk`, Datei vorhanden |
-| Hook eingerichtet? | `rtk init --show` | `[ok]` bei Hook und settings.json |
-| Hook intakt? | `rtk verify` | keine Integritätsfehler |
-| Umschreibung korrekt? | `printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"git status"}}' \| rtk hook claude` | `"command":"rtk git status"` |
-| Im Agent live? | `rtk gain --history` vor und nach einem `git status` des Agents | neuer Eintrag |
-
-Der Skill `/rtk-plus` lässt den Agenten genau diese Prüfung durchführen.
+`plus/install.sh` ändert keine Agent-Konfiguration, das macht nur `rtk init`. Eine vorhandene
+`~/.local/bin/rtk` wird zu `rtk.previous`, Build-Infos stehen in `~/.local/share/rtk-plus/build.json`.
+Optionen: `--prefix DIR`, `--uninstall`.
 
 ## Benutzung
 
-Nach `rtk init` passiert alles automatisch. Bewusst **nicht** umgeschrieben werden
+Nach der Einrichtung läuft alles automatisch. Bewusst **nicht** umgeschrieben werden
 Pipes, Umleitungen, `;`/`&&`, `$(…)` und maschinenlesbare Ausgaben (`--json`, `--porcelain`, …).
 
 | Bedarf | Befehl |
@@ -104,14 +97,9 @@ Telemetrie ist ohne ausdrückliche Zustimmung aus (`rtk telemetry status`).
 
 ## Eigene Filter
 
-Eigene Filter sind TOML-Filter im Format von upstream rtk. Einen Python-Filter gibt es nicht:
-Alles, was Zustand braucht, ist in rtk-plus fest in Rust eingebaut.
-
-TOML-Filter arbeiten auf Zeilenebene: Zeilen behalten, entfernen oder per Regex ersetzen, Anfang oder Ende
-abschneiden, bei passender Gesamtausgabe eine feste Meldung. Sie greifen nur bei Befehlen, für die rtk
-keinen eingebauten Filter hat; `RTK_TOML_DEBUG=1 rtk <befehl>` zeigt, ob einer gegriffen hat.
-Global in `~/Library/Application Support/rtk/filters.toml` (macOS) bzw.
-`~/.config/rtk/filters.toml`, pro Projekt in `.rtk/filters.toml`.
+Für Befehle ohne eingebauten Filter nimmt rtk TOML-Filter: global in
+`~/Library/Application Support/rtk/filters.toml` (macOS) bzw. `~/.config/rtk/filters.toml`,
+pro Projekt in `.rtk/filters.toml`.
 
 ```toml
 schema_version = 1
@@ -128,67 +116,43 @@ input = "noise\nRESULT 42\n"
 expected = "RESULT 42\n"
 ```
 
-Danach `rtk trust` ausführen. Erst dann wird der Filter angewendet, und jede Änderung braucht
-ein neues `rtk trust`, weil es auf dem SHA-256 der Datei basiert. Die Inline-Tests einer Projektdatei
-laufen mit `rtk verify --filter mytool`. Einen globalen Filter prüft man durch Vergleich von
-`rtk mytool …` mit `rtk bypass mytool …`.
-Bevor du filterst: die Filterregel in [`plus/docs/roadmap.md`](plus/docs/roadmap.md). Erst Prüfmarker aus
-der echten Ausgabe festlegen, dann die kürzeste Ausgabe bauen, die alle enthält, im Stil des Tools.
+Danach `rtk trust` ausführen; jede Änderung braucht ein neues `rtk trust`. Die Inline-Tests
+laufen mit `rtk verify --filter mytool`, `RTK_TOML_DEBUG=1 rtk mytool …` zeigt, ob der Filter greift.
+TOML-Filter arbeiten zeilenweise; mehrzeilige Blöcke, Zählen oder JSON können sie nicht.
 
-Mehrzeilige Blöcke (Fehlerkopf plus Folgezeilen), Zählen, Gruppieren oder JSON kann ein TOML-Filter nicht.
-Dafür ist ein `script`-Schlüssel vorgesehen, der gebaut wird, sobald ein echter Befehl ihn braucht
-(Roadmap, Phase 4).
-
-## Der Skill
-
-`plus/skill/rtk-plus/SKILL.md` wird **nur auf Aufruf** geladen (`/rtk-plus` in Claude Code,
-`disable-model-invocation: true`). Er erklärt dem Agenten zwei Dinge: wie er prüft, ob RTK
-aktiv ist, und wie man einen eigenen Filter anlegt. Installation über `plus/install.sh --skill …`.
+Optional gibt es einen Skill (`plus/skill/rtk-plus/`, nur auf Aufruf mit `/rtk-plus`), der den
+Agenten beim Prüfen der Installation und beim Anlegen eines Filters anleitet:
+`plus/install.sh --skill claude|codex|all`.
 
 ## Aufbau des Repos
 
-Der Repo-Root ist der unveränderte Upstream-Quellcode (`src/cmds/<familie>/` = Filter pro
-Tool-Familie). Alles, was rtk-plus ergänzt, liegt unter `plus/`, damit Upstream-Updates
-konfliktarm bleiben.
+Der Repo-Root ist der Upstream-Quellcode (`src/cmds/<familie>/` = Filter pro Tool-Familie)
+plus die rtk-plus-Commits auf Branch `plus`. Alles Zusätzliche liegt unter `plus/`:
 
 ```
-src/, tests/, …          Upstream RTK + rtk-plus-Commits auf Branch `plus`
 plus/install.sh          Build und Installation
-plus/skill/rtk-plus/     Skill (nur auf Aufruf)
-plus/compare/            Vergleich nativ / Referenz-Binary / neue Binary, Ergebnisse
-plus/docs/               Fahrplan (roadmap.md), Filterverträge, Beispiele, Entstehung (history/), Messdaten (evidence/)
-plus/legacy/             Quelle der Portierung: alter v1.0.1-Patch und Python-Routen
-                         (wird nach erfolgreichem Port entfernt)
+plus/compare/            Vergleich nativ / upstream / rtk-plus, Ergebnisse
+plus/docs/               Regeln (regeln.md), Filter pro Befehl (filter.md), Entwicklung
+                         (entwicklung.md), offene Arbeit (roadmap.md), Messdaten (evidence/)
+plus/skill/rtk-plus/     optionaler Skill
+plus/legacy/             Quelle der Portierung (wird entfernt)
 ```
 
 ## Entwicklung
 
 ```sh
-cargo build --release --no-default-features          # Build
-cargo test --no-default-features -p rtk --no-fail-fast   # alle Tests; nicht parallel zu einem Build
-python3 -I plus/compare/compare.py REF_BIN target/release/rtk   # Informationserhalt prüfen
+cargo build --release --no-default-features              # Build
+cargo test --no-default-features -p rtk --no-fail-fast   # Tests; nicht parallel zu einem Build
+python3 -I plus/compare/compare.py REF_BIN "$PWD/target/release/rtk"   # Informationserhalt
+python3 -I plus/compare/routes.py REF_BIN "$PWD/target/release/rtk"    # Routen
 ```
 
-Neuer oder geänderter Filter:
-1. Fall mit Pflicht-Markern in `plus/compare/compare.py` ergänzen.
-2. Filter in `src/cmds/<familie>/` ändern und Rust-Tests ergänzen.
-3. `compare.py` muss für rtk-plus bestehen. Gewinnt Upstream oder ist gleich gut, bleibt Upstream.
-4. Ein Commit pro Filter.
-
-Upstream-Update:
-
-```sh
-git fetch upstream --tags
-git rebase vX.Y.Z           # Branch `plus`; Konflikt in README.md → rtk-plus-Version behalten
-cargo test --no-default-features -p rtk && python3 -I plus/compare/compare.py …
-```
-
-Die Upstream-Dokumentation (alle Befehle, Agents, Konfiguration) steht unter [`docs/`](docs/)
-und auf <https://github.com/rtk-ai/rtk>.
+Upstream-Update: `git fetch upstream --tags && git rebase vX.Y.Z`, danach Tests und beide
+Vergleiche. Die Upstream-Dokumentation steht unter [`docs/`](docs/) und auf
+<https://github.com/rtk-ai/rtk>.
 
 ## Lizenz
 
-Apache-2.0, wie der Upstream-Hook-Core ([LICENSE](LICENSE)). rtk-plus wird ohne die
-BUSL-1.1-lizenzierte Engine gebaut (`--no-default-features`). Die Verzeichnisse `engine/` und
-`proxy/` stammen aus Upstream und gehen nicht in die Binary ein.
+Apache-2.0 wie der Upstream-Hook-Core ([LICENSE](LICENSE)). Die Verzeichnisse `engine/`
+(BUSL-1.1) und `proxy/` stammen aus upstream und gehen nicht in die rtk-plus-Binary ein.
 RTK © rtk-ai und Mitwirkende.
