@@ -18,7 +18,7 @@ use crate::core::tracking::TimedExecution;
 /// Run `cmd` once. Each encoder receives its stream and the exit code, so a
 /// family can leave failed runs untouched. `label` names the call in tracking.
 pub fn run_encoded<O, E>(
-    mut cmd: Command,
+    cmd: Command,
     label: &str,
     encode_stdout: O,
     encode_stderr: E,
@@ -26,6 +26,18 @@ pub fn run_encoded<O, E>(
 where
     O: FnOnce(&[u8], i32) -> Vec<u8>,
     E: FnOnce(&[u8], i32) -> Vec<u8>,
+{
+    run_captured(cmd, label, |stdout, stderr, code| {
+        (encode_stdout(stdout, code), encode_stderr(stderr, code))
+    })
+}
+
+/// Run `cmd` once and hand both captured streams with the exit code to
+/// `encode`, which returns what is written to stdout and stderr. For callers
+/// that decide on the route only after the run.
+pub fn run_captured<F>(mut cmd: Command, label: &str, encode: F) -> Result<i32>
+where
+    F: FnOnce(&[u8], &[u8], i32) -> (Vec<u8>, Vec<u8>),
 {
     let timer = TimedExecution::start();
     let program = cmd.get_program().to_string_lossy().into_owned();
@@ -44,8 +56,7 @@ where
         }
     };
     let code = captured.exit_code;
-    let stdout = encode_stdout(&captured.stdout, code);
-    let stderr = encode_stderr(&captured.stderr, code);
+    let (stdout, stderr) = encode(&captured.stdout, &captured.stderr, code);
 
     let mut out = std::io::stdout().lock();
     out.write_all(&stdout)

@@ -137,13 +137,41 @@ pub fn run(args: &[String], verbose: u8) -> Result<i32> {
             RunOptions::with_tee("gradlew_test"),
         );
     }
-    // rtk-plus: reviewed finite builds keep every byte (prefix codec).
+    // rtk-plus: reviewed finite builds keep every byte (prefix codec), unless
+    // tests ran on the way (`gradle build`): then the run is a test run and
+    // follows the test-run rule like `gradle test`.
     if super::exact::gradle_eligible(args) {
-        return crate::core::prefix_codec::run::run_exact(
+        let since = std::time::SystemTime::now();
+        return crate::core::prefix_codec::run::run_captured(
             new_gradle_command(args),
             &crate::core::shell::with_args(gradlew_binary(), &display_args(args)),
-            super::exact::GRADLE,
-            super::exact::gradle_split,
+            |stdout, stderr, code| {
+                let reports = super::test_report::collect(std::path::Path::new("."), since);
+                if reports.tests == 0 {
+                    let encode = |raw: &[u8]| {
+                        crate::core::prefix_codec::compact(
+                            raw,
+                            super::exact::GRADLE,
+                            super::exact::gradle_split,
+                        )
+                    };
+                    return (encode(stdout), encode(stderr));
+                }
+                let raw = format!(
+                    "{}{}",
+                    String::from_utf8_lossy(stdout),
+                    String::from_utf8_lossy(stderr)
+                );
+                let mut shown = super::test_report::filter(&raw, &reports);
+                if !shown.ends_with('\n') {
+                    shown.push('\n');
+                }
+                if let Some(hint) = crate::core::tee::tee_and_hint(&raw, "gradlew_build", code) {
+                    shown.push_str(&hint);
+                    shown.push('\n');
+                }
+                (shown.into_bytes(), Vec::new())
+            },
         );
     }
     // Verbose flags bypass filtering — user wants full output
