@@ -309,9 +309,27 @@ pub fn limits() -> LimitsConfig {
 pub fn hook_rewrite_params() -> (Vec<String>, Vec<String>) {
     let c = cached_config();
     (
-        c.hooks.exclude_commands.clone(),
+        with_plus_blocklist(&c.hooks.exclude_commands),
         c.hooks.transparent_prefixes.clone(),
     )
+}
+
+/// rtk-plus blocklist: upstream rewrites that fail the filter rule's check
+/// markers (plus/docs/roadmap.md, "Filterregel"; measured 2026-12-17 with
+/// plus/compare/routes.py). These commands stay native until rtk-plus has a
+/// filter that keeps every marker.
+/// - `find`: paths are grouped as `dir/ a.py b.py`, prefixes cut to `...`,
+///   absolute start paths become relative, so no full path survives.
+/// - `docker ps`: host bindings (`127.0.0.1:9000->9000/tcp` becomes `[9000]`)
+///   and image registries (`flyway/flyway` becomes `flyway`) are lost.
+pub const PLUS_BLOCKLIST: &[&str] = &["find", "docker ps"];
+
+fn with_plus_blocklist(user: &[String]) -> Vec<String> {
+    PLUS_BLOCKLIST
+        .iter()
+        .map(|s| s.to_string())
+        .chain(user.iter().cloned())
+        .collect()
 }
 
 /// Process-wide cached `Config::load()` result, populated on first use.
@@ -630,6 +648,12 @@ pub fn show_config() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn plus_blocklist_precedes_user_excludes() {
+        let merged = with_plus_blocklist(&["curl".to_string()]);
+        assert_eq!(merged, vec!["find", "docker ps", "curl"]);
+    }
 
     #[test]
     fn test_hooks_config_deserialize() {

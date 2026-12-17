@@ -125,7 +125,7 @@ const CASES: &[(&str, i32)] = &[
     ("cat /nonexistent-rtk-path", 1),
     ("cat a.txt && sh -c 'exit 11'", 11),
     ("head -n 1 a.txt && sh -c 'exit 15'", 15),
-    ("find . -name a.txt -exec false {} +", 1),
+    // rtk-plus: `find` is on the blocklist (src/core/config.rs PLUS_BLOCKLIST) and runs native.
     ("git status; sh -c 'exit 12'", 12),
 ];
 
