@@ -295,9 +295,7 @@ pub fn hook_rewrite_params() -> (Vec<String>, Vec<String>) {
 /// filter that keeps every marker.
 /// - `find`: paths are grouped as `dir/ a.py b.py`, prefixes cut to `...`,
 ///   absolute start paths become relative, so no full path survives.
-/// - `docker ps`: host bindings (`127.0.0.1:9000->9000/tcp` becomes `[9000]`)
-///   and image registries (`flyway/flyway` becomes `flyway`) are lost.
-pub const PLUS_BLOCKLIST: &[&str] = &["find", "docker ps"];
+pub const PLUS_BLOCKLIST: &[&str] = &["find"];
 
 fn with_plus_blocklist(user: &[String]) -> Vec<String> {
     PLUS_BLOCKLIST
@@ -584,7 +582,7 @@ mod tests {
     #[test]
     fn plus_blocklist_precedes_user_excludes() {
         let merged = with_plus_blocklist(&["curl".to_string()]);
-        assert_eq!(merged, vec!["find", "docker ps", "curl"]);
+        assert_eq!(merged, vec!["find", "curl"]);
     }
 
     #[test]

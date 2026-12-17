@@ -37,7 +37,7 @@ Basis ist Upstream **v1.3.0**, gebaut als Apache-2.0-Edition (ohne BUSL-Engine).
 | Vergleichs-Harness gegen Upstream (`plus/compare/`) | ✅ fertig |
 | Informationserhaltende Filter: pytest, cargo test, TAP, eslint, wc, `ls -l`, err/stderr | ✅ auf 1.3.0 portiert (`compare.py`: 17/17) |
 | Verlustfreie Routen aus der Codex-Phase, wo sie upstream schlagen (git status, rg, C/C++, make/ninja, `cmake --build`, Gradle, tsc/`deno check`, `go build`/`go vet`, `ruff check --output-format concise`, `build`/`lint`-Skripte von npm/pnpm/yarn/bun) | ✅ in Rust portiert (`routes.py`: 42/42, yarn/poetry lokal nicht messbar). Testläufe folgen der Testlauf-Regel (grün eine Zeile, rot jeder Fehlschlag mit Titel, Ort und Meldung): pytest, cargo test, `node --test` und vitest mit eigenen Filtern, auch hinter `npm test` und den test-Skripten von pnpm/yarn/bun, Gradle `test`/`check` und `build` mit Testlauf über die JUnit-Reports, `go test` und ctest bei upstream. cargo, Maven, `deno test`, vite und Installs bleiben bei upstream, weil upstream dort gemessen gleich gut oder besser ist |
-| Sperrliste nach der Filterregel (Phase 3) | ✅ `find` und `docker ps` laufen nativ, bis ein eigener Filter alle Prüfmarker hält (`routes.py`: find 3/3, docker 2/2). `tree` ungemessen, bleibt bei upstream |
+| Sperrliste nach der Filterregel (Phase 3) | 🔶 `docker ps` mit vollen Port-Bindungen (`host:container`) statt Sperre, `routes.py` docker 2/2. `find` vorerst nativ, Entscheidung über die Marker offen. `tree` ungemessen, bleibt bei upstream |
 | Nachprüfung der bisherigen Filter nach der Filterregel (Prüfmarker, Stil des Tools) | ⏳ offen, nach der Sperrliste |
 | Eigene Python-Filter (`rtk custom`) | ⏳ geplant |
 

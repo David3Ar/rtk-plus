@@ -679,21 +679,30 @@ pub fn format_compose_build(raw: &str) -> String {
     result.trim_end().to_string()
 }
 
+/// rtk-plus: every published port stays visible as `host:container` (docker's
+/// `-p` notation), so an agent can tell what is exposed. The bind address
+/// (`0.0.0.0`, `127.0.0.1`, `[::]`) and `/tcp` are dropped; IPv4/IPv6 duplicates
+/// collapse; `/udp` stays. Unpublished ports keep only the container port.
+/// Upstream printed the bare port number and cut lists after three entries,
+/// so `127.0.0.1:9000->9000/tcp` and an unpublished `9000/tcp` both read `9000`.
 fn compact_ports(ports: &str) -> String {
-    if ports.is_empty() {
-        return "-".to_string();
+    let mut seen: Vec<String> = Vec::new();
+    for entry in ports.split(',').map(str::trim).filter(|e| !e.is_empty()) {
+        let port = match entry.split_once("->") {
+            Some((host, container)) => {
+                let host_port = host.rsplit(':').next().unwrap_or(host);
+                format!("{}:{}", host_port, container.trim_end_matches("/tcp"))
+            }
+            None => entry.trim_end_matches("/tcp").to_string(),
+        };
+        if !seen.contains(&port) {
+            seen.push(port);
+        }
     }
-
-    // Extract just the port numbers
-    let port_nums: Vec<&str> = ports
-        .split(',')
-        .filter_map(|p| p.split("->").next().and_then(|s| s.split(':').next_back()))
-        .collect();
-
-    if port_nums.len() <= 3 {
-        port_nums.join(", ")
+    if seen.is_empty() {
+        "-".to_string()
     } else {
-        format!("{}, … +{}", port_nums[..2].join(", "), port_nums.len() - 2)
+        seen.join(", ")
     }
 }
 
@@ -872,7 +881,10 @@ mod tests {
         assert!(out.contains("api"), "should show service name");
         assert!(out.contains("db"), "should show service name");
         assert!(out.contains("Up 2 hours"), "should show status");
-        assert!(out.len() < raw.len(), "output should be shorter than raw");
+        // rtk-plus: published ports stay as host:container. The input here is the
+        // tab-separated --format text, not docker's table, so no length check.
+        assert!(out.contains("[80:80]"), "should show published port");
+        assert!(out.contains("[5432:5432]"), "should show published port");
     }
 
     #[test]
@@ -981,16 +993,29 @@ api-1  | Connected to database";
 
     #[test]
     fn test_compact_ports_single() {
-        let result = compact_ports("0.0.0.0:8080->80/tcp");
-        assert!(result.contains("8080"));
+        assert_eq!(compact_ports("0.0.0.0:8080->80/tcp"), "8080:80");
     }
 
     #[test]
-    fn test_compact_ports_many() {
+    fn test_compact_ports_keeps_every_published_port() {
         let result = compact_ports(
             "0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 0.0.0.0:8080->8080/tcp, 0.0.0.0:9090->9090/tcp",
         );
-        assert!(result.contains("…"), "should truncate for >3 ports");
+        assert_eq!(result, "80:80, 443:443, 8080:8080, 9090:9090");
+    }
+
+    #[test]
+    fn test_compact_ports_published_vs_internal() {
+        assert_eq!(compact_ports("127.0.0.1:9000->9000/tcp"), "9000:9000");
+        assert_eq!(compact_ports("5432/tcp"), "5432");
+    }
+
+    #[test]
+    fn test_compact_ports_ipv6_duplicate_and_udp() {
+        assert_eq!(
+            compact_ports("0.0.0.0:8080->80/tcp, [::]:8080->80/tcp, 0.0.0.0:53->53/udp"),
+            "8080:80, 53:53/udp"
+        );
     }
 
     #[test]

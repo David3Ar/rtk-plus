@@ -107,7 +107,7 @@ listing into `head`, `tail`, or `cat`.
 
 | Command | What changes |
 |---------|--------------|
-| `docker ps` | rtk-plus: not rewritten (blocklist, host port bindings and image registries were lost); `rtk docker ps` still filters when called directly |
+| `docker ps` | Essential columns (name, image, status, ports as `host:container`) |
 | `docker images` | Name + tag + size only |
 | `docker logs` | Deduplicated, last N lines |
 | `docker compose ps` | Container status and ports |
