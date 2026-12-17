@@ -315,12 +315,10 @@ pub fn hook_rewrite_params() -> (Vec<String>, Vec<String>) {
 }
 
 /// rtk-plus blocklist: upstream rewrites that fail the filter rule's check
-/// markers (plus/docs/roadmap.md, "Filterregel"; measured 2026-12-17 with
-/// plus/compare/routes.py). These commands stay native until rtk-plus has a
-/// filter that keeps every marker.
-/// - `find`: paths are grouped as `dir/ a.py b.py`, prefixes cut to `...`,
-///   absolute start paths become relative, so no full path survives.
-pub const PLUS_BLOCKLIST: &[&str] = &["find"];
+/// markers (plus/docs/roadmap.md, "Filterregel") and are not everyday forms.
+/// Everyday forms get their filter fixed instead. Empty since 2026-12-17:
+/// `docker ps` was fixed, `find` stays with upstream (user decision).
+pub const PLUS_BLOCKLIST: &[&str] = &[];
 
 fn with_plus_blocklist(user: &[String]) -> Vec<String> {
     PLUS_BLOCKLIST
@@ -648,9 +646,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn plus_blocklist_precedes_user_excludes() {
+    fn plus_blocklist_keeps_user_excludes() {
         let merged = with_plus_blocklist(&["curl".to_string()]);
-        assert_eq!(merged, vec!["find", "curl"]);
+        assert_eq!(merged, vec!["curl"]);
     }
 
     #[test]
