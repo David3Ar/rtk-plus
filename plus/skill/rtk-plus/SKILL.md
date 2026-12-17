@@ -50,23 +50,33 @@ Report as a short table: step, result, fix.
 
 ## B. Add a custom filter
 
-Pick the kind first:
+Custom filters are TOML filters (upstream rtk's format). There is no Python filter:
+every filter that needed state is built into rtk-plus in Rust.
 
-| Kind | Use when | Status |
-|---|---|---|
-| **TOML filter** | Dropping, keeping or rewriting lines by regex; head, tail or line caps | available |
-| **Python filter** | Parsing that needs state (grouping, counting, multi-line records) | planned: available only if `rtk custom --help` succeeds |
+A TOML filter sees one line at a time, or the whole output for a fixed message. It
+cannot keep a multi-line block (a failure header plus the lines after it), count
+results, group or deduplicate, or parse JSON. If the user's tool needs that, say so:
+it is a candidate for a script hook (rtk-plus roadmap, Phase 4), built only once a
+real command needs it. Do not
+build a separate hook or wrapper script as a workaround.
 
-If the user needs a Python filter and `rtk custom --help` fails, say that this
-rtk-plus build does not support it yet. Offer a TOML filter if regex rules suffice.
-Do not build a separate hook as a workaround.
+A TOML filter only applies to commands that rtk has no built-in filter for
+(`git`, `cargo`, `pytest`, … are built in and never reach TOML). Check with
+`RTK_TOML_DEBUG=1 rtk <command>`: it prints whether a TOML filter matched.
 
-### Preserve before you compress
+### Check markers first
 
-A filter changes what every later agent sees. Before writing one, collect a real
-output sample (`rtk bypass <command>`) and list what must survive: failures,
-file:line locations, counts, names and exit status. Keep anything you are unsure
-about. Read `plus/docs/filter-contracts.md` in the rtk-plus repo for the full rules.
+A filter changes what every later agent sees. Follow the filter rule
+("Filterregel" in `plus/docs/roadmap.md` of the rtk-plus repo):
+
+1. Collect a real output sample (`rtk bypass <command>`), for a success and a failure.
+2. Before writing the filter, list the check markers with the user: the texts from
+   that output an agent needs (failures, `file:line`, counts, names) and the exit
+   code, with one sentence each on why. Agree on them before measuring.
+3. The goal is the shortest output that keeps every marker. Shortening and rewording
+   are fine, but keep the tool's own words and symbols so it stays recognisable.
+   Do not invent markers or brackets the tool never prints.
+4. Durations go, unless one is 1 s or more.
 
 ### TOML filter steps
 
@@ -105,20 +115,10 @@ about. Read `plus/docs/filter-contracts.md` in the rtk-plus repo for the full ru
    `rtk trust` again. Until then the filter is silently skipped. This is a deliberate
    consent step: ask the user to run it and do not pass `--yes` on their behalf.
 4. **Test.**
-   - Project file: `rtk verify --filter mytool` runs the inline tests.
+   - Project file: `rtk verify --filter mytool` runs the inline tests. Put the
+     success and the failure sample in as tests, with every marker in `expected`.
    - Global file: `rtk verify` does not run its inline tests. Compare `rtk mytool …`
      with `rtk bypass mytool …` instead.
 5. **Check routing.** Pipe the hook payload from step A4 with `"command":"mytool …"`.
-   Expect `rtk mytool …`.
-
-### Python filter steps (only if `rtk custom --help` succeeds)
-
-Follow `rtk custom --help` and the "Eigene Filter" section of the rtk-plus README.
-Summary of the design:
-
-- A global manifest maps an argv prefix to a script. Project directories are never read.
-- rtk runs the command itself and passes only the captured output on stdin. The
-  script prints the filtered text. It never runs the command and cannot change the
-  exit code.
-- Python runs with `-I`. A crash, timeout or invalid output falls back to the raw output.
-- New or edited scripts stay inactive until the user trusts them.
+   Expect `rtk mytool …`. Then run `RTK_TOML_DEBUG=1 rtk mytool …` and confirm
+   `matched filter: 'mytool'` and that the exit code is the tool's own.

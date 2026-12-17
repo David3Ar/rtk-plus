@@ -39,7 +39,7 @@ Basis ist Upstream **v1.3.0**, gebaut als Apache-2.0-Edition (ohne BUSL-Engine).
 | Verlustfreie Routen aus der Codex-Phase, wo sie upstream schlagen (git status, rg, C/C++, make/ninja, `cmake --build`, Gradle, tsc/`deno check`, `go build`/`go vet`, `ruff check --output-format concise`, `build`/`lint`-Skripte von npm/pnpm/yarn/bun) | ✅ in Rust portiert (`routes.py`: 42/42, yarn/poetry lokal nicht messbar). Testläufe folgen der Testlauf-Regel (grün eine Zeile, rot jeder Fehlschlag mit Titel, Ort und Meldung): pytest, cargo test, `node --test` und vitest mit eigenen Filtern, auch hinter `npm test` und den test-Skripten von pnpm/yarn/bun, Gradle `test`/`check` und `build` mit Testlauf über die JUnit-Reports, `go test` und ctest bei upstream. cargo, Maven, `deno test`, vite und Installs bleiben bei upstream, weil upstream dort gemessen gleich gut oder besser ist |
 | Sperrliste nach der Filterregel (Phase 3) | ✅ Sperrliste leer: `docker ps` mit vollen Port-Bindungen (`host:container`), `find` bei upstream (`routes.py`: docker 2/2, find 3/3). `tree` ungemessen, bleibt bei upstream |
 | Nachprüfung der bisherigen Filter nach der Filterregel (Prüfmarker, Stil des Tools) | ⏳ offen, nach der Sperrliste |
-| Eigene Python-Filter (`rtk custom`) | ⏳ geplant |
+| Eigene Filter | ✅ über upstreams TOML-Filter (`.rtk/filters.toml`, `rtk trust`), im Skill beschrieben. Python gestrichen; ein `script`-Schlüssel erst bei echtem Bedarf |
 
 Entscheidungen, offene Schritte und Fallstricke: [`plus/docs/roadmap.md`](plus/docs/roadmap.md).
 
@@ -104,9 +104,12 @@ Telemetrie ist ohne ausdrückliche Zustimmung aus (`rtk telemetry status`).
 
 ## Eigene Filter
 
-### TOML-Filter (verfügbar)
+Eigene Filter sind TOML-Filter im Format von upstream rtk. Einen Python-Filter gibt es nicht:
+Alles, was Zustand braucht, ist in rtk-plus fest in Rust eingebaut.
 
-Für Regeln auf Zeilenebene, also Zeilen behalten, entfernen oder ersetzen und Anfang oder Ende abschneiden.
+TOML-Filter arbeiten auf Zeilenebene: Zeilen behalten, entfernen oder per Regex ersetzen, Anfang oder Ende
+abschneiden, bei passender Gesamtausgabe eine feste Meldung. Sie greifen nur bei Befehlen, für die rtk
+keinen eingebauten Filter hat; `RTK_TOML_DEBUG=1 rtk <befehl>` zeigt, ob einer gegriffen hat.
 Global in `~/Library/Application Support/rtk/filters.toml` (macOS) bzw.
 `~/.config/rtk/filters.toml`, pro Projekt in `.rtk/filters.toml`.
 
@@ -129,23 +132,12 @@ Danach `rtk trust` ausführen. Erst dann wird der Filter angewendet, und jede Ä
 ein neues `rtk trust`, weil es auf dem SHA-256 der Datei basiert. Die Inline-Tests einer Projektdatei
 laufen mit `rtk verify --filter mytool`. Einen globalen Filter prüft man durch Vergleich von
 `rtk mytool …` mit `rtk bypass mytool …`.
-Bevor du filterst: [Filterverträge](plus/docs/filter-contracts.md). Sie legen fest, was immer erhalten bleiben muss.
+Bevor du filterst: die Filterregel in [`plus/docs/roadmap.md`](plus/docs/roadmap.md). Erst Prüfmarker aus
+der echten Ausgabe festlegen, dann die kürzeste Ausgabe bauen, die alle enthält, im Stil des Tools.
 
-### Python-Filter (geplant)
-
-Für Ausgaben, die man parsen muss, etwa zum Gruppieren, Zählen oder für mehrzeilige Einträge. Geplanter Aufbau:
-
-- Ein **globales Manifest** ordnet einem Argument-Präfix (z. B. `["foo", "build"]`) ein
-  Python-Skript zu. Projektordner werden nie gelesen.
-- Der Rust-Hook prüft das Manifest. Nur bei einem Treffer startet überhaupt Python, sonst gibt es keinen Overhead.
-- **rtk führt den Befehl selbst aus.** Das Skript bekommt nur die Ausgabe auf stdin und gibt
-  Text zurück. Es kann weder den Befehl noch den Exitcode ändern.
-- Python läuft mit `-I`, damit keine Module aus dem Arbeitsordner geladen werden. Bei Absturz, Timeout oder ungültiger
-  Ausgabe sieht der Agent die Rohausgabe.
-- Wie bei TOML-Filtern: SHA-256-Trust für Manifest und Skripte, jede Änderung muss neu bestätigt werden.
-  Das schützt vor untergeschobenen Filtern, ist aber keine Sandbox.
-
-Verfügbar, sobald `rtk custom --help` funktioniert.
+Mehrzeilige Blöcke (Fehlerkopf plus Folgezeilen), Zählen, Gruppieren oder JSON kann ein TOML-Filter nicht.
+Dafür ist ein `script`-Schlüssel vorgesehen, der gebaut wird, sobald ein echter Befehl ihn braucht
+(Roadmap, Phase 4).
 
 ## Der Skill
 
