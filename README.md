@@ -10,11 +10,171 @@ rtk-plus folgt dabei einer Regel:
 > **Erst die Information, dann die Ersparnis.** Fehlermeldungen, `Datei:Zeile`, Testnamen,
 > Zähler und Exitcodes bleiben erhalten. Lieber 0 % sparen als eine Diagnose verlieren.
 
+Direkt zur [Einrichtung](#einrichtung).
+
 ## Was anders ist als upstream RTK v1.3.0
 
 Upstream fasst sehr aggressiv zusammen und verweist für den Rest auf `rtk recall`.
 rtk-plus ersetzt die Filter, bei denen upstream gemessen Information verliert, und
 übernimmt upstream überall dort, wo es gleich gut oder besser ist.
+
+### Vorher und nachher
+
+Echte Ausgaben aus den Vergleichsprojekten in `plus/compare/`, oben upstream RTK 1.3.0, darunter
+rtk-plus. Gekürzt sind nur lange Fixture-Pfade und ausgelassene Zeilen (`…`).
+
+**Ein vitest-Lauf mit einem roten Test.** Upstream erwartet vitests JSON-Reporter, der seit
+vitest 5 in eine Datei schreibt. Der Agent erfährt nicht, welcher Test rot ist.
+
+```text
+# upstream
+JSON report written to …/.vitest/json/output.json
+[RTK:PASSTHROUGH] vitest parser: All parsing tiers failed
+```
+
+```text
+# rtk-plus
+Vitest: 1 failed | 20 passed (21), 5 files, 106ms
+
+Failed Tests 1
+
+ FAIL  tests/…/broken.test.js > VITEST_FAIL_MARKER
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/…/broken.test.js:2:44
+      1| import { test, expect } from 'vitest';
+      2| test('VITEST_FAIL_MARKER', () => expect(1).toBe(2));
+       |                                            ^
+      3|
+[full output: rtk recall 71fecc1085f2342d]
+```
+
+**`cargo test -- --nocapture` mit einem roten Test.** Upstream bleibt nur die Summenzeile:
+kein Testname, keine Assertion, kein Ort, keine Ausgabe des Tests.
+
+```text
+# upstream
+[full output: rtk recall 0b2e68b75e79d9e7]
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+```text
+# rtk-plus
+nocapture output marker
+test tests::distinctive_failure ... FAILED
+failures:
+    tests::distinctive_failure
+cargo test: 1 passed, 1 failed (1 suite, 0.00s)
+[full output: rtk recall a288b91bc3716cca]
+
+thread 'tests::distinctive_failure' (10185341) panicked at src/lib.rs:6:9:
+assertion `left == right` failed: assertion marker rust
+  left: 41
+ right: 42
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--lib`
+```
+
+**Gradle `test` mit zwei roten Tests.** Upstream nennt die Tests, aber nicht, was erwartet war
+und wo es schiefging. Gradle selbst druckt das auch nicht; rtk-plus holt es aus den
+JUnit-Reports, die der Lauf geschrieben hat.
+
+```text
+# upstream
+BrokenTest > totals() FAILED
+BrokenTest > names() FAILED
+2 actionable tasks: 2 executed
+27 tests completed, 2 failed
+> There were failing tests. See the report at: file:///…/build/reports/tests/test/index.html
+BUILD FAILED in 2s
+[full output: rtk recall 303c88093e620432]
+```
+
+```text
+# rtk-plus
+Gradle test: 25 passed, 2 failed (BUILD FAILED in 2s)
+
+BrokenTest > totals() FAILED
+    org.opentest4j.AssertionFailedError: GRADLE_FAIL_MARKER totals ==> expected: <42> but was: <41>
+        at BrokenTest.java:5
+BrokenTest > names() FAILED
+    org.opentest4j.AssertionFailedError: GRADLE_FAIL_MARKER names ==> expected: <true> but was: <false>
+        at BrokenTest.java:6
+[full output: rtk recall 303c88093e620432]
+```
+
+**`pnpm run lint`, dessen Skript `ruff check` ist.** Upstream startet statt des Skripts eslint,
+findet nichts und endet mit Exit 2 statt 1. rtk-plus führt das Skript aus und gibt jede Diagnose
+weiter; wiederholte Pfade stehen einmal oben als `@0`, `@1`.
+
+```text
+# upstream (Exit 2)
+ESLint output (JSON parse failed: EOF while parsing a value at line 1 column 0)
+```
+
+```text
+# rtk-plus (Exit 1)
+RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
+@0="…/lint/a.py:"
+@0:1:1: I001 [*] Import block is un-sorted or un-formatted
+@0:1:8: F401 [*] `module_0` imported but unused
+@0:2:8: F401 [*] `module_1` imported but unused
+…
+```
+
+**pytest mit `-ra`.** Der Aufruf verlangt ausdrücklich die Skip-Gründe; upstream lässt sie und
+die Warnungszahl weg und zeigt den Fehlschlag doppelt.
+
+```text
+# upstream
+Pytest: 2 passed, 1 failed, 1 skipped, 1 xfailed in 0.01s
+…
+Failures:
+1. [FAIL] test_fail
+     test_mix.py:7: in test_fail
+     E   AssertionError: assertion marker distinctive
+     E   assert 4 == 9
+
+2. [FAIL] test_mix.py::test_fail
+     AssertionError: assertion marker distinctive
+```
+
+```text
+# rtk-plus
+Pytest: 2 passed, 1 failed, 1 skipped, 1 xfailed, 1 warning in 0.01s
+…
+Skipped:
+  SKIPPED [1] test_mix.py:3: intentional skip marker
+
+Failures:
+1. [FAIL] test_fail
+     test_mix.py:7: in test_fail
+     E   AssertionError: assertion marker distinctive
+     E   assert 4 == 9
+```
+
+**`docker ps`.** Upstream zeigt `[9000]`, egal ob der Port nach außen freigegeben ist oder nur im
+Container offen. rtk-plus zeigt die Freigabe als `host:container`.
+
+```text
+# upstream
+  4a6939a27976 dsh-sonarqube (sonarqube:community) Up 46 hours (healthy) [9000]
+  fbf26e03282b dsh-sonarqube-db (postgres:16-alpine) Up 46 hours (healthy) [5432/tcp]
+```
+
+```text
+# rtk-plus
+  4a6939a27976 dsh-sonarqube (sonarqube:community) Up 46 hours (healthy) [9000:9000]
+  fbf26e03282b dsh-sonarqube-db (postgres:16-alpine) Up 46 hours (healthy) [5432]
+```
+
+### Alle Unterschiede im Überblick
 
 **Eigene oder erweiterte Filter** (gemessen auf identischen Testprojekten, `plus/compare/`):
 
