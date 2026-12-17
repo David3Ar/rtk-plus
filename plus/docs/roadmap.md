@@ -9,12 +9,12 @@ Hier steht, **warum** es so gebaut ist und **was noch fehlt**.
 |---|---|
 | Basis | Upstream `v1.3.0` (Remote `upstream`, Branch `plus`). Build `--no-default-features`, also nur Apache-2.0-Teile. |
 | Layout | Repo-Root ist der Upstream-Quellbaum. Alles Eigene liegt in `plus/`: `install.sh`, `skill/`, `compare/`, `docs/`, `legacy/`. |
-| Filterwahl | Pro Filter gilt: unserer bleibt nur, wenn er mehr Information erhält oder mehr abdeckt als Upstream. Sonst übernehmen wir Upstream. Nachweis über `plus/compare/`. |
+| Filterwahl | Siehe Abschnitt „Filterregel“ (2026-12-17). Sie ersetzt die frühere Regel „unserer bleibt, wenn er mehr Information erhält“. |
 | Ort der Filter | Alle Filter mit Messnachweis kommen nach Rust, einsortiert nach Tool-Familie (`src/cmds/<familie>/`). Python bleibt nur als Erweiterung für eigene Filter. |
 | Testläufe | Ein Testaufruf soll zeigen, wie viele Tests liefen und ob alle grün sind. Grün heißt: eine Zeile mit den Zählern. Bei Fehlschlägen kommen Titel, Ort und Meldung jedes fehlgeschlagenen Tests dazu. Die Namen grüner Tests gehören nicht in die Ausgabe, außer der Aufruf fragt ausdrücklich danach (z. B. `pytest -v`). Die Rohausgabe bleibt über `rtk recall` erreichbar. |
 | Nutzen vor Bau | Ein Filter oder Rewrite wird nur gebaut, wenn die Form im Alltag eines Agenten vorkommt (Standardaufruf, aktuelle Tool-Version). Gemessene Ersparnis an einer Form, die niemand aufruft, ist kein Grund. |
 | Commits | Ein Commit pro Filter oder Familie, mit Präfix `plus(<name>)`. |
-| Hook-Policy | Upstream-Rewrites bleiben aktiv. Unsere Filter ersetzen die gemessenen Formen. Eine Sperrliste schaltet Upstream-Rewrites ab, die nachweislich Information verlieren. Die Sperrliste wird gegen 1.3.0 neu validiert (`plus/compare/blocklist/`). |
+| Hook-Policy | Upstream-Rewrites bleiben aktiv. Unsere Filter ersetzen die gemessenen Formen. Die Sperrliste schaltet Upstream-Rewrites nur für Formen ab, die kein Agent im Alltag aufruft und bei denen upstream Prüfmarker verliert (Filterregel, Punkt 3). |
 | Skill | Nur auf Aufruf durch den User (`disable-model-invocation: true`). Er erklärt zwei Dinge: wie man prüft, ob RTK aktiv ist, und wie man eigene Filter einbindet. |
 | Python-Filter | Ein Manifest, global oder pro Projekt. Der Rust-Hook gleicht das argv-Präfix ab, rtk führt den Befehl aus und gibt die Ausgabe an ein `python3 -I`-Skript weiter. Freigabe per SHA-256 (`rtk trust`). Schlägt der Filter fehl, kommt die Rohausgabe durch (fail-open). |
 
@@ -23,11 +23,28 @@ Gründe:
 - Der Python-Hook kostet etwa 43 ms pro Bash-Aufruf. Eine Python-Route kostet etwa 50 ms zusätzlich.
 - Upstream 1.3.0 verliert in 13 von 14 gemessenen Fällen Information (`plus/compare/results/`).
 
+## Filterregel
+
+Entschieden am 2026-12-17. Gilt für jeden Filter, eigene wie übernommene.
+
+1. **Prüfmarker zuerst.** Pro Form (Befehl und Lage, z. B. `go test` rot, `find -type f`) wird vor jeder Messung festgelegt, was drin sein muss: Texte aus der nativen Ausgabe und der Exit-Code. Die Liste steht in `plus/compare/route_cases.py` und wird committet, bevor ein Kandidat gemessen ist. Nach der Messung werden Marker nicht angepasst.
+2. **Sollausgabe.** Pro Form ist das Ziel die kürzeste Ausgabe, die alle Prüfmarker enthält und im Stil des Tools bleibt. Es wird nicht nach „kurz genug“ entschieden, es gibt keine Größengrenzen. Kürzen mit `rtk recall`-Hinweis ist erlaubt, solange alle Marker sichtbar sind.
+3. **Weg dorthin.**
+   - Erreicht upstream die Sollausgabe, nehmen wir upstream. Bei Gleichstand ebenso.
+   - Kommt upstream nah dran, ergänzen wir upstreams Filter um das Fehlende (Beispiel pytest).
+   - Überzeugt kein Kandidat, bauen wir einen eigenen Filter, der genau die Sollausgabe liefert.
+   - Die Sperrliste (native Ausgabe) gibt es nur für Formen, die kein Agent im Alltag aufruft und bei denen upstream Marker verliert. Gesperrt wird nur nach Messung.
+4. **Stil des Tools.** Kürzen und umformulieren ist erlaubt. Man muss aber erkennen, woher die Ausgabe kommt: Schlüsselwörter, Zeichen und Format kommen vom Tool (`--- FAIL:`, `failed | passed (N)`, `error[E0308]`). Erfundene Zeichen, die das Tool nie druckt, kommen nicht hinein.
+   - Maßstab, erfüllt: `Vitest: 1 failed | 20 passed (21), 5 files, 136ms`. Eine eigene Zeile, aber mit vitests Vokabular.
+   - Verstoß: upstreams `go test` mit `[FAIL] TestTable/sub_case_0`. Go druckt keine eckigen Klammern, `--- FAIL:` geht verloren.
+5. **Zeiten** fallen weg, außer sie sind auffällig: Ein Test oder Paket mit 1 s oder mehr behält seine Zeit (`--- FAIL: TestX (2.31s)`).
+6. **Messung** machen Sonnet-Subagents. Sie bauen, führen `routes.py`/`compare.py` aus und melden nur eine Tabelle: Form, Bytes je Kandidat, fehlende Marker, Stilverstöße, Abstand zur Sollausgabe.
+
 ## Stand
 
 - **Teil A** (alter Rust-Patch → 1.3.0) ist fertig: runner (err/test/TAP/stderr), pytest, cargo test, eslint, wc und ls. `compare.py` besteht 17 von 17 Fällen.
 - **Teil B** (Python-Routen → Rust) ist fertig. Alle Familien laufen über `src/core/prefix_codec/` (Codec und `run.rs`, ein Lauf-Helper mit Signal-Relay). `routes.py` besteht 31 von 31 Fällen. yarn und poetry sind lokal nicht installiert und nur per Unit-Test geprüft. Ergebnis: `plus/compare/results/routes-1.3.0-vs-plus.json`.
-  - Entscheidungsregel (`routes.py`): Behält upstream alle Marker und den Exit-Code und ist nicht größer als unsere verlustfreie Route, nimmt rtk-plus upstream. Verlustfrei allein ist kein Grund, einen Upstream-Filter zu ersetzen. Eigene Routen gibt es nur für gemessene Formen; ungemessene Flags und Skripte bleiben bei upstream.
+  - Entscheidungsregel bis 2026-12-17 (`routes.py`): Behält upstream alle Marker und den Exit-Code und ist nicht größer als unsere verlustfreie Route, nimmt rtk-plus upstream. Die Marker wurden dabei teils erst nach der Messung gesetzt. Seit 2026-12-17 gilt die Filterregel oben; alle Fälle werden danach neu bewertet (Phase 3).
   - Eigene Routen (Einstiege):
     - git status `--short`/`-sb` und `rg -n` in `cmds/git/exact_cmd.rs`
     - C/C++, make, ninja und `cmake --build` in `cmds/cpp/` (Fallback vor clap)
@@ -60,12 +77,16 @@ Gründe:
    - `cargo test` folgt der Testlauf-Regel: grün eine Zeile (`cargo test: 30 passed (2 suites, 0.00s)`, wie upstream), rot der Block jedes fehlgeschlagenen Tests und die Summe mit Fehlerzahl. Wiederholte Titel (`test x ... FAILED`, `failures:`, Namensliste) fallen weg, wenn der Block den Test schon nennt. Bei `--nocapture` gibt es keine Blöcke, dann bleiben sie. Cargo-Fortschritt auf stderr (`Compiling`, `Running`, `Doc-tests`) fällt weg, Warnungen, Panics und Testausgabe bleiben. Gemessen: grün 40 Bytes (upstream 40), rot 433 (upstream 442), `--nocapture` 472 (upstream verliert Name und Assertion).
    - pytest ist upstreams Filter mit vier Ergänzungen (Entscheidung 2026-12-16: upstream war kürzer und brauchte nur, was ihm fehlte): Skip-Gründe, wenn der Aufruf sie mit `-rs`/`-ra` verlangt; die Warnungszahl in der Summenzeile; ein `FAILED`/`ERROR`-Eintrag der Kurzübersicht entfällt, wenn sein Fehlerblock schon gezeigt wird; `E`- und Ortszeilen werden nie gekürzt, und Frames aus pytest, pluggy und der Standardbibliothek gelten nicht als Ort. Gemessen (upstream → rtk-plus): grün mit `-v` 27 → 27, rot mit `-ra` 404 (ohne Skip-Grund und Warnungszahl) → 394, Sammelfehler 451 (ohne `line 2`) → 382 Bytes.
 
-   Als Nächstes die Sperrliste anwenden. Sie ist gegen 1.3.0 validiert, Details in `plus/compare/blocklist/report.md`:
-   - `find`: absolute Pfade werden relativ, Zeilen landen hinter `rtk recall`
-   - `docker ps`: Spalten COMMAND und CREATED fehlen, Host-Bindung der Ports fehlt
-   - `tree`: vorsorglich gesperrt, weil ungetestet (tree ist nicht installiert)
-
-   `git log`, `git diff` und `git show` bleiben bei upstream (Entscheidung vom 2026-12-16). Upstream kürzt dort zwar (Subject und Body, Patch-Header, `--no-merges` ohne `-n`), bremst aber die Größe: 10 Commits mit Hinweis, Diffs auf 500 Zeilen mit `--no-compact`. Gemessen an den letzten 12 Commits: nativ bis 248 KB, upstream höchstens 22 KB. Eine Sperre wäre verlustfrei, aber ungebremst.
+   Phase 3 geht nach der Filterregel weiter. Neue Arbeit folgt ab jetzt der Regel, die Nachprüfung des Bestehenden kommt danach (Entscheidung 2026-12-17):
+   1. **Sperrliste** nach der Regel prüfen, mit Prüfmarkern vor der Messung. Bisher stehen dort (Validierung gegen 1.3.0, `plus/compare/blocklist/report.md`, Verlust dort noch byteweise gezählt):
+      - `find`: absolute Pfade werden relativ, Zeilen landen hinter `rtk recall`
+      - `docker ps`: Spalten COMMAND und CREATED fehlen, Host-Bindung der Ports fehlt
+      - `tree`: ungemessen, weil nicht installiert. Wird gemessen, nicht vorsorglich gesperrt.
+   2. **Nachprüfung offen:** Alles vor dem 2026-12-17 Gebaute oder Übernommene ist noch nicht nach der Filterregel geprüft. Das betrifft alle Fälle in `route_cases.py` und `compare.py` (Teil A, Teil B, Testläufe) und die Entscheidungen für upstream (`git log`/`diff`/`show`, cargo, Maven, `deno test`, vite, Installs). Vorgehen:
+      - die Prüfmarker aller Fälle nach der Regel neu festlegen und committen, bevor gemessen wird
+      - ein Sonnet-Subagent misst alle Familien neu (Marker, Stil, Bytes) und liefert die Abweichungen von der Sollausgabe
+      - die Abweichungen beheben. Bekannt ist `go test`: upstream ersetzt `--- FAIL:` durch `[FAIL]`. Ziel sind `--- FAIL:`-Zeilen mit Ortszeilen und die Summe `FAIL pkg`/`ok pkg`.
+   - `git log`, `git diff` und `git show` blieben am 2026-12-16 bei upstream, weil upstream die Größe bremst (10 Commits mit Hinweis, Diffs auf 500 Zeilen; nativ bis 248 KB an den letzten 12 Commits, upstream höchstens 22 KB).
 2. **Phase 4**: `rtk custom` für Python-Filter, nach dem Design aus der Tabelle oben.
 3. **Phase 5**: neu messen und installieren. Erst danach den Hook umstellen und die alten Pfade aufräumen, und beides nur nach Rücksprache:
    - `~/.local/share/rtk-codex`
