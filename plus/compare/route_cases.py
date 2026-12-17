@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 DEEP = "workspace/packages/core-engine/src/modules/diagnostics"
+ROOT_DIR = Path("/tmp/rtk-plus-routes")  # same as routes.ROOT
 
 
 @dataclass
@@ -300,6 +301,40 @@ WARN = f"{DEEP}/native/compiler_warnings.cpp"
 ERRS = f"{DEEP}/native/compiler_errors.cpp"
 M2 = "-Dmaven.repo.local=/tmp/rtk-plus-routes-cache/m2"
 
+
+# --- find / docker ps (Sperrliste, Filterregel 2026-12-17) -------------------
+# Prüfmarker vor der Messung: find ist reine Daten, also muss jeder gefundene Pfad
+# sichtbar sein, bei absolutem Startpfad absolut. docker ps: pro Container ID,
+# Name, Image, Status-Anfang und jede Port-Bindung samt Host-Adresse.
+FIND_FILES = [f"{DEEP}/{sub}/item_{i}.py" for sub in ("alpha", "beta", "gamma") for i in range(12)]
+FIND_NOTES = [f"{DEEP}/notes_{i}.txt" for i in range(6)]
+
+
+def find_tree(root, env):
+    files(root, {rel: "x = 1\n" for rel in FIND_FILES})
+    files(root, {rel: "note\n" for rel in FIND_NOTES})
+
+
+FIND_ABS = ROOT_DIR / "find-abs" / "workspace"
+
+
+def docker_markers(all_states):
+    if not shutil.which("docker"):
+        return []
+    argv = ["docker", "ps", "--format", "{{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"]
+    if all_states:
+        argv.insert(2, "-a")
+    try:
+        out = subprocess.run(argv, capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return []
+    markers = []
+    for line in out.splitlines():
+        cid, name, image, status, ports = (line.split("\t") + [""] * 5)[:5]
+        markers += [cid, name, image, " ".join(status.split()[:1])]
+        markers += [p.strip() for p in ports.split(",") if p.strip()]
+    return [m for m in markers if m]
+
 CASES = [
     Case("git-status-short", "git", ["git", "status", "--short"], git_repo, ["widget_0.py", "handler_9.py"]),
     Case("rg-n", "rg", ["rg", "-n", "TODO"], rg_tree, ["parser_0.py:1:", "parser 7 step 2"], unordered=True),
@@ -372,4 +407,10 @@ CASES = [
     Case("uv-run-ruff", "packages", ["uv", "run", "--no-project", "ruff", "check", "--no-cache",
                                      "--output-format", "concise", "."], ruff_project, ["a.py:1:8", "F401"]),
     Case("poetry-run-ruff", "packages", ["poetry", "run", "ruff", "check", "."], ruff_project, ["F401"]),
+    Case("find-name", "find", ["find", ".", "-name", "*.py"], find_tree, FIND_FILES, unordered=True),
+    Case("find-type-f", "find", ["find", ".", "-type", "f"], find_tree, FIND_FILES + FIND_NOTES, unordered=True),
+    Case("find-abs", "find", ["find", str(FIND_ABS), "-name", "*.py"], find_tree,
+         [str(ROOT_DIR / "find-abs" / rel) for rel in FIND_FILES], unordered=True),
+    Case("docker-ps", "docker", ["docker", "ps"], lambda root, env: None, docker_markers(False)),
+    Case("docker-ps-a", "docker", ["docker", "ps", "-a"], lambda root, env: None, docker_markers(True)),
 ]
