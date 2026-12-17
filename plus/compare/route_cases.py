@@ -278,6 +278,18 @@ def npm_test(root, env):
     package_json(root, env, {"test": "vitest run"})
 
 
+def npm_test_green(root, env):
+    vitest_green_project(root, env)
+    package_json(root, env, {"test": "vitest run"})
+
+
+def npm_test_node(root, env):
+    body = "const test = require('node:test');\nconst assert = require('node:assert');\n" + "".join(
+        f"test('case {i}', () => assert.strictEqual({i}, {i}));\n" for i in range(8))
+    files(root, {"test/a.test.js": body + "test('NODE_FAIL_MARKER', () => assert.strictEqual(1, 2));\n"})
+    package_json(root, env, {"test": "node --test"})
+
+
 def lint_script(root, env):
     ruff_project(root, env)
     package_json(root, env, {"lint": "ruff check --no-cache --output-format concise ."})
@@ -339,7 +351,13 @@ CASES = [
     Case("ruff-format-check", "ruff", ["ruff", "format", "--check", "--no-cache", "."], ruff_project,
          ["a.py", "b.py"]),
     Case("npm-run-build", "packages", ["npm", "run", "build"], npm_build, ["alpha.ts(1,7)", "TS2322"]),
-    Case("npm-test", "packages", ["npm", "test"], npm_test, ["VITEST_FAIL_MARKER"]),
+    Case("npm-test", "packages", ["npm", "test"], npm_test,
+         ["VITEST_FAIL_MARKER", "expected 1 to be 2", "broken.test.js:2:44", "20 passed (21)"], summary=True),
+    Case("npm-test-green", "packages", ["npm", "test"], npm_test_green, ["20 passed (20)"], summary=True),
+    Case("pnpm-test", "packages", ["pnpm", "test"], npm_test,
+         ["VITEST_FAIL_MARKER", "expected 1 to be 2", "broken.test.js:2:44", "20 passed (21)"], summary=True),
+    Case("npm-test-node", "packages", ["npm", "test"], npm_test_node,
+         ["NODE_FAIL_MARKER", "a.test.js:11", "pass 8", "fail 1"], summary=True),
     Case("pnpm-run-lint", "packages", ["pnpm", "run", "lint"], lint_script, ["a.py:1:8", "F401"]),
     Case("bun-run-build", "packages", ["bun", "run", "build"], npm_build, ["alpha.ts(1,7)", "TS2322"]),
     Case("yarn-run-build", "packages", ["yarn", "run", "build"], npm_build, ["alpha.ts(1,7)"]),

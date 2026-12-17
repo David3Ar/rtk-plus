@@ -1062,7 +1062,7 @@ static NODE_INTERNAL_FRAME: LazyLock<Regex> =
 /// frames outside node itself. Passing results and suite headings are dropped;
 /// whatever else the run printed (console output, warnings, coverage) stays.
 /// `None` when the output is not a spec report this reads with certainty.
-fn node_spec_summary(output: &str) -> Option<String> {
+pub(crate) fn node_spec_summary(output: &str) -> Option<String> {
     let mut counters: Vec<(&str, &str)> = Vec::new();
     let mut kept: Vec<&str> = Vec::new();
     let mut failing: Vec<&str> = Vec::new();

@@ -113,7 +113,7 @@
   {
     "case": "node-tap",
     "native_exit": 1,
-    "native_bytes": 3710,
+    "native_bytes": 3709,
     "old": {
       "pass": false,
       "problems": [
@@ -161,14 +161,14 @@
     "new": {
       "pass": true,
       "problems": [],
-      "bytes": 3040,
+      "bytes": 3036,
       "exit": 1
     }
   },
   {
     "case": "node-spec-fail",
     "native_exit": 1,
-    "native_bytes": 1696,
+    "native_bytes": 1705,
     "old": {
       "pass": false,
       "problems": [
@@ -192,7 +192,7 @@
   {
     "case": "node-spec-green",
     "native_exit": 0,
-    "native_bytes": 971,
+    "native_bytes": 967,
     "old": {
       "pass": false,
       "problems": [

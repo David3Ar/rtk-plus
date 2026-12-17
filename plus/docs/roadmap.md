@@ -43,9 +43,10 @@ Gründe:
     - `go test` ohne `-v`: 506 gegen 589
     - `ctest` (Testlauf-Regel, 2026-12-16): grün 181 gegen 5285 (`ctest: 40/40 passed`), rot mit `--output-on-failure` 267 gegen 5432, mit Name und Ausgabe jedes Fehlschlags. Die verlustfreie ctest-Route ist entfernt.
     - `go test -v` (Testlauf-Regel, 2026-12-16): grün 33 gegen 880 (`Go test: 11 passed in 1 packages`), rot 506 gegen 1203 mit Name, `file:line` und Meldung jedes Fehlschlags
-    - `ruff format --check`, `vite build` und `npm test`: gleiche Bytes, also kein Grund für eine eigene Route
+    - Test-Skripte (`npm test`, `npm run test`, `pnpm test`, `yarn test`, `bun run test`; Testlauf-Regel, 2026-12-17) in `cmds/packages/mod.rs`: npm-Kopf und Wrapper-Zeilen (`$ vitest run`, ELIFECYCLE, bun-/yarn-Trailer) fallen weg, der Rest geht durch den Vitest- oder `node --test`-Filter. Vitest rot 573 gegen 1005 Bytes, grün 39 gegen 243 (`Vitest: 20 passed (20), 4 files, …`), `pnpm test` 625 gegen 1088, `node --test` rot 590 gegen 1183. Andere Runner bleiben, wie sie drucken.
+    - `ruff format --check` und `vite build`: gleiche Bytes, also kein Grund für eine eigene Route
     - Installs (`install`, `ci`, `sync`, `pip install`): Ihre Ausgabe ist Progress und Banner, die alte Route gab alles aus (`pnpm install`: 410 Bytes nativ gegen 41)
-  - Ungemessen und deshalb bei upstream: `test`- und `typecheck`-Skripte, pytest hinter `poetry run`/`uv run`, und formatändernde Flags (`tsc --pretty`, `tsc --build --verbose`, `vitest --color`, Gradle `-i`/`-d`/`-s`/`-S`).
+  - Ungemessen und deshalb bei upstream: `typecheck`-Skripte, pytest hinter `poetry run`/`uv run`, und formatändernde Flags (`tsc --pretty`, `tsc --build --verbose`, `vitest --color`, Gradle `-i`/`-d`/`-s`/`-S`).
   - Rewrites: Reviewte Formen gehen wörtlich an `rtk <cmd>`. In einer Pipe, mit Umleitung oder bei `exclude_commands` bleiben sie nativ, weil sonst das Dictionary im Ziel landen würde. `uv run` und `pnpm exec` behalten das Upstream-Rewrite des inneren Tools.
   - Angepasste Upstream-Tests, jeweils mit Begründung im Test:
     - `vitest run` wird mit `--bail 1` getestet
