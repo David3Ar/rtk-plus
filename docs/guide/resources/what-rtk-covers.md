@@ -107,7 +107,7 @@ listing into `head`, `tail`, or `cat`.
 
 | Command | What changes |
 |---------|--------------|
-| `docker ps` | Essential columns (name, image, status, port) |
+| `docker ps` | rtk-plus: not rewritten (blocklist, host port bindings and image registries were lost); `rtk docker ps` still filters when called directly |
 | `docker images` | Name + tag + size only |
 | `docker logs` | Deduplicated, last N lines |
 | `docker compose ps` | Container status and ports |
@@ -129,7 +129,7 @@ listing into `head`, `tail`, or `cat`.
 | Command | What changes |
 |---------|--------------|
 | `ls` | Tree format with file counts |
-| `find` | Tree format |
+| `find` | rtk-plus: not rewritten (blocklist, full paths were lost); `rtk find` still filters when called directly |
 | `grep` | Truncated lines, grouped by file |
 | `ast-grep` | Grouped by file, capped overflow; `--json` passes through |
 | `diff` | Context reduced |

@@ -78,10 +78,11 @@ Entschieden am 2026-12-17. Gilt für jeden Filter, eigene wie übernommene.
    - pytest ist upstreams Filter mit vier Ergänzungen (Entscheidung 2026-12-16: upstream war kürzer und brauchte nur, was ihm fehlte): Skip-Gründe, wenn der Aufruf sie mit `-rs`/`-ra` verlangt; die Warnungszahl in der Summenzeile; ein `FAILED`/`ERROR`-Eintrag der Kurzübersicht entfällt, wenn sein Fehlerblock schon gezeigt wird; `E`- und Ortszeilen werden nie gekürzt, und Frames aus pytest, pluggy und der Standardbibliothek gelten nicht als Ort. Gemessen (upstream → rtk-plus): grün mit `-v` 27 → 27, rot mit `-ra` 404 (ohne Skip-Grund und Warnungszahl) → 394, Sammelfehler 451 (ohne `line 2`) → 382 Bytes.
 
    Phase 3 geht nach der Filterregel weiter. Neue Arbeit folgt ab jetzt der Regel, die Nachprüfung des Bestehenden kommt danach (Entscheidung 2026-12-17):
-   1. **Sperrliste** nach der Regel prüfen, mit Prüfmarkern vor der Messung. Bisher stehen dort (Validierung gegen 1.3.0, `plus/compare/blocklist/report.md`, Verlust dort noch byteweise gezählt):
-      - `find`: absolute Pfade werden relativ, Zeilen landen hinter `rtk recall`
-      - `docker ps`: Spalten COMMAND und CREATED fehlen, Host-Bindung der Ports fehlt
-      - `tree`: ungemessen, weil nicht installiert. Wird gemessen, nicht vorsorglich gesperrt.
+   1. **Sperrliste** (erledigt 2026-12-17, Übergang): `find` und `docker ps` werden nicht mehr umgeschrieben (`PLUS_BLOCKLIST` in `src/core/config.rs`, vor den `exclude_commands` des Users). Prüfmarker vor der Messung in `route_cases.py` (Familien `find`, `docker`): jeder gefundene Pfad vollständig, bei absolutem Start absolut; pro Container ID, Name, Image, Status und jede Port-Bindung mit Host-Adresse. Gemessen (nativ / upstream):
+      - `find -name`, `-type f`, absoluter Pfad: upstream verliert alle Pfade (Gruppen `dir/ a.py b.py`, Präfix `...`, absolut wird relativ; 2622 / 531, 3036 / 677, 3630 / 530 Bytes)
+      - `docker ps`, `docker ps -a`: upstream verliert die Host-Bindung (`127.0.0.1:9000->9000/tcp` wird `[9000]`) und Registry-Präfixe (`flyway/flyway:11.7.2` wird `flyway:11.7.2`), dazu eigene Zeichen (`[docker] 3 containers:`); 767 / 336, 4622 / 1577 Bytes
+      - Beide sind Alltagsformen. Nach Punkt 3 der Filterregel bekommen sie später einen eigenen Filter, der die Marker hält; bis dahin laufen sie nativ. Direkt aufgerufen (`rtk find`, `rtk docker ps`) filtert rtk weiter wie upstream.
+      - `tree` ist ungemessen (nicht installiert) und bleibt bis zur Messung bei upstream.
    2. **Nachprüfung offen:** Alles vor dem 2026-12-17 Gebaute oder Übernommene ist noch nicht nach der Filterregel geprüft. Das betrifft alle Fälle in `route_cases.py` und `compare.py` (Teil A, Teil B, Testläufe) und die Entscheidungen für upstream (`git log`/`diff`/`show`, cargo, Maven, `deno test`, vite, Installs). Vorgehen:
       - die Prüfmarker aller Fälle nach der Regel neu festlegen und committen, bevor gemessen wird
       - ein Sonnet-Subagent misst alle Familien neu (Marker, Stil, Bytes) und liefert die Abweichungen von der Sollausgabe
