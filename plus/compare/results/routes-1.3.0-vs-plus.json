@@ -426,6 +426,114 @@
     "plus_pass": true
   },
   {
+    "case": "gradle-build-test-fail",
+    "family": "java",
+    "native_exit": 1,
+    "native_bytes": 1097,
+    "legacy": {
+      "status": "LOST",
+      "missing": [
+        "GRADLE_FAIL_MARKER totals",
+        "expected: <42>",
+        "GRADLE_FAIL_MARKER names",
+        "25 passed"
+      ],
+      "exit": 1,
+      "bytes": 1097
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "BrokenTest > totals() FAILED",
+        "GRADLE_FAIL_MARKER totals",
+        "expected: <42>",
+        "BrokenTest.java:5",
+        "GRADLE_FAIL_MARKER names",
+        "BrokenTest.java:6",
+        "25 passed",
+        "2 failed"
+      ],
+      "exit": 1,
+      "bytes": 196,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 1,
+      "bytes": 417,
+      "routed": true
+    },
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "gradle-build-test-green",
+    "family": "java",
+    "native_exit": 0,
+    "native_bytes": 717,
+    "legacy": {
+      "status": "LOST",
+      "missing": [
+        "24 passed"
+      ],
+      "exit": 0,
+      "bytes": 717
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "24 passed"
+      ],
+      "exit": 0,
+      "bytes": 55,
+      "routed": true
+    },
+    "plus": {
+      "status": "kept",
+      "missing": [],
+      "exit": 0,
+      "bytes": 48,
+      "routed": true
+    },
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
+    "case": "gradle-build-compile-error",
+    "family": "java",
+    "native_exit": 1,
+    "native_bytes": 3856,
+    "legacy": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2935
+    },
+    "legacy_routed": true,
+    "upstream": {
+      "status": "LOST",
+      "missing": [
+        "MissingType0",
+        "MissingType5"
+      ],
+      "exit": 1,
+      "bytes": 1865,
+      "routed": true
+    },
+    "plus": {
+      "status": "exact",
+      "missing": [],
+      "exit": 1,
+      "bytes": 2935,
+      "routed": true
+    },
+    "decision": "port",
+    "plus_pass": true
+  },
+  {
     "case": "vite-build",
     "family": "vite",
     "native_exit": 0,
@@ -521,12 +629,12 @@
     "case": "vitest-green",
     "family": "js",
     "native_exit": 0,
-    "native_bytes": 205,
+    "native_bytes": 204,
     "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 0,
-      "bytes": 205
+      "bytes": 204
     },
     "legacy_routed": true,
     "upstream": {
@@ -552,12 +660,12 @@
     "case": "deno-test",
     "family": "js",
     "native_exit": 1,
-    "native_bytes": 1808,
+    "native_bytes": 1805,
     "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1808
+      "bytes": 1805
     },
     "legacy_routed": true,
     "upstream": {
@@ -1051,29 +1159,29 @@
     "case": "npm-test-node",
     "family": "packages",
     "native_exit": 1,
-    "native_bytes": 1181,
+    "native_bytes": 1175,
     "legacy": {
       "status": "exact",
       "missing": [],
       "exit": 1,
-      "bytes": 1181
+      "bytes": 1175
     },
     "legacy_routed": true,
     "upstream": {
       "status": "kept",
       "missing": [],
       "exit": 1,
-      "bytes": 1181,
+      "bytes": 1178,
       "routed": false
     },
     "plus": {
       "status": "kept",
       "missing": [],
       "exit": 1,
-      "bytes": 590,
+      "bytes": 589,
       "routed": true
     },
-    "decision": "upstream",
+    "decision": "port",
     "plus_pass": true
   },
   {
