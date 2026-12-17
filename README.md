@@ -59,6 +59,14 @@ rtk init -g --auto-patch       # globaler Hook für Claude Code
 rtk init -g --codex            # globaler Hook für Codex (optional)
 ```
 
+Liegt die Konfiguration nicht in `~/.claude` bzw. `~/.codex`, gibt man den Ordner per Variable an.
+Dieselbe Variable gilt dann auch für `--show` und `--uninstall`:
+
+```sh
+CLAUDE_CONFIG_DIR=~/.claude-work rtk init -g --auto-patch   # Claude Code mit eigenem Konfig-Ordner
+CODEX_HOME=~/.codex-work rtk init -g --codex                # Codex mit eigenem Konfig-Ordner
+```
+
 Der Hook sitzt global in der Agent-Konfiguration und greift bei **jedem** Shell-Befehl des
 Agenten, in jedem Projekt. Der Agent muss davon nichts wissen und nichts aufrufen; ein Skill
 ist dafür nicht nötig.
