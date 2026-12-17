@@ -303,11 +303,13 @@ M2 = "-Dmaven.repo.local=/tmp/rtk-plus-routes-cache/m2"
 
 
 # --- find / docker ps (Sperrliste, Filterregel 2026-12-17) -------------------
-# Prüfmarker vor der Messung: find ist reine Daten, also muss jeder gefundene Pfad
-# sichtbar sein, bei absolutem Startpfad absolut. docker ps: pro Container ID,
+# find: upstreams Gruppierung (`dir/ a.py b.py`, Präfix `...`, Startpfad relativ) ist
+# in Ordnung (User 2026-12-17). Marker: jedes Unterverzeichnis und jeder Dateiname. docker ps: pro Container ID,
 # Name, Image, Status-Anfang und jede Port-Bindung samt Host-Adresse.
 FIND_FILES = [f"{DEEP}/{sub}/item_{i}.py" for sub in ("alpha", "beta", "gamma") for i in range(12)]
 FIND_NOTES = [f"{DEEP}/notes_{i}.txt" for i in range(6)]
+FIND_SUBDIRS = ["alpha/", "beta/", "gamma/"]
+FIND_NAMES = sorted({rel.rsplit("/", 1)[1] for rel in FIND_FILES}) + FIND_SUBDIRS
 
 
 def find_tree(root, env):
@@ -419,10 +421,10 @@ CASES = [
     Case("uv-run-ruff", "packages", ["uv", "run", "--no-project", "ruff", "check", "--no-cache",
                                      "--output-format", "concise", "."], ruff_project, ["a.py:1:8", "F401"]),
     Case("poetry-run-ruff", "packages", ["poetry", "run", "ruff", "check", "."], ruff_project, ["F401"]),
-    Case("find-name", "find", ["find", ".", "-name", "*.py"], find_tree, FIND_FILES, unordered=True),
-    Case("find-type-f", "find", ["find", ".", "-type", "f"], find_tree, FIND_FILES + FIND_NOTES, unordered=True),
-    Case("find-abs", "find", ["find", str(FIND_ABS), "-name", "*.py"], find_tree,
-         [str(ROOT_DIR / "find-abs" / rel) for rel in FIND_FILES], unordered=True),
+    Case("find-name", "find", ["find", ".", "-name", "*.py"], find_tree, FIND_NAMES, unordered=True),
+    Case("find-type-f", "find", ["find", ".", "-type", "f"], find_tree,
+         FIND_NAMES + [rel.rsplit("/", 1)[1] for rel in FIND_NOTES], unordered=True),
+    Case("find-abs", "find", ["find", str(FIND_ABS), "-name", "*.py"], find_tree, FIND_NAMES, unordered=True),
     Case("docker-ps", "docker", ["docker", "ps"], lambda root, env: None, docker_markers(False)),
     Case("docker-ps-a", "docker", ["docker", "ps", "-a"], lambda root, env: None, docker_markers(True)),
 ]
