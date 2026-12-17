@@ -1,0 +1,3 @@
+# Codex: keep the skill out of the model context; run it only via $rtk-plus.
+policy:
+  allow_implicit_invocation: false
