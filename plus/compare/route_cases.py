@@ -323,7 +323,9 @@ def docker_markers(all_states):
     - ID: damit adressiert der Agent den Container (`docker logs <id>`)
     - Name: ebenso, und so erkennt er, welcher Dienst es ist
     - erstes Wort des Status (`Up`, `Exited`): läuft er oder nicht
-    - jeder veröffentlichte Port als `host:container`: was ist nach außen erreichbar
+    - jeder veröffentlichte Port eines laufenden Containers als `host:container`:
+      was ist nach außen erreichbar. Gestoppte Container dürfen ihre Ports weglassen,
+      sie stellen nichts bereit (User 2026-12-17).
     Nicht verlangt: Image-Registry (beim ps nicht nötig), Bind-Adresse, COMMAND, CREATED.
     """
     if not shutil.which("docker"):
@@ -339,7 +341,7 @@ def docker_markers(all_states):
     for line in out.splitlines():
         cid, name, status, ports = (line.split("\t") + [""] * 4)[:4]
         markers += [cid, name, " ".join(status.split()[:1])]
-        for entry in (p.strip() for p in ports.split(",")):
+        for entry in (p.strip() for p in ports.split(",") if status.startswith("Up")):
             if "->" in entry:
                 host, container = entry.split("->", 1)
                 markers.append(f"{host.rsplit(':', 1)[-1]}:{container.removesuffix('/tcp')}")
