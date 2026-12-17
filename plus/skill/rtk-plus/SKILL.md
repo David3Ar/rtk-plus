@@ -56,7 +56,7 @@ every filter that needed state is built into rtk-plus in Rust.
 A TOML filter sees one line at a time, or the whole output for a fixed message. It
 cannot keep a multi-line block (a failure header plus the lines after it), count
 results, group or deduplicate, or parse JSON. If the user's tool needs that, say so:
-it is a candidate for a `script` key (`plus/docs/regeln.md`, "Eigene Filter"), built only once a
+it is a candidate for a `script` key (`plus/docs/rules.md`, "Custom filters"), built only once a
 real command needs it. Do not
 build a separate hook or wrapper script as a workaround.
 
@@ -67,7 +67,7 @@ A TOML filter only applies to commands that rtk has no built-in filter for
 ### Check markers first
 
 A filter changes what every later agent sees. Follow the filter rule
-("Filterregel" in `plus/docs/regeln.md` of the rtk-plus repo):
+("Filter rule" in `plus/docs/rules.md` of the rtk-plus repo):
 
 1. Collect a real output sample (`rtk bypass <command>`), for a success and a failure.
 2. Before writing the filter, list the check markers with the user: the texts from

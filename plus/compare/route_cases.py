@@ -23,7 +23,7 @@ class Case:
     tools: list = field(default_factory=list)
     cwd: str = "."
     unordered: bool = False
-    # Test runs follow the test-run rule (plus/docs/regeln.md): a summary that keeps
+    # Test runs follow the test-run rule (plus/docs/rules.md): a summary that keeps
     # every marker is the goal, so "kept" is enough even against a lossless reference.
     summary: bool = False
 
@@ -302,7 +302,7 @@ ERRS = f"{DEEP}/native/compiler_errors.cpp"
 M2 = "-Dmaven.repo.local=/tmp/rtk-plus-routes-cache/m2"
 
 
-# --- find / docker ps (Sperrliste, Filterregel 2026-12-17) -------------------
+# --- find / docker ps (blocklist, filter rule 2026-12-17) -------------------
 # find: upstreams Gruppierung (`dir/ a.py b.py`, Präfix `...`, Startpfad relativ) ist
 # in Ordnung (User 2026-12-17). Marker: jedes Unterverzeichnis und jeder Dateiname. docker ps: pro Container ID,
 # Name, Image, Status-Anfang und jede Port-Bindung samt Host-Adresse.

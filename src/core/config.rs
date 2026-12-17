@@ -290,7 +290,7 @@ pub fn hook_rewrite_params() -> (Vec<String>, Vec<String>) {
 }
 
 /// rtk-plus blocklist: upstream rewrites that fail the filter rule's check
-/// markers (plus/docs/regeln.md, "Filterregel") and are not everyday forms.
+/// markers (plus/docs/rules.md, "Filter rule") and are not everyday forms.
 /// Everyday forms get their filter fixed instead. Empty since 2026-12-17:
 /// `docker ps` was fixed, `find` stays with upstream (user decision).
 pub const PLUS_BLOCKLIST: &[&str] = &[];
