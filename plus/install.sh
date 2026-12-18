@@ -16,6 +16,10 @@ set -eu
 die() { echo "error: $*" >&2; exit 1; }
 
 gh_repo="${RTK_PLUS_REPO:-David3Ar/rtk-plus}"
+# Set by plus/release.sh in the copy attached to a release: that release's tag and checksums,
+# so the script installs exactly the binary it was released with.
+pinned_tag=""
+pinned_sums=""
 agent="${RTK_AGENT:-claude}"
 case "$agent" in
   claude) config_dir="${RTK_CONFIG_DIR:-${CLAUDE_CONFIG_DIR:-$HOME/.claude}}" ;;
@@ -35,15 +39,20 @@ esac
 work=$(mktemp -d "${TMPDIR:-/tmp}/rtk-plus.XXXXXX")
 trap 'rm -rf "$work"' EXIT INT TERM
 
-# Latest release: the redirect of /releases/latest names the tag.
-tag=$(curl -fsSI "https://github.com/$gh_repo/releases/latest" | tr -d '\r' \
+# Latest release (the redirect of /releases/latest names the tag), unless pinned.
+tag=$pinned_tag
+[ -n "$tag" ] || tag=$(curl -fsSI "https://github.com/$gh_repo/releases/latest" | tr -d '\r' \
   | sed -n 's|^[Ll]ocation: .*/releases/tag/\(.*\)$|\1|p' | tail -1)
 [ -n "$tag" ] || die "no release found at https://github.com/$gh_repo/releases"
 asset="rtk-plus-$target.tar.gz"
 base="https://github.com/$gh_repo/releases/download/$tag"
 
 echo "Downloading rtk-plus $tag"
-curl -fsSL "$base/checksums.txt" -o "$work/checksums.txt"
+if [ -n "$pinned_sums" ]; then
+  printf '%s\n' "$pinned_sums" > "$work/checksums.txt"
+else
+  curl -fsSL "$base/checksums.txt" -o "$work/checksums.txt"
+fi
 curl -fsSL "$base/$asset" -o "$work/$asset"
 expected=$(awk -v a="$asset" '$2 == a {print $1}' "$work/checksums.txt")
 [ -n "$expected" ] && [ "$(shasum -a 256 "$work/$asset" | awk '{print $1}')" = "$expected" ] \

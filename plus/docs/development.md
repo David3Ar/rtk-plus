@@ -60,14 +60,16 @@ python3 -I plus/compare/routes.py  REF_BIN "$PWD/target/release/rtk" [--only FAM
 ## Release
 
 ```sh
-plus/release.sh plus-v1.3.0.1
+plus/release.sh plus-v1.3.0.1 [--replace]
 ```
 
-Builds `--no-default-features` for this machine, packs `rtk-plus-<target>.tar.gz` (binary, skill,
-`uninstall.sh`, `LICENSE`, `release.json`) plus `checksums.txt`, tags HEAD, pushes branch and tag
-and creates the GitHub release as latest. `plus/install.sh` downloads from the latest release.
-Running it again with the same tag on another platform (checked out at that tag) adds that
-platform's archive; add the platform to the `case` in `plus/install.sh` too. Tags start with `plus-`, never `v`, so they don't collide with upstream's.
+Builds `--no-default-features` for this machine (prebuilt only for `aarch64-apple-darwin` so far)
+and publishes `rtk-plus-<target>.tar.gz` (binary, skill, `uninstall.sh`, `LICENSE`,
+`release.json`), `install.sh` with the release's tag and checksums built in, and `checksums.txt`.
+It tags HEAD, pushes branch and tag, creates the release as latest, then writes the install
+command with the SHA-256 of that `install.sh` between the `install:` markers in `README.md` and
+commits and pushes it. `--replace` overwrites an existing release of the same tag. Tags start
+with `plus-`, never `v`, so they don't collide with upstream's.
 
 ## Upstream update
 

@@ -1,16 +1,19 @@
 #!/bin/sh
-# Build rtk-plus for this machine and publish it as a GitHub release asset.
+# Build rtk-plus for this machine and publish it as a GitHub release.
 #
-#   plus/release.sh TAG     e.g. plus/release.sh plus-v1.3.0.1
+#   plus/release.sh TAG [--replace]     e.g. plus/release.sh plus-v1.3.0.1
 #
-# First run for a TAG: tags HEAD, pushes branch and tag, creates the release (marked latest).
-# Later runs for the same TAG (on another platform) add that platform's archive and merge
-# checksums.txt. Assets: rtk-plus-<target>.tar.gz with rtk, skill/, uninstall.sh, LICENSE and
-# release.json. Tags start with `plus-`, never `v`, so they don't collide with upstream's.
+# Assets: rtk-plus-<target>.tar.gz (rtk, skill/, uninstall.sh, LICENSE, release.json),
+# install.sh with this release's tag and checksums built in, and checksums.txt.
+# Tags HEAD, pushes branch and tag, creates the release (latest), then writes the install
+# command with the SHA-256 of install.sh into README.md and commits and pushes that.
+# --replace deletes an existing release and tag of the same name first.
+# Tags start with `plus-`, never `v`, so they don't collide with upstream's.
 set -eu
 
 tag=${1:-}
-case "$tag" in plus-*) ;; *) echo "usage: plus/release.sh plus-<version>" >&2; exit 2 ;; esac
+replace=0; [ "${2:-}" != --replace ] || replace=1
+case "$tag" in plus-*) ;; *) echo "usage: plus/release.sh plus-<version> [--replace]" >&2; exit 2 ;; esac
 
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo"
@@ -19,9 +22,14 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit or stash tracked changes first" >&2; exit 1; }
 command -v gh >/dev/null || { echo "gh not found" >&2; exit 1; }
+if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1; then
+  [ "$replace" = 1 ] || { echo "$tag exists; use --replace to overwrite it" >&2; exit 1; }
+fi
 
 target=$(rustc -vV | sed -n 's/^host: //p')
 cargo build --locked --release --no-default-features -p rtk --bin rtk
+version=$(target/release/rtk --version | awk '{print $2}')
+commit=$(git rev-parse --short HEAD)
 
 dist="$repo/target/plus-dist"
 rm -rf "$dist"; mkdir -p "$dist/rtk-plus/skill"
@@ -32,36 +40,57 @@ cat > "$dist/rtk-plus/release.json" <<EOF
 {
   "product": "rtk-plus",
   "tag": "$tag",
-  "version": "$(target/release/rtk --version | awk '{print $2}')",
-  "commit": "$(git rev-parse --short HEAD)",
+  "version": "$version",
+  "commit": "$commit",
   "target": "$target",
   "features": "no-default-features"
 }
 EOF
 asset="rtk-plus-$target.tar.gz"
 tar -czf "$dist/$asset" -C "$dist" rtk-plus
-sum=$(shasum -a 256 "$dist/$asset" | awk '{print $1}')
+echo "$(shasum -a 256 "$dist/$asset" | awk '{print $1}')  $asset" > "$dist/sums"
 
-if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1; then
-  [ "$(git rev-parse "$tag^{commit}")" = "$(git rev-parse HEAD)" ] \
-    || { echo "$tag points to another commit; check out $tag first" >&2; exit 1; }
-  gh release download "$tag" --repo "$gh_repo" --pattern checksums.txt --dir "$dist" --clobber
-  grep -v "  $asset\$" "$dist/checksums.txt" > "$dist/checksums.new" || true
-  echo "$sum  $asset" >> "$dist/checksums.new"
-  mv "$dist/checksums.new" "$dist/checksums.txt"
-  gh release upload "$tag" "$dist/$asset" "$dist/checksums.txt" --repo "$gh_repo" --clobber
-  echo "added $asset to $tag"
-else
-  echo "$sum  $asset" > "$dist/checksums.txt"
-  git tag -a "$tag" -m "rtk-plus $tag"
-  git push origin "$branch" "$tag"
-  gh release create "$tag" "$dist/$asset" "$dist/checksums.txt" --repo "$gh_repo" \
-    --title "rtk-plus $tag" --latest --verify-tag \
-    --notes "rtk-plus built from \`$(git rev-parse --short HEAD)\` (RTK $(target/release/rtk --version | awk '{print $2}'), \`--no-default-features\`).
+# install.sh for this release: tag and checksums built in.
+PIN_TAG="$tag" PIN_SUMS="$(cat "$dist/sums")" awk '
+  $0 == "pinned_tag=\"\"" { print "pinned_tag=\"" ENVIRON["PIN_TAG"] "\""; n++; next }
+  $0 == "pinned_sums=\"\"" { print "pinned_sums=\"" ENVIRON["PIN_SUMS"] "\""; n++; next }
+  { print }
+  END { if (n != 2) exit 1 }' plus/install.sh > "$dist/install.sh" \
+  || { echo "plus/install.sh lacks the pinned_tag/pinned_sums lines" >&2; exit 1; }
+install_sum=$(shasum -a 256 "$dist/install.sh" | awk '{print $1}')
+{ cat "$dist/sums"; echo "$install_sum  install.sh"; } > "$dist/checksums.txt"
 
-Install: \`curl -fsSL https://raw.githubusercontent.com/$gh_repo/$branch/plus/install.sh | sh\`
-(\`RTK_AGENT=codex\`, \`RTK_CONFIG_DIR=DIR\` optional).
-
-Prebuilt: \`$target\`."
-  echo "released $tag with $asset"
+if [ "$replace" = 1 ]; then
+  gh release delete "$tag" --repo "$gh_repo" --cleanup-tag --yes 2>/dev/null || true
+  git tag -d "$tag" 2>/dev/null || true
 fi
+git tag -a "$tag" -m "rtk-plus $tag"
+git push origin "$branch" "$tag"
+
+url="https://github.com/$gh_repo/releases/download/$tag/install.sh"
+cmd="curl -fsSLo /tmp/rtk-plus-install.sh $url
+echo \"$install_sum  /tmp/rtk-plus-install.sh\" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh"
+
+gh release create "$tag" "$dist/$asset" "$dist/install.sh" "$dist/checksums.txt" --repo "$gh_repo" \
+  --title "rtk-plus $tag" --latest --verify-tag \
+  --notes "rtk-plus built from \`$commit\` (RTK $version, \`--no-default-features\`). Prebuilt: \`$target\`.
+
+\`\`\`sh
+$cmd
+\`\`\`
+
+\`RTK_AGENT=codex\` and \`RTK_CONFIG_DIR=DIR\` are optional, set before \`sh\`."
+
+# README: replace the command between the install markers.
+CMD="$cmd" awk '
+  /^<!-- install:begin/ { print; print "```sh"; print ENVIRON["CMD"]; print "```"; skip = 1; n++; next }
+  /^<!-- install:end/ { skip = 0 }
+  !skip { print }
+  END { if (n != 1) exit 1 }' README.md > "$dist/README.md" \
+  || { echo "README.md lacks the install markers" >&2; exit 1; }
+cp "$dist/README.md" README.md
+if ! git diff --quiet README.md; then
+  git commit -q -m "plus(release): install command for $tag" README.md
+  git push origin "$branch"
+fi
+echo "released $tag: $asset, install.sh ($install_sum)"
