@@ -115,8 +115,8 @@ Details: [upstream docs](docs/usage/FEATURES.md#hook-system).
 
 <!-- install:begin (written by plus/release.sh) -->
 ```sh
-curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.3.0.2/install.sh
-echo "335d6093e9a3f09831952949e7bb045a0a2dac52b46a86a67811d162718d5d5c  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.3.0.1-85eb9b54/install.sh
+echo "f74cdf6a1b30c7cc482d0efcbc468d808bceaa0d10f769ada6ce84d41f2de450  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh
 ```
 <!-- install:end -->
 
