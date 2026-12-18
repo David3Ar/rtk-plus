@@ -196,38 +196,23 @@ RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
 
 ## Install
 
-Downloads the latest [release](https://github.com/David3Ar/rtk-plus/releases), checks its
-checksum, installs `~/.local/bin/rtk` and registers the hook:
-
 ```sh
-curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | sh -s -- --agent claude
-curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | sh -s -- --agent codex
+curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | sh
 ```
 
-| Option | Effect |
-|---|---|
-| `--agent claude\|codex` | Register the hook (`rtk init -g`). Run once per agent; without it, binary only. |
-| `--config-dir DIR` | The agent's config directory. Default: `$CLAUDE_CONFIG_DIR` or `~/.claude`, `$CODEX_HOME` or `~/.codex`. |
-| `--skill` | Also install the optional [skill](#custom-filters). |
-| `--version TAG` | A specific release instead of the latest. |
-| `--from-source` | Build from a checkout instead (needs Rust, ~2 min). |
-
-Prebuilt binaries: macOS on Apple silicon. Elsewhere, clone the repo and run
-`plus/install.sh --from-source --agent claude`. `~/.local/bin` must come before any other `rtk` on
-`PATH`; the hook calls `rtk` from there. Restart the agent afterwards and check with
-`rtk init --show` (Codex: `rtk init --show --codex`).
-
-### Update
-
-Run the install command again.
-
-### Uninstall
+Downloads the latest [release](https://github.com/David3Ar/rtk-plus/releases) (macOS, Apple
+silicon), installs `~/.local/bin/rtk` and registers the hook. `RTK_AGENT=codex` for Codex,
+`RTK_CONFIG_DIR=DIR` for a config directory other than `~/.claude` / `~/.codex`:
 
 ```sh
-sh ~/.local/share/rtk-plus/uninstall.sh                       # hooks, skills, binary; restores a previous rtk
-sh ~/.local/share/rtk-plus/uninstall.sh --agent codex         # one agent's hook and skill, binary stays
-sh ~/.local/share/rtk-plus/uninstall.sh --keep-hooks          # binary and skills only
+curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | RTK_AGENT=codex RTK_CONFIG_DIR=~/.codex-work sh
 ```
+
+Restart the agent afterwards. Run the same command again to update.
+Other platforms: build from source ([development](plus/docs/development.md)).
+
+Uninstall: `sh ~/.local/share/rtk-plus/uninstall.sh` (all hooks, binary; restores a previous
+`rtk`), or with `--agent claude|codex` for one hook only.
 
 ## Usage
 
@@ -248,7 +233,7 @@ Commands without a built-in filter can use RTK's TOML filters, unchanged from up
 
 Optional: a skill that walks you through this and checks the install. It runs only when you
 invoke it (`/rtk-plus` in Claude Code, `$rtk-plus` in Codex); agents don't see it otherwise.
-Install with `--skill` next to `--agent` (see [Install](#install)).
+Copy `plus/skill/rtk-plus` into the agent's `skills/` directory to install it.
 
 ## License
 

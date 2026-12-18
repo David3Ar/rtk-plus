@@ -15,6 +15,13 @@ cargo fmt
 - Upstream treats dead code as an error. When replacing a filter, also delete the orphaned
   variants and helper functions.
 
+Use a local build instead of the release (also for platforms without a prebuilt binary):
+
+```sh
+cp target/release/rtk ~/.local/bin/rtk
+rtk init -g --auto-patch          # Codex: rtk init -g --codex
+```
+
 ## Comparisons
 
 ```sh
@@ -60,7 +67,7 @@ Builds `--no-default-features` for this machine, packs `rtk-plus-<target>.tar.gz
 `uninstall.sh`, `LICENSE`, `release.json`) plus `checksums.txt`, tags HEAD, pushes branch and tag
 and creates the GitHub release as latest. `plus/install.sh` downloads from the latest release.
 Running it again with the same tag on another platform (checked out at that tag) adds that
-platform's archive. Tags start with `plus-`, never `v`, so they don't collide with upstream's.
+platform's archive; add the platform to the `case` in `plus/install.sh` too. Tags start with `plus-`, never `v`, so they don't collide with upstream's.
 
 ## Upstream update
 
