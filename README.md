@@ -196,9 +196,15 @@ RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
 
 ## Install
 
+<!-- install:begin (written by plus/release.sh) -->
 ```sh
-curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/TAG/install.sh
+echo "SHA256  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh
 ```
+<!-- install:end -->
+
+The second line runs the installer only if its SHA-256 matches; the installer in turn checks the
+binary against the checksum built into it.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": { "fontFamily": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif", "fontSize": "14px", "primaryColor": "#eef2ff", "primaryBorderColor": "#818cf8", "primaryTextColor": "#1e1b4b", "lineColor": "#64748b", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1", "edgeLabelBackground": "#ffffff", "tertiaryTextColor": "#334155" }}}%%
@@ -239,7 +245,7 @@ silicon), installs `~/.local/bin/rtk` and registers the hook. `RTK_AGENT=codex` 
 `RTK_CONFIG_DIR=DIR` for a config directory other than `~/.claude` / `~/.codex`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | RTK_AGENT=codex RTK_CONFIG_DIR=~/.codex-work sh
+RTK_AGENT=codex RTK_CONFIG_DIR=~/.codex-work sh /tmp/rtk-plus-install.sh
 ```
 
 The installer ends with what it changed and what to do next. The hook calls `rtk` from `PATH`;
