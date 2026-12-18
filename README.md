@@ -1,24 +1,120 @@
 # rtk-plus
 
-A fork of [RTK](https://github.com/rtk-ai/rtk) v1.3.0 with a few filter changes I've been using
-since RTK v1.1.0. They keep some details an agent needs to act on a result (test names, assertion
-messages, `file:line`). Everything else is RTK as released.
+[RTK](https://github.com/rtk-ai/rtk) hooks into coding agents (Claude Code, Codex), rewrites their
+shell commands (`git status` → `rtk git status`) and compresses the output to save tokens.
 
-This is not meant as an alternative to RTK. The changes are here to be tried and measured before
-proposing them upstream; once they are merged, this fork goes away. Hooks, `rtk init` and custom
-filters are RTK's own and unchanged.
+rtk-plus is RTK v1.3.0 with filters that keep what an agent needs to act on a result: test names,
+assertion messages, `file:line`. Build and lint diagnostics that RTK 1.3.0 passes through at full
+size are compressed losslessly.
 
-RTK hooks into coding agents (Claude Code, Codex), rewrites their shell commands
-(`git status` → `rtk git status`) and compresses the output to save tokens.
+```mermaid
+%%{init: {"theme": "base", "sequence": {"mirrorActors": false, "actorMargin": 70, "messageMargin": 38, "noteMargin": 12}, "themeVariables": { "fontFamily": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif", "fontSize": "14px", "actorBkg": "#eef2ff", "actorBorder": "#818cf8", "actorTextColor": "#312e81", "actorLineColor": "#c7d2fe", "signalColor": "#64748b", "signalTextColor": "#64748b", "noteBkgColor": "#f8fafc", "noteBorderColor": "#e2e8f0", "noteTextColor": "#334155" }}}%%
+sequenceDiagram
+  accTitle: How rtk wraps a command
+  accDescr: The hook rewrites the agent's command to rtk, rtk runs the real command, condenses its output and returns it to the agent.
 
-## Before / after
+  participant C as global CLAUDE.md<br/>or AGENTS.md
+  participant A as Coding agent
+  participant R as rtk
+  participant G as git
 
-Real output from the fixtures in `plus/compare/`. Sizes in bytes; `…` marks shortened paths or
-omitted lines.
+  C->>A: session start: imports @RTK.md<br/>("output is condensed, rtk recall has the rest")
+  Note over A: hook rewrites<br/>git status → rtk git status
+  A->>R: rtk git status
+  R->>G: git status
+  G-->>R: raw output
+  rect rgba(16, 185, 129, 0.16)
+    Note over R: filter keeps what the agent needs<br/>(the only part rtk-plus changes)
+  end
+  R-->>A: condensed output
+  Note over A,R: full output on demand: rtk recall #lt;hash#gt;
+```
 
-**Shorter and more precise: `pytest` with a syntax error** (raw 2026 · RTK 1.3.0 396 · rtk-plus 313)
+> [!IMPORTANT]
+> **Staging fork.** Filter changes are measured here and proposed upstream as pull requests.
+> Whether upstream takes them is open; for changes it takes, this fork is no longer needed.
+> rtk-plus changes filters only: its earlier hook changes were removed, so hooks,
+> `rtk init` and custom filters are upstream RTK, unchanged.
+>
+> The repo is upstream's tree plus the commits on branch `plus`; additions live in `plus/`.
+> Docs: [rules](plus/docs/rules.md) (how filters are chosen and measured),
+> [filters](plus/docs/filters.md), [development](plus/docs/development.md).
+> Upstream docs: [`docs/`](docs/).
 
-RTK 1.3.0 keeps the interpreter path and shortens the test file name; rtk-plus keeps file and line instead.
+## What differs from RTK 1.3.0
+
+### More detail
+
+| Command | Kept |
+|---|---|
+| `cargo test` | Failing test name, assertion (`left` / `right`), `--nocapture` output |
+| `pytest` | Skip reasons (`-ra`), warning count, file and line of collection errors |
+| `vitest`, `node --test` | Every failure with test name, location and message; also via `npm` / `pnpm` / `yarn` / `bun test` |
+| Gradle `test` / `check` / `build` | Failure message and location, read from the JUnit reports |
+| `eslint` | `line:col` of each problem; `--format json` stays byte-identical |
+| `docker ps` | Published ports as `host:container` (`9000:9000`), not just `9000` |
+| `wc`, `ls -l` | Filenames with spaces or line breaks |
+
+### Different routing
+
+| Command | Behavior |
+|---|---|
+| `npm run lint`, `pnpm run lint` | Runs the project's lint script, not `eslint` |
+| `rtk err make`, `rtk err clang++` | Shows the compiler error |
+
+### Compressed losslessly
+
+RTK 1.3.0 passes these through at full size; rtk-plus folds repeated paths (`@N`) and keeps every
+diagnostic. Size relative to raw output.
+
+| Command | RTK 1.3.0 | rtk-plus |
+|---|---|--:|
+| `git status --short` / `-sb` | no savings | −68 % |
+| `rg -n` | no savings | −42 % |
+| C/C++ compilers, `ninja`, `cmake --build` | not filtered | −28 to −41 % |
+| `make` | no savings | −32 % |
+| `tsc` | 2 % larger | −43 % |
+| `deno check` | no savings | −39 % |
+| `go build`, `go vet` | no savings | −42 %, −33 % |
+| `ruff check --output-format concise` | drops a diagnostic | −48 % |
+| build scripts via `npm` / `bun` | no savings | −42 % |
+
+### Same as RTK 1.3.0
+
+Everything else, e.g. `cargo build`, Maven, `go test`, ctest, `find`, package installs.
+
+## How it works
+
+rtk is a wrapper (diagram at the top): it runs the real command and hands the agent a condensed
+result instead of the raw output.
+
+`rtk init` installs the hook and writes `RTK.md` next to the agent's global config, imported from
+`CLAUDE.md` / `AGENTS.md`. Hook, `RTK.md` and `rtk recall` are RTK 1.3.0, unchanged. The hook
+runs on every shell command the agent issues, in every project, with no skill or prompt needed.
+When lines were dropped, the output ends with its recovery path, e.g.
+`[full output: rtk recall 303c88093e620432]`.
+Details: [upstream docs](docs/usage/FEATURES.md#hook-system).
+
+
+## Numbers
+
+> [!NOTE]
+> Real output from the fixtures in `plus/compare/`. Sizes in bytes; `…` marks shortened paths or
+> omitted lines.
+
+| Case | Raw | RTK 1.3.0 | rtk-plus |
+|---|--:|--:|--:|
+| [`pytest` with a syntax error](#pytest-with-a-syntax-error) | 2026 | 396 (−80 %) | 313 (−85 %) |
+| [Gradle test failure](#gradle-test-failure) | 1062 | 315 (−70 %) | 417 (−61 %) |
+| [`pnpm run lint` running ruff](#pnpm-run-lint-running-ruff) | 3096 | 80 (−97 %) | 1695 (−45 %) |
+
+RTK 1.3.0 is smaller in the last two cases because it drops the failure details; for ruff it
+returns only a parse error and none of the diagnostics.
+
+### `pytest` with a syntax error
+
+Shorter and more precise. RTK 1.3.0 keeps a standard-library traceback frame (cut off) and
+shortens the test file name; rtk-plus drops the frame and keeps file and line instead.
 
 ```text
 # RTK 1.3.0
@@ -45,9 +141,10 @@ Failures:
 [full output: rtk recall 8c1df5d27c598828]
 ```
 
-**More precise: Gradle test failure** (raw 1062 · RTK 1.3.0 315 · rtk-plus 417)
+### Gradle test failure
 
-RTK 1.3.0 lists the failing tests; rtk-plus adds message and location from the JUnit reports.
+More precise, about 100 bytes larger. RTK 1.3.0 lists only the failing tests; rtk-plus adds
+message and location from the JUnit reports.
 
 ```text
 # RTK 1.3.0
@@ -71,13 +168,20 @@ BrokenTest > names() FAILED
 [full output: rtk recall 303c88093e620432]
 ```
 
-**Correct, and still smaller than raw: `pnpm run lint` where the script is `ruff check`**
-(raw 3096 · RTK 1.3.0 80 · rtk-plus 1695)
+### `pnpm run lint` running ruff
 
-RTK 1.3.0 routes `lint` scripts to its eslint filter, which doesn't fit a ruff project. rtk-plus
-runs the script and keeps every diagnostic; repeated paths are folded into `@N`.
+Correct, and 45 % smaller than raw. The script is `ruff check`. RTK 1.3.0 routes `lint` scripts
+to its eslint filter, which doesn't fit a ruff project, and returns none of the diagnostics.
+rtk-plus runs the script and keeps every diagnostic; only the repeated paths are folded into `@N`,
+which is where the savings come from.
 
 ```text
+# raw (exit 1)
+…
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:1:1: I001 [*] Import block is un-sorted or un-formatted
+workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:1:8: F401 [*] `module_0` imported but unused
+…
+
 # RTK 1.3.0 (exit 2)
 ESLint output (JSON parse failed: EOF while parsing a value at line 1 column 0)
 
@@ -89,48 +193,6 @@ RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
 @0:1:8: F401 [*] `module_0` imported but unused
 …
 ```
-
-## What differs from RTK 1.3.0
-
-**More detail**
-
-- `cargo test`: the failing test's name, the assertion (`left` / `right`) and `--nocapture` output.
-- `pytest`: skip reasons (`-ra`), the warning count, file and line of collection errors.
-- vitest and `node --test`, also via `npm` / `pnpm` / `yarn` / `bun test`: every failure with
-  test name, location and message.
-- Gradle `test` / `check` / `build`: failure message and location, read from the JUnit reports.
-- `eslint`: `line:col` of each problem; `--format json` stays byte-identical.
-- `docker ps`: published ports as `host:container` (`9000:9000`), not just `9000`.
-- `wc`, `ls -l`: filenames with spaces or line breaks.
-
-**Different routing**
-
-- `npm` / `pnpm run lint` runs the project's lint script, not eslint.
-- `rtk err make` / `rtk err clang++` shows the compiler error.
-
-**Passed through unchanged** (filtering lost details in our measurements; the output is short anyway)
-
-`git status --short` / `-sb`, `rg -n`, C/C++ compilers, make, ninja, `cmake --build`, `tsc`,
-`deno check`, `go build`, `go vet`, `ruff check --output-format concise`, build and lint scripts
-run via npm / pnpm / yarn / bun.
-
-**Same as RTK 1.3.0**: everything else, e.g. `cargo build`, Maven, `go test`, ctest, `find`,
-package installs.
-
-The binary is built without the BUSL-licensed engine (Apache-2.0 parts only). How filters are
-chosen and measured: [`plus/docs/rules.md`](plus/docs/rules.md).
-
-## How the agent knows
-
-`rtk init` writes a short `RTK.md` next to the agent's config and links it from `CLAUDE.md` /
-`AGENTS.md`, so every session starts with:
-
-> Command output here is condensed to save tokens, keeping every signal and dropping costly noise.
-> Treat it as the complete result […] Truncated results state their recovery path in their own
-> output. Re-run a command as `rtk bypass <cmd>` only when its result is unusable […]
-
-When lines were dropped, the output ends with that recovery path, e.g.
-`[full output: rtk recall 303c88093e620432]`.
 
 ## Install
 
@@ -144,9 +206,7 @@ rtk init -g --codex            # global hook for Codex (optional)
 rtk init --show                # verify
 ```
 
-This is RTK's own hook setup: it runs on every shell command the agent issues, in every project.
-No skill or prompt needed. The hook code is unchanged from RTK 1.3.0; it replaces the separate
-Python hook I used with RTK 1.1.0. `~/.local/bin` must come before any other `rtk` on `PATH`.
+`~/.local/bin` must come before any other `rtk` on `PATH`.
 
 > [!NOTE]
 > **Custom config directory.** Set the variable for `rtk init`, `--show` and `plus/uninstall.sh`
@@ -184,43 +244,17 @@ output (`--json`, `--porcelain`, …) are never rewritten.
 
 ## Custom filters
 
-Commands without a built-in filter can use RTK's TOML filters (`.rtk/filters.toml`, or
-`~/.config/rtk/filters.toml` / `~/Library/Application Support/rtk/filters.toml`):
-
-```toml
-schema_version = 1
-
-[filters.mytool]
-match_command = "^mytool\\b"
-keep_lines_matching = ["^RESULT", "error", "warning"]
-
-[[tests.mytool]]
-name = "keeps results"
-input = "noise\nRESULT 42\n"
-expected = "RESULT 42\n"
-```
-
-Run `rtk trust` after every change. Test with `rtk verify --filter mytool`; `RTK_TOML_DEBUG=1`
-shows which filter matched.
+Commands without a built-in filter can use RTK's TOML filters, unchanged from upstream:
+[configuration › custom filters](docs/guide/getting-started/configuration.md#custom-filters).
 
 Optional: a skill that walks you through this and checks the install. It runs only when you
 invoke it (`/rtk-plus` in Claude Code, `$rtk-plus` in Codex); agents don't see it otherwise.
 Install with `plus/install.sh --skill claude|codex|all`.
 
-## Development
-
-```sh
-cargo build --release --no-default-features
-cargo test --no-default-features -p rtk --no-fail-fast
-python3 -I plus/compare/compare.py UPSTREAM_BIN "$PWD/target/release/rtk"
-python3 -I plus/compare/routes.py  UPSTREAM_BIN "$PWD/target/release/rtk"
-```
-
-The repo is upstream's tree plus the commits on branch `plus`; additions live in `plus/`.
-Docs: [rules](plus/docs/rules.md), [filters](plus/docs/filters.md),
-[development](plus/docs/development.md). Upstream docs: [`docs/`](docs/).
-
 ## License
 
-Apache-2.0 ([LICENSE](LICENSE)). `engine/` (BUSL-1.1) and `proxy/` come from upstream and are not
-part of the rtk-plus binary. RTK © rtk-ai and contributors.
+Apache-2.0 ([LICENSE](LICENSE)). RTK © rtk-ai and contributors.
+
+`engine/` (BUSL-1.1) and `proxy/` come from upstream and are not part of the rtk-plus binary. The
+engine runs RTK's optional `pipeline.toml` rules (custom pipelines, delegation to a cheaper model);
+hooks and filters work without it.
