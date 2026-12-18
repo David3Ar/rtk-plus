@@ -1,19 +1,20 @@
 #!/bin/sh
 # Build rtk-plus for this machine and publish it as a GitHub release.
 #
-#   plus/release.sh TAG [--replace]     e.g. plus/release.sh plus-v1.3.0.1
+#   plus/release.sh TAG [--only]     e.g. plus/release.sh plus-v1.3.0.2 --only
 #
 # Assets: rtk-plus-<target>.tar.gz (rtk, skill/, uninstall.sh, LICENSE, release.json),
 # install.sh with this release's tag and checksums built in, and checksums.txt.
 # Tags HEAD, pushes branch and tag, creates the release (latest), then writes the install
 # command with the SHA-256 of install.sh into README.md and commits and pushes that.
-# --replace deletes an existing release and tag of the same name first.
+# --only deletes all other plus-* releases and their tags afterwards. A tag is never reused:
+# GitHub's CDN keeps serving an old asset under the same URL, which fails the checksum.
 # Tags start with `plus-`, never `v`, so they don't collide with upstream's.
 set -eu
 
 tag=${1:-}
-replace=0; [ "${2:-}" != --replace ] || replace=1
-case "$tag" in plus-*) ;; *) echo "usage: plus/release.sh plus-<version> [--replace]" >&2; exit 2 ;; esac
+only=0; [ "${2:-}" != --only ] || only=1
+case "$tag" in plus-*) ;; *) echo "usage: plus/release.sh plus-<version> [--only]" >&2; exit 2 ;; esac
 
 repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo"
@@ -22,8 +23,9 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit or stash tracked changes first" >&2; exit 1; }
 command -v gh >/dev/null || { echo "gh not found" >&2; exit 1; }
-if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1; then
-  [ "$replace" = 1 ] || { echo "$tag exists; use --replace to overwrite it" >&2; exit 1; }
+if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1 || git rev-parse -q --verify "refs/tags/$tag" >/dev/null \
+  || [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
+  echo "$tag already exists; use a new tag (assets under a reused tag stay cached)" >&2; exit 1
 fi
 
 target=$(rustc -vV | sed -n 's/^host: //p')
@@ -60,10 +62,6 @@ PIN_TAG="$tag" PIN_SUMS="$(cat "$dist/sums")" awk '
 install_sum=$(shasum -a 256 "$dist/install.sh" | awk '{print $1}')
 { cat "$dist/sums"; echo "$install_sum  install.sh"; } > "$dist/checksums.txt"
 
-if [ "$replace" = 1 ]; then
-  gh release delete "$tag" --repo "$gh_repo" --cleanup-tag --yes 2>/dev/null || true
-  git tag -d "$tag" 2>/dev/null || true
-fi
 git tag -a "$tag" -m "rtk-plus $tag"
 git push origin "$branch" "$tag"
 
@@ -92,5 +90,12 @@ cp "$dist/README.md" README.md
 if ! git diff --quiet README.md; then
   git commit -q -m "plus(release): install command for $tag" README.md
   git push origin "$branch"
+fi
+if [ "$only" = 1 ]; then
+  for old in $(gh release list --repo "$gh_repo" --limit 100 --json tagName --jq '.[].tagName'); do
+    case "$old" in plus-*) [ "$old" = "$tag" ] || {
+      gh release delete "$old" --repo "$gh_repo" --cleanup-tag --yes; git tag -d "$old" 2>/dev/null || true
+      echo "deleted release $old"; } ;; esac
+  done
 fi
 echo "released $tag: $asset, install.sh ($install_sum)"
