@@ -59,8 +59,9 @@ else
     --title "rtk-plus $tag" --latest --verify-tag \
     --notes "rtk-plus built from \`$(git rev-parse --short HEAD)\` (RTK $(target/release/rtk --version | awk '{print $2}'), \`--no-default-features\`).
 
-Install: \`curl -fsSL https://raw.githubusercontent.com/$gh_repo/$branch/plus/install.sh | sh -s -- --agent claude\`
+Install: \`curl -fsSL https://raw.githubusercontent.com/$gh_repo/$branch/plus/install.sh | sh\`
+(\`RTK_AGENT=codex\`, \`RTK_CONFIG_DIR=DIR\` optional).
 
-Prebuilt: \`$target\`. Other platforms: clone and run \`plus/install.sh --from-source\`."
+Prebuilt: \`$target\`."
   echo "released $tag with $asset"
 fi
