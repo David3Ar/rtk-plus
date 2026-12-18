@@ -200,6 +200,40 @@ RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
 curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | sh
 ```
 
+```mermaid
+%%{init: {"theme": "base", "themeVariables": { "fontFamily": "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif", "fontSize": "14px", "primaryColor": "#eef2ff", "primaryBorderColor": "#818cf8", "primaryTextColor": "#1e1b4b", "lineColor": "#64748b", "clusterBkg": "#f8fafc", "clusterBorder": "#cbd5e1", "edgeLabelBackground": "#ffffff", "tertiaryTextColor": "#334155" }}}%%
+flowchart LR
+  accTitle: What install.sh changes
+  accDescr: install.sh downloads the binary to ~/.local/bin, checks PATH, and runs rtk init, which writes the hook, RTK.md and the @RTK.md import into the agent's config directory.
+
+  I(["install.sh"])
+
+  subgraph BIN["~/.local/bin"]
+    B["rtk<br/>latest release, checksum verified"]
+  end
+  P["PATH<br/>~/.local/bin first, else shows the fix"]
+
+  subgraph CFG["agent config dir: ~/.claude or ~/.codex"]
+    H["settings.json / hooks.json<br/>hook: rtk hook claude / codex"]
+    C["CLAUDE.md / AGENTS.md<br/>+ @RTK.md"]
+    M["RTK.md<br/>how to read condensed output"]
+  end
+
+  subgraph META["~/.local/share/rtk-plus"]
+    U["uninstall.sh, build.json"]
+  end
+
+  I -->|download| B
+  I -.->|checks| P
+  I -->|rtk init -g| CFG
+  I --> META
+  C -.->|imports| M
+  H -.->|calls rtk via| P
+
+  class I script
+  classDef script fill:#ecfdf5,stroke:#10b981,stroke-width:2px,color:#064e3b
+```
+
 Downloads the latest [release](https://github.com/David3Ar/rtk-plus/releases) (macOS, Apple
 silicon), installs `~/.local/bin/rtk` and registers the hook. `RTK_AGENT=codex` for Codex,
 `RTK_CONFIG_DIR=DIR` for a config directory other than `~/.claude` / `~/.codex`:
@@ -208,7 +242,9 @@ silicon), installs `~/.local/bin/rtk` and registers the hook. `RTK_AGENT=codex` 
 curl -fsSL https://raw.githubusercontent.com/David3Ar/rtk-plus/plus/plus/install.sh | RTK_AGENT=codex RTK_CONFIG_DIR=~/.codex-work sh
 ```
 
-Restart the agent afterwards. Run the same command again to update.
+The installer ends with what it changed and what to do next. The hook calls `rtk` from `PATH`;
+if another `rtk` comes first, it shows the command that puts `~/.local/bin` first in your shell
+profile. Run the same command again to update.
 Other platforms: build from source ([development](plus/docs/development.md)).
 
 Uninstall: `sh ~/.local/share/rtk-plus/uninstall.sh` (all hooks, binary; restores a previous

@@ -9,6 +9,7 @@
 #                   $CODEX_HOME or ~/.codex
 #
 # Installs ~/.local/bin/rtk (an existing one is kept as rtk.previous) and runs `rtk init -g`.
+# If another rtk comes first on PATH, it prints the command that fixes the shell profile.
 # Remove with: sh ~/.local/share/rtk-plus/uninstall.sh
 set -eu
 
@@ -80,6 +81,50 @@ grep -vxF "$agent $config_dir" "$meta_dir/agents" > "$work/agents" || true
 echo "$agent $config_dir" >> "$work/agents"
 cp "$work/agents" "$meta_dir/agents"
 
-echo "rtk-plus $tag installed: $bin, hook for $agent in $config_dir. Restart $agent."
+# PATH: the hook calls `rtk` from PATH, so ~/.local/bin must come before any other rtk.
+# The installer doesn't edit shell profiles; it shows the command instead.
+path_fix=""
 resolved=$(command -v rtk 2>/dev/null || true)
-[ "$resolved" = "$bin" ] || echo "WARNING: 'rtk' on PATH is '${resolved:-missing}'; put ~/.local/bin first." >&2
+if [ "$resolved" != "$bin" ]; then
+  case "$(basename "${SHELL:-sh}")" in
+    zsh) path_fix="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.zshrc" ;;
+    bash) path_fix="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.bashrc" ;;
+    fish) path_fix="fish_add_path --prepend \$HOME/.local/bin" ;;
+    *) path_fix="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile" ;;
+  esac
+fi
+
+# Summary. Colors only on a terminal.
+if [ -t 1 ]; then
+  b=$(printf '\033[1m'); g=$(printf '\033[32m'); y=$(printf '\033[33m'); r=$(printf '\033[31m'); n=$(printf '\033[0m')
+else
+  b=""; g=""; y=""; r=""; n=""
+fi
+if [ "$agent" = claude ]; then hook_file=settings.json; import_file=CLAUDE.md
+else hook_file=hooks.json; import_file=AGENTS.md; fi
+
+echo
+echo "${g}${b}✔ rtk-plus $tag installed${n}"
+echo "  binary   $bin"
+echo "  hook     $config_dir/$hook_file  (rtk hook $agent)"
+echo "  RTK.md   $config_dir/RTK.md  (imported from $import_file)"
+
+if [ -n "$path_fix" ]; then
+  {
+    echo
+    echo "${r}${b}⚠ PATH: the hook would run '${resolved:-nothing}', not rtk-plus${n}"
+    echo "  Put ~/.local/bin first on PATH:"
+    echo
+    echo "    ${b}$path_fix${n}"
+  } >&2
+fi
+
+echo
+echo "${y}${b}▶ Next${n}"
+if [ -n "$path_fix" ]; then
+  echo "  1. Run the PATH command above, then open a new terminal."
+  echo "  2. Restart $agent from that terminal."
+else
+  echo "  Restart $agent."
+fi
+echo "  Remove: sh $meta_dir/uninstall.sh"
