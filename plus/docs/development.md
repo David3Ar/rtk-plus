@@ -50,6 +50,18 @@ python3 -I plus/compare/routes.py  REF_BIN "$PWD/target/release/rtk" [--only FAM
 - Public repo: <https://github.com/David3Ar/rtk-plus>, fork of `rtk-ai/rtk`,
   default branch `plus`.
 
+## Release
+
+```sh
+plus/release.sh plus-v1.3.0.1
+```
+
+Builds `--no-default-features` for this machine, packs `rtk-plus-<target>.tar.gz` (binary, skill,
+`uninstall.sh`, `LICENSE`, `release.json`) plus `checksums.txt`, tags HEAD, pushes branch and tag
+and creates the GitHub release as latest. `plus/install.sh` downloads from the latest release.
+Running it again with the same tag on another platform (checked out at that tag) adds that
+platform's archive. Tags start with `plus-`, never `v`, so they don't collide with upstream's.
+
 ## Upstream update
 
 ```sh
