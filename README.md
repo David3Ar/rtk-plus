@@ -198,8 +198,8 @@ RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
 
 <!-- install:begin (written by plus/release.sh) -->
 ```sh
-curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/TAG/install.sh
-echo "SHA256  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.3.0.1/install.sh
+echo "b4c67f9622e35fdec226f580e36fb5e225e99cabb59268f2b9e8cf70d1352e7c  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh
 ```
 <!-- install:end -->
 
