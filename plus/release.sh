@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build rtk-plus for this machine and publish it as a GitHub release.
 #
-#   plus/release.sh TAG [--only]     e.g. plus/release.sh plus-v1.3.0.2 --only
+#   plus/release.sh TAG [--only]     e.g. plus/release.sh plus-v1.4.0.1 --only
 #
 # Assets: rtk-plus-<target>.tar.gz (rtk, skill/, uninstall.sh, LICENSE, release.json),
 # install.sh with this release's tag and checksums built in, and checksums.txt.

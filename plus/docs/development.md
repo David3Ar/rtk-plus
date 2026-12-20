@@ -29,7 +29,7 @@ python3 -I plus/compare/compare.py REF_BIN "$PWD/target/release/rtk"
 python3 -I plus/compare/routes.py  REF_BIN "$PWD/target/release/rtk" [--only FAMILY] [--dump DIR]
 ```
 
-- `REF_BIN` is an upstream binary (e.g. from `git worktree add /tmp/up v1.3.0`, built with
+- `REF_BIN` is an upstream binary (e.g. from `git worktree add /tmp/up v1.4.0`, built with
   `--no-default-features`). Give both paths as absolute paths.
 - `compare.py` checks information retention, `routes.py` checks the routes using the cases in
   `route_cases.py`. Fixtures are created under `/tmp/rtk-plus-routes/<case>`.
@@ -60,7 +60,7 @@ python3 -I plus/compare/routes.py  REF_BIN "$PWD/target/release/rtk" [--only FAM
 ## Release
 
 ```sh
-plus/release.sh plus-v1.3.0.2 [--only]
+plus/release.sh plus-v1.4.0.1 [--only]
 ```
 
 Builds `--no-default-features` for this machine (prebuilt only for `aarch64-apple-darwin` so far)

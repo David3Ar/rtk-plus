@@ -7,7 +7,7 @@ in [`filters.md`](filters.md); how to work on it is in [`development.md`](develo
 
 | Topic | Decision |
 |---|---|
-| Base | Upstream `v1.3.0` (remote `upstream`, branch `plus`). Built with `--no-default-features`, so only the Apache-2.0 parts, without the BUSL-1.1 engine. |
+| Base | Upstream `v1.4.0` (remote `upstream`, branch `plus`). Built with `--no-default-features`, so only the Apache-2.0 parts, without the BUSL-1.1 engine. |
 | Layout | The repo root is the upstream source tree. Everything of our own lives in `plus/`: `install.sh`, `uninstall.sh`, `skill/`, `compare/`, `docs/`, `legacy/`. |
 | Filter choice | Per the filter rule below. |
 | Where filters live | Filters with measured evidence are written in Rust, grouped by tool family (`src/cmds/<family>/`). Custom user filters are upstream's TOML filters. |
