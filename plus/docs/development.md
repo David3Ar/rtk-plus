@@ -19,7 +19,7 @@ Use a local build instead of the release (also for platforms without a prebuilt 
 
 ```sh
 cp target/release/rtk ~/.local/bin/rtk
-rtk init -g --auto-patch          # Codex: rtk init -g --codex
+rtk init -g --agent claude --auto-patch   # Codex: rtk init -g --codex
 ```
 
 ## Comparisons

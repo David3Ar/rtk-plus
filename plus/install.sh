@@ -81,7 +81,7 @@ EOF
 
 mkdir -p "$config_dir"
 if [ "$agent" = claude ]; then
-  CLAUDE_CONFIG_DIR="$config_dir" "$bin" init -g --auto-patch </dev/null >/dev/null
+  CLAUDE_CONFIG_DIR="$config_dir" "$bin" init -g --agent claude --auto-patch </dev/null >/dev/null
 else
   CODEX_HOME="$config_dir" "$bin" init -g --codex </dev/null >/dev/null
 fi

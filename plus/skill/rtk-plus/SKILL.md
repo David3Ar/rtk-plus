@@ -23,7 +23,7 @@ output and the fix shown next to the step. Do not change any config without aski
    (`plus/install.sh`) or put its bin directory first on `PATH`.
 2. **Hook configured.**
    - Claude Code: `rtk init --show`. It must show `[ok]` for Hook and settings.json.
-     Fix: `rtk init -g --auto-patch`.
+     Fix: `rtk init -g --agent claude --auto-patch`.
    - Codex: `grep -n "rtk hook codex" "${CODEX_HOME:-$HOME/.codex}/hooks.json"`.
      Fix: `rtk init -g --codex`.
 3. **Hook integrity.** Run `rtk verify`. It must report no integrity failure.
