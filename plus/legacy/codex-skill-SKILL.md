@@ -24,7 +24,7 @@ reference or use a scoped read-only query. An empty summary proves no absence.
 Never rerun a mutation or a test with possible side effects to recover output.
 
 For filter changes, route expansion, upgrades or troubleshooting, read
-[FILTER_CONTRACTS.md](FILTER_CONTRACTS.md); consult
-[FILTER_EXAMPLES.md](FILTER_EXAMPLES.md) when an output format needs explanation.
+[FILTER_CONTRACTS.md](../docs/filter-contracts.md); consult
+[FILTER_EXAMPLES.md](../docs/filter-examples.md) when an output format needs explanation.
 Run `python3 ~/.codex/skills/rtk/scripts/check.py` after integration changes.
 New/changed hook definitions need review in Codex `/hooks`; confirm live routing.

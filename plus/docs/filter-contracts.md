@@ -124,7 +124,7 @@ duration, warning and error stays reconstructible. Dev/preview/watch stay native
 
 Complex shell expressions, unreviewed commands, machine formats and ESLint
 autofix stay native. Eligibility is command-form specific, not approval of every
-subcommand or flag in a tool family. See [SKILL.md](SKILL.md) for operational use.
+subcommand or flag in a tool family. See [SKILL.md](../legacy/codex-skill-SKILL.md) for operational use.
 
 ## Language checks and package-manager wrappers
 
@@ -162,7 +162,7 @@ by design; protection at the encoder boundary resolves the native-text ambiguity
 
 This wave was audited by Luna, implemented by Sol, then cross-verified by Luna.
 Jest/other bundlers, mypy/Pyright, .NET and Swift were not enabled without real
-tool-specific evidence. See the [phase evidence and limits](../.issues/2026-10-31-rtk-language-package-expansion.md).
+tool-specific evidence. See the [phase evidence and limits](history/2026-10-31-rtk-language-package-expansion.md).
 
 ## Yarn, Bun and Poetry wrappers
 
@@ -178,7 +178,7 @@ watch/dev modes stay native. Direct Bun test/check/build commands stay native;
 only the reviewed package-manager forms are enabled. Lifecycle policy remains
 the manager's own: trusted and untrusted Bun installs were tested separately.
 Unique/short install logs can save zero tokens; repeated TypeScript/Ruff paths
-are the demonstrated opportunity. The [audit and verification record](../.issues/2026-11-01-rtk-yarn-bun-poetry.md)
+are the demonstrated opportunity. The [audit and verification record](history/2026-11-01-rtk-yarn-bun-poetry.md)
 states tested versions, exact forms and fixture limitations.
 
 ## Acceptance gate for changes and upgrades
@@ -219,7 +219,7 @@ this host, not three compiler implementations. Linker output was unchanged
 (64 tokens). GCC-shaped diagnostics with/without columns use synthetic
 roundtrip fixtures; a real GCC release, CMake and CTest were unavailable then.
 The C++ source filename includes a temporary directory, so counts vary between
-runs. Frozen streams and adapter hashes are in the [C++ evidence](../.issues/rtk-cpp-2026-10-31/results.json).
+runs. Frozen streams and adapter hashes are in the [C++ evidence](evidence/cpp-2026-10-31/results.json).
 
 Follow-up with Homebrew GNU GCC 16.2.0 and CMake/CTest 4.4.5 (o200k_base):
 
@@ -237,7 +237,7 @@ CTest JSON/GCC SARIF had zero reduction in these fixtures. Every stream passed
 full byte reconstruction. GCC 16 rejects the old JSON diagnostic format; the
 real structured fixture uses SARIF stderr instead. These are frozen synthetic
 outputs with long paths/names and varying temporary paths/timings; they are not
-general savings rates. See [the follow-up evidence](../.issues/2026-10-31-rtk-cmake-ctest-gcc.md).
+general savings rates. See [the follow-up evidence](history/2026-10-31-rtk-cmake-ctest-gcc.md).
 
 Further finite build coverage: GNU Make 3.81, Ninja 1.13.2, Maven 3.10.0,
 Gradle 9.8.2 (Temurin Java 23.0.2), Vite 8.3.1 (Node 26.7.0).
@@ -256,7 +256,7 @@ Frozen fixtures with tiktoken/o200k_base:
 Every stream/status passed full reconstruction. Ordinary success/linker output
 and Vite errors had no reduction; Java test output saved 0–0.49%. These fixtures
 favor repeated long paths and do not establish universal or billed savings.
-The [build-tool evidence](../.issues/2026-10-31-rtk-build-tools.md) records all
+The [build-tool evidence](history/2026-10-31-rtk-build-tools.md) records all
 native/filtered streams, versions and adapter hashes. Gradle needs an approved
 local socket on this sandbox even when its dependency cache is under /tmp.
 
@@ -311,14 +311,14 @@ Use the repaired binary's `gain --format json`, `gain --recalls` and
 
 ## Evidence and maintenance
 
-- [Broad audit and reproductions](../.issues/2026-10-31-rtk-command-audit.md)
-- [Initial source repairs](../.issues/2026-10-31-rtk-filter-repairs.md)
-- [Live routing and tokenizer method](../.issues/2026-10-31-rtk-live-token-measurement.md)
-- [Further compression and Git/rg evidence](../.issues/2026-10-31-rtk-second-compression.md)
-- [C++ routes, live checks and limits](../.issues/2026-10-31-rtk-cpp.md)
-- [CMake/CTest and real GCC](../.issues/2026-10-31-rtk-cmake-ctest-gcc.md)
-- [make/Ninja, Java builds and Vite](../.issues/2026-10-31-rtk-build-tools.md)
-- [Luna/Sol language and package-manager expansion](../.issues/2026-10-31-rtk-language-package-expansion.md)
+- [Broad audit and reproductions](history/2026-10-31-rtk-command-audit.md)
+- [Initial source repairs](history/2026-10-31-rtk-filter-repairs.md)
+- [Live routing and tokenizer method](history/2026-10-31-rtk-live-token-measurement.md)
+- [Further compression and Git/rg evidence](history/2026-10-31-rtk-second-compression.md)
+- [C++ routes, live checks and limits](history/2026-10-31-rtk-cpp.md)
+- [CMake/CTest and real GCC](history/2026-10-31-rtk-cmake-ctest-gcc.md)
+- [make/Ninja, Java builds and Vite](history/2026-10-31-rtk-build-tools.md)
+- [Luna/Sol language and package-manager expansion](history/2026-10-31-rtk-language-package-expansion.md)
 
 Run the relevant module regressions, local `scripts/test_*.py` tests and
 `scripts/check.py` for executable changes. Use `scripts/measure_tokens.py` for

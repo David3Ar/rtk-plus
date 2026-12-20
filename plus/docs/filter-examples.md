@@ -20,7 +20,7 @@ test_pass.py::test_identity_01 PASSED                                    [  6%]
 test_pass.py::test_identity_02 PASSED                                    [ 10%]
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/pytest-pass.native.stdout)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/pytest-pass.native.stdout)
 
 After — the corresponding header and records:
 
@@ -31,7 +31,7 @@ test_pass.py:: PASSED
   test_identity_02 [10%]
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/pytest-pass.filtered.stdout)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/pytest-pass.filtered.stdout)
 
 `test_pass.py::` plus each suffix reconstructs the full test ID. PASSED applies
 to every record in this consecutive group. Order and percentages remain explicit.
@@ -49,7 +49,7 @@ Before — path and first three diagnostics:
    3:1  error  'missingAmount' is not defined  no-undef
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/eslint-repeated.native.stdout)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/eslint-repeated.native.stdout)
 
 After — shared definition, path and first three locations:
 
@@ -63,7 +63,7 @@ Diagnostics:
   3:1 @1
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/eslint-repeated.filtered.stdout)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/eslint-repeated.filtered.stdout)
 
 Each `@1` means the complete error/rule/message definition above it; no location
 is dropped. The full output lists all 40. The period in the definition comes
@@ -82,7 +82,7 @@ A  long_directory/another_directory/file_1.txt
 A  long_directory/another_directory/file_10.txt
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/git.native)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/git.native)
 
 After — dictionary and corresponding records:
 
@@ -94,7 +94,7 @@ A  @0:file_1.txt
 A  @0:file_10.txt
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/git.filtered)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/git.filtered)
 
 `A  ` remains the Git status. Substitute the defined prefix for `@0:` to
 recover each complete original line. All 30 records remain in order.
@@ -111,7 +111,7 @@ Before — three hits in the first file:
 ./long_directory/another_directory/file_16.txt:3:match marker
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/rg.native)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/rg.native)
 
 After — header and first dictionary definition:
 
@@ -128,7 +128,7 @@ The corresponding three records (other dictionary definitions occur before them)
 @0:3:match marker
 ```
 
-[Full recorded output](../.issues/rtk-repairs-2026-10-31/second-pass/rg.filtered)
+[Full recorded output](evidence/repairs-2026-10-31/second-pass/rg.filtered)
 
 The prefix includes its colon. Expanding `@0:` preserves the filename, line
 number and entire matching text. All 90 matches remain. Both Git and rg
@@ -158,8 +158,8 @@ RTK-PREFIX-v1 cpp (expand @N: at line start; other lines unchanged)
       |                  ^~~~~~~~~
 ```
 
-[Full native stderr](../.issues/rtk-cpp-2026-10-31/clang++-errors.native.stderr) /
-[full filtered stderr](../.issues/rtk-cpp-2026-10-31/clang++-errors.filtered.stderr).
+[Full native stderr](evidence/cpp-2026-10-31/clang++-errors.native.stderr) /
+[full filtered stderr](evidence/cpp-2026-10-31/clang++-errors.filtered.stderr).
 Replace `@0:` at the start of each reference line with the defined prefix;
 all other lines are literal. `expand()` reconstructs both streams exactly.
 The adapter preserves failure status 1 and does not merge stderr into stdout.
@@ -187,8 +187,8 @@ RTK-CTEST-v1 (Start @next = the following result's complete test name)
 Only an immediately matching number/name pair can share the name. All result
 text and spacing remain; expanding @next reconstructs the original Start line.
 Interleaved/verbose output stays literal unless a matching adjacent pair exists.
-[Full native stdout](../.issues/rtk-cmake-gcc-2026-10-31/cmake/ctest-pass.native.stdout) /
-[full filtered stdout](../.issues/rtk-cmake-gcc-2026-10-31/cmake/ctest-pass.filtered.stdout).
+[Full native stdout](evidence/cmake-gcc-2026-10-31/cmake/ctest-pass.native.stdout) /
+[full filtered stdout](evidence/cmake-gcc-2026-10-31/cmake/ctest-pass.filtered.stdout).
 
 ## Deliberately unchanged information
 

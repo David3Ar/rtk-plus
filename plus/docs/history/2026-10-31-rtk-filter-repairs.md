@@ -74,8 +74,8 @@ mit fünf Diagnose-Fixtures sowie Skill-Metadatenprüfung.
 - Patch: `rtk/patches/v1.0.1-information-preservation.patch`.
 - Build: `sh rtk/scripts/build-local.sh`; prüft den gepinnten Commit und baut
   ohne optionale Engine. Patch-Anwendbarkeit auf sauberem Quellstand geprüft.
-- Vergleiche: [verify.py](rtk-repairs-2026-10-31/verify.py),
-  [Rohresultate](rtk-repairs-2026-10-31/verification.json).
+- Vergleiche: [verify.py](../evidence/repairs-2026-10-31/verify.py),
+  [Rohresultate](../evidence/repairs-2026-10-31/verification.json).
   Der Vergleich benötigt die temporären Fixtures aus den dauerhaften Runnern
   des vorigen [Audits](2026-10-31-rtk-command-audit.md).
 - Java, C, weitere CLI-Werkzeuge und noch ungeprüfte Formatter bleiben nativ;

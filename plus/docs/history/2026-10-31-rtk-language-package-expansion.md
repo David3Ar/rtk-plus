@@ -86,19 +86,19 @@ All phase JSONs contain full frozen streams (text or base64), versions and statu
 Recorded verifier scripts capture the experiment procedure and retain their
 original temporary paths; maintained reproduction/smoke checks are the scripts
 under rtk/scripts. Artifact hashes, final source hashes
-and final frozen comparisons are in [manifest.json](rtk-language-package-2026-10-31/manifest.json).
+and final frozen comparisons are in [manifest.json](../evidence/language-package-2026-10-31/manifest.json).
 
-- Luna audits: [native](rtk-language-package-2026-10-31/audit-native.json),
-  [JS](rtk-language-package-2026-10-31/audit-js.json),
-  [packages](rtk-language-package-2026-10-31/audit-packages.json).
-- Sol outputs: [native](rtk-language-package-2026-10-31/sol-native.json),
-  [JS](rtk-language-package-2026-10-31/sol-js.json),
-  [packages](rtk-language-package-2026-10-31/sol-packages.json).
-- Luna verification: [native](rtk-language-package-2026-10-31/verify-native.json),
-  [JS](rtk-language-package-2026-10-31/verify-js.json),
-  [legacy](rtk-language-package-2026-10-31/verify-legacy.json),
-  [CTest](rtk-language-package-2026-10-31/verify-ctest.json),
-  [packages](rtk-language-package-2026-10-31/verify-packages.json).
+- Luna audits: [native](../evidence/language-package-2026-10-31/audit-native.json),
+  [JS](../evidence/language-package-2026-10-31/audit-js.json),
+  [packages](../evidence/language-package-2026-10-31/audit-packages.json).
+- Sol outputs: [native](../evidence/language-package-2026-10-31/sol-native.json),
+  [JS](../evidence/language-package-2026-10-31/sol-js.json),
+  [packages](../evidence/language-package-2026-10-31/sol-packages.json).
+- Luna verification: [native](../evidence/language-package-2026-10-31/verify-native.json),
+  [JS](../evidence/language-package-2026-10-31/verify-js.json),
+  [legacy](../evidence/language-package-2026-10-31/verify-legacy.json),
+  [CTest](../evidence/language-package-2026-10-31/verify-ctest.json),
+  [packages](../evidence/language-package-2026-10-31/verify-packages.json).
 
 ## Example measurements and limits
 

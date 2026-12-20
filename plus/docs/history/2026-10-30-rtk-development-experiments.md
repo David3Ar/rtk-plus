@@ -46,7 +46,7 @@ Empfehlung: spezielle Testfilter nutzen; Node-TAP nicht generisch filtern; ESLin
 
 ## Artefakte
 
-- Messdaten: [results.json](rtk-experiments-2026-10-30/results.json)
-- Recall-Prüfung: [recovery.json](rtk-experiments-2026-10-30/recovery.json)
+- Messdaten: [results.json](../evidence/experiments-2026-10-30/results.json)
+- Recall-Prüfung: [recovery.json](../evidence/experiments-2026-10-30/recovery.json)
 - Temporäre Fixtures, Skripte und vollständige synthetische Logs: `/tmp/rtk-dev-experiments/` (nicht dauerhaft garantiert).
 - Bestehende RTK-Konfiguration und Dashboard nicht verändert. Automatische Hook-Aktivierung im Desktop wurde durch diese expliziten Wrapper-Tests nicht geprüft.

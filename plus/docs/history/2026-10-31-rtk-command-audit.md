@@ -101,15 +101,15 @@ Audits und kann parallele Chats enthalten. Es wurde kein Reset ausgelöst.
 
 ## Nachweise und Reproduktion
 
-- [Shell](rtk-audit-2026-10-31/shell/findings.md)
-- [JS/TS](rtk-audit-2026-10-31/js/findings.md)
-- [Sprachen/Compiler](rtk-audit-2026-10-31/languages/findings.md)
-- [Java/C/C++](rtk-audit-2026-10-31/native/findings.md)
-- [CLI](rtk-audit-2026-10-31/cli/findings.md)
-- [Sol: Informationsregeln](rtk-audit-2026-10-31/information-fixes.md)
-- [Sol: wc und Dateinamen](rtk-audit-2026-10-31/shell/fix.md)
-- [Sol: Diagnose-Regressionsprüfungen](rtk-audit-2026-10-31/diagnostic-fixes.md)
-- [Sol: Go-Umgebung](rtk-audit-2026-10-31/languages/go-followup.md)
+- [Shell](../evidence/audit-2026-10-31/shell/findings.md)
+- [JS/TS](../evidence/audit-2026-10-31/js/findings.md)
+- [Sprachen/Compiler](../evidence/audit-2026-10-31/languages/findings.md)
+- [Java/C/C++](../evidence/audit-2026-10-31/native/findings.md)
+- [CLI](../evidence/audit-2026-10-31/cli/findings.md)
+- [Sol: Informationsregeln](../evidence/audit-2026-10-31/information-fixes.md)
+- [Sol: wc und Dateinamen](../evidence/audit-2026-10-31/shell/fix.md)
+- [Sol: Diagnose-Regressionsprüfungen](../evidence/audit-2026-10-31/diagnostic-fixes.md)
+- [Sol: Go-Umgebung](../evidence/audit-2026-10-31/languages/go-followup.md)
 
 Jeder Suite-Ordner enthält results.json und einen reproduzierbaren Runner.
 Temporäre Fixtures liegen unter `/tmp/rtk-luna-*`; dauerhafte Nachweise liegen

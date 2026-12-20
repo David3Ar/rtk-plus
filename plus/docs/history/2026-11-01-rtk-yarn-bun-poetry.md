@@ -92,7 +92,7 @@ Short install/test output often saved zero. Direct Bun test/check/build,
 machine reporters, unreviewed flags and operations remain native. No universal
 coverage of future versions, plugins or reporters is claimed.
 
-[Archived phase evidence and final-report index](rtk-yarn-bun-poetry-2026-11-01/README.md).
+[Archived phase evidence and final-report index](../evidence/yarn-bun-poetry-2026-11-01/README.md).
 
 
 The final maintained replay helper also rejects a raw bypass explicitly. Its new

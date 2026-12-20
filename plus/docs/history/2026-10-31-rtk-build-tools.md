@@ -61,9 +61,9 @@ Dependency caches are isolated at /tmp/rtk-java-deps for subsequent checks.
 ## Frozen evidence and measurement
 
 Full stream strings, versions, statuses, token counts and final adapter hashes:
-[make/Ninja](rtk-build-tools-2026-10-31/make-ninja.json),
-[Maven/Gradle](rtk-build-tools-2026-10-31/java.json),
-[Vite](rtk-build-tools-2026-10-31/vite.json).
+[make/Ninja](../evidence/build-tools-2026-10-31/make-ninja.json),
+[Maven/Gradle](../evidence/build-tools-2026-10-31/java.json),
+[Vite](../evidence/build-tools-2026-10-31/vite.json).
 
 With tiktoken0.14.0 / o200k_base, stdout+stderr combined:
 

@@ -49,8 +49,8 @@ Run regressions, frozen-stream checks/measurements and ordinary live calls.
 
 ## Frozen evidence and token measurements
 
-[CMake/CTest results and final adapter hashes](rtk-cmake-gcc-2026-10-31/cmake/results.json)
-and [real GCC results](rtk-cmake-gcc-2026-10-31/gcc/results.json) retain full
+[CMake/CTest results and final adapter hashes](../evidence/cmake-gcc-2026-10-31/cmake/results.json)
+and [real GCC results](../evidence/cmake-gcc-2026-10-31/gcc/results.json) retain full
 native/filtered nonempty streams alongside their JSON. Empty streams are
 listed explicitly in each result file. Final adapters reproduced every frozen
 filtered stream identically and reconstructed every native byte.

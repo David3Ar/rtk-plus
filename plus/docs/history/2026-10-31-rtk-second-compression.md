@@ -4,7 +4,7 @@ Status: Abgeschlossen; geprüfter Release installiert, Git/rg live bestätigt
 Datum: 2026-10-31
 
 Nachtrag: Erkenntnisse, Reparaturen, Messgrenzen und Abnahmekriterien sind im
-[Filterverträge und Erkenntnisse](../rtk/FILTER_CONTRACTS.md) dauerhaft im Skill festgehalten.
+[Filterverträge und Erkenntnisse](../filter-contracts.md) dauerhaft im Skill festgehalten.
 Der Skill verweist bei Änderungen und Erweiterungen darauf.
 
 ## Umsetzung
@@ -55,7 +55,7 @@ Git und rg wurden in dieser Session zusätzlich ohne Wrapper-Präfix live auf de
 synthetischen /tmp/rtk-prefix-live-Fixture ausgeführt; die Wörterbuchdarstellung
 kam tatsächlich über den Hook zurück. Keine Projekte des Nutzers ausgeführt.
 
-Nachweise: [Rohdaten](rtk-repairs-2026-10-31/second-pass/).
+Nachweise: [Rohdaten](../evidence/repairs-2026-10-31/second-pass/).
 Source-Patch bleibt auf demselben Upstream-Commit reproduzierbar; Anwendbarkeit
 auf sauberem Upstream geprüft. Homebrew bleibt separat. Dokumentierte globale
 Summenzähler werden nicht als Session-Ersparnis ausgegeben.

@@ -12,7 +12,7 @@ wc mit Σ-Summe, ESLint mit vollständigen kompakten Diagnosen, Cargo mit PASS-Z
 pytest mit kompakter Ergebniszeile, TAP ohne doppelte erfolgreiche Subtest-Header.
 Die letzte TAP-Fehlerüberschrift und vollständige Assertion blieben erhalten.
 Exitcodes waren 0/1 wie erwartet. Die tatsächlichen Tool-Rückgaben stehen in
-[live-probes.json](rtk-repairs-2026-10-31/live-probes.json).
+[live-probes.json](../evidence/repairs-2026-10-31/live-probes.json).
 Dieser Nachweis beruht auf Ausführung, nicht nur Konfiguration oder Standalone-Hook.
 Keine Trust-Dateien bearbeitet und kein Trust-Bypass verwendet.
 
@@ -75,7 +75,7 @@ Reproduktion: tiktoken in einer isolierten Umgebung installieren, pytest/cargo/
 node/eslint im PATH bereitstellen, dann
 `python rtk/scripts/measure_tokens.py /tmp/rtk-live-token-measure`.
 Der Ausgabepfad beeinflusst die absoluten Tokenzahlen. Der Build-Hash und die
-benannten Encodings sind in [tokens.json](rtk-repairs-2026-10-31/token-measurement/tokens.json)
+benannten Encodings sind in [tokens.json](../evidence/repairs-2026-10-31/token-measurement/tokens.json)
 festgehalten; benachbarte Dateien enthalten vollständige native/gefilterte Streams.
 
 Offizielle Grundlage zur Tool-Abdeckung: [OpenAI Hooks](https://learn.chatgpt.com/docs/hooks)
