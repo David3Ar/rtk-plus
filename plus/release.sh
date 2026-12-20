@@ -29,7 +29,9 @@ if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1 || git rev-parse -q 
 fi
 
 target=$(rustc -vV | sed -n 's/^host: //p')
-cargo build --locked --release --no-default-features -p rtk --bin rtk
+# No telemetry endpoint: the binary must never send (plus/docs/rules.md).
+env -u RTK_TELEMETRY_URL -u RTK_TELEMETRY_TOKEN \
+  cargo build --locked --release --no-default-features -p rtk --bin rtk
 version=$(target/release/rtk --version | awk '{print $2}')
 commit=$(git rev-parse --short HEAD)
 

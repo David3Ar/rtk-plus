@@ -35,7 +35,8 @@ sequenceDiagram
 > **Staging fork.** Filter changes are measured here and proposed upstream as pull requests.
 > Whether upstream takes them is open; for changes it takes, this fork is no longer needed.
 > rtk-plus changes filters only: its earlier hook changes were removed, so hooks,
-> `rtk init` and custom filters are upstream RTK, unchanged.
+> `rtk init` and custom filters are upstream RTK, unchanged. Exception: rtk-plus sends no
+> telemetry; its builds contain no endpoint, so `rtk init` asks for no consent.
 >
 > The repo is upstream's tree plus the commits on branch `plus`; additions live in `plus/`.
 > Docs: [rules](plus/docs/rules.md) (how filters are chosen and measured),

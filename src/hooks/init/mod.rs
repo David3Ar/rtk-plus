@@ -1826,10 +1826,16 @@ fn read_consent_answer(
 }
 
 pub fn ask_telemetry_consent(dry_run: bool) -> Result<()> {
-    if dry_run {
+    if !consent_asked(dry_run, crate::core::telemetry::endpoint_url()) {
         return Ok(());
     }
     prompt_telemetry_consent()
+}
+
+/// rtk-plus: a build without a compiled-in endpoint can never send, so it
+/// never asks. rtk-plus release builds compile in none.
+fn consent_asked(dry_run: bool, endpoint: Option<&str>) -> bool {
+    !dry_run && endpoint.is_some()
 }
 
 fn prompt_telemetry_consent() -> Result<()> {
@@ -4203,6 +4209,14 @@ level = "high"
             .status()
             .expect("run chmod");
         assert!(status.success(), "chmod {args:?} failed");
+    }
+
+    #[test]
+    fn test_a_build_without_an_endpoint_never_asks_for_consent() {
+        let endpoint = Some("https://collector.example");
+        assert!(!consent_asked(false, None));
+        assert!(!consent_asked(true, endpoint));
+        assert!(consent_asked(false, endpoint));
     }
 
     #[test]
