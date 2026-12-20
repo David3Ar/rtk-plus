@@ -33,6 +33,9 @@ codec in `src/core/prefix_codec/`, with `run.rs` as the run helper with signal r
 | Gradle without a test run, `tsc`, `deno check`, `go build`/`go vet`, `ruff check --output-format concise` | respective upstream handlers |
 | `run build`/`run lint` with npm/pnpm/yarn/bun, `pnpm build`/`pnpm lint`, `pnpm exec tsc`, `poetry run`/`uv run` with ruff | `plus_verbatim_route` in `lib.rs`, before clap |
 
+`git status` output stays native as a whole when one line is no plain record: the `##` branch line
+(so `-sb` always), a rename, a quoted name or a file at the repository root.
+
 `npm/pnpm run lint` deliberately runs through the script: upstream sends `npm run lint` to `rtk lint`,
 which starts eslint instead of the script (measured with a ruff script: exit 2 instead of 1, diagnostics gone).
 
