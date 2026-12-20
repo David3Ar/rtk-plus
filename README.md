@@ -13,7 +13,8 @@ compressed losslessly.
 > [!NOTE]
 > **Staging fork.** Every change is measured here and proposed to RTK as a pull request; once RTK
 > takes it, rtk-plus drops it. rtk-plus changes filters and their routing only: hooks, `rtk init`
-> and custom filters are RTK's, except that rtk-plus sends no telemetry and asks for no consent.
+> and custom filters are RTK's, except that rtk-plus sends no telemetry, so `rtk init` doesn't
+> ask about it.
 
 ## Install
 
