@@ -1,0 +1,53 @@
+[filters.tea]
+description = "rtk-plus: Gitea CLI (tea) views without layout padding"
+# tea renders details as markdown (a 2-column margin, every line padded to 78
+# columns, links wrapped in OSC 8 escapes whose target is also printed as text)
+# and lists as box-drawn tables with padded cells. Only that layout goes: the
+# margin, trailing padding, the link escapes, border lines and cell padding.
+# Text, line breaks and relative indentation stay. Help, `--output` formats and
+# subcommands outside the views below (api, clone, actions, admin) stay native.
+match_command = "^tea\\s+(?:issues?|i|pulls?|pr|labels?|milestones?|ms|releases?|r|repos?|organizations?|org|branch(?:es)?|b|comments?|c|notifications?|n|times?|t|logins?|whoami)(?:\\s|$)"
+exclude_command = "\\s(?:-h|--help|help|-o|--output)(?:[\\s=]|$)|\\s-o\\S"
+strip_ansi = true
+replace = [
+  { pattern = '\x1b\]8;[^\x07\x1b]*(?:\x07|\x1b\\)', replacement = "" },
+  { pattern = '\s+$', replacement = "" },
+  { pattern = '^  ', replacement = "" },
+  { pattern = ' {2,}│', replacement = " │" },
+  { pattern = '│ {2,}', replacement = "│ " },
+]
+strip_lines_matching = [
+  "^[┌├└][─┬┼┴┐┤┘]*$",
+]
+
+[[tests.tea]]
+name = "markdown view loses margin, padding and link escapes, keeps the link targets"
+input = """
+  # #7 chore: add health checks (open)                                        
+                                                                              
+  @alex.example created 2026-11-02 09:15                                      
+                                                                              
+    healthcheck:                                                              
+      interval: 10s                                                           
+                                                                              
+  See the \u001b]8;id=1;https://docs.example/hc\u0007reference\u001b]8;;\u0007                                                  
+  \u001b]8;id=1;https://docs.example/hc\u0007https://docs.example/hc\u001b]8;;\u0007 for the options.                            
+"""
+expected = "# #7 chore: add health checks (open)\n\n@alex.example created 2026-11-02 09:15\n\n  healthcheck:\n    interval: 10s\n\nSee the reference\nhttps://docs.example/hc for the options."
+
+[[tests.tea]]
+name = "table loses borders and cell padding"
+input = """
+┌───────┬──────────────────┬──────────┐
+│ INDEX │      TITLE       │  LABELS  │
+├───────┼──────────────────┼──────────┤
+│ 12    │ fix: retry  it   │ Kind/Bug │
+│ 9     │ test: open       │          │
+└───────┴──────────────────┴──────────┘
+"""
+expected = "│ INDEX │ TITLE │ LABELS │\n│ 12 │ fix: retry  it │ Kind/Bug │\n│ 9 │ test: open │ │"
+
+[[tests.tea]]
+name = "empty input passes through"
+input = ""
+expected = ""
