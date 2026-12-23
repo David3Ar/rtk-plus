@@ -14,6 +14,12 @@
 set -eu
 
 die() { echo "error: $*" >&2; exit 1; }
+# SHA-256 of a file. Linux has sha256sum (coreutils); shasum comes with Perl, which minimal
+# systems lack. macOS always has shasum.
+sha256() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1"; else shasum -a 256 "$1"; fi \
+    | awk '{print $1}'
+}
 
 gh_repo="${RTK_PLUS_REPO:-David3Ar/rtk-plus}"
 # Set by plus/release.sh in the copy attached to a release: that release's tag and checksums,
@@ -33,6 +39,8 @@ meta_dir="$HOME/.local/share/rtk-plus"
 
 case "$(uname -s)-$(uname -m)" in
   Darwin-arm64) target=aarch64-apple-darwin ;;
+  Linux-x86_64) target=x86_64-unknown-linux-musl ;;
+  Linux-aarch64 | Linux-arm64) target=aarch64-unknown-linux-musl ;;
   *) die "no prebuilt binary for $(uname -s) $(uname -m); build from source: see README" ;;
 esac
 
@@ -55,7 +63,7 @@ else
 fi
 curl -fsSL "$base/$asset" -o "$work/$asset"
 expected=$(awk -v a="$asset" '$2 == a {print $1}' "$work/checksums.txt")
-[ -n "$expected" ] && [ "$(shasum -a 256 "$work/$asset" | awk '{print $1}')" = "$expected" ] \
+[ -n "$expected" ] && [ "$(sha256 "$work/$asset")" = "$expected" ] \
   || die "checksum mismatch for $asset; nothing installed"
 if tar -tzf "$work/$asset" | grep -Eq '(^/|(^|/)\.\.(/|$))'; then die "unsafe paths in $asset"; fi
 tar -xzf "$work/$asset" -C "$work"
@@ -74,7 +82,7 @@ cat > "$meta_dir/build.json" <<EOF
   "version": "$("$bin" --version | awk '{print $2}')",
   "commit": "$(sed -n 's/^ *"commit": "\(.*\)",*$/\1/p' "$pkg/release.json")",
   "binary": "$bin",
-  "binary_sha256": "$(shasum -a 256 "$bin" | awk '{print $1}')",
+  "binary_sha256": "$(sha256 "$bin")",
   "installed_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 }
 EOF
