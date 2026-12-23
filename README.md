@@ -20,8 +20,8 @@ compressed losslessly.
 
 <!-- install:begin (written by plus/release.sh) -->
 ```sh
-curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.1/install.sh
-echo "6c6c37d5e60d6c8c72cda43cd07bd871ef86d09a70c3d1fec0df82460e610ab2  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.2/install.sh
+echo "3e4731c7129d197b5bb1be74d59f86fcc724a62973124787554c327ff4fb73b3  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=claude sh /tmp/rtk-plus-install.sh
 ```
 <!-- install:end -->
 
