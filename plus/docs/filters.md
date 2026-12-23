@@ -67,5 +67,7 @@ Unmeasured and therefore left to upstream: `tree`, `typecheck` scripts, pytest b
   A redirect of stderr alone (`2>/dev/null`, `2>&1`, `2>>err.log`) keeps the route: stdout still
   reaches the agent.
 - `uv run` and `pnpm exec` keep the upstream rewrite of the inner tool.
+- A ruff given by path (`.venv/bin/ruff check .`) runs as typed through `rtk run --filter ruff`
+  and gets bare ruff's routes: `rtk ruff` would start the ruff on PATH, another version or none.
 - Adjusted upstream tests, each with a reason in the test: `vitest run` is tested with
   `--bail 1`; `npm/pnpm run lint`, `pnpm lint` and `pnpm build` go through the lossless route.

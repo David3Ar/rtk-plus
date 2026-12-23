@@ -5,9 +5,9 @@
 //! ruff filters.
 
 use crate::core::prefix_codec::run::run_exact;
-use crate::core::utils::resolved_command;
 use anyhow::Result;
 use regex::Regex;
+use std::process::Command;
 use std::sync::LazyLock;
 
 pub const KIND: &str = "ruff";
@@ -76,9 +76,9 @@ pub fn eligible(args: &[String]) -> bool {
     concise
 }
 
-/// Run an eligible command through the codec; `args` is the ruff argv.
-pub fn run(args: &[String], display: &str, verbose: u8) -> Result<i32> {
-    let mut cmd = resolved_command("ruff");
+/// Run an eligible command through the codec; `cmd` is the ruff program and
+/// `args` its argv.
+pub fn run(mut cmd: Command, args: &[String], display: &str, verbose: u8) -> Result<i32> {
     cmd.args(args);
     if verbose > 0 {
         eprintln!("Running: ruff {display}");

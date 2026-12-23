@@ -2469,6 +2469,9 @@ fn rewrite_command_part(rule: &RtkRule, cmd_part: &str) -> Option<String> {
         // Keep the shell's spelling, quotes and expansions in the argument tail.
         return Some(format!("rtk run --filter pytest -- {cmd_part}"));
     }
+    if rule.rtk_cmd == "rtk ruff" && is_pathed_ruff(cmd_part) {
+        return Some(format!("rtk run --filter ruff -- {cmd_part}"));
+    }
     if rule.rtk_cmd == "rtk cargo"
         && cmd_part
             .strip_prefix("cargo")
@@ -2661,6 +2664,20 @@ fn is_pathed_pytest(cmd: &str) -> bool {
 /// The canonical `pytest …` form of a pathed pytest command, for classification
 /// and exclusions; `None` when `cmd` is not one.
 fn pathed_pytest_tool_form(cmd: &str) -> Option<String> {
+    pathed_tool_form(cmd, "pytest")
+}
+
+/// rtk-plus: a literal path to a ruff executable (`.venv/bin/ruff`), run as
+/// typed like a pathed pytest: `rtk ruff` would run the ruff on PATH, which
+/// may be another version or missing.
+fn is_pathed_ruff(cmd: &str) -> bool {
+    pathed_tool_form(cmd, "ruff").is_some()
+}
+
+/// The canonical `<tool> …` form of a command whose program is a literal path
+/// to `tool` (the directory may be a variable, the file name may not); `None`
+/// when `cmd` is not one.
+fn pathed_tool_form(cmd: &str, tool: &str) -> Option<String> {
     let (words, spans) = words_and_spans(cmd);
     let first = *words.first()?;
     if has_expansion(program_file_name(first)) {
@@ -2670,10 +2687,10 @@ fn pathed_pytest_tool_form(cmd: &str) -> Option<String> {
     let [program] = argv.as_slice() else {
         return None;
     };
-    if !program.contains('/') || Path::new(program).file_name()?.to_str()? != "pytest" {
+    if !program.contains('/') || Path::new(program).file_name()?.to_str()? != tool {
         return None;
     }
-    Some(format!("pytest{}", &cmd[spans[0] + first.len()..]))
+    Some(format!("{tool}{}", &cmd[spans[0] + first.len()..]))
 }
 
 /// rtk-plus: the file-name part of a program word as typed (`$VENV/bin/pytest`
@@ -9633,6 +9650,46 @@ mod tests {
             rewrite_command_no_prefixes("python3 -m pytest tests/", &[]),
             Some("rtk run --filter pytest -- python3 -m pytest tests/".into())
         );
+    }
+
+    /// rtk-plus: a pathed ruff runs as typed, through `rtk ruff`'s routes
+    /// (2026-12-23).
+    #[test]
+    fn plus_pathed_ruff_runs_as_typed() {
+        for cmd in [
+            ".venv/bin/ruff check .",
+            "/opt/venv/bin/ruff check --fix src",
+            "../../.venv/bin/ruff format --line-length 80 tests",
+            "$VENV/bin/ruff check --output-format concise .",
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(cmd, &[]),
+                Some(format!("rtk run --filter ruff -- {cmd}")),
+                "{cmd}"
+            );
+            assert_eq!(rewrite_command_no_prefixes(cmd, &["ruff".into()]), None);
+        }
+        assert_eq!(
+            rewrite_command_no_prefixes(".venv/bin/ruff check . 2>&1", &[]),
+            Some("rtk run --filter ruff -- .venv/bin/ruff check . 2>&1".into())
+        );
+        // Bare ruff keeps the `rtk ruff` handler; a variable file name could be anything.
+        assert_eq!(
+            rewrite_command_no_prefixes("ruff check .", &[]),
+            Some("rtk ruff check .".into())
+        );
+        // A pipe treats it as it treats bare ruff.
+        assert_eq!(
+            rewrite_command_no_prefixes(".venv/bin/ruff check . | head", &[]).is_some(),
+            rewrite_command_no_prefixes("ruff check . | head", &[]).is_some()
+        );
+        for cmd in ["$RUFF check .", ".venv/bin/ruff-lsp check"] {
+            assert!(
+                !rewrite_command_no_prefixes(cmd, &[])
+                    .is_some_and(|r| r.starts_with("rtk run --filter ruff")),
+                "{cmd}"
+            );
+        }
     }
 
     #[test]

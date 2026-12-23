@@ -21,6 +21,9 @@
   stderr handling still apply, so this is not byte-for-byte output passthrough.
 - Interpreter flags before `-m` and dynamic interpreter names are outside this
   rewrite's scope. Bare `pytest` retains its existing `rtk pytest` behavior.
+- A ruff given by path (`.venv/bin/ruff`) is rewritten to
+  `rtk run --filter ruff -- <original invocation>`: the typed executable runs
+  with the same report flags and filters as `rtk ruff`.
 - `python3 -m mypy` is rewritten by the hook registry to `rtk mypy`.
 
 ## Cross-command

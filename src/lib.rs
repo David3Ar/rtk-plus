@@ -812,7 +812,12 @@ enum Commands {
     /// Execute argv directly, or a command string through an explicit shell
     Run {
         /// Filter direct-command stdout without changing the program or its arguments
-        #[arg(long, value_parser = ["pytest"], conflicts_with = "command", requires = "args")]
+        #[arg(
+            long,
+            value_parser = ["pytest", "ruff"],
+            conflicts_with = "command",
+            requires = "args"
+        )]
         filter: Option<String>,
         /// Command string to execute through a shell
         #[arg(short = 'c', long = "command", conflicts_with = "args")]
@@ -3882,12 +3887,15 @@ fn run_cli() -> Result<i32> {
                         core::shell::program_name(&[], shell.as_deref()).to_string(),
                     ),
                     None => {
-                        let launch = if filter.is_some() {
+                        let launch = if let Some(filter) = filter.as_deref() {
                             use crate::core::utils::ChildArgExt;
                             // Resolving this path first can change Python's
                             // sys.executable, even within the same venv.
                             let mut prepared = std::process::Command::new(&args[0]);
-                            prepared.child_args(pytest_cmd::original_args(&args));
+                            // ruff_cmd adds its report flags to the typed arguments.
+                            if filter == "pytest" {
+                                prepared.child_args(pytest_cmd::original_args(&args));
+                            }
                             core::shell::Launch::Ready(prepared)
                         } else {
                             core::shell::direct_command(&args)
@@ -3902,13 +3910,16 @@ fn run_cli() -> Result<i32> {
                 };
                 match launch {
                     core::shell::Launch::Ready(mut prepared) => {
-                        let result = if filter.is_some() {
-                            pytest_cmd::run_original(prepared, &args)
-                        } else {
-                            prepared
+                        let result = match filter.as_deref() {
+                            Some("pytest") => pytest_cmd::run_original(prepared, &args),
+                            Some("ruff") => {
+                                ruff_cmd::run_original(prepared, &args[1..], cli.verbose)
+                            }
+                            Some(other) => Err(anyhow::anyhow!("unknown run filter: {other}")),
+                            None => prepared
                                 .status()
                                 .map(|status| core::utils::exit_code_from_status(&status, "run"))
-                                .with_context(|| format!("Failed to execute {description}"))
+                                .with_context(|| format!("Failed to execute {description}")),
                         };
                         match result {
                             Ok(code) => code,

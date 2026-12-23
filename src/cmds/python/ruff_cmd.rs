@@ -13,6 +13,7 @@ use crate::core::utils::{resolved_command, truncate};
 use anyhow::Result;
 use serde::Deserialize;
 use std::collections::{HashMap, HashSet};
+use std::process::Command;
 
 /// A tool with a list like this also belongs in `core::tracking::SUBCOMMAND_ROUTERS`,
 /// which keeps the subcommand in its telemetry label.
@@ -54,14 +55,27 @@ struct RuffDiagnostic {
 }
 
 pub fn run(args: &[String], verbose: u8) -> Result<i32> {
-    let args = &args_utils::restore_double_dash(args);
+    run_program(
+        resolved_command("ruff"),
+        &args_utils::restore_double_dash(args),
+        verbose,
+    )
+}
+
+/// rtk-plus: `rtk run --filter ruff -- <program> <args>`. `cmd` runs the
+/// typed ruff (a venv's `.venv/bin/ruff`) instead of the one on PATH, through
+/// the same routes as `rtk ruff`. `args` follow `rtk run`'s own `--`, so none
+/// of their `--` is missing.
+pub fn run_original(cmd: Command, args: &[String], verbose: u8) -> Result<i32> {
+    run_program(cmd, args, verbose)
+}
+
+fn run_program(mut cmd: Command, args: &[String], verbose: u8) -> Result<i32> {
     if super::ruff_exact::eligible(args) {
-        return super::ruff_exact::run(args, &display_args(args), verbose);
+        return super::ruff_exact::run(cmd, args, &display_args(args), verbose);
     }
     let route = route_ruff_args(args);
     let is_check = matches!(route, RuffRoute::Check { .. });
-
-    let mut cmd = resolved_command("ruff");
 
     // Both spellings: injecting a second --output-format makes ruff reject the call.
     let user_set_output_format = args
