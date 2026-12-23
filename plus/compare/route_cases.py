@@ -9,6 +9,8 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import tea_mock
+
 DEEP = "workspace/packages/core-engine/src/modules/diagnostics"
 ROOT_DIR = Path("/tmp/rtk-plus-routes")  # same as routes.ROOT
 
@@ -26,6 +28,12 @@ class Case:
     # Test runs follow the test-run rule (plus/docs/rules.md): a summary that keeps
     # every marker is the goal, so "kept" is enough even against a lossless reference.
     summary: bool = False
+    # Settings only this case's commands get (a tool's config home, a time zone).
+    env: dict = field(default_factory=dict)
+    # Filters that drop only layout (padding, margins, box drawing, terminal link
+    # escapes): "exact" when native and output hold the same characters in the
+    # same order once those are removed.
+    layout: bool = False
 
     def __post_init__(self):
         self.tools = self.tools or [self.argv[0]]
@@ -405,6 +413,17 @@ def docker_markers(all_states):
                 markers.append(f"{host.rsplit(':', 1)[-1]}:{container.removesuffix('/tcp')}")
     return list(dict.fromkeys(m for m in markers if m))
 
+def tea_login(root, env):
+    # tea reads its logins from XDG_CONFIG_HOME, which the case points into root.
+    tea_mock.config(root / "xdg", tea_mock.serve())
+
+
+def tea_env(name):
+    return {"XDG_CONFIG_HOME": str(ROOT_DIR / name / "xdg"), "TZ": "UTC"}
+
+
+TEA_REPO = ["--login", "mock", "--repo", "acme/service"]
+
 CASES = [
     Case("git-status-short", "git", ["git", "status", "--short"], git_repo, ["widget_0.py", "handler_9.py"]),
     Case("rg-n", "rg", ["rg", "-n", "TODO"], rg_tree, ["parser_0.py:1:", "parser 7 step 2"], unordered=True),
@@ -495,4 +514,24 @@ CASES = [
          summary=True),
     Case("unittest-green", "gaps", ["python3", "-m", "unittest", "discover", "-s", "tests"], unittest_green,
          ["Ran 40 tests", "OK"], summary=True),
+    # tea renders issues against tea_mock's made-up repository.
+    Case("tea-issues", "tea", ["tea", "issues", *TEA_REPO], tea_login,
+         ["INDEX", "TITLE", "LABELS", "fix: retry the export when the storage token expired",
+          "feat: show fiscal years and create new ones under /fiscal-years",
+          "chore: add a Postman collection for the backend API",
+          "test: open the exports on Windows (epic #4)",
+          "docs: describe the deployment of the preview stage", "Kind/Bug", "Kind/Feature",
+          "Kind/Testing", "Kind/Documentation", "Alex Example"],
+         env=tea_env("tea-issues"), layout=True),
+    Case("tea-issue-comments", "tea", ["tea", "issues", "7", "--comments", *TEA_REPO], tea_login,
+         ["# #7 chore: add health checks for frontend and backend (open)",
+          "@alex.example created 2026-11-02 09:15", "## Goal", "has a healthcheck (pg_isready).",
+          "### Backend: Spring Boot Actuator",
+          '  test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]',
+          "  interval: 10s", "• serve a static /healthz from nginx", "Compose healthcheck reference",
+          "https://docs.docker.com/reference/compose-file/services/#healthcheck", "## Comments",
+          "**@sam.sample** wrote on 2026-11-04 08:00:", "/acme/service/actions/runs/53/jobs/0",
+          "**@alex.example** wrote on 2026-11-05 17:30:",
+          "Done in #13. Closing once the preview stage shows all services healthy."],
+         env=tea_env("tea-issue-comments"), layout=True),
 ]

@@ -9,7 +9,9 @@ run the way the hook runs them: `BIN rewrite -- CMD`, then the rewritten
 command. Without a rewrite the agent sees native output.
 
 Per variant:
-  exact  expand(stdout), expand(stderr) equal native after timing normalisation
+  exact  expand(stdout), expand(stderr) equal native after timing normalisation;
+         for a layout case, after also removing whitespace, box drawing and
+         terminal escapes
   kept   not exact, but every case marker is present
   LOST   a marker is missing or the exit code differs
 decision:  "upstream" when upstream keeps every marker and the exit code and is
@@ -48,6 +50,9 @@ TIMING = [
     # vitest lists only the phases it measured, in order of their share.
     (re.compile(rb"(Duration\s+<T>) \([^)\n]*\)"), rb"\1 (<BREAKDOWN>)"),
 ]
+# What a layout case may change: whitespace, box drawing (U+2500-U+257F),
+# terminal escapes (OSC 8 links, CSI).
+LAYOUT = re.compile(rb"\x1b\]8;[^\x07\x1b]*(?:\x07|\x1b\\)|\x1b\[[0-?]*[ -/]*[@-~]|\s+|\xe2[\x94\x95][\x80-\xbf]")
 RANK = {"exact": 2, "kept": 1, "LOST": 0}
 
 
@@ -75,6 +80,7 @@ def rewritten(binary, argv, cwd, env):
 
 
 def live(binary, case, env):
+    env = {**env, **case.env}
     cwd = fresh(case, env)
     argv = rewritten(binary, case.argv, cwd, env) if binary else case.argv
     result = run(argv or case.argv, cwd, env)
@@ -129,6 +135,9 @@ def judge(native, result, case):
     full = X.expand(out), X.expand(err)
     exact = all(norm(a, case.unordered) == norm(b, case.unordered)
                 for a, b in zip(full, native[1:]))
+    if case.layout and not exact:
+        exact = all(LAYOUT.sub(b"", norm(a, False)) == LAYOUT.sub(b"", norm(b, False))
+                    for a, b in zip(full, native[1:]))
     visible = ANSI.sub(b"", full[0] + full[1])
     missing = [m for m in case.markers if m.encode() not in visible]
     status = "LOST" if missing or code != native[0] else "exact" if exact else "kept"
