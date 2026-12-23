@@ -1,0 +1,65 @@
+# Linux binaries for rtk-plus releases: x86_64 and aarch64, musl, statically linked, each
+# built on a native runner. plus/release.sh dispatches this workflow on the commit it
+# releases, waits for it and downloads the binaries. A pull request runs it only when it
+# changes this file, so a change here is tested before a release depends on it.
+name: plus linux
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [plus]
+    paths: [.github/workflows/plus-linux.yml]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-musl
+            os: ubuntu-latest
+          - target: aarch64-unknown-linux-musl
+            os: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install musl tools
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+
+      # Tests run on the musl target: the configuration that ships (mimalloc, static libc).
+      - name: Test
+        run: cargo test --locked --no-default-features -p rtk --no-fail-fast --target ${{ matrix.target }}
+
+      # No telemetry endpoint: the binary must never send (plus/docs/rules.md).
+      - name: Build
+        run: >
+          env -u RTK_TELEMETRY_URL -u RTK_TELEMETRY_TOKEN
+          cargo build --locked --release --no-default-features -p rtk --bin rtk
+          --target ${{ matrix.target }}
+
+      - name: Check the binary is static
+        run: |
+          b=target/${{ matrix.target }}/release/rtk
+          if readelf -lW "$b" | grep INTERP || readelf -dW "$b" | grep NEEDED; then
+            echo "::error::$b is not statically linked"
+            exit 1
+          fi
+          "$b" --version
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rtk-${{ matrix.target }}
+          path: target/${{ matrix.target }}/release/rtk
+          if-no-files-found: error
+          retention-days: 7
