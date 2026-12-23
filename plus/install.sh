@@ -100,15 +100,19 @@ cp "$work/agents" "$meta_dir/agents"
 
 # PATH: the hook calls `rtk` from PATH, so ~/.local/bin must come before any other rtk.
 # The installer doesn't edit shell profiles; it shows the command instead.
+# The command adds the line only if the profile lacks it, so running it twice changes nothing.
 path_fix=""
 resolved=$(command -v rtk 2>/dev/null || true)
 if [ "$resolved" != "$bin" ]; then
+  line="export PATH=\"\$HOME/.local/bin:\$PATH\""
+  # shellcheck disable=SC2088 # ~ is printed; it expands in the user's shell
   case "$(basename "${SHELL:-sh}")" in
-    zsh) path_fix="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.zshrc" ;;
-    bash) path_fix="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.bashrc" ;;
     fish) path_fix="fish_add_path --prepend \$HOME/.local/bin" ;;
-    *) path_fix="echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile" ;;
+    zsh) profile="~/.zshrc" ;;
+    bash) profile="~/.bashrc" ;;
+    *) profile="~/.profile" ;;
   esac
+  [ -n "$path_fix" ] || path_fix="grep -qxF '$line' $profile 2>/dev/null || echo '$line' >> $profile"
 fi
 
 # Summary. Colors only on a terminal.
@@ -136,12 +140,21 @@ if [ -n "$path_fix" ]; then
   } >&2
 fi
 
+i=0
+step() { i=$((i + 1)); echo "  $i. $*"; }
+
 echo
 echo "${y}${b}▶ Next${n}"
 if [ -n "$path_fix" ]; then
-  echo "  1. Run the PATH command above, then open a new terminal."
-  echo "  2. Restart $agent from that terminal."
+  step "Run the PATH command above, then open a new terminal."
+  step "Restart $agent from that terminal."
 else
-  echo "  Restart $agent."
+  step "Restart $agent."
 fi
-echo "  Remove: sh $meta_dir/uninstall.sh"
+# Codex skips a new or changed hook until the user trusts its exact definition.
+if [ "$agent" = codex ]; then
+  step "Accept the hook: in Codex, run /hooks and trust 'rtk hook codex'."
+  echo "     Until then Codex skips it and runs commands without rtk."
+fi
+echo
+echo "To uninstall rtk-plus: sh $meta_dir/uninstall.sh"
