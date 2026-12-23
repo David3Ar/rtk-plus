@@ -20,6 +20,7 @@ use anyhow::Result;
 use std::path::Path;
 
 use crate::cmds::{cpp, go, js, jvm, python};
+use crate::core::arg_tokenizer::{Dialect, Flag, Grammar, ValueSpec, tokenize_grammar};
 use crate::core::prefix_codec::{self, run::run_encoded};
 use crate::core::utils::resolved_command;
 
@@ -34,13 +35,40 @@ const SCRIPTS: [&str; 2] = ["build", "lint"];
 /// once and is summarised by what its runner printed, like the runner itself.
 fn test_script(argv: &[String]) -> bool {
     let name = basename(&argv[0]);
-    let (script_at, direct) = match (name, argv.get(1).map(String::as_str)) {
-        ("npm" | "pnpm" | "yarn", Some("test")) => (1, true),
-        ("npm" | "pnpm" | "yarn" | "bun", Some("run")) => (2, false),
+    let command_at = match name {
+        "pnpm" => 1 + pnpm_filter_len(&argv[1..]),
+        _ => 1,
+    };
+    let (script_at, direct) = match (name, argv.get(command_at).map(String::as_str)) {
+        ("npm" | "pnpm" | "yarn", Some("test")) => (command_at, true),
+        ("npm" | "pnpm" | "yarn" | "bun", Some("run")) => (command_at + 1, false),
         _ => return false,
     };
     (direct || argv.get(script_at).is_some_and(|script| script == "test"))
         && script_selectors(&argv[script_at + 1..])
+}
+
+const PNPM_FILTER: Flag = Flag::pair("F", "filter").takes(ValueSpec::value());
+const PNPM_FILTER_GRAMMAR: Grammar = Grammar::new(Dialect::Posix, &[&[PNPM_FILTER]]);
+
+/// Arguments taken by one leading pnpm workspace filter (`--filter api`,
+/// `-F api`, `--filter=api`), 0 without one. One selected package prints its
+/// script's output as `pnpm test` does; a selector that matches several
+/// prefixes each line with the package, which no summary reads, so that
+/// output stays as printed.
+fn pnpm_filter_len(args: &[String]) -> usize {
+    let tokens = tokenize_grammar(args, &PNPM_FILTER_GRAMMAR);
+    let Some(first) = tokens.first().filter(|token| token.is(&PNPM_FILTER)) else {
+        return 0;
+    };
+    if first.value(&tokens).is_none_or(str::is_empty) {
+        return 0;
+    }
+    let last = first
+        .linked
+        .and_then(|value| tokens.get(value))
+        .unwrap_or(first);
+    last.source_index + 1
 }
 
 fn basename(program: &str) -> &str {
@@ -256,9 +284,43 @@ mod tests {
             "yarn test",
             "yarn run test",
             "bun run test",
+            // One pnpm workspace filter before the script (2026-12-23).
+            "pnpm --filter api test",
+            "pnpm --filter=@scope/api test",
+            "pnpm -F api run test",
+            "pnpm -Fapi test -- unit",
             "uv run --offline ruff check --output-format=concise",
         ] {
             assert!(eligible(&argv(line)), "{line}");
+        }
+    }
+
+    #[test]
+    fn pnpm_filter_grammar_matches_its_table() {
+        use crate::core::arg_tokenizer::{TokenKind, assert_takes_value_table};
+        assert_takes_value_table(
+            &PNPM_FILTER_GRAMMAR,
+            &[
+                (TokenKind::Short, &["F"], Some(ValueSpec::value())),
+                (TokenKind::Long, &["filter"], Some(ValueSpec::value())),
+            ],
+        );
+    }
+
+    #[test]
+    fn pnpm_filter_forms_outside_the_review_keep_upstream() {
+        for line in [
+            // Several filters or a recursive run select several packages.
+            "pnpm --filter a --filter b test",
+            "pnpm -r test",
+            "pnpm --recursive test",
+            "pnpm --filter api test --watch",
+            "pnpm --filter api build",
+            "pnpm --filter= test",
+            "pnpm --filter",
+            "npm --filter api test",
+        ] {
+            assert!(!eligible(&argv(line)), "{line}");
         }
     }
 
