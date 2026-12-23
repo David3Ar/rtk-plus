@@ -296,6 +296,52 @@ def lint_script(root, env):
     package_json(root, env, {"lint": "ruff check --no-cache --output-format concise ."})
 
 
+# --- rewrite gaps (session review 2026-12-23) --------------------------------
+# git grep -n: same records as rg -n, so the same markers. pnpm --filter X test:
+# as pnpm test. A pathed ruff: as ruff check. unittest: the test-run rule, so the
+# counts, and per failure its title, location and message.
+
+def git_grep_repo(root, env):
+    rg_tree(root, env)
+    sh(root, env, "git", "init", "-q", "-b", "main")
+    sh(root, env, "git", "add", ".")
+
+
+UNITTEST_SERVICE = """import json
+import logging
+import unittest
+
+
+class ServiceTests(unittest.TestCase):
+    pass
+
+
+def make(i, failing):
+    def test(self):
+        print(json.dumps({"event": "container.start", "container": f"svc-{i}"}))
+        logging.warning("Keeping protected image registry.example/app:1.%d", i)
+        if failing and i in (17, 23):
+            self.fail(f"UNITTEST_FAIL_MARKER service {i}")
+    return test
+
+
+for i in range(40):
+    setattr(ServiceTests, f"test_service_{i:02d}", make(i, FAILING))
+"""
+
+
+def unittest_project(root, env, failing=True):
+    files(root, {"tests/__init__.py": "",
+                 "tests/test_service.py": UNITTEST_SERVICE.replace("FAILING", str(failing))})
+
+
+def unittest_green(root, env):
+    unittest_project(root, env, failing=False)
+
+
+TOOLBOX_RUFF = str(Path.home() / ".agents/harness-skills/toolbox/python/.venv/bin/ruff")
+
+
 TS_ARGS = ["--noEmit", "--strict", f"{DEEP}/types/alpha.ts", f"{DEEP}/types/beta.ts"]
 WARN = f"{DEEP}/native/compiler_warnings.cpp"
 ERRS = f"{DEEP}/native/compiler_errors.cpp"
@@ -427,4 +473,16 @@ CASES = [
     Case("find-abs", "find", ["find", str(FIND_ABS), "-name", "*.py"], find_tree, FIND_NAMES, unordered=True),
     Case("docker-ps", "docker", ["docker", "ps"], lambda root, env: None, docker_markers(False)),
     Case("docker-ps-a", "docker", ["docker", "ps", "-a"], lambda root, env: None, docker_markers(True)),
+    Case("git-grep-n", "gaps", ["git", "grep", "-n", "TODO"], git_grep_repo,
+         ["parser_0.py:1:", "parser 7 step 2"], unordered=True),
+    Case("pnpm-filter-test", "gaps", ["pnpm", "--filter", "fixture", "test"], npm_test,
+         ["VITEST_FAIL_MARKER", "expected 1 to be 2", "broken.test.js:2:44", "20 passed (21)"], summary=True),
+    Case("ruff-check-pathed", "gaps", [TOOLBOX_RUFF, "check", "--no-cache", "."], ruff_project,
+         ["a.py:1:8", "b.py:12:8", "F401"]),
+    Case("unittest-fail", "gaps", ["python3", "-m", "unittest", "discover", "-s", "tests"], unittest_project,
+         ["FAIL: test_service_17", "UNITTEST_FAIL_MARKER service 17", "FAIL: test_service_23",
+          "UNITTEST_FAIL_MARKER service 23", "test_service.py\", line 15", "Ran 40 tests", "failures=2"],
+         summary=True),
+    Case("unittest-green", "gaps", ["python3", "-m", "unittest", "discover", "-s", "tests"], unittest_green,
+         ["Ran 40 tests", "OK"], summary=True),
 ]
