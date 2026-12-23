@@ -1,0 +1,51 @@
+UNITTEST_CONSOLE_MARKER
+x.EWARNING:root:computing total
+FFE
+======================================================================
+ERROR: test_parse (tests.test_red.RedTests.test_parse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/proj/tests/test_red.py", line 16, in test_parse
+    int("x")
+    ~~~^^^^^
+ValueError: invalid literal for int() with base 10: 'x'
+
+======================================================================
+ERROR: test_broken (unittest.loader._FailedTest.test_broken)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_broken
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.15/3.15.2/Frameworks/Python.framework/Versions/3.15/lib/python3.15/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/work/proj/tests/test_broken.py", line 1, in <module>
+    import missing_module_for_rtk_fixture  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'missing_module_for_rtk_fixture'
+
+
+======================================================================
+FAIL: test_total (tests.test_red.RedTests.test_total)
+Totals add up.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/proj/tests/test_red.py", line 13, in test_total
+    self.assertEqual(total([1, 2]), 3)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+AssertionError: 4 != 3
+
+======================================================================
+FAIL: test_values (tests.test_red.RedTests.test_values) (name='b')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/work/proj/tests/test_red.py", line 25, in test_values
+    self.assertEqual(name, "a")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^
+AssertionError: 'b' != 'a'
+- b
++ a
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=2, errors=2, expected failures=1)

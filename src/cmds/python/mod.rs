@@ -4,4 +4,5 @@ pub mod pytest_cmd;
 pub mod ruff_cmd;
 pub mod ruff_exact;
 pub mod sqlfluff_cmd;
+pub mod unittest_cmd;
 pub mod uv_cmd;

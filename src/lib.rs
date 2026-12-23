@@ -23,7 +23,7 @@ use cmds::jvm::{gradlew_cmd, mvn_cmd};
 use cmds::php::{
     ecs_cmd, paratest_cmd, pest_cmd, php_cmd, phpstan_cmd, phpt_cmd, phpunit_cmd, pint_cmd,
 };
-use cmds::python::{mypy_cmd, pip_cmd, pytest_cmd, ruff_cmd, sqlfluff_cmd, uv_cmd};
+use cmds::python::{mypy_cmd, pip_cmd, pytest_cmd, ruff_cmd, sqlfluff_cmd, unittest_cmd, uv_cmd};
 use cmds::ruby::{rake_cmd, rspec_cmd, rubocop_cmd};
 use cmds::rust::{cargo_cmd, runner};
 use cmds::scala::sbt_cmd;
@@ -814,7 +814,7 @@ enum Commands {
         /// Filter direct-command stdout without changing the program or its arguments
         #[arg(
             long,
-            value_parser = ["pytest", "ruff"],
+            value_parser = ["pytest", "ruff", "unittest"],
             conflicts_with = "command",
             requires = "args"
         )]
@@ -3892,9 +3892,15 @@ fn run_cli() -> Result<i32> {
                             // Resolving this path first can change Python's
                             // sys.executable, even within the same venv.
                             let mut prepared = std::process::Command::new(&args[0]);
-                            // ruff_cmd adds its report flags to the typed arguments.
-                            if filter == "pytest" {
-                                prepared.child_args(pytest_cmd::original_args(&args));
+                            match filter {
+                                "pytest" => {
+                                    prepared.child_args(pytest_cmd::original_args(&args));
+                                }
+                                "unittest" => {
+                                    prepared.child_args(&args[1..]);
+                                }
+                                // ruff_cmd adds its report flags to the typed arguments.
+                                _ => {}
                             }
                             core::shell::Launch::Ready(prepared)
                         } else {
@@ -3912,6 +3918,7 @@ fn run_cli() -> Result<i32> {
                     core::shell::Launch::Ready(mut prepared) => {
                         let result = match filter.as_deref() {
                             Some("pytest") => pytest_cmd::run_original(prepared, &args),
+                            Some("unittest") => unittest_cmd::run_original(prepared, &args),
                             Some("ruff") => {
                                 ruff_cmd::run_original(prepared, &args[1..], cli.verbose)
                             }

@@ -25,6 +25,10 @@
   `rtk run --filter ruff -- <original invocation>`: the typed executable runs
   with the same report flags and filters as `rtk ruff`.
 - `python3 -m mypy` is rewritten by the hook registry to `rtk mypy`.
+- `unittest_cmd.rs` summarises `python -m unittest`, run as typed via
+  `rtk run --filter unittest -- <original invocation>`: counts and outcome in
+  one line, plus each failure block on red. Output without unittest's summary
+  passes through.
 
 ## Cross-command
 

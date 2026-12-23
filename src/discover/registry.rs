@@ -2382,6 +2382,22 @@ fn rewrite_segment_inner(
         return Some(format!("rtk test {cmd_part}"));
     }
 
+    // rtk-plus: `python -m unittest` runs as typed through `rtk run --filter
+    // unittest`, which keeps the counts and each failure block. unittest
+    // reports on stderr, so `2>&1` keeps the route; a pipe or another redirect
+    // may be reading the report it summarises.
+    if unittest_route(cmd_part) {
+        if context != RewriteContext::Normal
+            || !merges_stderr_only(redirect_suffix)
+            || is_excluded(cmd_part, excluded)
+        {
+            return None;
+        }
+        return Some(format!(
+            "rtk run --filter unittest -- {cmd_part}{redirect_suffix}"
+        ));
+    }
+
     // rtk-plus: `git grep -n` prints rg's `path:line:text` records and runs
     // through the same lossless route as `rg -n`.
     if git_grep_route(cmd_part) {
@@ -2691,6 +2707,44 @@ fn pathed_tool_form(cmd: &str, tool: &str) -> Option<String> {
         return None;
     }
     Some(format!("{tool}{}", &cmd[spans[0] + first.len()..]))
+}
+
+/// rtk-plus: `<python> -m unittest [args]` with a literal interpreter name (its
+/// directory may be a variable) and arguments `unittest_cmd::eligible` accepts.
+fn unittest_route(cmd: &str) -> bool {
+    if !cmd.contains("unittest") {
+        return false;
+    }
+    let (words, _) = words_and_spans(cmd);
+    if words
+        .first()
+        .is_none_or(|program| has_expansion(program_file_name(program)))
+    {
+        return false;
+    }
+    let is_python = |program: &String| {
+        Path::new(program)
+            .file_name()
+            .and_then(|name| name.to_str())
+            .is_some_and(|name| PYTHON_INTERPRETER.is_match(name))
+    };
+    matches!(
+        shell_split(cmd).as_slice(),
+        [python, flag, module, args @ ..]
+            if is_python(python)
+                && flag == "-m"
+                && module == "unittest"
+                && crate::cmds::python::unittest_cmd::eligible(args)
+    )
+}
+
+/// rtk-plus: whether every redirect in a trailing redirect suffix is `2>&1`,
+/// which hands unittest's stderr report to the agent with stdout.
+fn merges_stderr_only(redirect_suffix: &str) -> bool {
+    tokenize(redirect_suffix)
+        .iter()
+        .filter(|token| token.kind == TokenKind::Redirect)
+        .all(|token| token.value == "2>&1")
 }
 
 /// rtk-plus: the file-name part of a program word as typed (`$VENV/bin/pytest`
@@ -9690,6 +9744,53 @@ mod tests {
                 "{cmd}"
             );
         }
+    }
+
+    /// rtk-plus: `python -m unittest` runs as typed through its summary
+    /// (2026-12-23).
+    #[test]
+    fn plus_unittest_runs_as_typed() {
+        for cmd in [
+            "python3 -m unittest",
+            "python -m unittest discover -s tests -v",
+            ".venv/bin/python -m unittest tests.test_x",
+            "$VENV/bin/python3.12 -m unittest -k smoke",
+            "python3 -m unittest -v 2>&1",
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(cmd, &[]),
+                Some(format!("rtk run --filter unittest -- {cmd}")),
+                "{cmd}"
+            );
+        }
+        assert_eq!(
+            rewrite_command_no_prefixes("PYTHONDONTWRITEBYTECODE=1 python3 -m unittest", &[]),
+            Some(
+                "PYTHONDONTWRITEBYTECODE=1 rtk run --filter unittest -- python3 -m unittest".into()
+            )
+        );
+        assert_eq!(
+            rewrite_command_no_prefixes("cd /repo && python3 -m unittest tests", &[]),
+            Some("cd /repo && rtk run --filter unittest -- python3 -m unittest tests".into())
+        );
+        for cmd in [
+            "python3 -m unittest | tail",
+            "python3 -m unittest > out.txt",
+            "python3 -m unittest 2>/dev/null",
+            "python3 -m unittest 2> err.log",
+            "python3 -m unittest --durations 5",
+            "python3 -m unittest -h",
+            "python3 -X dev -m unittest",
+            "python3 -m coverage run -m unittest",
+            "$PYTHON -m unittest",
+            "node scripts/python.mjs -m unittest",
+        ] {
+            assert_eq!(rewrite_command_no_prefixes(cmd, &[]), None, "{cmd}");
+        }
+        assert_eq!(
+            rewrite_command_no_prefixes("python3 -m unittest", &["python3 -m unittest".into()]),
+            None
+        );
     }
 
     #[test]

@@ -1,0 +1,10 @@
+debug: adding
+test_add (tests.test_green.GreenTests.test_add) ... ok
+test_items (tests.test_green.GreenTests.test_items) ... ok
+test_network (tests.test_green.GreenTests.test_network) ... skipped 'needs network'
+test_upper (tests.test_green.GreenTests.test_upper) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK (skipped=1)
