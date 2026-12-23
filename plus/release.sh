@@ -98,7 +98,7 @@ git push origin "$tag"
 
 url="https://github.com/$gh_repo/releases/download/$tag/install.sh"
 cmd="curl -fsSLo /tmp/rtk-plus-install.sh $url
-echo \"$install_sum  /tmp/rtk-plus-install.sh\" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh"
+echo \"$install_sum  /tmp/rtk-plus-install.sh\" | shasum -a 256 -c - && RTK_AGENT=claude sh /tmp/rtk-plus-install.sh"
 prebuilt=""
 for t in "$target" $linux_targets; do prebuilt="$prebuilt${prebuilt:+, }\`$t\`"; done
 
@@ -110,7 +110,7 @@ gh release create "$tag" "$dist"/rtk-plus-*.tar.gz "$dist/install.sh" "$dist/che
 $cmd
 \`\`\`
 
-\`RTK_AGENT=codex\` and \`RTK_CONFIG_DIR=DIR\` are optional, set before \`sh\`."
+For Codex: \`RTK_AGENT=codex\`. For another config directory, either agent: add \`RTK_CONFIG_DIR=DIR\` before \`sh\`."
 
 # README: replace the command between the install markers.
 CMD="$cmd" awk '
