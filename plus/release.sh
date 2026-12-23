@@ -1,11 +1,14 @@
 #!/bin/sh
-# Build rtk-plus for this machine and publish it as a GitHub release.
+# Build rtk-plus and publish it as a GitHub release.
 #
 #   plus/release.sh TAG [--only]     e.g. plus/release.sh plus-v1.4.0.1 --only
 #
-# Assets: rtk-plus-<target>.tar.gz (rtk, skill/, uninstall.sh, LICENSE, release.json),
+# Binaries: this machine's target, built here, and Linux x86_64 and aarch64 (musl, static),
+# built from the same commit by .github/workflows/plus-linux.yml. The script pushes the branch,
+# dispatches that workflow and waits for it; if it fails, nothing is tagged or released.
+# Assets: rtk-plus-<target>.tar.gz per target (rtk, skill/, uninstall.sh, LICENSE, release.json),
 # install.sh with this release's tag and checksums built in, and checksums.txt.
-# Tags HEAD, pushes branch and tag, creates the release (latest), then writes the install
+# Tags HEAD, pushes the tag, creates the release (latest), then writes the install
 # command with the SHA-256 of install.sh into README.md and commits and pushes that.
 # --only deletes all other plus-* releases and their tags afterwards. A tag is never reused:
 # GitHub's CDN keeps serving an old asset under the same URL, which fails the checksum.
@@ -20,6 +23,8 @@ repo=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
 cd "$repo"
 gh_repo="${RTK_PLUS_REPO:-David3Ar/rtk-plus}"
 branch=$(git rev-parse --abbrev-ref HEAD)
+workflow=plus-linux.yml
+linux_targets="x86_64-unknown-linux-musl aarch64-unknown-linux-musl"
 
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit or stash tracked changes first" >&2; exit 1; }
 command -v gh >/dev/null || { echo "gh not found" >&2; exit 1; }
@@ -27,6 +32,16 @@ if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1 || git rev-parse -q 
   || [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
   echo "$tag already exists; use a new tag (assets under a reused tag stay cached)" >&2; exit 1
 fi
+
+# Linux binaries: the workflow builds the pushed commit while this machine builds its own.
+sha=$(git rev-parse HEAD)
+git push origin "$branch"
+out=$(gh workflow run "$workflow" --repo "$gh_repo" --ref "$branch" 2>&1) || { echo "$out" >&2; exit 1; }
+run=$(printf '%s\n' "$out" | sed -n 's|.*/actions/runs/\([0-9][0-9]*\).*|\1|p' | tail -1)
+[ -n "$run" ] || { echo "gh workflow run named no run: $out" >&2; exit 1; }
+run_url="https://github.com/$gh_repo/actions/runs/$run"
+[ "$(gh run view "$run" --repo "$gh_repo" --json headSha --jq .headSha)" = "$sha" ] \
+  || { echo "$run_url does not build $sha; nothing tagged or released" >&2; exit 1; }
 
 target=$(rustc -vV | sed -n 's/^host: //p')
 # No telemetry endpoint: the binary must never send (plus/docs/rules.md).
@@ -36,23 +51,37 @@ version=$(target/release/rtk --version | awk '{print $2}')
 commit=$(git rev-parse --short HEAD)
 
 dist="$repo/target/plus-dist"
-rm -rf "$dist"; mkdir -p "$dist/rtk-plus/skill"
-cp target/release/rtk "$dist/rtk-plus/rtk"
-cp -R plus/skill/rtk-plus "$dist/rtk-plus/skill/"
-cp plus/uninstall.sh LICENSE "$dist/rtk-plus/"
-cat > "$dist/rtk-plus/release.json" <<EOF
+rm -rf "$dist"; mkdir -p "$dist"
+: > "$dist/sums"
+
+# package TARGET BINARY: writes rtk-plus-TARGET.tar.gz and adds its line to sums.
+package() {
+  pkg="$dist/$1/rtk-plus"
+  mkdir -p "$pkg/skill"
+  cp "$2" "$pkg/rtk"; chmod 755 "$pkg/rtk"
+  cp -R plus/skill/rtk-plus "$pkg/skill/"
+  cp plus/uninstall.sh LICENSE "$pkg/"
+  cat > "$pkg/release.json" <<EOF
 {
   "product": "rtk-plus",
   "tag": "$tag",
   "version": "$version",
   "commit": "$commit",
-  "target": "$target",
+  "target": "$1",
   "features": "no-default-features"
 }
 EOF
-asset="rtk-plus-$target.tar.gz"
-tar -czf "$dist/$asset" -C "$dist" rtk-plus
-echo "$(shasum -a 256 "$dist/$asset" | awk '{print $1}')  $asset" > "$dist/sums"
+  # Without extended attributes and ._ files, which GNU tar warns about on Linux.
+  COPYFILE_DISABLE=1 tar --no-xattrs -czf "$dist/rtk-plus-$1.tar.gz" -C "$dist/$1" rtk-plus
+  echo "$(shasum -a 256 "$dist/rtk-plus-$1.tar.gz" | awk '{print $1}')  rtk-plus-$1.tar.gz" >> "$dist/sums"
+}
+package "$target" target/release/rtk
+
+echo "Waiting for the Linux binaries: $run_url"
+gh run watch "$run" --repo "$gh_repo" --exit-status --compact --interval 15 \
+  || { echo "Linux build failed: $run_url; nothing tagged or released" >&2; exit 1; }
+gh run download "$run" --repo "$gh_repo" --dir "$dist/linux"
+for t in $linux_targets; do package "$t" "$dist/linux/rtk-$t/rtk"; done
 
 # install.sh for this release: tag and checksums built in.
 PIN_TAG="$tag" PIN_SUMS="$(cat "$dist/sums")" awk '
@@ -65,15 +94,17 @@ install_sum=$(shasum -a 256 "$dist/install.sh" | awk '{print $1}')
 { cat "$dist/sums"; echo "$install_sum  install.sh"; } > "$dist/checksums.txt"
 
 git tag -a "$tag" -m "rtk-plus $tag"
-git push origin "$branch" "$tag"
+git push origin "$tag"
 
 url="https://github.com/$gh_repo/releases/download/$tag/install.sh"
 cmd="curl -fsSLo /tmp/rtk-plus-install.sh $url
 echo \"$install_sum  /tmp/rtk-plus-install.sh\" | shasum -a 256 -c - && sh /tmp/rtk-plus-install.sh"
+prebuilt=""
+for t in "$target" $linux_targets; do prebuilt="$prebuilt${prebuilt:+, }\`$t\`"; done
 
-gh release create "$tag" "$dist/$asset" "$dist/install.sh" "$dist/checksums.txt" --repo "$gh_repo" \
+gh release create "$tag" "$dist"/rtk-plus-*.tar.gz "$dist/install.sh" "$dist/checksums.txt" --repo "$gh_repo" \
   --title "rtk-plus $tag" --latest --verify-tag \
-  --notes "rtk-plus built from \`$commit\` (RTK $version, \`--no-default-features\`). Prebuilt: \`$target\`.
+  --notes "rtk-plus built from \`$commit\` (RTK $version, \`--no-default-features\`). Prebuilt: $prebuilt. On Linux without \`shasum\` (it comes with Perl), check with \`sha256sum -c -\` instead.
 
 \`\`\`sh
 $cmd
@@ -100,4 +131,4 @@ if [ "$only" = 1 ]; then
       echo "deleted release $old"; } ;; esac
   done
 fi
-echo "released $tag: $asset, install.sh ($install_sum)"
+echo "released $tag for $target $linux_targets, install.sh ($install_sum)"
