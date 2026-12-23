@@ -28,7 +28,7 @@ codec in `src/core/prefix_codec/`, with `run.rs` as the run helper with signal r
 
 | Command | Entry point |
 |---|---|
-| `git status --short`/`-sb`, `rg -n` | `cmds/git/exact_cmd.rs` |
+| `git status --short`/`-sb`, `rg -n`, `git grep -n` (simple flags `-i -F -E -I -w -e` only) | `cmds/git/exact_cmd.rs` |
 | C/C++ compilers, make, ninja, `cmake --build` | `cmds/cpp/` (fallback before clap) |
 | Gradle without a test run, `tsc`, `deno check`, `go build`/`go vet`, `ruff check --output-format concise` | respective upstream handlers |
 | `run build`/`run lint` with npm/pnpm/yarn/bun, `pnpm build`/`pnpm lint`, `pnpm exec tsc`, `poetry run`/`uv run` with ruff | `plus_verbatim_route` in `lib.rs`, before clap |

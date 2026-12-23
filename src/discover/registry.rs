@@ -1847,6 +1847,20 @@ fn stderr_only(redirect_suffix: &str) -> bool {
         .all(|token| token.value.starts_with("2>"))
 }
 
+/// rtk-plus: `git grep` in a form `git_grep_eligible` accepts, read word by
+/// word as typed (a quoted `|` in an `-E` pattern is part of its word).
+fn git_grep_route(cmd: &str) -> bool {
+    use crate::cmds::git::exact_cmd as git_exact;
+    if !cmd.starts_with("git") {
+        return false;
+    }
+    matches!(
+        shell_split(cmd).as_slice(),
+        [git, grep, args @ ..]
+            if git == "git" && grep == "grep" && git_exact::git_grep_eligible(args)
+    )
+}
+
 /// rtk-plus: an argv the hook hands to `rtk` verbatim (see `plus_verbatim_route`
 /// in `lib.rs`). `uv run` and `pnpm exec` keep the upstream rewrite of the
 /// inner tool (`uv run rtk ruff`, `rtk tsc`), which reaches the same lossless
@@ -2366,6 +2380,18 @@ fn rewrite_segment_inner(
             return None;
         }
         return Some(format!("rtk test {cmd_part}"));
+    }
+
+    // rtk-plus: `git grep -n` prints rg's `path:line:text` records and runs
+    // through the same lossless route as `rg -n`.
+    if git_grep_route(cmd_part) {
+        if context != RewriteContext::Normal
+            || !stderr_only(redirect_suffix)
+            || is_excluded(cmd_part, excluded)
+        {
+            return None;
+        }
+        return Some(format!("rtk {cmd_part}{redirect_suffix}"));
     }
 
     // Use classify_command for correct ignore/prefix handling
@@ -10321,6 +10347,17 @@ mod tests {
             ("rg -n TODO src >&2", None),
             ("rg -n TODO src 1>&2", None),
             ("rg -n TODO src 2>/dev/null | head", None),
+            // `git grep -n` reaches the rg route (2026-12-23).
+            ("git grep -n TODO", Some("rtk git grep -n TODO")),
+            (
+                "git grep -nE 'a|b' -- src 2>/dev/null",
+                Some("rtk git grep -nE 'a|b' -- src 2>/dev/null"),
+            ),
+            ("git grep TODO", None),
+            ("git grep -n -l TODO", None),
+            ("git grep -n TODO > hits.txt", None),
+            ("git grep -n TODO | head", None),
+            ("git -C repo grep -n TODO", None),
             // Ineligible forms keep the upstream behaviour.
             ("git status 2>&1", Some("rtk git status 2>&1")),
             ("git status | head", Some("rtk git status | head")),

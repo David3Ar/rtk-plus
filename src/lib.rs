@@ -2815,9 +2815,10 @@ fn run_cli() -> Result<i32> {
                     cli.verbose,
                     &global_args,
                 )?,
-                GitCommands::Other(args) => {
-                    git_cmd::run_passthrough(&args, &global_args, cli.verbose)?
-                }
+                GitCommands::Other(args) => match git_exact::git_grep_args(&args) {
+                    Some(grep) if global_args.is_empty() => git_exact::run_git_grep(&grep)?,
+                    _ => git_cmd::run_passthrough(&args, &global_args, cli.verbose)?,
+                },
                 GitCommands::LsTree { args } => git_cmd::run(
                     git_cmd::GitCommand::LsTree,
                     &args,

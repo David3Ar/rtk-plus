@@ -1,8 +1,8 @@
-//! rtk-plus: lossless `git status --short` and `rg -n` output.
+//! rtk-plus: lossless `git status --short`, `rg -n` and `git grep -n` output.
 //!
-//! Both commands print one record per path, and the paths repeat. The records
+//! These commands print one record per path, and the paths repeat. The records
 //! keep their order, status columns and content; only the directory (git) or
-//! file name (rg) moves into a dictionary printed once at the top:
+//! file name (rg, git grep) moves into a dictionary printed once at the top:
 //!
 //! ```text
 //! RTK-PREFIX-v1 git (expand @N after Git status columns; before rg line)
@@ -18,6 +18,9 @@ use regex::Regex;
 use std::path::Path;
 use std::sync::LazyLock;
 
+use crate::core::arg_tokenizer::{
+    Dialect, Flag, Grammar, TokenKind as ArgKind, ValueSpec, before_dashdash, tokenize_grammar,
+};
 use crate::core::prefix_codec::{self, run::run_encoded};
 use crate::core::utils::resolved_command;
 
@@ -58,6 +61,44 @@ pub fn rg_eligible(args: &[String]) -> bool {
         }
     }
     true
+}
+
+const GREP_LINE_NUMBER: Flag = Flag::pair("n", "line-number");
+/// `git grep` options that change neither the record format nor what a
+/// record is. `-e` takes the pattern as its value.
+const GIT_GREP_FLAGS: &[Flag] = &[
+    GREP_LINE_NUMBER,
+    Flag::pair("i", "ignore-case"),
+    Flag::pair("F", "fixed-strings"),
+    Flag::pair("E", "extended-regexp"),
+    Flag::short("I"),
+    Flag::pair("w", "word-regexp"),
+    Flag::short("e").takes(ValueSpec::value()),
+];
+const GIT_GREP_GRAMMAR: Grammar = Grammar::new(Dialect::Posix, &[GIT_GREP_FLAGS]);
+
+/// `git grep` (arguments after `grep`) with line numbers and only the options
+/// above, so each line is rg's `path:line:text` record. Any other option
+/// (`-l`, `-c`, context, `--heading`, `-z`) stays native. A revision prints
+/// `rev:path:line:` records, which the encoder returns byte for byte.
+pub fn git_grep_eligible(args: &[String]) -> bool {
+    let tokens = tokenize_grammar(args, &GIT_GREP_GRAMMAR);
+    let options = before_dashdash(&tokens);
+    options.iter().any(|token| token.is(&GREP_LINE_NUMBER))
+        && options.iter().all(|token| match token.kind {
+            ArgKind::Short | ArgKind::Long => token.flag().is_some(),
+            ArgKind::Positional | ArgKind::DashDash => true,
+        })
+}
+
+/// The arguments after `grep` when `git <args>` is an eligible `git grep`.
+pub fn git_grep_args(args: &[std::ffi::OsString]) -> Option<Vec<String>> {
+    let (sub, rest) = args.split_first()?;
+    let rest: Vec<String> = rest
+        .iter()
+        .map(|arg| arg.to_str().map(str::to_string))
+        .collect::<Option<_>>()?;
+    (sub == "grep" && git_grep_eligible(&rest)).then_some(rest)
 }
 
 /// Kind of record an encoder works on.
@@ -193,9 +234,24 @@ pub fn run_rg(args: &[String]) -> Result<i32> {
     let mut cmd = resolved_command("rg");
     cmd.args(args);
     let label = crate::core::shell::display_command(&[&["rg".to_string()][..], args].concat());
+    run_records(cmd, &label)
+}
+
+/// Run `git grep` (arguments after `grep`) once; its records are rg's.
+pub fn run_git_grep(args: &[String]) -> Result<i32> {
+    let mut cmd = resolved_command("git");
+    cmd.arg("grep").args(args);
+    let label = crate::core::shell::display_command(
+        &[&["git".to_string(), "grep".to_string()][..], args].concat(),
+    );
+    run_records(cmd, &label)
+}
+
+/// Run a search that prints `path:line:text` records, encoded when it succeeds.
+fn run_records(cmd: std::process::Command, label: &str) -> Result<i32> {
     run_encoded(
         cmd,
-        &label,
+        label,
         |raw, code| {
             on_success(raw, code, |raw| {
                 compact_rg(raw, &|path| Path::new(path).is_file())
@@ -256,6 +312,44 @@ mod tests {
         assert!(!rg_eligible(&args(&["-n", "-C", "2", "x"])));
         assert!(!rg_eligible(&args(&["--heading", "-n", "x"])));
         assert!(!rg_eligible(&args(&["pattern", "."])));
+        assert!(git_grep_eligible(&args(&["-n", "pattern"])));
+        assert!(git_grep_eligible(&args(&["-nEI", "a|b", "--", "src"])));
+        assert!(git_grep_eligible(&args(&[
+            "--line-number",
+            "-e",
+            "-x",
+            "src"
+        ])));
+        assert!(git_grep_eligible(&args(&["-in", "x", "--", "-n"])));
+        assert!(!git_grep_eligible(&args(&["pattern"])));
+        assert!(!git_grep_eligible(&args(&["-e", "-n"])));
+        assert!(!git_grep_eligible(&args(&["-n", "-l", "x"])));
+        assert!(!git_grep_eligible(&args(&["-n", "-C", "2", "x"])));
+        assert!(!git_grep_eligible(&args(&["-n", "--heading", "x"])));
+        assert!(!git_grep_eligible(&args(&["x", "--", "-n"])));
+    }
+
+    #[test]
+    fn git_grep_grammar_matches_its_table() {
+        use crate::core::arg_tokenizer::assert_takes_value_table;
+        assert_takes_value_table(
+            &GIT_GREP_GRAMMAR,
+            &[
+                (ArgKind::Short, &["n", "i", "F", "E", "I", "w"], None),
+                (
+                    ArgKind::Long,
+                    &[
+                        "line-number",
+                        "ignore-case",
+                        "fixed-strings",
+                        "extended-regexp",
+                        "word-regexp",
+                    ],
+                    None,
+                ),
+                (ArgKind::Short, &["e"], Some(ValueSpec::value())),
+            ],
+        );
     }
 
     #[test]
