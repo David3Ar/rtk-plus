@@ -1,0 +1,60 @@
+2026-08-13T18:13:29.984746Z 00O section_start:1711234567:prepare_executor
+2026-08-13T18:13:29.985477Z 00O+[0KRunning with gitlab-runner 16.9.0 (656c1943)
+2026-08-13T18:13:29.986208Z 00O   on runner-abc123 system ID: r_defGHI456
+2026-08-13T18:13:29.986939Z 00O Using Docker executor with image node:20-alpine ...
+2026-08-13T18:13:29.987670Z 00O Preparing the "docker" executor
+2026-08-13T18:13:29.988401Z 00O Using Docker executor with image node:20-alpine ...
+2026-08-13T18:13:29.989132Z 00O Running on runner-abc123-project-42-concurrent-0 via runner-host...
+2026-08-13T18:13:29.989863Z 01O 
+2026-08-13T18:13:29.990594Z 00O section_end:1711234570:prepare_executor
+2026-08-13T18:13:29.991325Z 00O+[0Ksection_start:1711234570:get_sources
+2026-08-13T18:13:29.992056Z 00O+[0KGetting source from Git repository
+2026-08-13T18:13:29.992787Z 00O Fetching changes with git depth set to 20...
+2026-08-13T18:13:29.993518Z 00O Initialized empty Git repository in /builds/acme/toolkit/.git/
+2026-08-13T18:13:29.994249Z 00O Created fresh repository.
+2026-08-13T18:13:29.994980Z 00O Checking out abc12345 as main...
+2026-08-13T18:13:29.995711Z 00O Skipping Git submodules setup
+2026-08-13T18:13:29.996442Z 01O 
+2026-08-13T18:13:29.997173Z 00O section_end:1711234575:get_sources
+2026-08-13T18:13:29.997904Z 00O+[0Ksection_start:1711234575:download_artifacts
+2026-08-13T18:13:29.998635Z 00O+[0KDownloading artifacts for build (job_id=98765)...
+2026-08-13T18:13:29.999366Z 00O Downloading artifacts from coordinator... ok  host=runner-host id=98765 responseStatus=200 OK token=abc123
+2026-08-13T18:13:30.000097Z 01O 
+2026-08-13T18:13:30.000828Z 00O section_end:1711234578:download_artifacts
+2026-08-13T18:13:30.001559Z 00O+[0Ksection_start:1711234578:build_script
+2026-08-13T18:13:30.002290Z 00O+[0K$ npm ci
+2026-08-13T18:13:30.003021Z 00O added 847 packages in 12s
+2026-08-13T18:13:30.003752Z 00O $ npm run build
+2026-08-13T18:13:30.004483Z 00O > acme-toolkit@3.2.1 build
+2026-08-13T18:13:30.005214Z 00O > tsc && vite build
+2026-08-13T18:13:30.005945Z 00O [36;1mvite v5.2.0[0m building for production...
+2026-08-13T18:13:30.006676Z 00O [32m✓[0m 142 modules transformed.
+2026-08-13T18:13:30.007407Z 00O [33m⚠[0m Some chunks are larger than 500 kB after minification.
+2026-08-13T18:13:30.008138Z 00O dist/index.html              0.45 kB │ gzip:  0.29 kB
+2026-08-13T18:13:30.008869Z 00O dist/assets/main-a1b2c3.js  156.78 kB │ gzip: 48.23 kB
+2026-08-13T18:13:30.009600Z 00O dist/assets/style-d4e5f6.css  12.34 kB │ gzip:  3.45 kB
+2026-08-13T18:13:30.010331Z 00O [32m✓[0m built in 4.56s
+2026-08-13T18:13:30.011062Z 00O $ npm test
+2026-08-13T18:13:30.011793Z 00O > acme-toolkit@3.2.1 test
+2026-08-13T18:13:30.012524Z 00O > vitest run
+2026-08-13T18:13:30.013255Z 00O [32m✓[0m src/utils.test.ts (3 tests) 45ms
+2026-08-13T18:13:30.013986Z 00O [32m✓[0m src/api.test.ts (7 tests) 123ms
+2026-08-13T18:13:30.014717Z 00O [31m✗[0m src/auth.test.ts (2 tests) 67ms
+2026-08-13T18:13:30.015448Z 00O   FAIL  src/auth.test.ts > validateToken > should reject expired tokens
+2026-08-13T18:13:30.016179Z 00O     AssertionError: expected true to be false
+2026-08-13T18:13:30.016910Z 00O       at src/auth.test.ts:42:18
+2026-08-13T18:13:30.017641Z 00O Test Files  1 failed | 2 passed | 3 total
+2026-08-13T18:13:30.018372Z 00O Tests       1 failed | 11 passed | 12 total
+2026-08-13T18:13:30.019103Z 00O Duration    0.89s
+2026-08-13T18:13:30.019834Z 01O 
+2026-08-13T18:13:30.020565Z 00O section_end:1711234600:build_script
+2026-08-13T18:13:30.021296Z 00O+[0Ksection_start:1711234600:upload_artifacts
+2026-08-13T18:13:30.022027Z 00O+[0KUploading artifacts...
+2026-08-13T18:13:30.022758Z 00O Uploading artifacts as "archive" to coordinator... ok  id=98765 responseStatus=201 Created token=abc123
+2026-08-13T18:13:30.023489Z 01O 
+2026-08-13T18:13:30.024220Z 00O section_end:1711234605:upload_artifacts
+2026-08-13T18:13:30.024951Z 00O+[0Ksection_start:1711234605:cleanup_file_variables
+2026-08-13T18:13:30.025682Z 00O+[0KCleaning up project directory and file based variables
+2026-08-13T18:13:30.026413Z 01O 
+2026-08-13T18:13:30.027144Z 00O section_end:1711234606:cleanup_file_variables
+2026-08-13T18:13:30.027875Z 00O+[0K[31;1mERROR: Job failed: exit code 1[0m

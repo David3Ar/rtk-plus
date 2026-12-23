@@ -39,6 +39,12 @@ static SECTION_MARKER_RE: LazyLock<Regex> = LazyLock::new(|| {
 });
 /// Match bare bracket ANSI-like codes without ESC prefix: [0K, [0;m, [36;1m, etc.
 static BARE_ANSI_RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[[\d;]+[A-Za-z]").unwrap());
+/// rtk-plus: the prefix of each line of GitLab's timestamped job log (runner
+/// 17+): `<RFC 3339 time> <stream><O|E>`, then ` ` for a new line or `+` for
+/// one that continues the previous line.
+static TIMESTAMP_PREFIX_RE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z [0-9a-f]{2}[OE]([ +])").unwrap()
+});
 
 /// Filter markdown body to remove noise while preserving meaningful content.
 /// Removes HTML comments, badge lines, image-only lines, horizontal rules,
@@ -869,10 +875,35 @@ fn ci_trace(args: &[String]) -> Result<i32> {
     )
 }
 
+/// rtk-plus: a timestamped job log without its prefixes, each continuation
+/// joined to the line it continues: the log GitLab prints without timestamps,
+/// which `filter_ci_trace` reads. Timestamps and stream numbers are dropped
+/// (timings are not kept, `plus/docs/rules.md`); a line without the prefix
+/// stays as it is.
+fn strip_job_log_timestamps(raw: &str) -> std::borrow::Cow<'_, str> {
+    if !raw.lines().any(|line| TIMESTAMP_PREFIX_RE.is_match(line)) {
+        return std::borrow::Cow::Borrowed(raw);
+    }
+    let mut log = String::with_capacity(raw.len());
+    for piece in raw.split_inclusive('\n') {
+        match TIMESTAMP_PREFIX_RE.captures(piece) {
+            Some(caps) => {
+                if &caps[1] == "+" && log.ends_with('\n') {
+                    log.pop();
+                }
+                log.push_str(&piece[caps.get(0).map_or(0, |m| m.end())..]);
+            }
+            None => log.push_str(piece),
+        }
+    }
+    std::borrow::Cow::Owned(log)
+}
+
 /// Filter CI job trace output: strip ANSI codes, section markers, and runner
 /// boilerplate. Keep warnings, errors, and build output.
 fn filter_ci_trace(raw: &str) -> String {
-    let cleaned = strip_ansi(raw);
+    let raw = strip_job_log_timestamps(raw);
+    let cleaned = strip_ansi(&raw);
     let cleaned = BARE_ANSI_RE.replace_all(&cleaned, "");
     let cleaned = SECTION_MARKER_RE.replace_all(&cleaned, "");
 
@@ -1635,6 +1666,37 @@ mod tests {
             input_tokens,
             output_tokens
         );
+    }
+
+    /// rtk-plus: the timestamped log (runner 17+) reads as the plain one
+    /// (2026-12-23).
+    #[test]
+    fn test_filter_ci_trace_timestamped_log_matches_plain_log() {
+        let plain = include_str!("../../../tests/fixtures/glab_ci_trace_raw.txt");
+        let stamped = include_str!("../../../tests/fixtures/glab_ci_trace_timestamped_raw.txt");
+        let output = filter_ci_trace(stamped);
+        assert_eq!(output, filter_ci_trace(plain));
+        assert!(!output.contains("2026-08-13T"), "{output}");
+        assert!(!output.contains("00O"), "{output}");
+        let savings = 100.0 - (count_tokens(&output) as f64 / count_tokens(stamped) as f64 * 100.0);
+        assert!(savings >= 30.0, "expected >=30% savings, got {savings:.1}%");
+    }
+
+    #[test]
+    fn test_strip_job_log_timestamps_joins_continuations() {
+        let stamped = "2026-08-13T18:13:29.984059Z 00O section_end:1:a\r\n\
+                       2026-08-13T18:13:29.984060Z 00O+\x1b[0Ksection_start:1:b\r\n\
+                       2026-08-13T18:13:29.984061Z 01E warning: x\n\
+                       not stamped\n";
+        assert_eq!(
+            strip_job_log_timestamps(stamped),
+            "section_end:1:a\r\x1b[0Ksection_start:1:b\r\nwarning: x\nnot stamped\n"
+        );
+        let plain = "$ make\n2026-08-13 build\n";
+        assert!(matches!(
+            strip_job_log_timestamps(plain),
+            std::borrow::Cow::Borrowed(_)
+        ));
     }
 
     // ── release view tests ──────────────────────────────────────────────
