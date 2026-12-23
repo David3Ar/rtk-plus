@@ -1837,6 +1837,16 @@ fn plain_words(cmd: &str) -> Option<Vec<String>> {
     (!cmd.contains(SHELL_SYNTAX)).then(|| crate::discover::lexer::shell_split(cmd))
 }
 
+/// rtk-plus: whether every redirect in a trailing redirect suffix moves stderr
+/// alone (`2>/dev/null`, `2>&1`, `2>>err.log`), so stdout still reaches the
+/// agent. True for an empty suffix.
+fn stderr_only(redirect_suffix: &str) -> bool {
+    tokenize(redirect_suffix)
+        .iter()
+        .filter(|token| token.kind == TokenKind::Redirect)
+        .all(|token| token.value.starts_with("2>"))
+}
+
 /// rtk-plus: an argv the hook hands to `rtk` verbatim (see `plus_verbatim_route`
 /// in `lib.rs`). `uv run` and `pnpm exec` keep the upstream rewrite of the
 /// inner tool (`uv run rtk ruff`, `rtk tsc`), which reaches the same lossless
@@ -2410,8 +2420,8 @@ fn rewrite_segment_inner(
         return None;
     }
 
-    // A redirect would capture the encoded form of a lossless route.
-    if !redirect_suffix.is_empty() && lossless_form(rule.rtk_cmd, cmd_part) {
+    // A redirect of stdout would capture the encoded form of a lossless route.
+    if !stderr_only(redirect_suffix) && lossless_form(rule.rtk_cmd, cmd_part) {
         return None;
     }
 
@@ -10284,11 +10294,33 @@ mod tests {
             ("git status --short", Some("rtk git status --short")),
             ("git status -sb", Some("rtk git status -sb")),
             ("rg -n TODO src", Some("rtk rg -n TODO src")),
-            ("git status --short 2>&1", None),
             ("git status --short > out.txt", None),
             ("git status --short | head -5", None),
             ("rg -n TODO src > hits.txt", None),
             ("rg -n TODO src | head", None),
+            // A redirect of stderr alone leaves stdout with the agent (2026-12-23).
+            (
+                "git status --short 2>&1",
+                Some("rtk git status --short 2>&1"),
+            ),
+            (
+                "rg -n TODO src 2>/dev/null",
+                Some("rtk rg -n TODO src 2>/dev/null"),
+            ),
+            (
+                "rg -n TODO src 2> /dev/null",
+                Some("rtk rg -n TODO src 2> /dev/null"),
+            ),
+            (
+                "rg -n TODO src 2>>err.log",
+                Some("rtk rg -n TODO src 2>>err.log"),
+            ),
+            ("rg -n TODO src 2>/dev/null > hits.txt", None),
+            ("rg -n TODO src > hits.txt 2>&1", None),
+            ("rg -n TODO src &> hits.txt", None),
+            ("rg -n TODO src >&2", None),
+            ("rg -n TODO src 1>&2", None),
+            ("rg -n TODO src 2>/dev/null | head", None),
             // Ineligible forms keep the upstream behaviour.
             ("git status 2>&1", Some("rtk git status 2>&1")),
             ("git status | head", Some("rtk git status | head")),

@@ -62,8 +62,10 @@ Unmeasured and therefore left to upstream: `tree`, `typecheck` scripts, pytest b
 
 ## Rewrites
 
-- Reviewed forms go verbatim to `rtk <cmd>`. In a pipe, with redirection or under
+- Reviewed forms go verbatim to `rtk <cmd>`. In a pipe, with a redirect of stdout or under
   `exclude_commands` they stay native, because otherwise the codec's dictionary would end up in the target.
+  A redirect of stderr alone (`2>/dev/null`, `2>&1`, `2>>err.log`) keeps the route: stdout still
+  reaches the agent.
 - `uv run` and `pnpm exec` keep the upstream rewrite of the inner tool.
 - Adjusted upstream tests, each with a reason in the test: `vitest run` is tested with
   `--bail 1`; `npm/pnpm run lint`, `pnpm lint` and `pnpm build` go through the lossless route.
