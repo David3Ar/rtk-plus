@@ -26,8 +26,10 @@ echo "6c6c37d5e60d6c8c72cda43cd07bd871ef86d09a70c3d1fec0df82460e610ab2  /tmp/rtk
 <!-- install:end -->
 
 The second line runs the installer only if its SHA-256 matches; the installer checks the binary
-against a checksum built into it. Prebuilt for macOS on Apple silicon; elsewhere,
-[build from source](plus/docs/development.md).
+against a checksum built into it. Prebuilt for macOS on Apple silicon and for Linux on x86_64
+and aarch64 (statically linked; the filters expect GNU tools, not BusyBox as on Alpine);
+elsewhere, [build from source](plus/docs/development.md). On Linux without `shasum` (it comes
+with Perl), replace `shasum -a 256 -c -` with `sha256sum -c -`.
 
 The installer ends with what it changed:
 
