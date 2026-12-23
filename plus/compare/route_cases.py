@@ -307,6 +307,16 @@ def git_grep_repo(root, env):
     sh(root, env, "git", "add", ".")
 
 
+def pnpm_filter_test(root, env):
+    # pnpm 12 refuses a filtered run whose node_modules is a symlink
+    # (ERR_PNPM_UNSAFE_TASK_RUN_STATE_PATH), so link the toolbox entries one by one.
+    npm_test(root, env)
+    (root / "node_modules").unlink()
+    (root / "node_modules").mkdir()
+    for entry in (Path(env["TOOLBOX"]) / "node/node_modules").iterdir():
+        os.symlink(entry, root / "node_modules" / entry.name)
+
+
 UNITTEST_SERVICE = """import json
 import logging
 import unittest
@@ -475,7 +485,7 @@ CASES = [
     Case("docker-ps-a", "docker", ["docker", "ps", "-a"], lambda root, env: None, docker_markers(True)),
     Case("git-grep-n", "gaps", ["git", "grep", "-n", "TODO"], git_grep_repo,
          ["parser_0.py:1:", "parser 7 step 2"], unordered=True),
-    Case("pnpm-filter-test", "gaps", ["pnpm", "--filter", "fixture", "test"], npm_test,
+    Case("pnpm-filter-test", "gaps", ["pnpm", "--filter", "fixture", "test"], pnpm_filter_test,
          ["VITEST_FAIL_MARKER", "expected 1 to be 2", "broken.test.js:2:44", "20 passed (21)"], summary=True),
     Case("ruff-check-pathed", "gaps", [TOOLBOX_RUFF, "check", "--no-cache", "."], ruff_project,
          ["a.py:1:8", "b.py:12:8", "F401"]),
