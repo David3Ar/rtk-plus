@@ -110,6 +110,9 @@ A filter changes what every later agent sees. Follow the filter rule
    `match_output = [{ pattern, message, unless }]`, `truncate_lines_at`, `head_lines`,
    `tail_lines`, `max_lines`, `filter_stderr`. Unknown fields are rejected.
    Use `strip_lines_matching` or `keep_lines_matching`, not both.
+   `line_preserving = true` (only with `strip_ansi` and `replace`) keeps every line
+   at its number, so the filter also runs before `cat`, `head`, `tail` and
+   `sed -n 'a,bp'` in a pipe.
 3. **Trust.** The user must run `rtk trust` in the directory (it covers the project file
    and the global file). Trust is a SHA-256 of the content, so every edit needs
    `rtk trust` again. Until then the filter is silently skipped. This is a deliberate

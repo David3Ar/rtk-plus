@@ -6,7 +6,9 @@ description = "rtk-plus: Gitea CLI (tea) views without layout padding"
 # margin, trailing padding, the link escapes and cell padding; a border line
 # becomes an empty line, so every line keeps its number. Text, line breaks and
 # relative indentation stay. Help, `--output` formats and subcommands outside
-# the views below (api, clone, actions, admin) stay native.
+# the views below (api, clone, actions, admin) stay native. Being line
+# preserving, it also runs before `cat`, `head`, `tail` and `sed -n 'a,bp'`.
+line_preserving = true
 match_command = "^tea\\s+(?:issues?|i|pulls?|pr|labels?|milestones?|ms|releases?|r|repos?|organizations?|org|branch(?:es)?|b|comments?|c|notifications?|n|times?|t|logins?|whoami)(?:\\s|$)"
 exclude_command = "\\s(?:-h|--help|help|-o|--output)(?:[\\s=]|$)|\\s-o\\S"
 strip_ansi = true

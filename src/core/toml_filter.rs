@@ -113,6 +113,12 @@ struct TomlFilterDef {
     /// Use for tools like liquibase that emit banners/logs to stderr.
     #[serde(default)]
     filter_stderr: bool,
+    /// rtk-plus: line N of the output is line N of the input, for every line.
+    /// Such a filter may run before a pipe stage that shows lines or picks them
+    /// by number (`cat`, `head`, `tail`, `sed -n 'a,bp'`). Only `strip_ansi` and
+    /// `replace` without a line break in a replacement go with it.
+    #[serde(default)]
+    line_preserving: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -159,6 +165,8 @@ pub struct CompiledFilter {
     on_empty: Option<String>,
     /// When true, the runner should capture stderr and merge it with stdout.
     pub filter_stderr: bool,
+    /// rtk-plus: every line keeps its number, see `TomlFilterDef::line_preserving`.
+    pub line_preserving: bool,
 }
 
 // ---------------------------------------------------------------------------
@@ -331,6 +339,11 @@ fn compile_filter(name: String, def: TomlFilterDef) -> Result<CompiledFilter, St
     if !def.strip_lines_matching.is_empty() && !def.keep_lines_matching.is_empty() {
         return Err("strip_lines_matching and keep_lines_matching are mutually exclusive".into());
     }
+    if def.line_preserving
+        && let Some(stage) = line_preserving_conflict(&def)
+    {
+        return Err(format!("line_preserving cannot be combined with {stage}"));
+    }
 
     let match_regex = Regex::new(&def.match_command)
         .map_err(|e| format!("invalid match_command regex: {}", e))?;
@@ -418,7 +431,30 @@ fn compile_filter(name: String, def: TomlFilterDef) -> Result<CompiledFilter, St
         max_lines: def.max_lines,
         on_empty: def.on_empty,
         filter_stderr: def.filter_stderr,
+        line_preserving: def.line_preserving,
     })
+}
+
+/// rtk-plus: the first setting of `def` that can add, drop or merge lines, or
+/// mix stderr into them, which a line-preserving filter must not have.
+fn line_preserving_conflict(def: &TomlFilterDef) -> Option<&'static str> {
+    [
+        (!def.match_output.is_empty(), "match_output"),
+        (!def.strip_lines_matching.is_empty(), "strip_lines_matching"),
+        (!def.keep_lines_matching.is_empty(), "keep_lines_matching"),
+        (def.truncate_lines_at.is_some(), "truncate_lines_at"),
+        (def.head_lines.is_some(), "head_lines"),
+        (def.tail_lines.is_some(), "tail_lines"),
+        (def.max_lines.is_some(), "max_lines"),
+        (def.on_empty.is_some(), "on_empty"),
+        (def.filter_stderr, "filter_stderr"),
+        (
+            def.replace.iter().any(|r| r.replacement.contains('\n')),
+            "a line break in a replacement",
+        ),
+    ]
+    .into_iter()
+    .find_map(|(set, setting)| set.then_some(setting))
 }
 
 // ---------------------------------------------------------------------------
@@ -448,13 +484,16 @@ pub fn filter_parse_error(content: &str) -> Option<String> {
         .map(|e| e.to_string())
 }
 
-static MATCH_RULES: LazyLock<(RegexSet, Vec<Option<Regex>>)> = LazyLock::new(build_match_rules);
+/// Per rule: its exclude regex and (rtk-plus) whether it is line preserving.
+type MatchRules = (RegexSet, Vec<(Option<Regex>, bool)>);
+
+static MATCH_RULES: LazyLock<MatchRules> = LazyLock::new(build_match_rules);
 
 #[cfg(feature = "engine")]
 static LEADING_WORDS: LazyLock<std::collections::HashSet<String>> = LazyLock::new(|| {
     collect_match_rules()
         .iter()
-        .flat_map(|(pattern, _)| leading_words(pattern))
+        .flat_map(|(pattern, _, _)| leading_words(pattern))
         .collect()
 });
 
@@ -489,18 +528,27 @@ pub fn is_filtered_command_word(word: &str) -> bool {
 }
 
 pub fn command_matches_filter(command: &str) -> bool {
-    let (set, excludes) = &*MATCH_RULES;
-    set.matches(command).into_iter().any(|idx| {
-        !excludes[idx]
-            .as_ref()
-            .is_some_and(|re| re.is_match(command))
-    })
+    let (set, rules) = &*MATCH_RULES;
+    set.matches(command)
+        .into_iter()
+        .any(|idx| !rules[idx].0.as_ref().is_some_and(|re| re.is_match(command)))
 }
 
-fn build_match_rules() -> (RegexSet, Vec<Option<Regex>>) {
+/// rtk-plus: whether the filter `rtk` runs for `command` is line preserving.
+/// Read from the match rules, so the hook does not compile every filter: the
+/// runtime takes the same one, the first in load order that matches.
+pub fn command_runs_line_preserving_filter(command: &str) -> bool {
+    let (set, rules) = &*MATCH_RULES;
+    set.matches(command)
+        .into_iter()
+        .find(|&idx| !rules[idx].0.as_ref().is_some_and(|re| re.is_match(command)))
+        .is_some_and(|idx| rules[idx].1)
+}
+
+fn build_match_rules() -> MatchRules {
     let mut valid_patterns = Vec::new();
     let mut valid_excludes = Vec::new();
-    for (pattern, exclude) in collect_match_rules() {
+    for (pattern, exclude, line_preserving) in collect_match_rules() {
         if Regex::new(&pattern).is_err() {
             continue;
         }
@@ -512,7 +560,7 @@ fn build_match_rules() -> (RegexSet, Vec<Option<Regex>>) {
             None => None,
         };
         valid_patterns.push(pattern);
-        valid_excludes.push(compiled_exclude);
+        valid_excludes.push((compiled_exclude, line_preserving));
     }
     match RegexSet::new(&valid_patterns) {
         Ok(set) => (set, valid_excludes),
@@ -520,8 +568,8 @@ fn build_match_rules() -> (RegexSet, Vec<Option<Regex>>) {
     }
 }
 
-fn collect_match_rules() -> Vec<(String, Option<String>)> {
-    let mut rules: Vec<(String, Option<String>)> = Vec::new();
+fn collect_match_rules() -> Vec<(String, Option<String>, bool)> {
+    let mut rules: Vec<(String, Option<String>, bool)> = Vec::new();
     #[cfg(not(test))]
     for path in crate::hooks::trust::gated_filter_paths() {
         if !path.exists() {
@@ -599,23 +647,37 @@ fn is_fully_anchored(pattern: &str) -> bool {
         .all(|branch| strip_inline_flags(branch).starts_with('^'))
 }
 
-fn match_rules_in(content: &str) -> Vec<(String, Option<String>)> {
+fn match_rules_in(content: &str) -> Vec<(String, Option<String>, bool)> {
     match toml::from_str::<TomlFilterFile>(content) {
         Ok(file) if file.schema_version == 1 => file
             .filters
             .into_values()
             .filter(|def| is_fully_anchored(&def.match_command))
-            .map(|def| (def.match_command, def.exclude_command))
+            .map(|def| {
+                let line_preserving = compiles_line_preserving(&def);
+                (def.match_command, def.exclude_command, line_preserving)
+            })
             .collect(),
         _ => Vec::new(),
     }
+}
+
+/// rtk-plus: `def` asks to be line preserving and `compile_filter` accepts it.
+/// With no other stage allowed, the replace patterns are what is left to check.
+fn compiles_line_preserving(def: &TomlFilterDef) -> bool {
+    def.line_preserving
+        && line_preserving_conflict(def).is_none()
+        && def
+            .replace
+            .iter()
+            .all(|rule| Regex::new(&rule.pattern).is_ok())
 }
 
 #[cfg(test)]
 fn match_patterns_in(content: &str) -> Vec<String> {
     match_rules_in(content)
         .into_iter()
-        .map(|(pattern, _)| pattern)
+        .map(|(pattern, _, _)| pattern)
         .collect()
 }
 
@@ -780,11 +842,16 @@ pub fn apply_filter_with_info(filter: &CompiledFilter, stdout: &str) -> (String,
     }
 
     // 8. on_empty
-    let result = lines.join("\n");
+    let mut result = lines.join("\n");
     if result.trim().is_empty()
         && let Some(ref msg) = filter.on_empty
     {
         return (msg.clone(), Lossiness::None);
+    }
+    // rtk-plus: splitting into lines drops the line break that ends the input, and
+    // with it an empty last line; a line-preserving filter puts it back.
+    if filter.line_preserving && stdout.ends_with('\n') {
+        result.push('\n');
     }
 
     let loss = if let Some(snapshot) = pre_cut {
@@ -1026,6 +1093,61 @@ mod tests {
             .expect("expected at least one filter")
     }
 
+    // rtk-plus: line_preserving filters
+    #[test]
+    fn line_preserving_rejects_every_setting_that_moves_lines() {
+        for setting in [
+            "match_output = [{ pattern = 'x', message = 'ok' }]",
+            "strip_lines_matching = ['^x']",
+            "keep_lines_matching = ['^x']",
+            "truncate_lines_at = 10",
+            "head_lines = 1",
+            "tail_lines = 1",
+            "max_lines = 1",
+            "on_empty = 'none'",
+            "filter_stderr = true",
+            "replace = [{ pattern = 'x', replacement = \"a\\nb\" }]",
+        ] {
+            let plain =
+                format!("schema_version = 1\n[filters.f]\nmatch_command = '^f'\n{setting}\n");
+            let preserving = plain.replace("'^f'\n", "'^f'\nline_preserving = true\n");
+            assert_eq!(make_filters(&plain).len(), 1, "{setting}");
+            assert!(make_filters(&preserving).is_empty(), "{setting}");
+        }
+    }
+
+    #[test]
+    fn line_preserving_keeps_every_line_and_its_number() {
+        let filter = first_filter(
+            "schema_version = 1\n[filters.f]\nmatch_command = '^f'\nline_preserving = true\n\
+             replace = [{ pattern = '^-+$', replacement = '' }]\n",
+        );
+        assert!(filter.line_preserving);
+        assert_eq!(apply_filter(&filter, "a\n---\nb\n\n"), "a\n\nb\n\n");
+        assert_eq!(apply_filter(&filter, "a\nb"), "a\nb");
+        assert_eq!(apply_filter(&filter, ""), "");
+    }
+
+    #[test]
+    fn builtin_line_preserving_filters_keep_the_line_count_of_their_tests() {
+        let file: TomlFilterFile = toml::from_str(BUILTIN_TOML).expect("builtin TOML parses");
+        let filters = make_filters(BUILTIN_TOML);
+        let preserving: Vec<_> = filters.iter().filter(|f| f.line_preserving).collect();
+        assert!(preserving.iter().any(|f| f.name == "tea"));
+        for filter in preserving {
+            for test in file.tests.get(&filter.name).into_iter().flatten() {
+                let output = apply_filter(filter, &test.input);
+                assert_eq!(
+                    output.split('\n').count(),
+                    test.input.split('\n').count(),
+                    "{}: {}",
+                    filter.name,
+                    test.name
+                );
+            }
+        }
+    }
+
     #[test]
     fn command_matches_filter_agrees_with_find_matching_filter() {
         for cmd in ["jj log", "jq .", "frobnicate xyz", "cd /tmp"] {
@@ -1035,6 +1157,26 @@ mod tests {
                 "match-set disagreed with registry for {cmd:?}"
             );
         }
+    }
+
+    // rtk-plus
+    #[test]
+    fn line_preserving_match_rule_agrees_with_find_matching_filter() {
+        for cmd in [
+            "tea issues",
+            "tea pr 113 --comments",
+            "tea issues --help",
+            "tea api /user",
+            "jj log",
+            "frobnicate xyz",
+        ] {
+            assert_eq!(
+                command_runs_line_preserving_filter(cmd),
+                find_matching_filter(cmd).is_some_and(|filter| filter.line_preserving),
+                "match-set disagreed with registry for {cmd:?}"
+            );
+        }
+        assert!(command_runs_line_preserving_filter("tea issues"));
     }
 
     /// #5132: the jj filter is tuned for `jj log`; its 30-line cap hid the

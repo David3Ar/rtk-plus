@@ -2017,7 +2017,11 @@ fn run_fallback(parse_error: clap::Error) -> Result<i32> {
                     core::toml_filter::apply_filter_with_info(filter, &combined_raw);
                 let lossy = !matches!(loss, core::toml_filter::Lossiness::None);
 
-                let hint = if !success {
+                // rtk-plus: a line-preserving filter keeps every line, and a hint
+                // line would shift what `tail` shows behind it in a pipe.
+                let hint = if filter.line_preserving {
+                    None
+                } else if !success {
                     core::tee::tee_and_hint(&combined_raw, &raw_command, exit_code)
                 } else {
                     match &loss {

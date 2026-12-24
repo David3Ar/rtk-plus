@@ -61,6 +61,7 @@ expected = "expected filtered output"
 | `max_lines` | int | Keep only the first N lines |
 | `tail_lines` | int | Keep only the last N lines (applied after other filters) |
 | `on_empty` | string | Fallback message when filtered output is empty |
+| `line_preserving` | bool | rtk-plus: line N of the output is line N of the input, so the hook also runs the filter before a pipe stage that shows lines or picks them by number (`cat`, `head`, `tail` without `-f`, `sed -n 'a,bp'`). Allows only `strip_ansi` and `replace` without a line break in a replacement; any other stage, or `filter_stderr`, rejects the filter. No recovery hint is added on failure, it would shift `tail`. |
 
 ## Naming convention
 

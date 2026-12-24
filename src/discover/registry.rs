@@ -1313,6 +1313,9 @@ struct PipelineAnalysis {
     next_clause_offset: Option<usize>,
     final_stage_start: Option<usize>,
     all_consumers_safe: bool,
+    /// rtk-plus: every consumer shows lines or picks them by number, so a
+    /// line-preserving producer feeds them the lines it would natively.
+    consumers_pick_by_number: bool,
 }
 
 fn analyze_pipeline(
@@ -1335,6 +1338,7 @@ fn analyze_pipeline(
     let mut final_stage_start = None;
     let mut has_supported_structure = true;
     let mut consumers_all_safe = true;
+    let mut consumers_pick_by_number = true;
 
     for (i, token) in tokens.iter().enumerate() {
         if token.offset >= end_offset {
@@ -1346,6 +1350,7 @@ fn analyze_pipeline(
         if token.kind == TokenKind::Redirect {
             if redirect_has_file_target(tokens, i) {
                 consumers_all_safe = false;
+                consumers_pick_by_number = false;
             }
             continue;
         }
@@ -1356,20 +1361,24 @@ fn analyze_pipeline(
         if cmd[stage_start..token.offset].trim().is_empty() || kind == PipeKind::StdoutAndStderr {
             has_supported_structure = false;
         }
-        if token.offset > first_pipe_offset
-            && !is_safe_pipe_consumer(cmd[stage_start..token.offset].trim())
-        {
-            consumers_all_safe = false;
+        if token.offset > first_pipe_offset {
+            let stage = cmd[stage_start..token.offset].trim();
+            if !is_safe_pipe_consumer(stage) {
+                consumers_all_safe = false;
+                consumers_pick_by_number &= picks_lines_by_number(stage);
+            }
         }
 
         stage_start = token.offset + token.value.len();
         final_stage_start = Some(stage_start);
     }
 
-    if cmd[stage_start..end_offset].trim().is_empty() {
+    let last = cmd[stage_start..end_offset].trim();
+    if last.is_empty() {
         has_supported_structure = false;
-    } else if !is_safe_pipe_consumer(cmd[stage_start..end_offset].trim()) {
+    } else if !is_safe_pipe_consumer(last) {
         consumers_all_safe = false;
+        consumers_pick_by_number &= picks_lines_by_number(last);
     }
 
     PipelineAnalysis {
@@ -1381,6 +1390,7 @@ fn analyze_pipeline(
             None
         },
         all_consumers_safe: has_supported_structure && consumers_all_safe,
+        consumers_pick_by_number: has_supported_structure && consumers_pick_by_number,
     }
 }
 
@@ -1446,15 +1456,19 @@ fn rewrite_pipeline_producer(
     transparent_prefixes: &[String],
     shell_wrapper_depth: usize,
 ) -> Option<String> {
-    if !analysis.all_consumers_safe {
+    let context = if analysis.all_consumers_safe {
+        RewriteContext::PipelineProducer
+    } else if analysis.consumers_pick_by_number {
+        RewriteContext::PipelineLineProducer
+    } else {
         return None;
-    }
+    };
 
     rewrite_pipeline_stage(
         cmd,
         segment_start,
         first_pipe_offset,
-        RewriteContext::PipelineProducer,
+        context,
         excluded,
         transparent_prefixes,
         shell_wrapper_depth,
@@ -1812,6 +1826,37 @@ enum RewriteContext {
     Normal,
     PipelineFinal,
     PipelineProducer,
+    /// rtk-plus: a producer whose consumers pick lines by number
+    /// (`sed -n 'a,bp'`); only a line-preserving TOML filter may run here.
+    PipelineLineProducer,
+}
+
+/// rtk-plus: sed's quiet flag, without which it prints every line.
+const SED_QUIET: arg_tokenizer::Flag = arg_tokenizer::Flag::pair("n", "quiet");
+const SED_QUIET_FLAGS: &[arg_tokenizer::Flag] = &[SED_QUIET, arg_tokenizer::Flag::long("silent")];
+const SED_QUIET_GRAMMAR: Grammar = Grammar::new(Dialect::Posix, &[SED_QUIET_FLAGS]);
+
+/// rtk-plus: `sed -n 'a,bp'` (also `Np` and `a,$p`) on stdin, which prints
+/// lines by their number alone. Any other flag, script or a file stays out.
+fn picks_lines_by_number(stage: &str) -> bool {
+    static LINE_RANGE: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"^[0-9]+(?:,(?:[0-9]+|\$))?p$").expect("valid regex"));
+    let words = shell_split(stage);
+    let Some(("sed", args)) = words.split_first().map(|(sed, args)| (sed.as_str(), args)) else {
+        return false;
+    };
+    let tokens = arg_tokenizer::tokenize_grammar(args, &SED_QUIET_GRAMMAR);
+    let quiet = tokens.iter().any(|token| token.flag().is_some());
+    let mut scripts = tokens.iter().filter(|token| token.is_free_positional());
+    let script = scripts.next();
+    quiet
+        && scripts.next().is_none()
+        && script.is_some_and(|script| LINE_RANGE.is_match(script.text))
+        && tokens.iter().all(|token| match token.kind {
+            ArgTokenKind::Short | ArgTokenKind::Long => token.flag().is_some(),
+            ArgTokenKind::Positional => true,
+            ArgTokenKind::DashDash => false,
+        })
 }
 
 /// Checks whether grep or rg reads patterns from a file.
@@ -2207,8 +2252,10 @@ fn rewrite_segment_inner(
 
     // Reached at any prefix depth, so a wrapper behind a transparent prefix
     // (`direnv exec . bash -c '…'`) is still seen. `shell_wrapper_depth` is the
-    // only recursion bound that matters here.
+    // only recursion bound that matters here. rtk-plus: a wrapper's script is
+    // rewritten as a whole command, which a line-picking consumer cannot take.
     if shell_wrapper_depth < MAX_SHELL_WRAPPER_DEPTH
+        && context != RewriteContext::PipelineLineProducer
         && let Some(rewritten) =
             rewrite_shell_wrapper(trimmed, excluded, transparent_prefixes, shell_wrapper_depth)
     {
@@ -2424,7 +2471,7 @@ fn rewrite_segment_inner(
         }
         // TOML-only commands: consult the registry so the hook filters them too (#2179).
         Classification::Unsupported { .. } => {
-            if context != RewriteContext::Normal {
+            if context == RewriteContext::PipelineFinal {
                 return None;
             }
             if crate::core::toml_filter::toml_disabled() {
@@ -2438,7 +2485,14 @@ fn rewrite_segment_inner(
             if crate::core::toml_filter::is_rtk_reserved_command(base) {
                 return None;
             }
-            if crate::core::toml_filter::command_matches_filter(&normalized) {
+            // rtk-plus: in a pipe, only the filter that would run, and only if it
+            // keeps every line in place, so the consumers get the same lines.
+            let filtered = if context == RewriteContext::Normal {
+                crate::core::toml_filter::command_matches_filter(&normalized)
+            } else {
+                crate::core::toml_filter::command_runs_line_preserving_filter(&normalized)
+            };
+            if filtered {
                 return Some(format!("rtk {}{}", cmd_part, redirect_suffix));
             }
             return None;
@@ -2446,6 +2500,10 @@ fn rewrite_segment_inner(
         Classification::Ignored => return None,
     };
 
+    // rtk-plus: no Rust filter keeps every line in place.
+    if context == RewriteContext::PipelineLineProducer {
+        return None;
+    }
     // Find the matching rule (rtk_cmd values are unique across all rules)
     let rule = RULES.iter().find(|r| r.rtk_cmd == rtk_equivalent)?;
     if context == RewriteContext::PipelineFinal
@@ -4447,6 +4505,94 @@ mod tests {
             rewrite_command_no_prefixes("jj log | grep change", &[]),
             Some("jj log | rtk grep change".into())
         );
+    }
+
+    // rtk-plus: tea's filter is line preserving, so it produces for stages that
+    // show lines or pick them by number (forms from the session review).
+    #[test]
+    fn test_rewrite_line_preserving_toml_before_line_consumers() {
+        for cmd in [
+            "tea issues | head -n 5",
+            "tea pr 113 --comments 2>&1 | head -200",
+            "tea issues 7 | tail -n 4",
+            "tea issues | cat",
+            "tea issues 134 | sed -n 1,90p",
+            "tea pulls 91 2>&1 | sed -n '70,120p' | head -20",
+            "tea issues 7 | sed -n '5p'",
+            "tea issues 7 | sed --quiet '40,$p'",
+        ] {
+            assert_eq!(
+                rewrite_command_no_prefixes(cmd, &[]),
+                Some(format!("rtk {cmd}")),
+                "{cmd}"
+            );
+        }
+    }
+
+    #[test]
+    fn test_line_preserving_toml_stays_native_before_text_readers() {
+        for cmd in [
+            "tea issues 76 --comments 2>&1 | grep -v 'actions/runs' | head -120",
+            "tea login list 2>&1 | cut -c1-80",
+            "tea issues | sed 's/a/b/'",
+            "tea issues | sed -n '/open/p'",
+            "tea issues | sed -n 1,5p notes.txt",
+            "tea issues | sed -n -e 1,5p",
+            "tea issues | sed -n 1,5p | wc -l",
+            "tea issues | head > out.txt",
+            "tea issues | tail -f",
+            "tea issues --help | head",
+        ] {
+            assert_eq!(rewrite_command_no_prefixes(cmd, &[]), None, "{cmd}");
+        }
+        // A last grep is rewritten itself; tea before it stays native.
+        assert_eq!(
+            rewrite_command_no_prefixes("tea issues | grep open", &[]),
+            Some("tea issues | rtk grep open".into())
+        );
+    }
+
+    #[test]
+    fn test_line_consumers_take_no_rust_filter_and_no_shell_wrapper() {
+        assert_eq!(
+            rewrite_command_no_prefixes("git log | sed -n 1,5p", &[]),
+            None
+        );
+        assert_eq!(
+            rewrite_command_no_prefixes("bash -c 'git log' | sed -n 1,5p", &[]),
+            None
+        );
+        assert_eq!(
+            rewrite_command_no_prefixes("git log | head", &[]),
+            Some("rtk git log | head".into())
+        );
+        // A TOML filter that may drop lines stays native in any pipe.
+        assert_eq!(rewrite_command_no_prefixes("jj log | head", &[]), None);
+    }
+
+    #[test]
+    fn test_picks_lines_by_number() {
+        for stage in [
+            "sed -n 1,90p",
+            "sed -n '70,120p'",
+            "sed -n 5p",
+            "sed --quiet '40,$p'",
+        ] {
+            assert!(picks_lines_by_number(stage), "{stage}");
+        }
+        for stage in [
+            "sed 1,5p",
+            "sed -n 's/a/b/p'",
+            "sed -n '/x/p'",
+            "sed -n 1,5d",
+            "sed -n 1,5p file",
+            "sed -n -e 1,5p",
+            "sed -nE 1,5p",
+            "sed -n -- 1,5p",
+            "gsed -n 1,5p",
+        ] {
+            assert!(!picks_lines_by_number(stage), "{stage}");
+        }
     }
 
     #[test]
