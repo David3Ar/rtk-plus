@@ -4,6 +4,7 @@ Paths are deliberately deep: the legacy routes share repeated prefixes, so
 short paths would never be worth encoding. Families match the port units.
 """
 import os
+import shlex
 import shutil
 import subprocess
 from dataclasses import dataclass, field
@@ -34,6 +35,9 @@ class Case:
     # escapes): "exact" when native and output hold the same characters in the
     # same order once those are removed.
     layout: bool = False
+    # argv is ["sh", "-c", PIPELINE]: the hook rewrites the pipeline as a whole,
+    # and the markers are checked in what its last stage prints.
+    pipe: bool = False
 
     def __post_init__(self):
         self.tools = self.tools or [self.argv[0]]
@@ -424,6 +428,16 @@ def tea_env(name):
 
 TEA_REPO = ["--login", "mock", "--repo", "acme/service"]
 
+
+def tea_pipe(args, *consumers):
+    """A tea view piped into CONSUMERS, the way agents type it."""
+    return ["sh", "-c", " | ".join([shlex.join(["tea", *args, *TEA_REPO]), *consumers])]
+
+
+def tea_piped(name, args, consumers, markers):
+    return Case(name, "tea", tea_pipe(args, *consumers), tea_login, markers, tools=["tea"],
+                env=tea_env(name), layout=True, pipe=True)
+
 CASES = [
     Case("git-status-short", "git", ["git", "status", "--short"], git_repo, ["widget_0.py", "handler_9.py"]),
     Case("rg-n", "rg", ["rg", "-n", "TODO"], rg_tree, ["parser_0.py:1:", "parser 7 step 2"], unordered=True),
@@ -534,4 +548,28 @@ CASES = [
           "**@alex.example** wrote on 2026-11-05 17:30:",
           "Done in #13. Closing once the preview stage shows all services healthy."],
          env=tea_env("tea-issue-comments"), layout=True),
+    # tea in a pipe, in the forms of the session review: a stage that shows lines
+    # (head, tail) or picks them by number (sed -n 'a,bp') must get the same lines,
+    # a stage that reads the text gets native output.
+    # head: the header and the first two rows.
+    tea_piped("tea-issues-head", ["issues"], ["head -n 5"],
+              ["INDEX", "TITLE", "fix: retry the export when the storage token expired",
+               "feat: show fiscal years and create new ones under /fiscal-years"]),
+    # Lines 6 and 7 are the third and fourth row: a dropped border line shifts them.
+    tea_piped("tea-issues-sed", ["issues"], ["sed -n '6,7p'"],
+              ["chore: add a Postman collection for the backend API",
+               "test: open the exports on Windows (epic #4)"]),
+    # Lines 19 to 21 are the code block, with its indentation relative to the text.
+    tea_piped("tea-issue-sed", ["issues", "7", "--comments"], ["sed -n '19,21p'"],
+              ["healthcheck:", '  test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]',
+               "  interval: 10s"]),
+    # tail: the last comment, author line included.
+    tea_piped("tea-issue-tail", ["issues", "7", "--comments"], ["tail -n 4"],
+              ["**@alex.example** wrote on 2026-11-05 17:30:",
+               "Done in #13. Closing once the preview stage shows all services healthy."]),
+    # grep also reads link targets: the line naming the CI run in its escape only goes
+    # natively, so a filtered producer would bring it back.
+    tea_piped("tea-issue-grep", ["issues", "7", "--comments"], ["grep -v 'actions/runs'"],
+              ["## Comments", "**@sam.sample** wrote on 2026-11-04 08:00:",
+               "Done in #13. Closing once the preview stage shows all services healthy."]),
 ]

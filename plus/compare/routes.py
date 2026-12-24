@@ -6,7 +6,9 @@ Every case is rebuilt from scratch in a fixed directory before each live run, so
 build tools never answer from a warm cache. The legacy route is computed offline
 from the captured native bytes with plus/legacy/scripts. Upstream and rtk-plus
 run the way the hook runs them: `BIN rewrite -- CMD`, then the rewritten
-command. Without a rewrite the agent sees native output.
+command. Without a rewrite the agent sees native output. A pipe case
+(`sh -c PIPELINE`) has the whole pipeline rewritten and runs it in sh, with
+`rtk` on PATH resolving to BIN.
 
 Per variant:
   exact  expand(stdout), expand(stderr) equal native after timing normalisation;
@@ -22,6 +24,7 @@ plus PASS: at least as good as the decided reference (exact > kept > LOST) and
            bytes <= reference * 1.03 + 32. Test-run cases (`summary=True`) need
            only "kept": a summary with every marker is what the test-run rule asks.
 """
+import hashlib
 import json
 import os
 import re
@@ -79,10 +82,29 @@ def rewritten(binary, argv, cwd, env):
     return [binary, *shlex.split(command)[1:]]
 
 
+def piped(binary, argv, cwd, env):
+    """A pipe case (`sh -c PIPELINE`): the hook's rewrite of PIPELINE, run by sh
+    with `rtk` on PATH resolving to BINARY."""
+    code, out, _ = run([binary, "rewrite", "--", argv[2]], cwd, env)
+    command = out.decode(errors="replace").strip()
+    if code is None or not command or command == argv[2]:
+        return None, env
+    shim = CACHE / "shim" / hashlib.sha256(binary.encode()).hexdigest()[:12]
+    shim.mkdir(parents=True, exist_ok=True)
+    if not (shim / "rtk").exists():
+        (shim / "rtk").symlink_to(binary)
+    return [argv[0], "-c", command], {**env, "PATH": f"{shim}:{env['PATH']}"}
+
+
 def live(binary, case, env):
     env = {**env, **case.env}
     cwd = fresh(case, env)
-    argv = rewritten(binary, case.argv, cwd, env) if binary else case.argv
+    if not binary:
+        argv = case.argv
+    elif case.pipe:
+        argv, env = piped(binary, case.argv, cwd, env)
+    else:
+        argv = rewritten(binary, case.argv, cwd, env)
     result = run(argv or case.argv, cwd, env)
     return result, argv is not None
 
