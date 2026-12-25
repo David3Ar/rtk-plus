@@ -27,8 +27,8 @@ up one agent**: its hook and `RTK.md`.
 
 <!-- install:begin claude (written by plus/release.sh) -->
 ```sh
-curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.2/install.sh
-echo "3e4731c7129d197b5bb1be74d59f86fcc724a62973124787554c327ff4fb73b3  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=claude sh /tmp/rtk-plus-install.sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.3/install.sh
+echo "a3ea7875423d29fc0d818e8872d36291cdf8a4656bc04def49f3c60763db1ffb  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=claude sh /tmp/rtk-plus-install.sh
 ```
 <!-- install:end -->
 
@@ -36,8 +36,8 @@ echo "3e4731c7129d197b5bb1be74d59f86fcc724a62973124787554c327ff4fb73b3  /tmp/rtk
 
 <!-- install:begin codex (written by plus/release.sh) -->
 ```sh
-curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.2/install.sh
-echo "3e4731c7129d197b5bb1be74d59f86fcc724a62973124787554c327ff4fb73b3  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=codex sh /tmp/rtk-plus-install.sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.3/install.sh
+echo "a3ea7875423d29fc0d818e8872d36291cdf8a4656bc04def49f3c60763db1ffb  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=codex sh /tmp/rtk-plus-install.sh
 ```
 <!-- install:end -->
 
