@@ -91,8 +91,8 @@ and directory, then the binary, and restores a previously installed `rtk`.
 ## Usage
 
 Nothing to call: the hook rewrites every shell command the agent runs, in every project. Chained
-commands (`a && b`) are rewritten one by one; a command with a file redirect (`> out.txt`) or a
-command substitution (`$(…)`) runs unchanged.
+commands (`a && b`) are rewritten one by one; a command whose output goes to a file (`> out.txt`)
+or that contains a command substitution (`$(…)`) runs unchanged.
 
 | To get | Run |
 |---|---|
@@ -156,14 +156,23 @@ Details: [RTK docs › hook system](docs/usage/FEATURES.md#hook-system).
 | `docker ps` | Published ports as `host:container` (`9000:9000`), not just `9000` |
 | `wc`, `ls -l` | Filenames with spaces or line breaks |
 
+### New or reworked filters
+
+| Command | RTK 1.4.0 | rtk-plus |
+|---|---|---|
+| `python -m unittest` | not filtered | One line when green; when red, each failure with traceback and message (−89 %) |
+| `tea` (Gitea CLI) views | not filtered | Only the layout goes, the text stays (−68 %); also before `head`, `tail`, `sed -n 'a,bp'` |
+| `glab ci trace` on GitLab Runner 17+ | −3 %, misses the timestamped lines | −35 %, no command or error line lost |
+
 ### Different routing
 
 | Command | Behavior |
 |---|---|
 | `npm run lint`, `pnpm run lint` | Runs the project's lint script, not `eslint` |
 | `rtk err make`, `rtk err clang++` | Shows the compiler error |
-| `npm test`, `pnpm test`, `yarn test`, `bun run test` | Output goes through the vitest or `node --test` filter; RTK passes it through at full size |
+| `npm test`, `pnpm test`, `yarn test`, `bun run test`, `pnpm --filter <pkg> test` | Output goes through the vitest or `node --test` filter; RTK passes it through at full size |
 | `python -m pytest`, `.venv/bin/pytest` | Runs as typed, with the interpreter in the command; output goes through the pytest filter ([details](#upstream-prs-carried-ahead)) |
+| `.venv/bin/ruff check` | Runs as typed and gets the routes of `ruff check`; RTK passes it through at full size |
 
 ### Compressed losslessly
 
@@ -173,6 +182,7 @@ rtk-plus folds repeated paths (`@N`) and drops no line. Size relative to raw out
 |---|---|--:|
 | `git status --short` | no savings | −68 % |
 | `rg -n` | no savings | −42 % |
+| `git grep -n` | not filtered | −42 % |
 | C/C++ compilers, `ninja`, `cmake --build` | not filtered | −28 to −41 % |
 | `make` | no savings | −32 % |
 | `tsc` | 2 % larger | −43 % |
