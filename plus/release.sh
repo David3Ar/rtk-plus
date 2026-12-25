@@ -9,7 +9,8 @@
 # Assets: rtk-plus-<target>.tar.gz per target (rtk, skill/, uninstall.sh, LICENSE, release.json),
 # install.sh with this release's tag and checksums built in, and checksums.txt.
 # Tags HEAD, pushes the tag, creates the release (latest), then writes the install
-# command with the SHA-256 of install.sh into README.md and commits and pushes that.
+# command of each agent (Claude Code, Codex) with the SHA-256 of install.sh into README.md
+# and commits and pushes that.
 # --only deletes all other plus-* releases and their tags afterwards. A tag is never reused:
 # GitHub's CDN keeps serving an old asset under the same URL, which fails the checksum.
 # Tags start with `plus-`, never `v`, so they don't collide with upstream's.
@@ -26,7 +27,24 @@ branch=$(git rev-parse --abbrev-ref HEAD)
 workflow=plus-linux.yml
 linux_targets="x86_64-unknown-linux-musl aarch64-unknown-linux-musl"
 
+# readme_install CLAUDE_CMD CODEX_CMD: README.md on stdout, each agent's command between its
+# install markers (<!-- install:begin AGENT … --> … <!-- install:end -->); fails unless there is
+# exactly one block per agent.
+readme_install() {
+  CLAUDE_CMD="$1" CODEX_CMD="$2" awk '
+    /^<!-- install:begin/ {
+      cmd = ENVIRON[toupper($3) "_CMD"]
+      if (cmd == "" || seen[$3]++) exit 1
+      print; print "```sh"; print cmd; print "```"; skip = 1; next
+    }
+    /^<!-- install:end/ { skip = 0 }
+    !skip { print }
+    END { if (seen["claude"] != 1 || seen["codex"] != 1) exit 1 }' README.md
+}
+readme_error="README.md needs one install block for claude and one for codex"
+
 [ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "commit or stash tracked changes first" >&2; exit 1; }
+readme_install claude codex >/dev/null || { echo "$readme_error" >&2; exit 1; }
 command -v gh >/dev/null || { echo "gh not found" >&2; exit 1; }
 if gh release view "$tag" --repo "$gh_repo" >/dev/null 2>&1 || git rev-parse -q --verify "refs/tags/$tag" >/dev/null \
   || [ -n "$(git ls-remote --tags origin "refs/tags/$tag")" ]; then
@@ -97,8 +115,13 @@ git tag -a "$tag" -m "rtk-plus $tag"
 git push origin "$tag"
 
 url="https://github.com/$gh_repo/releases/download/$tag/install.sh"
-cmd="curl -fsSLo /tmp/rtk-plus-install.sh $url
-echo \"$install_sum  /tmp/rtk-plus-install.sh\" | shasum -a 256 -c - && RTK_AGENT=claude sh /tmp/rtk-plus-install.sh"
+# install_cmd AGENT: the two-line install command for AGENT.
+install_cmd() {
+  printf 'curl -fsSLo /tmp/rtk-plus-install.sh %s\necho "%s  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=%s sh /tmp/rtk-plus-install.sh' \
+    "$url" "$install_sum" "$1"
+}
+claude_cmd=$(install_cmd claude)
+codex_cmd=$(install_cmd codex)
 prebuilt=""
 for t in "$target" $linux_targets; do prebuilt="$prebuilt${prebuilt:+, }\`$t\`"; done
 
@@ -106,19 +129,22 @@ gh release create "$tag" "$dist"/rtk-plus-*.tar.gz "$dist/install.sh" "$dist/che
   --title "rtk-plus $tag" --latest --verify-tag \
   --notes "rtk-plus built from \`$commit\` (RTK $version, \`--no-default-features\`). Prebuilt: $prebuilt. On Linux without \`shasum\` (it comes with Perl), check with \`sha256sum -c -\` instead.
 
+Claude Code:
+
 \`\`\`sh
-$cmd
+$claude_cmd
 \`\`\`
 
-For Codex: \`RTK_AGENT=codex\`. For another config directory, either agent: add \`RTK_CONFIG_DIR=DIR\` before \`sh\`."
+Codex:
 
-# README: replace the command between the install markers.
-CMD="$cmd" awk '
-  /^<!-- install:begin/ { print; print "```sh"; print ENVIRON["CMD"]; print "```"; skip = 1; n++; next }
-  /^<!-- install:end/ { skip = 0 }
-  !skip { print }
-  END { if (n != 1) exit 1 }' README.md > "$dist/README.md" \
-  || { echo "README.md lacks the install markers" >&2; exit 1; }
+\`\`\`sh
+$codex_cmd
+\`\`\`
+
+For another config directory, either agent: add \`RTK_CONFIG_DIR=DIR\` before \`sh\`."
+
+# README: the new install commands (checked before the build).
+readme_install "$claude_cmd" "$codex_cmd" > "$dist/README.md" || { echo "$readme_error" >&2; exit 1; }
 cp "$dist/README.md" README.md
 if ! git diff --quiet README.md; then
   git commit -q -m "plus(release): install command for $tag" README.md

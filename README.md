@@ -18,40 +18,75 @@ compressed losslessly.
 
 ## Install
 
-<!-- install:begin (written by plus/release.sh) -->
+All agents share one binary, which the first run installs to `~/.local/bin/rtk`. **Each run sets
+up one agent**: its hook and `RTK.md`.
+
+<br />
+
+### Claude Code
+
+<!-- install:begin claude (written by plus/release.sh) -->
 ```sh
 curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.2/install.sh
 echo "3e4731c7129d197b5bb1be74d59f86fcc724a62973124787554c327ff4fb73b3  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=claude sh /tmp/rtk-plus-install.sh
 ```
 <!-- install:end -->
 
-The second line runs the installer only if its SHA-256 matches; the installer checks the binary
-against a checksum built into it. Prebuilt for macOS on Apple silicon and for Linux on x86_64
-and aarch64 (statically linked; the filters expect GNU tools, not BusyBox as on Alpine);
-elsewhere, [build from source](plus/docs/development.md). On Linux without `shasum` (it comes
-with Perl), replace `shasum -a 256 -c -` with `sha256sum -c -`.
+### Codex
 
-The installer ends with what it changed:
+<!-- install:begin codex (written by plus/release.sh) -->
+```sh
+curl -fsSLo /tmp/rtk-plus-install.sh https://github.com/David3Ar/rtk-plus/releases/download/plus-v1.4.0.2/install.sh
+echo "3e4731c7129d197b5bb1be74d59f86fcc724a62973124787554c327ff4fb73b3  /tmp/rtk-plus-install.sh" | shasum -a 256 -c - && RTK_AGENT=codex sh /tmp/rtk-plus-install.sh
+```
+<!-- install:end -->
+
+*Codex runs a new or changed hook **only once you trust it**: after the restart, run `/hooks` and
+trust `rtk hook codex`.*
+
+*The second line of each command runs the installer only if its SHA-256 matches; the installer
+checks the binary against a checksum built into it. Prebuilt for macOS on Apple silicon and for
+Linux on x86_64 and aarch64 (statically linked; the filters expect GNU tools, not BusyBox as on
+Alpine). Without `shasum`, use `sha256sum -c -`. Facing issues?
+[Build from source](plus/docs/development.md).*
+
+<br />
+
+### Custom config directory
+
+For another config directory, add `RTK_CONFIG_DIR=DIR`; it works for both agents. For each
+further agent or directory, run the installer again.
+
+| Agent | Variable | Default config directory |
+|---|---|---|
+| Claude Code | `RTK_AGENT=claude` | `$CLAUDE_CONFIG_DIR`, else `~/.claude` |
+| Codex | `RTK_AGENT=codex` | `$CODEX_HOME`, else `~/.codex` |
+
+Example:
+
+```sh
+RTK_AGENT=claude RTK_CONFIG_DIR=~/.claude-work sh /tmp/rtk-plus-install.sh
+```
+
+<br />
+
+The installer ends with what it changed (`DIR` is the config directory):
 
 | Path | Change |
 |---|---|
-| `~/.local/bin/rtk` | binary of the pinned release |
-| `~/.claude/settings.json` or `~/.codex/hooks.json` | hook `rtk hook claude` or `rtk hook codex` |
-| `~/.claude/CLAUDE.md` or `~/.codex/AGENTS.md` | imports `RTK.md`, which tells the agent how to read condensed output |
-| `~/.local/share/rtk-plus/` | `uninstall.sh`, `build.json` |
+| `~/.local/bin/rtk` | binary of the pinned release, shared by all agents |
+| `DIR/settings.json` (Claude Code) or `DIR/hooks.json` (Codex) | hook `rtk hook claude` or `rtk hook codex` |
+| `DIR/CLAUDE.md` or `DIR/AGENTS.md` | imports `DIR/RTK.md`, which tells the agent how to read condensed output |
+| `~/.local/share/rtk-plus/` | `uninstall.sh`, `build.json`, `agents` (each installed agent and directory) |
 
 If another `rtk` comes first on `PATH`, it prints the line that puts `~/.local/bin` first.
-For Codex set `RTK_AGENT=codex`; for another config directory, `RTK_CONFIG_DIR=DIR`:
 
-```sh
-RTK_AGENT=codex RTK_CONFIG_DIR=~/.codex-work sh /tmp/rtk-plus-install.sh
-```
+**Update:** run the install command from the current README, once per agent and directory. An
+older command reinstalls its own release, or fails once that release is deleted.
 
-**Update:** run the install command from the current README. An older command reinstalls its own
-release, or fails once that release is deleted.
-
-**Uninstall:** `sh ~/.local/share/rtk-plus/uninstall.sh` removes all hooks and the binary and
-restores a previously installed `rtk`; `--agent claude|codex` removes one hook only.
+**Uninstall:** `sh ~/.local/share/rtk-plus/uninstall.sh` removes the hooks of every installed agent
+and directory, then the binary, and restores a previously installed `rtk`.
+`--agent claude|codex [--config-dir DIR]` removes one hook and keeps the binary.
 
 ## Usage
 

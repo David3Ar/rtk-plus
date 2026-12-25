@@ -70,9 +70,12 @@ statically linked binary. The script pushes the branch, dispatches the workflow 
 if the workflow fails, nothing is tagged or released. It publishes `rtk-plus-<target>.tar.gz` per
 target (binary, skill, `uninstall.sh`, `LICENSE`, `release.json`), `install.sh` with the
 release's tag and checksums built in, and `checksums.txt`. It tags HEAD, pushes the tag, creates
-the release as latest, then writes the install command with the SHA-256 of that `install.sh`
-between the `install:` markers in `README.md` and commits and pushes it. `--only` then deletes all other `plus-*` releases and tags. Never reuse a
-tag: GitHub's CDN keeps serving the old asset under the same URL, and the checksum check fails.
+the release as latest, then writes the install command of each agent with the SHA-256 of that
+`install.sh` into `README.md`, between `<!-- install:begin claude … -->` or `… codex …` and
+`<!-- install:end -->`, and commits and pushes it; if one of the two blocks is missing or doubled,
+it stops before the build. `--only` finally deletes all other `plus-*` releases and tags. Never
+reuse a tag: GitHub's CDN keeps serving the old asset under the same URL, and the checksum check
+fails.
 Tags start with `plus-`, never `v`, so they don't collide with upstream's.
 
 ## Upstream update
