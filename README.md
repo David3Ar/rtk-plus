@@ -141,42 +141,108 @@ sequenceDiagram
 
 Details: [RTK docs › hook system](docs/usage/FEATURES.md#hook-system).
 
-## What differs from RTK 1.4.0
+## What rtk-plus changes
 
-### More detail
+> [!NOTE]
+> Real output of RTK 1.4.0 and rtk-plus on the fixtures in `plus/compare/`. Sizes in bytes; `…`
+> marks shortened text.
 
-| Command | Kept |
-|---|---|
-| `cargo test --nocapture` | Failing test name, assertion (`left` / `right`), test output |
-| `pytest` | Skip reasons (`-ra`), warning count, file and line of collection errors |
-| `vitest run` | The total (`20 passed (21)`), in vitest's format |
-| `node --test` | Every failure with test name, location and message; the counts |
-| Gradle `test` / `check` / `build` | Failure message and location, passed count (from the JUnit reports); every compile error |
-| `eslint` | `line:col` of each problem; `--format json` stays byte-identical |
-| `docker ps` | Published ports as `host:container` (`9000:9000`), not just `9000` |
-| `wc`, `ls -l` | Filenames with spaces or line breaks |
+### More information
 
-### New or reworked filters
+RTK 1.4.0 drops what the agent needs to act on a result. rtk-plus keeps it, even where that costs
+bytes.
+
+**Gradle, 2 of 27 tests fail:**
+
+```text
+RTK 1.4.0 · 315 B                 │ rtk-plus · 417 B
+──────────────────────────────────┼───────────────────────────────────────────────────────────────
+                                  │ Gradle test: 25 passed, 2 failed (BUILD FAILED in 2s)
+                                  │
+BrokenTest > totals() FAILED      │ BrokenTest > totals() FAILED
+                                  │     …AssertionFailedError: … expected: <42> but was: <41>
+                                  │         at BrokenTest.java:5
+BrokenTest > names() FAILED       │ BrokenTest > names() FAILED
+                                  │     …AssertionFailedError: … expected: <true> but was: <false>
+                                  │         at BrokenTest.java:6
+2 actionable tasks: 2 executed    │
+27 tests completed, 2 failed      │
+> There were failing tests. See … │
+BUILD FAILED in 2s                │
+[full output: rtk recall 303c…]   │ [full output: rtk recall 303c…]
+```
 
 | Command | RTK 1.4.0 | rtk-plus |
 |---|---|---|
-| `python -m unittest` | not filtered | One line when green; when red, each failure with traceback and message (−89 %) |
-| `tea` (Gitea CLI) views | not filtered | Only the layout goes, the text stays (−68 %); also before `head`, `tail`, `sed -n 'a,bp'` |
-| `glab ci trace` on GitLab Runner 17+ | −3 %, misses the timestamped lines | −35 %, no command or error line lost |
+| Gradle `test` / `check` / `build` | Names of the failing tests | Also message, `file:line` and passed count; every compile error |
+| `cargo test --nocapture` | Loses test name, assertion and test output | Keeps all three |
+| `pytest` | Collection error without line number; no skip reasons, no warning count | Line number, skip reasons (`-ra`), warning count |
+| `vitest run` | Rewrites the total as `PASS (20) FAIL (1)` | Vitest's own total, `1 failed \| 20 passed (21)` |
+| `node --test` | Loses test name, message, location and counts | Keeps them |
+| `eslint` | Loses `line:col` and message of each problem; changes `--format json` | Keeps them; `--format json` byte-identical |
+| `wc`, `ls -l` | Drops file names with spaces or line breaks | Keeps them |
+| `docker ps` | Published port as `9000` | `9000:9000` (host:container) |
+| `rtk err make`, `rtk err clang++` | Drops the error message | Shows it |
+| `npm run lint`, `pnpm run lint` | Runs eslint, not the script; with a ruff script: no diagnostic, exit 2 | Runs the script: every diagnostic, exit 1 |
 
-### Different routing
+### Condensed where RTK isn't
 
-| Command | Behavior |
-|---|---|
-| `npm run lint`, `pnpm run lint` | Runs the project's lint script, not `eslint` |
-| `rtk err make`, `rtk err clang++` | Shows the compiler error |
-| `npm test`, `pnpm test`, `yarn test`, `bun run test`, `pnpm --filter <pkg> test` | Output goes through the vitest or `node --test` filter; RTK passes it through at full size |
-| `python -m pytest`, `.venv/bin/pytest` | Runs as typed, with the interpreter in the command; output goes through the pytest filter ([details](#upstream-prs-carried-ahead)) |
-| `.venv/bin/ruff check` | Runs as typed and gets the routes of `ruff check`; RTK passes it through at full size |
+RTK 1.4.0 returns these at full size or nearly so. rtk-plus filters them.
 
-### Compressed losslessly
+**`python -m unittest`, 2 of 40 tests fail** (RTK 1.4.0 doesn't filter it; its column is the raw
+output):
 
-rtk-plus folds repeated paths (`@N`) and drops no line. Size relative to raw output.
+```text
+RTK 1.4.0 · 5574 B                           │ rtk-plus · 631 B
+─────────────────────────────────────────────┼───────────────────────────────────────────────────
+{"event": "container.start", …}              │
+… 39 more such lines                         │
+WARNING:root:Keeping protected image …       │
+… 39 more such lines                         │
+=====…                                       │
+FAIL: test_service_17 (test_service.Service… │ FAIL: test_service_17 (test_service.ServiceTests)
+-----…                                       │
+Traceback (most recent call last):           │ Traceback (most recent call last):
+  File "…/tests/test_service.py", line 15, … │   File "…/tests/test_service.py", line 15, in test
+    self.fail(f"UNITTEST_FAIL_MARKER servic… │     self.fail(f"UNITTEST_FAIL_MARKER service {i}")
+AssertionError: UNITTEST_FAIL_MARKER servic… │ AssertionError: UNITTEST_FAIL_MARKER service 17
+… the same for test_service_23               │ … the same for test_service_23
+-----…                                       │
+Ran 40 tests in 0.001s                       │ Ran 40 tests, FAILED (failures=2)
+                                             │
+FAILED (failures=2)                          │ [full output: rtk recall 7208…]
+```
+
+| Command | RTK 1.4.0 | rtk-plus |
+|---|---|---|
+| `python -m unittest` | Full size: 5574 | 631 (−89 %); green in one line, 17 B |
+| `npm test`, `pnpm test`, `yarn test`, `bun run test`, `pnpm --filter <pkg> test` | Full size: 1088 (`pnpm test`) | 625 (−43 %), through the vitest or `node --test` filter |
+| `tea` (Gitea CLI) | Full size: 2352 | 758 (−68 %), only the layout goes; also before `head`, `tail`, `sed -n 'a,bp'` |
+| `.venv/bin/ruff check` | Full size: 9413 | 2271 (−76 %), as `ruff check` |
+| `python -m pytest`, `.venv/bin/pytest` | `.venv/bin/pytest` at full size; `python -m pytest` runs the `pytest` first on `PATH` | Runs as typed, through the pytest filter ([details](#upstream-prs-carried-ahead)) |
+| `glab ci trace`, GitLab Runner 17+ | −3 % (14 real traces) | −35 %, no command or error line lost |
+
+### Smaller, nothing lost
+
+rtk-plus keeps every line and writes a repeated path once, as `@N`.
+
+**`git status --short`, 22 changed files in
+`workspace/packages/core-engine/src/modules/diagnostics/widgets/`:**
+
+```text
+RTK 1.4.0 · 1727 B                              │ rtk-plus · 548 B
+────────────────────────────────────────────────┼──────────────────────────────────────
+                                                │ RTK-PREFIX-v1 git (expand @N …)
+                                                │ @0="workspace/…/diagnostics/widgets/"
+ M workspace/…/diagnostics/widgets/widget_0.py  │  M @0:widget_0.py
+ M workspace/…/diagnostics/widgets/widget_1.py  │  M @0:widget_1.py
+ M workspace/…/diagnostics/widgets/widget_10.py │  M @0:widget_10.py
+… 9 more                                        │ … 9 more
+?? workspace/…/diagnostics/widgets/handler_0.py │ ?? @0:handler_0.py
+… 9 more                                        │ … 9 more
+```
+
+Size relative to raw output:
 
 | Command | RTK 1.4.0 | rtk-plus |
 |---|---|--:|
@@ -194,103 +260,6 @@ rtk-plus folds repeated paths (`@N`) and drops no line. Size relative to raw out
 ### Same as RTK 1.4.0
 
 Everything else, e.g. `cargo build`, Maven, `go test`, ctest, `find`, package installs.
-
-## Examples
-
-> [!NOTE]
-> Real output from the fixtures in `plus/compare/`. Sizes in bytes; `…` marks shortened paths or
-> omitted lines.
-
-| Case | Raw | RTK 1.4.0 | rtk-plus |
-|---|--:|--:|--:|
-| [`pytest` with a syntax error](#pytest-with-a-syntax-error) | 2095 | 451 (−78 %) | 382 (−82 %) |
-| [Gradle test failure](#gradle-test-failure) | 1062 | 315 (−70 %) | 417 (−61 %) |
-| [`pnpm run lint` running ruff](#pnpm-run-lint-running-ruff) | 3096 | 80 (−97 %) | 1695 (−45 %) |
-
-RTK 1.4.0 is smaller in the last two cases because it drops the failure details.
-
-### `pytest` with a syntax error
-
-Shorter and more precise. RTK 1.4.0 keeps a standard-library frame and cuts the `File` line,
-losing the line number; rtk-plus drops the frame and keeps file and line.
-
-```text
-# RTK 1.4.0
-Pytest: 0 passed, 0 failed, 1 error in 0.08s
-
-Failures:
-1. [ERROR] collecting test_collection.py
-     /opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/...
-     E     File "…/python/collect/...
-     E       def test_broken(:
-     E                       ^
-     E   SyntaxError: invalid syntax
-[full output: rtk recall 98b63a62de2a0cde]
-
-# rtk-plus
-Pytest: 0 passed, 0 failed, 1 error in 0.08s
-
-Failures:
-1. [ERROR] collecting test_collection.py
-     E     File "…/python/collect/test_collection.py", line 2
-     E       def test_broken(:
-     E                       ^
-     E   SyntaxError: invalid syntax
-[full output: rtk recall 98b63a62de2a0cde]
-```
-
-### Gradle test failure
-
-More precise, about 100 bytes larger. RTK 1.4.0 lists only the failing tests; rtk-plus adds
-message and location from the JUnit reports.
-
-```text
-# RTK 1.4.0
-BrokenTest > totals() FAILED
-BrokenTest > names() FAILED
-2 actionable tasks: 2 executed
-27 tests completed, 2 failed
-> There were failing tests. See the report at: file:///…/index.html
-BUILD FAILED in 2s
-[full output: rtk recall 303c88093e620432]
-
-# rtk-plus
-Gradle test: 25 passed, 2 failed (BUILD FAILED in 2s)
-
-BrokenTest > totals() FAILED
-    org.opentest4j.AssertionFailedError: GRADLE_FAIL_MARKER totals ==> expected: <42> but was: <41>
-        at BrokenTest.java:5
-BrokenTest > names() FAILED
-    org.opentest4j.AssertionFailedError: GRADLE_FAIL_MARKER names ==> expected: <true> but was: <false>
-        at BrokenTest.java:6
-[full output: rtk recall 303c88093e620432]
-```
-
-### `pnpm run lint` running ruff
-
-Correct, and 45 % smaller than raw. The script is `ruff check`. RTK 1.4.0 routes `lint` scripts
-to its eslint filter, which doesn't fit a ruff project, and returns none of the diagnostics.
-rtk-plus runs the script and keeps every diagnostic; only the repeated paths are folded into `@N`,
-which is where the savings come from.
-
-```text
-# raw (exit 1)
-…
-workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:1:1: I001 [*] Import block is un-sorted or un-formatted
-workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:1:8: F401 [*] `module_0` imported but unused
-…
-
-# RTK 1.4.0 (exit 2)
-ESLint output (JSON parse failed: EOF while parsing a value at line 1 column 0)
-
-# rtk-plus (exit 1)
-RTK-PREFIX-v1 ruff (expand @N: at line start; other lines unchanged)
-@0="workspace/packages/core-engine/src/modules/diagnostics/lint/a.py:"
-@1="workspace/packages/core-engine/src/modules/diagnostics/lint/b.py:"
-@0:1:1: I001 [*] Import block is un-sorted or un-formatted
-@0:1:8: F401 [*] `module_0` imported but unused
-…
-```
 
 ## Upstream PRs carried ahead
 
